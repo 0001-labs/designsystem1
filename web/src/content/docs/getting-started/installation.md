@@ -13,13 +13,13 @@ Install DS one using your preferred package manager:
 
 ```bash
 # Using bun (recommended)
-bun add ds-one
+bun add ds-one@alpha
 
 # Using npm
-npm install ds-one
+npm install ds-one@alpha
 
 # Using yarn
-yarn add ds-one
+yarn add ds-one@alpha
 ```
 
 ### CDN (No Build Step)
@@ -37,33 +37,33 @@ For quick prototyping or simple projects, you can load DS one directly from a CD
     <!-- DS one Styles -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/ds-one@0.1.8/DS1/1-root/one.css"
+      href="https://cdn.jsdelivr.net/npm/ds-one@alpha/DS1/1-root/one.css"
     />
 
     <!-- DS one Components -->
     <script
       type="module"
-      src="https://cdn.jsdelivr.net/npm/ds-one@0.1.8/dist/ds-one.bundle.js"
+      src="https://cdn.jsdelivr.net/npm/ds-one@alpha/dist/ds-one.bundle.js"
     ></script>
   </head>
   <body>
-    <button-v1 variant="primary">Click Me</button-v1>
+    <ds-button variant="primary">Click Me</ds-button>
   </body>
 </html>
 ```
 
-### Using @beta Tag
+### Using @alpha Tag
 
-For automatic updates to the latest beta version, you can use the `@beta` tag:
+For automatic updates to the latest alpha version, you can use the `@alpha` tag:
 
 ```html
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/ds-one@beta/dist/ds-one.bundle.js"
+  src="https://cdn.jsdelivr.net/npm/ds-one@alpha/dist/ds-one.bundle.js"
 ></script>
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/ds-one@beta/DS1/1-root/one.css"
+  href="https://cdn.jsdelivr.net/npm/ds-one@alpha/DS1/1-root/one.css"
 />
 ```
 
@@ -76,7 +76,7 @@ After installing via package manager, you can import components:
 import "ds-one";
 
 // Or import specific components
-import "ds-one/DS1/2-core/button-v1";
+import "ds-one/DS1/2-core/ds-button";
 import "ds-one/DS1/2-core/text-v1";
 
 // Import styles
@@ -86,4 +86,4 @@ import "ds-one/styles";
 ## Next Steps
 
 - [Quick Start Guide](/getting-started/quick-start/) - Learn the basics
-- [Components](/components/button/) - Explore available components
+- [Components](/2-core/button/) - Explore available components
