@@ -3,8 +3,8 @@ import { parseBatch, type FeedbackBatch } from './events';
 /** Only error diagnostics survive a reload; never persist usage or recordings.
  * Delivery is at least once. Owner Issues deduplicate the original event identity.
  */
-export function errorOutbox(product: string, send: (batch: FeedbackBatch) => Promise<boolean>, storage?: Storage) {
-  const key = `feedback-loop:errors:${product}`;
+export function errorOutbox(project: string, send: (batch: FeedbackBatch) => Promise<boolean>, storage?: Storage) {
+  const key = `feedback-loop:errors:${project}`;
   let pending: FeedbackBatch[] = [];
   let sending = false;
   let stopped = false;
@@ -12,7 +12,7 @@ export function errorOutbox(product: string, send: (batch: FeedbackBatch) => Pro
   const save = () => { try { storage?.setItem(key, JSON.stringify(pending)); } catch {} };
   try {
     const stored = JSON.parse(storage?.getItem(key) || '[]');
-    if (Array.isArray(stored)) pending = stored.slice(-20).map(b => parseBatch(b)).filter(b => b.product === product && recent(b) && b.events.every(e => e.kind === 'error'));
+    if (Array.isArray(stored)) pending = stored.slice(-20).map(b => parseBatch(b)).filter(b => b.product === project && recent(b) && b.events.every(e => e.kind === 'error'));
   } catch {}
   return {
     add(batch: FeedbackBatch) {

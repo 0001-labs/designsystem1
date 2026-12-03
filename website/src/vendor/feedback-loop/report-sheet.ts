@@ -1,15 +1,15 @@
 /**
- * Report in the browser: someone testing a product says what is wrong with
+ * Report in the browser: someone testing a project says what is wrong with
  * what is in front of them. Three quick taps on anything on a touch screen, or
  * ⌥⇧R (Alt+Shift+R) on a keyboard, opens Design system 1's sheet from the foot
- * of the screen (`dialog.ds-overlay--sheet`, the product's own overlay.css)
+ * of the screen (`dialog.ds-overlay--sheet`, the project's own overlay.css)
  * about the thing tapped, or the thing under the pointer, outlined while the
- * sheet is open. The note is Aa's plain editor, the product's copy, with
+ * sheet is open. The note is Aa's plain editor, the project's copy, with
  * `speak`: Space in the empty note listens. ⌘ or Ctrl+Enter, or Send, hands
- * the draft to the product (`send`), whose server names who sent it and
+ * the draft to the project (`send`), whose server names who sent it and
  * passes it on to System (report.ts). An unsent note is kept until it is sent.
  *
- * The owner annotates a product with it (`rightClick`, `tones`): a plain right
+ * The owner annotates a project with it (`rightClick`, `tones`): a plain right
  * click on anything opens the sheet about it (a right click with ⇧, ⌥, ⌃ or ⌘
  * held, or in a field being written, is the browser's own), and the sheet asks
  * whether it is something to fix, something liked to keep, or something to remove. Every
@@ -17,7 +17,7 @@
  * classes, a short selector, its place and its HTML) so an agent handed a
  * batch of reports finds each one in the source.
  *
- * The product turns it on only for the people who should report (the site engine's
+ * The project turns it on only for the people who should report (the site engine's
  * editors, Link's testers, the owner): nobody else meets the taps or the shortcut.
  * An app keeps this file out of its startup path by waking it on the first gesture
  * (report-wake.ts `wakeReport`), loading it and Aa's editor only then.
@@ -25,14 +25,14 @@
 import type { ReportDraft, ReportElement, ReportTone } from './report';
 import { keepsRightClick, isPlainRightClick, reportKeyMatcher, type ReportKeyboard } from './report-wake';
 
-/** Aa's plain editor as the sheet uses it (`createPlainEditor` from the product's copy of Aa, 71a482b on; `speak` from da6c13e). */
+/** Aa's plain editor as the sheet uses it (`createPlainEditor` from the project's copy of Aa, 71a482b on; `speak` from da6c13e). */
 export type PlainEditorFactory = (host: HTMLElement, options: { value?: string; placeholder?: string; speak?: boolean; onChange?: (value: string) => void }) => { readonly value: string; focus(): void; destroy(): void };
 
 export interface ReportSheetOptions {
-  /** Keep the report alongside the product without blocking its page. */
+  /** Keep the report alongside the project without blocking its page. */
   nonModal?: boolean;
   createPlainEditor: PlainEditorFactory;
-  /** Sends the draft to the product's own server. Rejects with the words to show when it could not. */
+  /** Sends the draft to the project's own server. Rejects with the words to show when it could not. */
   send(draft: ReportDraft): Promise<void>;
   /** The document the sheet opens in; the page's own by default. */
   doc?: Document;
@@ -49,7 +49,7 @@ export interface ReportSheetOptions {
 export interface ReportSheet {
   /** Opens the sheet about an element (or nothing in particular). */
   open(about?: Element | null): void;
-  /** Listens for the taps and the shortcut in another document too, such as a frame of the product's own; returns how to stop. */
+  /** Listens for the taps and the shortcut in another document too, such as a frame of the project's own; returns how to stop. */
   watch(doc: Document): () => void;
   stop(): void;
 }
@@ -195,7 +195,7 @@ const STYLE = `[${MARK}] { outline: 2px solid var(--ds-text-color, #292929) !imp
 .${SHEET} .${SHEET}__status[data-tone="danger"] { color: var(--ds-danger-color, #d33); }
 .${SHEET} .${SHEET}__keys { color: var(--ds-text-color-muted, #8a8a8a); margin-inline-end: auto; }`;
 
-/** Puts children on a node with `appendChild`, which is the DOM's alone: a product's program may hold Cloudflare's `Element.append` too. */
+/** Puts children on a node with `appendChild`, which is the DOM's alone: a project's program may hold Cloudflare's `Element.append` too. */
 const put = (parent: Node, ...children: (Node | string)[]) => {
   const owner = parent.nodeType === 9 ? (parent as Document) : parent.ownerDocument!;
   for (const child of children) parent.appendChild(typeof child === 'string' ? owner.createTextNode(child) : child);

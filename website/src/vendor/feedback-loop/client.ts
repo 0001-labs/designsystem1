@@ -1,5 +1,5 @@
 /**
- * The Feedback loop's browser client: the one file a product copies (through
+ * The Feedback loop's browser client: the one file a project copies (through
  * Sync 1, with events.ts) to report what people do to System. It is small,
  * has no dependencies beyond IDv1's expanded version in `idv1/`, copied with
  * it, starts after the page has loaded and never blocks it. Each session is an
@@ -21,15 +21,15 @@
  * First and Largest Contentful Paint, Cumulative Layout Shift and Interaction to
  * Next Paint, with the standard Performance APIs; numbers only, never an address.
  * It stops for Do Not Track and Global Privacy Control, for `?ph=out` (the
- * studio's opt-out) and when the product's `enabled` says so. A tester opens
- * the product with `?feedback-tester=<name>` (Grok Bot's black box does): the
+ * studio's opt-out) and when the project's `enabled` says so. A tester opens
+ * the project with `?feedback-tester=<name>` (Grok Bot's black box does): the
  * tab keeps the name for its session and sends it, and System lists the
  * session as that tester's test and leaves it out of every figure.
  *
  * With `replay`, it also loads System's session recorder (replay.ts, served
  * from the endpoint's origin) for that share of sessions: a recording of the
  * page's layout, pointer and scrolling with every text masked, but for the
- * words of the product's public pages (elements marked `data-feedback-public`)
+ * words of the project's public pages (elements marked `data-feedback-public`)
  * while nobody is signed in.
  */
 import { hashEmail, LIMITS, PERF_KIND, PERF_NETS, TESTER, type FeedbackBatch, type FeedbackEvent, type PerfFile, type PerfFileKind } from './events';
@@ -42,7 +42,7 @@ import { eventCodeCandidate } from './idv1/advanced';
 export interface FeedbackLoopOptions {
   /** Owner-only diagnostic mode: no interactions, page views, measurements or recordings. */
   errorsOnly?: boolean;
-  /** The product's System inventory id. */
+  /** The project's System inventory id. */
   product: string;
   /** Where batches go; System's Worker by default. */
   endpoint?: string;
@@ -50,11 +50,11 @@ export interface FeedbackLoopOptions {
   account?: () => string | null | undefined;
   /** The signed-in person's email, read at each flush and sent only as its SHA-256, so the owner's own emails are left out of the figures. */
   email?: () => string | null | undefined;
-  /** A code the product minted for this browser (an IDv1 account-shaped code kept in its own storage), used as the visitor id in place of the loop's own, so the Feedback page shows the product's visitors by the same codes the product does. */
+  /** A code the project minted for this browser (an IDv1 account-shaped code kept in its own storage), used as the visitor id in place of the loop's own, so the Feedback page shows the project's visitors by the same codes the project does. */
   visitor?: () => string | null | undefined;
-  /** The product's released version. */
+  /** The project's released version. */
   version?: string;
-  /** A product's own gate, read at start: false stops everything. */
+  /** A project's own gate, read at start: false stops everything. */
   enabled?: () => boolean;
   /** Keep errors for acknowledged delivery, including after reconnect or reload. */
   durableErrors?: boolean;
@@ -70,18 +70,18 @@ export interface FeedbackLoopOptions {
   replayStart?: 'engaged';
   /** Measure what each page load cost and how fast it was (default true); sent once, on the page's first hide or a minute after it settled. */
   performance?: boolean;
-  /** When true, automatic error recording skips this failure. A product uses it when it already filed an authored diagnostic for the same object. */
+  /** When true, automatic error recording skips this failure. A project uses it when it already filed an authored diagnostic for the same object. */
   skipError?: (error: unknown) => boolean;
 }
 
 export interface FeedbackLoop {
-  /** A step the product names itself: "invoice made", "list shared". */
+  /** A step the project names itself: "invoice made", "list shared". */
   step(name: string, props?: FeedbackEvent['props']): void;
   /** The page changed inside the app; the client also watches pushState and popstate. */
   page(path?: string): void;
-  /** An error the product caught itself. */
+  /** An error the project caught itself. */
   error(error: unknown, props?: FeedbackEvent['props']): void;
-  /** Record a survey answer the product collected with its own prompt. */
+  /** Record a survey answer the project collected with its own prompt. */
   answer(key: string, answer: string, props?: FeedbackEvent['props']): void;
   /** Draw the default prompt for a one-question survey and record the choice; resolves with it, or null when dismissed. */
   ask(key: string, question: string, choices: string[], options?: { once?: boolean }): Promise<string | null>;
@@ -615,17 +615,17 @@ async function askSurvey(loop: FeedbackLoop, key: string, question: string, choi
   try { if (once && localStorage.getItem(ASKED_PREFIX + key)) return null; } catch {}
   if (typeof document === 'undefined') return null;
   return new Promise(resolve => {
-    const unit = `calc(20px * var(--sf, var(--ds-sf, 1)))`;
-    const control = `calc(16px * var(--sf, var(--ds-sf, 1)))`;
+    const unit = `calc(20px * var(--ds-sf, 1))`;
+    const control = `calc(16px * var(--ds-sf, 1))`;
     const root = document.createElement('div');
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', question);
-    root.style.cssText = `position:fixed;right:${unit};bottom:${unit};z-index:2147483000;max-width:calc(16 * ${unit});padding:calc(4px * var(--sf, var(--ds-sf, 1)));box-sizing:border-box;background:var(--ds-tooltip-background, light-dark(#1e1e1e, #f5f5f5));color:var(--ds-tooltip-color, light-dark(#fff, #1e1e1e));font:14px/${control} var(--ds-typeface-regular, var(--font-regular, system-ui));border-radius:4px;display:grid;gap:0;`;
+    root.style.cssText = `position:fixed;right:${unit};bottom:${unit};z-index:2147483000;max-width:calc(16 * ${unit});padding:calc(4px * var(--ds-sf, 1));box-sizing:border-box;background:var(--ds-tooltip-background, light-dark(#1e1e1e, #f5f5f5));color:var(--ds-tooltip-color, light-dark(#fff, #1e1e1e));font:14px/${control} var(--ds-typeface-regular, var(--font-regular, system-ui));border-radius:4px;display:grid;gap:0;`;
     const text = document.createElement('div');
     text.textContent = question;
     text.style.cssText = `line-height:${control};padding-right:${control};`;
     const row = document.createElement('div');
-    row.style.cssText = `display:flex;gap:calc(8px * var(--sf, var(--ds-sf, 1)));line-height:${control};`;
+    row.style.cssText = `display:flex;gap:calc(8px * var(--ds-sf, 1));line-height:${control};`;
     const finish = (answer: string | null) => {
       root.remove();
       try { if (once) localStorage.setItem(ASKED_PREFIX + key, '1'); } catch {}
@@ -645,9 +645,9 @@ async function askSurvey(loop: FeedbackLoop, key: string, question: string, choi
     close.type = 'button';
     close.setAttribute('aria-label', 'Close');
     close.textContent = '×';
-    close.style.cssText = `all:unset;cursor:pointer;position:absolute;top:calc(4px * var(--sf, var(--ds-sf, 1)));right:calc(4px * var(--sf, var(--ds-sf, 1)));width:${control};height:${control};line-height:${control};text-align:center;color:inherit;font:inherit;`;
+    close.style.cssText = `all:unset;cursor:pointer;position:absolute;top:calc(4px * var(--ds-sf, 1));right:calc(4px * var(--ds-sf, 1));width:${control};height:${control};line-height:${control};text-align:center;color:inherit;font:inherit;`;
     close.addEventListener('click', () => finish(null));
-    // appendChild rather than append: a product that types its Worker with workers-types has
+    // appendChild rather than append: a project that types its Worker with workers-types has
     // HTMLRewriter's Element shadowing the DOM's append.
     root.appendChild(text);
     root.appendChild(row);

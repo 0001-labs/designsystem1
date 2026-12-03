@@ -2,19 +2,21 @@
  * The Feedback loop's event model, shared by the browser client, the System
  * Worker and the System page. An event is one thing a person did or met in a
  * product: a page seen, a control pressed, an error, a survey answer, or a
- * step the product names itself. Together, in order, a session's events are
+ * step the project names itself. Together, in order, a session's events are
  * the trace that says where someone fell short, without a screen recording.
  *
  * Nothing here carries content or identity beyond an opaque account id the
- * product chooses: no input values, no text of what is on screen, no email.
+ * project chooses: no input values, no text of what is on screen, no email.
  */
 
 /**
  * `leave` is the tab hidden (another tab or app, the phone locked, the page closed or reloaded) and
  * `return` the same tab shown again, so a trace reads "Left", "Came back" rather than leaving twice.
  * A reload is a `page` with `navigation: 'reload'` in its props. A Worker older than `return`
- * refuses a batch carrying it: deploy System before a product takes a client that sends it.
+ * refuses a batch carrying it: deploy System before a project takes a client that sends it.
  */
+export const REPLAY_CHUNK_BYTES = 1024 * 1024;
+
 export const EVENT_KINDS = ['page', 'press', 'change', 'error', 'survey', 'step', 'leave', 'return'] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
@@ -91,17 +93,17 @@ const PERF_MAX = { bytes: 10_000_000_000, count: 100_000, ms: 3_600_000, score: 
 export interface FeedbackBatch {
   /** Owner-only diagnostics, stored as Issues without usage or session records. */
   errorsOnly?: boolean;
-  /** The product's id, as registered in System's inventory (`ezo`, `link`, `money`…). */
+  /** The project's id, as registered in System's inventory (`ezo`, `link`, `money`…). */
   product: string;
   /** A random id for this tab's visit; a new one when the tab is opened again. */
   session: string;
   /** A random id for this browser, kept in local storage; never derived from a person. */
   visitor: string;
-  /** The product's opaque account id for the signed-in person, or null when signed out. */
+  /** The project's opaque account id for the signed-in person, or null when signed out. */
   account: string | null;
   /** SHA-256 of the signed-in person's lowercase email, hex, so the owner's own emails can be left out; never the email. */
   person?: string | null;
-  /** The product's released version, when it knows one. */
+  /** The project's released version, when it knows one. */
   version?: string | null;
   /** A tester's name, from `?feedback-tester=` on one of the session's pages: the session is listed as a test and never counted. */
   tester?: string | null;
@@ -130,7 +132,7 @@ export const LIMITS = {
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 /** A tester's name as an address carries it: letters, digits, spaces, dots, dashes and underscores, starting with a letter or digit. */
 export const TESTER = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$/;
-const PRODUCT = /^[a-z0-9-]{1,32}$/;
+const PROJECT = /^[a-z0-9-]{1,32}$/;
 
 const text = (value: unknown, max: number): string | null =>
   typeof value === 'string' && value.length > 0 && value.length <= max ? value : null;
@@ -218,8 +220,8 @@ export function parseBatch(value: unknown, now = Date.now()): FeedbackBatch {
   if (!value || typeof value !== 'object') throw new Error('batch must be an object');
   const batch = value as Record<string, unknown>;
   if (batch.errorsOnly !== undefined && typeof batch.errorsOnly !== 'boolean') throw new Error('bad errorsOnly mode');
-  const product = typeof batch.product === 'string' && PRODUCT.test(batch.product) ? batch.product : null;
-  if (!product) throw new Error('batch needs a product');
+  const project = typeof batch.product === 'string' && PROJECT.test(batch.product) ? batch.product : null;
+  if (!project) throw new Error('batch needs a project');
   const session = typeof batch.session === 'string' && ID.test(batch.session) ? batch.session : null;
   const visitor = typeof batch.visitor === 'string' && ID.test(batch.visitor) ? batch.visitor : null;
   if (!session || !visitor) throw new Error('batch needs session and visitor ids');
@@ -240,7 +242,7 @@ export function parseBatch(value: unknown, now = Date.now()): FeedbackBatch {
   }
   const version = text(batch.version, 40);
   const tester = typeof batch.tester === 'string' && TESTER.test(batch.tester) ? batch.tester : null;
-  return { product, session, visitor, account, person, version, tester, device, ...(batch.errorsOnly ? { errorsOnly: true } : {}), events: batch.events.map(event => ((event as { kind?: unknown } | null)?.kind === PERF_KIND ? parsePerf(event, now) : parseEvent(event, now))) };
+  return { product: project, session, visitor, account, person, version, tester, device, ...(batch.errorsOnly ? { errorsOnly: true } : {}), events: batch.events.map(event => ((event as { kind?: unknown } | null)?.kind === PERF_KIND ? parsePerf(event, now) : parseEvent(event, now))) };
 }
 
 /** A short, stable summary of a user agent: browser and system, no version noise. */

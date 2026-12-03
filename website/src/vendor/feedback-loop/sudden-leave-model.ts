@@ -1,5 +1,5 @@
 /**
- * Sudden leaves: when the trace just before a person left a product shows
+ * Sudden leaves: when the trace just before a person left a project shows
  * something went wrong or stalled, the leave opens an "investigate" issue in
  * System → Issues (issues.ts), so the owner or the issue fixer reads the trace
  * and finds out why. Not every leave: only one whose last moments give a reason.
@@ -19,7 +19,7 @@ export const BOUNCE_MS = 5_000;
 export const SUBMITTED_NAVIGATION_MS = 5_000;
 const LINK_PRESS_MS = 2_000;
 
-/** Browser notifications that do not signal a failed product operation. Exact matches only. */
+/** Browser notifications that do not signal a failed project operation. Exact matches only. */
 export const BROWSER_NOTIFICATIONS = [
   'ResizeObserver loop completed with undelivered notifications.',
   'ResizeObserver loop limit exceeded',
@@ -69,11 +69,10 @@ const latest = <T>(items: readonly T[], test: (item: T) => boolean): T | undefin
 };
 /** Design system 1's contrast watch reports what it measured as a failure (`contrast.<theme>.<component>`): a finding about the page, not something the person met, so a leave after one is no sudden leave. */
 const isDesignFinding = (event: FeedbackEvent) => typeof event.props?.failureCode === 'string' && event.props.failureCode.startsWith('contrast.');
-const TOGGLES = ['input:checkbox', 'input:radio', 'checkbox', 'radio', 'switch', 'menuitemcheckbox', 'menuitemradio'];
-const SLIDERS = ['input:range', 'slider'];
-const APPLIED_AS_CHOSEN = [...TOGGLES, ...SLIDERS];
-const answersEveryPress = (event: FeedbackEvent) => Boolean(event.props?.toggle) || event.props?.role === 'summary' || TOGGLES.includes(String(event.props?.role));
-/** A page or a step the product named: the person got somewhere. The recorder's own "Recording started" step is not one. */
+const APPLIED_AS_CHOSEN = ['input:checkbox', 'input:radio', 'checkbox', 'radio', 'switch', 'menuitemcheckbox', 'menuitemradio', 'input:range', 'slider'];
+const CREDENTIAL_FIELDS = ['input:password', 'input:email', 'input:text'];
+const appliesOnPress = (event: FeedbackEvent) => Boolean(event.props?.toggle) || event.props?.role === 'summary' || APPLIED_AS_CHOSEN.includes(String(event.props?.role));
+/** A page or a step the project named: the person got somewhere. The recorder's own "Recording started" step is not one. */
 const moved = (event: FeedbackEvent) => event.kind === 'page' || (event.kind === 'step' && event.props?.source !== 'rage-click');
 /** Press names that dismiss without submitting work, still unsaved when they follow a change. */
 const DISMISS_PRESS = /^(?:close|cancel|dismiss|back|×|✕)$/i;
@@ -126,7 +125,7 @@ export function suddenLeaveReason(
   // The same control pressed three times or more, and nothing came of it: no page or step after the first press.
   // "private" names every control inside a private region, so it never shows one control was pressed again.
   const presses = new Map<string, number[]>();
-  recent.forEach((event, index) => { if (event.kind === 'press' && event.name !== PRIVATE_CONTROL && !answersEveryPress(event)) presses.set(event.name, [...(presses.get(event.name) ?? []), index]); });
+  recent.forEach((event, index) => { if (event.kind === 'press' && event.name !== PRIVATE_CONTROL && !appliesOnPress(event)) presses.set(event.name, [...(presses.get(event.name) ?? []), index]); });
   let stuck: { name: string; count: number; last: number } | null = null;
   for (const [name, indexes] of presses) {
     if (indexes.length < 3 || recent.slice(indexes[0] + 1).some(moved)) continue;
@@ -135,8 +134,15 @@ export function suddenLeaveReason(
   }
   if (stuck) return { reason: 'stuck', about: stuck.name };
 
-  // A checkbox or radio is a choice, often a CSS disclosure ("Read more" on IROCO's product pages), not work that is lost on leaving.
-  const changed = recent.map((event, index) => ({ event, index })).filter(({ event }) => event.kind === 'change' && !APPLIED_AS_CHOSEN.includes(String(event.props?.role))).pop();
+  const changes = recent.map((event, index) => ({ event, index })).filter(({ event }) => event.kind === 'change');
+  const passwordChanges = new Set(changes.filter(({ event }) => event.props?.role === 'input:password').map(({ event }) => event.at));
+  const autocompletedAt = new Set(changes.filter(({ event }) =>
+    (event.props?.role === 'input:email' || event.props?.role === 'input:text') && passwordChanges.has(event.at)
+  ).map(({ event }) => event.at));
+  const changed = latest(changes, ({ event }) => {
+    const role = String(event.props?.role);
+    return !APPLIED_AS_CHOSEN.includes(role) && !(autocompletedAt.has(event.at) && CREDENTIAL_FIELDS.includes(role));
+  });
   if (changed && !recent.slice(changed.index + 1).some(moved) && !submittedChange(recent, changed.index, leave.at, session.after))
     return { reason: 'unsaved', about: changed.event.name };
 

@@ -5,7 +5,7 @@
  * what it draws stays empty. So when one fails to load and the site has
  * moved on, the document is loaded afresh, once, where it stands.
  *
- * A product copies this file through Sync 1 (the Feedback loop's `client`
+ * A project copies this file through Sync 1 (the Feedback loop's `client`
  * export) and calls `reloadWhenStale()` once, as early as its entry runs.
  *
  * The site has moved on when a script this document runs, or the very part

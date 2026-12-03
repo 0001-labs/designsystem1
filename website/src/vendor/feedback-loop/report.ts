@@ -1,19 +1,19 @@
 /**
- * Report: a person testing a product says what is wrong with what is in front
+ * Report: a person testing a project says what is wrong with what is in front
  * of them, and it lands in System → Issues as its own issue. Unlike the rest of
  * the Feedback loop, a Report is words a person chose to send the owner, so its
  * note, the words of what it points at and who sent it are kept.
  *
- * The owner annotates a product the same way, right-clicking anything in it:
+ * The owner annotates a project the same way, right-clicking anything in it:
  * a report carries a tone, `fix` (the default: something to change) or `like`
  * (something to keep as it is), and the element it is about, so an agent handed
  * a batch of them (brief.ts `batchBrief`) finds each one in the source.
  *
- * The browser never posts to System: the product's own server checks who is
+ * The browser never posts to System: the project's own server checks who is
  * signed in, names them, and sends the report on with its token
  * (`POST https://system.0001.dev/api/feedback/report/<product>`,
  * `Authorization: Bearer <token>`). This file is the one validator the
- * product's server and System's Worker share, and how a report is filed.
+ * project's server and System's Worker share, and how a report is filed.
  */
 
 export const REPORT_LIMITS = { note: 4000, about: 300, by: 120, path: 500, version: 40, bytes: 16_000, tag: 64, name: 120, classes: 240, selector: 400, html: 1500, theme: 24 } as const;
@@ -39,19 +39,18 @@ export interface ReportElement {
   html: string | null;
 }
 
-/** What the browser sends its product's server: the note and where it was made. */
+/** What the browser sends its project's server: the note and where it was made. */
 export interface ReportDraft {
   /** The report's own id, drawn in the browser, so a retry is one report. */
   id: string;
   /** What is wrong, in the person's words. */
   note: string;
-  /** The page's path, or a workspace site's host and path (`flavo.using.link/`), without query or fragment. */
   path: string;
   /** What was pointed at: the words of the element pressed or under the pointer, or its name. */
   about: string | null;
   /** The screen it was seen on. */
   screen: { width: number; height: number; touch: boolean } | null;
-  /** The product's build, when it says. */
+  /** The project's build, when it says. */
   version: string | null;
   /** To change (`fix`, the default) or to keep (`like`). */
   tone?: ReportTone;
@@ -61,9 +60,9 @@ export interface ReportDraft {
   theme?: string | null;
 }
 
-/** What the product's server sends System: the draft, with who sent it and when. */
+/** What the project's server sends System: the draft, with who sent it and when. */
 export interface Report extends ReportDraft {
-  /** Who sent it, as the product knows them: an editor's address, a person's name. */
+  /** Who sent it, as the project knows them: an editor's address, a person's name. */
   by: string;
   at: number;
 }
@@ -125,7 +124,7 @@ export function parseReportDraft(value: unknown): ReportDraft {
   return draft;
 }
 
-/** Checks a report from a product's server: a draft, who sent it and when (never later than now). */
+/** Checks a report from a project's server: a draft, who sent it and when (never later than now). */
 export function parseReport(value: unknown, now = Date.now()): Report {
   const draft = parseReportDraft(value);
   const given = value as Record<string, unknown>;
