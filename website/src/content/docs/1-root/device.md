@@ -13,7 +13,7 @@ When Design system 1 loads, it automatically:
 
 1. Detects whether the device is mobile, tablet, or desktop
 2. Adds `.mobile` or `.desktop` class to the `<html>` element
-3. Sets the `--sf` CSS custom property for scaling
+3. Sets the `--ds-sf` CSS custom property for scaling
 4. Listens for resize and orientation changes
 
 ## Device Detection API
@@ -117,12 +117,12 @@ Back and Forward in the browser's own controls animate nothing themselves, so th
 
 ## Integration with Scaling
 
-Device detection and scaling are unified: this module puts the scale on the page with the scaling module's rule, setting `--sf` and `data-mobile` on the root and emitting `scaling-changed`. A computer uses `--sf: 1`, however narrow its window, unless the page asks for Desktop aligned, while phones and tablets calculate a scaling factor based on the page's width. A page that needs only the scale calls `startScaling()` from the scaling module instead. See [Scaling](/1-root/scaling/) for details.
+Device detection and scaling are unified: this module puts the scale on the page with the scaling module's rule, setting `--ds-sf` and `data-mobile` on the root and emitting `scaling-changed`. A computer uses `--ds-sf: 1`, however narrow its window, unless the page asks for Desktop aligned, while phones and tablets calculate a scaling factor based on the page's width. A page that needs only the scale calls `startScaling()` from the scaling module instead. See [Scaling](/1-root/scaling/) for details.
 
 ## Best Practices
 
 1. Test on real devices when possible
-2. Use the `--sf` CSS variable for responsive sizing
+2. Use the `--ds-sf` CSS variable for responsive sizing
 3. Design mobile-first
 4. Ensure touch targets are at least 44×44px
 5. Test both portrait and landscape orientations

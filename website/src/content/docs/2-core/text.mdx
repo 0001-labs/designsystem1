@@ -3,9 +3,9 @@ title: Text
 description: Interface copy from a translation key, with tones, sizes and lines on the grid.
 ---
 
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ConstraintList from "../../../components/ConstraintList";
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A line of interface copy from a translation key, with the key as its English fallback. Its tone, size, weight and wrapping work alike for a key and for text someone wrote.
 
@@ -65,10 +65,10 @@ Like any element, a hidden one stays out of the page: `<ds-text hidden>` is not 
 
 Wherever Design system 1 cuts words that do not fit (a literal text, a row's name, a menu entry, a calendar's title), they fade out over their last square, never ending in an ellipsis. Words that fit stay crisp. The fade is a mask on the words, so it fades into whatever is behind them, and it runs to the left in a right-to-left page. It is drawn only while the words are marked `data-cut="end"`; the components measure and mark their own words as they resize, render or change.
 
-A page without Lit marks the native classes (`.ds-row__name`, `.ds-sidebar__label`, `.ds-menu__item`, `.ds-badge__label`, `.ds-notice__title`, `.ds-progress__label` …) with one call from `0-face/cut-fade.ts` (Sync 1 `root` `"modules": ["cut-fade"]`):
+A page without Lit marks the native classes (`.ds-row__name`, `.ds-menu__item`, `.ds-badge__label`, `.ds-notice__title`, `.ds-progress__label` …) with one call from `1-root/cut-fade.ts` (Sync 1 `root` `"modules": ["cut-fade"]`):
 
 ```js
-import { startCutFades } from "./0-face/cut-fade.ts";
+import { startCutFades } from "./1-root/cut-fade.ts";
 const stop = startCutFades(); // marks them in the page, and keeps marking them as it changes
 ```
 

@@ -1,0 +1,84 @@
+[
+  {
+    "key": "gmail",
+    "name": "Gmail",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/gmail.svg"
+  },
+  {
+    "key": "google-calendar",
+    "name": "Google Calendar",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/google-calendar.svg"
+  },
+  {
+    "key": "google-drive",
+    "name": "Google Drive",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/drive.svg"
+  },
+  {
+    "key": "notion",
+    "name": "Notion",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/notion.svg"
+  },
+  {
+    "key": "jira",
+    "name": "Jira",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jira/jira-original.svg"
+  },
+  {
+    "key": "confluence",
+    "name": "Confluence",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/confluence/confluence-original.svg"
+  },
+  {
+    "key": "figma",
+    "name": "Figma",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/figma.svg"
+  },
+  {
+    "key": "dropbox",
+    "name": "Dropbox",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/dropbox.svg"
+  },
+  {
+    "key": "asana",
+    "name": "Asana",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/asana-logo.svg"
+  },
+  {
+    "key": "google-sheets",
+    "name": "Google Sheets",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/google-sheets.svg"
+  },
+  {
+    "key": "outlook",
+    "name": "Outlook",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/microsoft-outlook.svg"
+  },
+  {
+    "key": "airtable",
+    "name": "Airtable",
+    "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/airtable.svg"
+  },
+  {
+    "key": "chatgpt",
+    "name": "ChatGPT",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/openai.svg",
+    "normalization": "Empty source canvas trimmed to the artwork bounds; paths, colours and proportions are unchanged."
+  },
+  {
+    "key": "claude",
+    "name": "Claude",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/claude-ai-icon.svg"
+  },
+  {
+    "key": "cursor",
+    "name": "Cursor",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/cursor_light.svg",
+    "normalization": "Illustrator header, id and style class removed; the fill is set on the path. Path, colour and proportions are unchanged."
+  },
+  {
+    "key": "grok",
+    "name": "Grok",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/grok-light.svg"
+  }
+]

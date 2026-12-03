@@ -1,4 +1,4 @@
-/* DS1 — version 0.3.3+sha256:8a0b55ce3acd */
+/* DS1 — version 0.6.28+sha256:2cbf0109a513 */
 /* Design system 1 component library */
 :root,
 :host,
@@ -126,17 +126,13 @@
   --ds-button-primary-text: light-dark(#ffffff, #ffffff);
   --ds-type-weight-bold: 600;
   --ds-text-tracking: 0px;
-  --background: var(--ds-paper);
-  --dialog-background: var(--ds-paper);
-  --text-color: var(--ds-text-color);
+  --ds-background: var(--ds-paper);
   --ds-tag-accent: var(--ds-accent-color);
   --ds-progress-color: var(--ds-accent-color);
-  --accent-color: var(--ds-accent-color);
-  --button-background-color-primary: var(--ds-accent-color);
-  --button-text-color-on-light: var(--ds-button-text-color-on-accent);
-  --button-background-color-secondary: var(--ds-fill);
-  --typeface-regular: "Inter Arrows", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
-  --typeface-medium: "Inter Arrows", "Funnel Display", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-button-background-color-primary: var(--ds-accent-color);
+  --ds-button-background-color-secondary: var(--ds-fill);
+  --ds-typeface-regular: "Inter Arrows", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-typeface-medium: "Inter Arrows", "Funnel Display", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
   --brand-band: light-dark(#0e0f11, #0e0f11);
   --brand-band-ink: light-dark(#f4f4f2, #f4f4f2);
   --brand-highlight: light-dark(#34b36e, #34b36e);
@@ -169,7 +165,7 @@
 
 /* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */
 html {
-  background-color: var(--background) !important;
+  background-color: var(--ds-background) !important;
 }
 
 /* Charts and the heat of a month take the library's colour; they set these on themselves, so the library names them. */
@@ -245,9 +241,8 @@ html {
 /* A band: a stretch of the page in a colour of its own. */
 [data-band="night"] {
   --ds-paper: #0e0f11;
-  --background: #0e0f11;
+  --ds-background: #0e0f11;
   --ds-text-color: #f4f4f2;
-  --text-color: #f4f4f2;
   --ds-text-color-muted: #9ea2a9;
   --ds-title-color: #9ea2a9;
   --ds-border-color: #2e3036;

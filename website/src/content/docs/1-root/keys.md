@@ -3,12 +3,14 @@ title: Keys
 description: Keyboard shortcuts on every platform, the command key, a guard while typing and the labels shortcuts are written with.
 ---
 
-`0-face/keys.ts` holds what every product needs for keyboard shortcuts: the
+`1-root/keys.ts` holds what every product needs for keyboard shortcuts: the
 platform's command key, a guard that leaves typing alone, the label a shortcut
 is written with, and one call that binds it. Plain TypeScript with no
 framework and no language runtime. A page without the components copies it
 with Sync 1's `root` export, `"modules": ["keys"]`; the components export
 can use it to label its own controls.
+
+In these docs, press G four times in quick succession to show the inspection grid. Other DS1 pages use five presses by default. Set `data-ds-grid-presses` on the page’s root element to choose a different count. Repeat to hide it, or press Escape. The shortcut ignores typing inside fields and editors.
 
 ## A shortcut, written once
 
@@ -21,7 +23,7 @@ A shortcut is written in lower case with its parts joined by `+`:
 `plus` for `+`.
 
 ```ts
-import { onShortcut, shortcutLabel, ariaKeyShortcuts } from "./ds1/0-face/keys";
+import { onShortcut, shortcutLabel, ariaKeyShortcuts } from "./ds1/1-root/keys";
 
 const off = onShortcut("mod+d", () => duplicate());
 button.setAttribute("aria-keyshortcuts", ariaKeyShortcuts("mod+d"));

@@ -1,22 +1,18 @@
 {
   "name": "website",
   "type": "module",
-  "version": "0.3.3",
+  "version": "0.6.28",
   "scripts": {
-    "dev": "vp exec astro dev",
-    "start": "vp exec astro dev",
-    "build": "vp exec astro build",
-    "preview": "vp exec astro preview",
-    "deploy": "cd .. && vp run site:deploy",
-    "astro": "astro"
+    "dev": "node scripts/paper.mjs && tsx ../packages/docs-kit/src/cli.ts dev .",
+    "build": "node scripts/paper.mjs && tsx ../packages/docs-kit/src/cli.ts build .",
+    "preview": "vp preview --outDir dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/starlight": "^0.36.0",
-    "astro": "^5.6.1",
-    "sharp": "^0.34.2"
+    "@0001-labs/docs-kit": "workspace:*"
   },
   "devDependencies": {
+    "sharp": "^0.34.2",
+    "tsx": "4.23.11",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }

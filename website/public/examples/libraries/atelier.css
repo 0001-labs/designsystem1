@@ -1,4 +1,4 @@
-/* DS1 — version 0.3.3+sha256:8a0b55ce3acd */
+/* DS1 — version 0.6.28+sha256:2cbf0109a513 */
 /* Design system 1 component library */
 :root,
 :host,
@@ -124,15 +124,11 @@
   --ds-button-inset: 5px;
   --ds-button-primary-fill: var(--ds-accent-color);
   --ds-button-primary-text: light-dark(#fafafa, #18181b);
-  --background: var(--ds-paper);
-  --dialog-background: var(--ds-paper);
-  --text-color: var(--ds-text-color);
+  --ds-background: var(--ds-paper);
   --ds-tag-accent: var(--ds-accent-color);
   --ds-progress-color: var(--ds-accent-color);
-  --accent-color: var(--ds-accent-color);
-  --button-background-color-primary: var(--ds-accent-color);
-  --button-text-color-on-light: var(--ds-button-text-color-on-accent);
-  --button-background-color-secondary: var(--ds-fill);
+  --ds-button-background-color-primary: var(--ds-accent-color);
+  --ds-button-background-color-secondary: var(--ds-fill);
   --brand-band: light-dark(#0a0a0a, #fafafa);
   --brand-band-ink: light-dark(#fafafa, #18181b);
   --brand-highlight: light-dark(#fde70c, #fde70c);
@@ -165,7 +161,7 @@
 
 /* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */
 html {
-  background-color: var(--background) !important;
+  background-color: var(--ds-background) !important;
 }
 
 /* Charts and the heat of a month take the library's colour; they set these on themselves, so the library names them. */

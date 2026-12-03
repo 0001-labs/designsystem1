@@ -1,8 +1,8 @@
-import '../../DS1/3-unit/ds-select';
-import '../../DS1/2-core/ds-input';
-import '../../DS1/2-core/ds-window';
-import '../../DS1/2-core/ds-device-bezel';
-import { BEZELS } from '../../DS1/5-visual-kit/bezels';
+import '../../ds1/3-unit/ds-select';
+import '../../ds1/2-core/ds-input';
+import '../../ds1/extensions/viskit/window';
+import '../../ds1/extensions/viskit/device-bezel';
+import { BEZELS } from '../../ds1/extensions/viskit/bezels';
 const desktop=document.querySelector('ds-window')!;
 const phone=document.querySelector('ds-device-bezel')!;
 const sample=()=>{const el=document.createElement('section');el.className='sample';el.innerHTML='<h2>Orders</h2><table><thead><tr><th>Customer</th><th class="amount">Total</th></tr></thead><tbody><tr><td>Mia Chen</td><td class="amount">$149</td></tr><tr><td>Tom Berg</td><td class="amount">$298</td></tr><tr><td>Ada Park</td><td class="amount">$149</td></tr></tbody></table>';return el;};

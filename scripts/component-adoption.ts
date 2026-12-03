@@ -4,8 +4,11 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync, realpathS
 import { basename, dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { createRequire } from "node:module";
 import { rootConnections, historicalSource } from "./root-adoption";
 import { readIconMap, scanIcons } from "./icon-adoption";
+import { packageFile, packageManifest, packageSource, type SourceManifest } from "./package-provenance";
+import { surfaceCoverage, type ExcludedSurface } from "./adoption-coverage";
 import { countLibrarySite, libraryMethod, publishedLibrary } from "./library-provenance";
 import { markdownMethod, markdownScope } from "./markdown-sites";
 import { COMPONENT_COLUMNS, IMPLEMENTATION_COLUMNS, catalogueApp, type AdoptionApp, type AdoptionReport, type ComponentCell, type UsageSite } from "../shared/component-adoption";
@@ -15,8 +18,9 @@ const hash = (body: string | Buffer) => createHash("sha256").update(body).digest
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
 export const excluded = /^(?:(?:client|src|web)\/)?(?:design|ds1)\/|^src\/pages\/design\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures|stories)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
-export interface AppSpec { code?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
-export function loadAppSpecs(studio: string, configPath = process.env.ADOPTION_CONFIG ? resolve(process.env.ADOPTION_CONFIG) : join(studio, "0001/system/server/component-adoption.config.json")): AppSpec[] {
+export interface AppSpec { code?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+const adoptionConfig = (studio: string) => process.env.ADOPTION_CONFIG ? resolve(process.env.ADOPTION_CONFIG) : join(studio, "System/server/component-adoption.config.json");
+export function loadAppSpecs(studio: string, configPath = adoptionConfig(studio)): AppSpec[] {
   const config = JSON.parse(readFileSync(configPath, "utf8")) as { apps: AppSpec[] };
   if (!Array.isArray(config.apps) || !config.apps.length) throw new Error("The studio adoption configuration has no apps.");
   const ids = new Set<string>();
@@ -24,7 +28,7 @@ export function loadAppSpecs(studio: string, configPath = process.env.ADOPTION_C
     if (!app.id || ids.has(app.id) || !app.name || !app.directory || !app.roots?.length || [app.directory, ...app.roots].some(path => path.startsWith("/") || path.split("/").includes(".."))) throw new Error("Invalid or duplicate adoption app scope.");
     ids.add(app.id);
   }
-  const inventoryPath = join(studio, "0001/system/server/system-inventory.json");
+  const inventoryPath = join(studio, "System/server/system-inventory.json");
   const nodes = existsSync(inventoryPath) ? (JSON.parse(readFileSync(inventoryPath, "utf8")) as { nodes: { id: string; code?: string; version?: string; instructions?: { path: string }[] }[] }).nodes : [];
   return config.apps.map(app => {
     const node = nodes.find(node => node.id === app.id) ?? nodes.find(node => node.instructions?.some(brief => resolve(brief.path) === resolve(studio, app.directory, "AGENTS.md")));
@@ -32,12 +36,12 @@ export function loadAppSpecs(studio: string, configPath = process.env.ADOPTION_C
   });
 }
 const known = new Set(IMPLEMENTATION_COLUMNS.map(c => c.id));
-const siteChromeFiles = ["1-root/header.css", "1-root/footer.css", "1-root/document.css", "react/header.ts", "react/footer.ts", "react/document.ts", "0-face/header.ts"];
-const siteChromeBlocks: Record<string, { component: string; sheet: string }> = { "ds-header": { component: "header", sheet: "1-root/header.css" }, "ds-footer": { component: "footer", sheet: "1-root/footer.css" }, "ds-document": { component: "document", sheet: "1-root/document.css" }, "ds-definitions": { component: "document", sheet: "1-root/document.css" } };
-const blockClasses: Record<string, { component: string; sheet: string }> = { "ds-empty": { component: "empty", sheet: "1-root/empty.css" }, "ds-notice": { component: "notice", sheet: "1-root/notice.css" }, "ds-table": { component: "table", sheet: "1-root/table.css" }, "ds-kbd": { component: "kbd", sheet: "1-root/kbd.css" }, "ds-carousel": { component: "carousel", sheet: "1-root/carousel.css" }, "ds-card": { component: "card", sheet: "1-root/card.css" }, "ds-stat": { component: "stat", sheet: "1-root/figures.css" }, "ds-progress": { component: "progress", sheet: "1-root/progress.css" }, "ds-row": { component: "row", sheet: "1-root/row.css" }, "ds-sidebar": { component: "sidebar", sheet: "1-root/row.css" }, ...siteChromeBlocks };
-const blockPart = /^ds-(?:empty|notice|carousel|progress|card|stat|header|footer|document)__/;
-const rowPart = /^ds-(?:row|sidebar)__/;
-const entryFiles = ["1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/kbd.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/notice.ts", "react/kbd.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "0-face/tooltips.ts", "0-face/feedback.ts", "0-face/feedback-overlays.ts", ...siteChromeFiles];
+const siteChromeFiles = ["1-root/header.css", "1-root/footer.css", "1-root/header.ts"];
+const siteChromeBlocks: Record<string, { component: string; sheet: string }> = { "ds-header": { component: "header", sheet: "1-root/header.css" }, "ds-footer": { component: "footer", sheet: "1-root/footer.css" } };
+const blockClasses: Record<string, { component: string; sheet: string }> = { "ds-empty": { component: "empty", sheet: "1-root/empty.css" }, "ds-notice": { component: "message", sheet: "1-root/notice.css" }, "ds-table": { component: "table", sheet: "1-root/table.css" }, "ds-carousel": { component: "carousel", sheet: "1-root/carousel.css" }, "ds-card": { component: "card", sheet: "1-root/card.css" }, "ds-stat": { component: "stat", sheet: "1-root/figures.css" }, "ds-progress": { component: "progress", sheet: "1-root/progress.css" }, "ds-row": { component: "row", sheet: "1-root/row.css" }, ...siteChromeBlocks };
+const blockPart = /^ds-(?:empty|notice|carousel|progress|card|stat|header|footer)__/;
+const rowPart = /^ds-row__/;
+const entryFiles = ["1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
 const native: Record<string, string> = { a: "link", button: "button", input: "input", select: "select", textarea: "textarea", p: "text", h1: "text", h2: "text", h3: "text", h4: "text", h5: "text", h6: "text", ul: "list", ol: "list", table: "table", form: "form", dialog: "overlay", details: "accordion", meter: "progress", progress: "progress", kbd: "kbd" };
 export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
 type OpenElement = { tag: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
@@ -529,9 +533,8 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
 }
 
 function emptyCell(): ComponentCell { return { shared: 0, styled: 0, local: 0, unverified: 0, sites: [], snapshot: "none", current: null, issues: [] }; }
-interface Manifest { commit: string; components: string[]; files: Record<string, string> }
 
-export function checkSnapshots(root: string, manifestPath: string | undefined, dsRoot: string): { commit: string | null; cells: Record<string, ComponentCell>; controls: ComponentCell; text: ComponentCell; prose: ComponentCell; reactInput: ComponentCell; reactButton: ComponentCell; reactOverlay: ComponentCell; reactChoice: ComponentCell; reactSplit: ComponentCell; reactComposer: ComponentCell; reactMenu: ComponentCell; reactAccordion: ComponentCell; reactAvatar: ComponentCell; reactAvatarGroup: ComponentCell; reactToken: ComponentCell; reactFilePicker: ComponentCell; reactContextMenu: ComponentCell; reactBadge: ComponentCell; entries: Record<string, ComponentCell> } {
+export function checkSnapshots(root: string, manifestPath: string | undefined, dsRoot: string, release?: SourceManifest): { commit: string | null; cells: Record<string, ComponentCell>; controls: ComponentCell; text: ComponentCell; prose: ComponentCell; reactInput: ComponentCell; reactButton: ComponentCell; reactOverlay: ComponentCell; reactChoice: ComponentCell; reactSplit: ComponentCell; reactComposer: ComponentCell; reactMenu: ComponentCell; reactAccordion: ComponentCell; reactAvatar: ComponentCell; reactAvatarGroup: ComponentCell; reactToken: ComponentCell; reactFilePicker: ComponentCell; reactContextMenu: ComponentCell; reactBadge: ComponentCell; entries: Record<string, ComponentCell> } {
   const cells = Object.fromEntries(IMPLEMENTATION_COLUMNS.map(c => [c.id, emptyCell()]));
   const entries: Record<string, ComponentCell> = {};
   const controls = emptyCell();
@@ -551,19 +554,19 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
   const reactBadge = emptyCell();
   const reactFilePicker = emptyCell();
   const reactContextMenu = emptyCell();
-  if (!manifestPath || !existsSync(join(root, manifestPath))) return { commit: null, cells, controls, text, prose, reactInput, reactButton, reactOverlay, reactChoice, reactSplit, reactComposer, reactMenu, reactAccordion, reactAvatar, reactAvatarGroup, reactToken, reactFilePicker, reactContextMenu, reactBadge, entries };
-  const manifest = JSON.parse(readFileSync(join(root, manifestPath), "utf8")) as Manifest;
+  if (!manifestPath || (!release && !existsSync(join(root, manifestPath)))) return { commit: null, cells, controls, text, prose, reactInput, reactButton, reactOverlay, reactChoice, reactSplit, reactComposer, reactMenu, reactAccordion, reactAvatar, reactAvatarGroup, reactToken, reactFilePicker, reactContextMenu, reactBadge, entries };
+  const manifest = release ?? JSON.parse(readFileSync(join(root, manifestPath), "utf8")) as SourceManifest;
   if (!/^[a-f0-9]{40}$/.test(manifest.commit) || !Array.isArray(manifest.components) || !manifest.files) throw new Error("Invalid component manifest");
   const snapshot = dirname(join(root, manifestPath));
   const historical = new Map<string, string | null>();
   const readHistorical = (file: string) => {
     if (!historical.has(file)) {
-      try { historical.set(file, (historicalSource(dsRoot, manifest.commit, `DS1/${file}`)?.toString() ?? null)); }
+      try { historical.set(file, (historicalSource(dsRoot, manifest.commit, `ds1/${file}`)?.toString() ?? null)); }
       catch { historical.set(file, null); }
     }
     return historical.get(file)!;
   };
-  for (const component of [...manifest.components, ...entryFiles.filter(file => manifest.files[file]).map(file => `@file:${file}`), "@controls", ...(manifest.files["1-root/text.css"] ? ["@text"] : []), ...(manifest.files["1-root/prose.css"] ? ["@prose"] : []), ...(manifest.files["react/badge.ts"] ? ["@react-badge"] : []), ...(manifest.files["react/context-menu.ts"] || manifest.files["react/context.ts"] ? ["@react-context-menu"] : []), ...(manifest.files["react/file-picker.ts"] ? ["@react-file-picker"] : []), ...(manifest.files["react/token-field.ts"] ? ["@react-token-field"] : []), ...(manifest.files["react/avatar-group.ts"] ? ["@react-avatar-group"] : []), ...(manifest.files["react/avatar.ts"] ? ["@react-avatar"] : []), ...(manifest.files["react/accordion.ts"] ? ["@react-accordion"] : []), ...(manifest.files["react/menu.ts"] || manifest.files["react/select.ts"] ? ["@react-menu"] : []), ...(manifest.files['react/composer.ts'] ? ['@react-composer'] : []), ...(manifest.files['react/split.ts'] ? ['@react-split'] : []), ...(manifest.files['react/input.ts'] ? ['@react-input'] : []), ...(manifest.files['react/button.ts'] ? ['@react-button'] : []), ...(manifest.files['react/overlay.ts'] || manifest.files['react/dialog.ts'] ? ['@react-overlay'] : []), ...(manifest.files['react/choice.ts'] ? ['@react-choice'] : [])]) {
+  for (const component of [...manifest.components, ...entryFiles.filter(file => manifest.files[file]).map(file => `@file:${file}`), ...(manifest.files["1-root/controls.css"] ? ["@controls"] : []), ...(manifest.files["1-root/text.css"] ? ["@text"] : []), ...(manifest.files["1-root/prose.css"] ? ["@prose"] : []), ...(manifest.files["react/badge.ts"] ? ["@react-badge"] : []), ...(manifest.files["react/context-menu.ts"] || manifest.files["react/context.ts"] ? ["@react-context-menu"] : []), ...(manifest.files["react/file-picker.ts"] ? ["@react-file-picker"] : []), ...(manifest.files["react/token-field.ts"] ? ["@react-token-field"] : []), ...(manifest.files["react/avatar-group.ts"] ? ["@react-avatar-group"] : []), ...(manifest.files["react/avatar.ts"] ? ["@react-avatar"] : []), ...(manifest.files["react/accordion.ts"] ? ["@react-accordion"] : []), ...(manifest.files["react/menu.ts"] || manifest.files["react/select.ts"] ? ["@react-menu"] : []), ...(manifest.files['react/composer.ts'] ? ['@react-composer'] : []), ...(manifest.files['react/split.ts'] ? ['@react-split'] : []), ...(manifest.files['react/input.ts'] ? ['@react-input'] : []), ...(manifest.files['react/button.ts'] ? ['@react-button'] : []), ...(manifest.files['react/overlay.ts'] || manifest.files['react/dialog.ts'] ? ['@react-overlay'] : []), ...(manifest.files['react/choice.ts'] ? ['@react-choice'] : [])]) {
     const file = component.startsWith("@file:") ? component.slice("@file:".length) : undefined;
     const cell = file ? (entries[file] = emptyCell()) : component === "@text" ? text : component === "@prose" ? prose : component === "@react-badge" ? reactBadge : component === "@react-context-menu" ? reactContextMenu : component === "@react-file-picker" ? reactFilePicker : component === "@react-token-field" ? reactToken : component === "@react-avatar-group" ? reactAvatarGroup : component === "@react-avatar" ? reactAvatar : component === "@react-accordion" ? reactAccordion : component === "@controls" ? controls : component === "@react-menu" ? reactMenu : component === "@react-composer" ? reactComposer : component === '@react-input' ? reactInput : component === '@react-button' ? reactButton : component === '@react-overlay' ? reactOverlay : component === '@react-choice' ? reactChoice : component === '@react-split' ? reactSplit : cells[component];
     if (!cell) continue;
@@ -577,9 +580,9 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
       if (!path.startsWith(snapshot + "/") || !existsSync(path) || !manifest.files[file]) { unverifiable = true; cell.issues.push(`Missing dependency: ${file}`); return; }
       const body = readFileSync(path, "utf8");
       if (hash(body) !== manifest.files[file]) { modified = true; cell.issues.push(`Locally modified: ${file}`); }
-      const original = readHistorical(file);
-      if (original === null || hash(original) !== manifest.files[file]) { unverifiable = true; cell.issues.push(`Source revision not verified: ${file}`); }
-      const latest = join(dsRoot, "DS1", file);
+      const original = release ? undefined : readHistorical(file);
+      if (original === null || (original !== undefined && hash(original) !== manifest.files[file])) { unverifiable = true; cell.issues.push(`Source revision not verified: ${file}`); }
+      const latest = join(dsRoot, "ds1", file);
       if (!existsSync(latest) || hash(readFileSync(latest)) !== hash(body)) current = false;
       for (const match of body.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*|@import\s*)["'](\.[^"']+)["']/gm)) {
         const base = resolve(dirname(path), match[1]!.split("?")[0]!);
@@ -589,7 +592,8 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
       }
     };
     if (entry) visit(entry); else { unverifiable = true; cell.issues.push("Component entry missing"); }
-    visit("1-root/component-tokens.css"); visit("1-root/controls.css");
+    visit("1-root/component-tokens.css");
+    if (manifest.files["1-root/controls.css"]) visit("1-root/controls.css");
     cell.snapshot = modified ? "modified" : unverifiable ? "unverified" : "verified";
     cell.current = current && !unverifiable;
   }
@@ -625,10 +629,10 @@ export function checkLockedStyles(root: string, dsRoot: string, { names, defines
       const body = readFileSync(full);
       if (hash(body) !== source.files[path]) { modified = true; cell.issues.push(`Locally modified: ${path}`); }
       let original: Buffer | null = null;
-      try { original = historicalSource(dsRoot, source.commit!, `DS1/1-root/${name}`) ?? null; } catch { original = null; }
+      try { original = historicalSource(dsRoot, source.commit!, `ds1/1-root/${name}`) ?? null; } catch { original = null; }
       if (!original || hash(original) !== source.files[path]) { unverifiable = true; cell.issues.push(`Source revision not verified: ${path}`); }
       if (defines[name] && !defines[name]!.test(withoutComments(body.toString("utf8")))) { unverifiable = true; cell.issues.push(`No DS1 rule for these sites in ${path}`); }
-      const latest = join(dsRoot, "DS1/1-root", name);
+      const latest = join(dsRoot, "ds1/1-root", name);
       if (!existsSync(latest) || hash(readFileSync(latest)) !== hash(body)) current = false;
     }
     cell.snapshot = modified ? "modified" : unverifiable ? "unverified" : "verified";
@@ -655,7 +659,7 @@ const readLock = (root: string): Lock => existsSync(join(root, "sync.lock.json")
 const relativeImports = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*|@import\s*)["'](\.[^"']+)["']/gm;
 export function checkLockedModule(root: string, dsRoot: string, path: string): ComponentCell | undefined {
   const source = readLock(root)["Design system 1"];
-  const at = path.lastIndexOf("0-face/");
+  const at = Math.max(path.lastIndexOf("0-face/"), path.lastIndexOf("1-root/"));
   if (!source?.files?.[path] || !/^[a-f0-9]{40}$/.test(source.commit ?? "") || at < 0 || (at > 0 && path[at - 1] !== "/")) return undefined;
   const files = source.files, base = path.slice(0, at), cell = emptyCell(), visited = new Set<string>();
   let modified = false, unverifiable = false, current = true;
@@ -667,9 +671,9 @@ export function checkLockedModule(root: string, dsRoot: string, path: string): C
     const body = readFileSync(full);
     if (hash(body) !== files[copy]) { modified = true; cell.issues.push(`Locally modified: ${copy}`); }
     let original: Buffer | null = null;
-    try { original = historicalSource(dsRoot, source.commit!, `DS1/${file}`) ?? null; } catch { original = null; }
+    try { original = historicalSource(dsRoot, source.commit!, `ds1/${file}`) ?? null; } catch { original = null; }
     if (!original || hash(original) !== files[copy]) { unverifiable = true; cell.issues.push(`Source revision not verified: ${copy}`); }
-    const latest = join(dsRoot, "DS1", file);
+    const latest = join(dsRoot, "ds1", file);
     if (!existsSync(latest) || hash(readFileSync(latest)) !== hash(body)) current = false;
     if (!/\.(ts|css)$/.test(file)) return;
     for (const match of body.toString("utf8").matchAll(relativeImports)) {
@@ -686,6 +690,11 @@ export function checkLockedModule(root: string, dsRoot: string, path: string): C
 }
 
 function resolveImport(root: string, from: string, name: string): string | undefined {
+  if (name.startsWith("@0001-labs/design-system-1/")) {
+    const file = packageFile(root, name);
+    if (file) return file;
+    try { return realpathSync(createRequire(from).resolve(name.split("?")[0]!)); } catch { return undefined; }
+  }
   if (!name.startsWith(".") && !name.startsWith("@/")) return undefined;
   const base = name.startsWith("@/") ? resolve(root, "src", name.slice(2)) : resolve(dirname(from), name);
   if (!base.startsWith(resolve(root) + "/")) return undefined;
@@ -695,7 +704,7 @@ export function importedDialogs(root: string, file: string, source: string): Map
   const found = new Map<string, string>();
   for (const match of source.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g)) {
     const module = resolveImport(root, resolve(root, file), match[2]!);
-    if (!module || !/(?:^|\/)0-face\/(?:feedback|dialogs)\.ts$/.test(module)) continue;
+    if (!module || !/(?:^|\/)(?:0-face|1-root)\/(?:feedback|dialogs)\.ts$/.test(module)) continue;
     for (const binding of match[1]!.split(",")) {
       const [name, local] = binding.trim().replace(/^type\s+/, "").split(/\s+as\s+/);
       if (name && browserDialogs.has(name)) found.set((local ?? name).trim(), relative(root, module));
@@ -723,15 +732,15 @@ export function findSharedParts(root: string, tracked: string[], tags: string[])
 }
 
 function directSnapshots(dsRoot: string): ReturnType<typeof checkSnapshots> {
-  const dirty = Boolean(git(dsRoot, "status", "--porcelain", "--", "DS1"));
+  const dirty = Boolean(git(dsRoot, "status", "--porcelain", "--", "ds1"));
   const source = (): ComponentCell => dirty
     ? { ...emptyCell(), snapshot: "unverified", current: false, issues: ["Design system 1 source has uncommitted changes."] }
     : { ...emptyCell(), snapshot: "verified", current: true };
-  const files = git(dsRoot, "ls-files", "--", "DS1").split("\n");
+  const files = git(dsRoot, "ls-files", "--", "ds1").split("\n");
   const cells = Object.fromEntries(IMPLEMENTATION_COLUMNS.map(c => [c.id, files.some(f => f.endsWith(`/ds-${c.id}.ts`)) ? source() : emptyCell()]));
   return { commit: git(dsRoot, "rev-parse", "HEAD"), cells, controls: source(), text: source(), prose: source(), reactInput: source(), reactButton: source(), reactOverlay: source(), reactChoice: source(), reactSplit: source(), reactComposer: source(), reactMenu: source(), reactAccordion: source(), reactAvatar: source(), reactAvatarGroup: source(), reactToken: source(), reactFilePicker: source(), reactContextMenu: source(), reactBadge: source(), entries: Object.fromEntries(entryFiles.map(file => [file, source()])) };
 }
-const directManifest = "DS1/components-manifest.json";
+const directManifest = "ds1/components-manifest.json";
 
 type SharedAdapter = { component: string; contextMenu: boolean; file: string };
 function importedSharedAdapters(root: string, file: string, source: string, manifestPath?: string): Map<string, SharedAdapter> {
@@ -743,11 +752,8 @@ function importedSharedAdapters(root: string, file: string, source: string, mani
     [resolve(root, dirname(manifestPath), "react/avatar-group.ts")]: { AvatarGroup: "avatar-group" },
     [resolve(root, dirname(manifestPath), "react/badge.ts")]: { Badge: "badge" },
     [resolve(root, dirname(manifestPath), "react/empty.ts")]: { Empty: "empty" },
-    [resolve(root, dirname(manifestPath), "react/notice.ts")]: { Notice: "notice" },
-    [resolve(root, dirname(manifestPath), "react/kbd.ts")]: { Kbd: "kbd" },
     [resolve(root, dirname(manifestPath), "react/header.ts")]: { Header: "header" },
     [resolve(root, dirname(manifestPath), "react/footer.ts")]: { Footer: "footer" },
-    [resolve(root, dirname(manifestPath), "react/document.ts")]: { DocumentPage: "document" },
     [resolve(root, dirname(manifestPath), "react/carousel.ts")]: { Carousel: "carousel" },
     [resolve(root, dirname(manifestPath), "react/stat.ts")]: { Stat: "stat" },
     [resolve(root, dirname(manifestPath), "react/meter.ts")]: { Meter: "meter" },
@@ -837,7 +843,7 @@ function importedAdapters(root: string, file: string, source: string): Record<st
   return result;
 }
 
-const ds1Icons = (dsRoot: string) => readIconMap(join(dsRoot, "DS1/2-core/generated/ds-icon-map.ts")) ?? new Map<string, string>();
+const ds1Icons = (dsRoot: string) => readIconMap(join(dsRoot, "ds1/2-core/generated/ds-icon-map.ts")) ?? new Map<string, string>();
 
 const LIVE_BASE_LINK = String.raw`href=["'][^"']*/ds1/base/latest\.css["']`;
 
@@ -855,10 +861,17 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     const liveBase = liveBaseLinks(root);
     if (liveBase.length) app.liveBase = liveBase;
     if (spec.source === "direct" && realpathSync(root) !== realpathSync(dsRoot)) throw new Error("Only Design system 1 itself can be scanned as direct source.");
-    const manifest = spec.source === "direct" ? directManifest : spec.manifest;
-    const snapshots = spec.source === "direct" ? directSnapshots(dsRoot) : checkSnapshots(root, spec.manifest, dsRoot);
+    const installed = spec.source === "package" ? packageSource(root, dsRoot) : undefined;
+    if (installed) {
+      app.packageVersion = installed.version;
+      if (installed.linked) app.linked = true;
+    }
+    const canonical = spec.source === "direct" || spec.source === "package";
+    const direct = spec.source === "direct";
+    const manifest = direct ? relative(root, join(dsRoot, directManifest)) : installed ? packageManifest : spec.manifest;
+    const snapshots = direct ? directSnapshots(dsRoot) : checkSnapshots(root, manifest, dsRoot, installed?.manifest);
     let lockedControls = false;
-    if (spec.source !== "direct") {
+    if (!canonical) {
       for (const [name, check] of [["controls", checkLockedControls], ["text", checkLockedText], ["prose", checkLockedProse]] as const) {
         if (snapshots[name].snapshot !== "none") continue;
         const locked = check(root, dsRoot);
@@ -867,42 +880,45 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     }
     const classEvidence = new Map<string, ComponentCell>();
     const controlsFor = (style: string): ComponentCell => {
-      if (spec.source === "direct" || !definedNativeClasses.has(style) || snapshots.controls.snapshot !== "verified") return snapshots.controls;
+      if (direct || !definedNativeClasses.has(style) || snapshots.controls.snapshot !== "verified") return snapshots.controls;
       if (!classEvidence.has(style)) {
-        const copy = lockedControls ? undefined : resolve(root, dirname(spec.manifest!), "1-root/controls.css");
-        const defined = lockedControls ? checkLockedControls(root, dsRoot, style)?.snapshot === "verified" : existsSync(copy!) && classRule(style).test(withoutComments(readFileSync(copy!, "utf8")));
+        const copy = lockedControls ? undefined : resolve(root, dirname(manifest!), "1-root/controls.css");
+        const sheets = lockedControls ? [] : [copy!, join(dirname(copy!), "native-controls.css")];
+        const defined = lockedControls ? checkLockedControls(root, dsRoot, style)?.snapshot === "verified" : sheets.some(sheet => existsSync(sheet) && (!installed || hash(readFileSync(sheet)) === installed.manifest.files[`1-root/${basename(sheet)}`]) && classRule(style).test(withoutComments(readFileSync(sheet, "utf8"))));
         classEvidence.set(style, defined ? snapshots.controls : { ...snapshots.controls, snapshot: "unverified", issues: [...snapshots.controls.issues, `No DS1 rule for .${style} in this copy of controls.css`] });
       }
       return classEvidence.get(style)!;
     };
     const blockSheets: Record<string, ComponentCell> = Object.fromEntries(Object.values(blockClasses).map(({ sheet }) => {
       const copied = snapshots.entries[sheet];
-      return [sheet, copied ?? (spec.source === "direct" ? undefined : checkLockedStyles(root, dsRoot, { names: [basename(sheet), ...componentStyles] })) ?? emptyCell()];
+      return [sheet, copied ?? (canonical ? undefined : checkLockedStyles(root, dsRoot, { names: [basename(sheet), ...componentStyles] })) ?? emptyCell()];
     }));
-    app.snapshotCommit = spec.source === "direct" ? null : snapshots.commit;
+    app.snapshotCommit = direct ? null : snapshots.commit;
     app.cells = snapshots.cells;
     const markdown = markdownScope(root);
     const library = publishedLibrary(root);
     const tracked = git(root, "ls-files", "-z", "--", ...spec.roots).split("\0").filter(Boolean);
+    const missing = spec.roots.filter(source => !existsSync(join(root, source)) || !tracked.some(file => source === "." || file === source || file.startsWith(source + "/")));
+    if (missing.length) throw new Error(`Configured source not found: ${missing.join(", ")}.`);
     const files = tracked.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
     const moduleCells = new Map<string, ComponentCell>();
     const moduleEvidence = (path: string): ComponentCell => {
       if (!moduleCells.has(path)) {
         const snapshot = manifest ? dirname(manifest) + "/" : undefined;
         const entry = snapshot && path.startsWith(snapshot) ? snapshots.entries[path.slice(snapshot.length)] : undefined;
-        moduleCells.set(path, entry ?? (spec.source === "direct" ? undefined : checkLockedModule(root, dsRoot, path)) ?? { ...emptyCell(), snapshot: "unverified", current: false, issues: [`No verified DS1 copy of ${path}`] });
+        moduleCells.set(path, entry ?? (canonical ? undefined : checkLockedModule(root, dsRoot, path)) ?? { ...emptyCell(), snapshot: "unverified", current: false, issues: [`No verified DS1 copy of ${path}`] });
       }
       return moduleCells.get(path)!;
     };
     const tooltipScript = (): ComponentCell => {
       const snapshot = manifest ? dirname(manifest) + "/" : "";
-      if (snapshots.entries["0-face/tooltips.ts"]) return moduleEvidence(`${snapshot}0-face/tooltips.ts`);
-      const copy = Object.keys(readLock(root)["Design system 1"]?.files ?? {}).find(path => /(?:^|\/)0-face\/tooltips\.ts$/.test(path));
-      return copy ? moduleEvidence(copy) : { ...emptyCell(), snapshot: "unverified", current: false, issues: ["No copy of DS1's tooltip script (0-face/tooltips.ts)"] };
+      if (snapshots.entries["1-root/tooltips.ts"]) return moduleEvidence(`${snapshot}1-root/tooltips.ts`);
+      const copy = Object.keys(readLock(root)["Design system 1"]?.files ?? {}).find(path => /(?:^|\/)(?:0-face|1-root)\/tooltips\.ts$/.test(path));
+      return copy ? moduleEvidence(copy) : { ...emptyCell(), snapshot: "unverified", current: false, issues: ["No copy of DS1's tooltip script (1-root/tooltips.ts)"] };
     };
     if (!files.length) throw new Error("No tracked web source was found in the configured scope.");
-    app.icons = scanIcons(root, spec.source === "direct" ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "DS1/x-icon"), { roots: spec.roots, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
-    const roots = rootConnections(root, dsRoot, spec.manifest, spec.source === "direct");
+    app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: spec.roots, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
+    const roots = rootConnections(root, dsRoot, manifest, direct, installed?.manifest);
     for (const file of tracked.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
       roots(file, readFileSync(join(root, file), "utf8"), app.cells);
     }
@@ -988,20 +1004,25 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
 export function adoptionStudio(start = repository): string {
   let directory = resolve(start);
   while (true) {
-    if (existsSync(join(directory, "sync.sources.json"))) return directory;
+    if (existsSync(join(directory, "System/parts/sync-1/sync.sources.json"))) return directory;
     const parent = dirname(directory);
-    if (parent === directory) return resolve(start, "..");
+    if (parent === directory) throw new Error(`No studio registry (System/parts/sync-1/sync.sources.json) above ${start}. Set ADOPTION_STUDIO_ROOT.`);
     directory = parent;
   }
 }
 
 export function scanReport(studio = adoptionStudio()): AdoptionReport {
   const dsRoot = dirname(git(repository, "rev-parse", "--path-format=absolute", "--git-common-dir"));
+  const apps = loadAppSpecs(studio);
+  const { excludedSurfaces = [] } = JSON.parse(readFileSync(adoptionConfig(studio), "utf8")) as { excludedSurfaces?: ExcludedSurface[] };
+  const { exceptions, problems } = surfaceCoverage(studio, apps, excludedSurfaces);
+  if (problems.length) throw new Error(`The adoption configuration is incomplete:\n${problems.join("\n")}`);
   return {
+    exceptions,
     schema: 1, generatedAt: new Date().toISOString(), sourceCommit: git(dsRoot, "rev-parse", "HEAD"), sourceDirty: Boolean(git(dsRoot, "status", "--porcelain")),
     columns: COMPONENT_COLUMNS,
     icons: { names: [...ds1Icons(dsRoot).keys()] },
-    apps: loadAppSpecs(studio).map(app => catalogueApp(scanApp(app, studio, dsRoot))),
+    apps: apps.map(app => catalogueApp(scanApp(app, studio, dsRoot))),
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and Page). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",
@@ -1011,18 +1032,20 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
       "Classes and attributes written in code count on an element created in the same lexical block, by document.createElement, an imported h or a local builder: literal className (static parts of a template or concatenation), setAttribute(\"class\") and classList.add; a literal title, data-tooltip, or a table, grid or slider role. A local builder is a function whose first parameter goes straight into document.createElement; calls with a literal tag count like h(), with classes from its options and from the parameter it writes into the class.",
       "Nothing under an element marked data-ds-specimen counts (also set with setAttribute or dataset.dsSpecimen on a created element): it demonstrates native HTML.",
       "Native frames of a DS1 site count once, as that site: a heading or paragraph holding only a ds-text, a list whose items hold only ds-row, and data-ds-overlay parts inside ds-overlay or dialog.ds-overlay. A form around DS1 controls stays a local Form lead: DS1 has ds-form, and no DS1 sheet draws a native form.",
-      "Tooltip counts each literal, non-empty title attribute as local (not on abbr, iframe or head elements, nor on React components, where title is a prop) and each data-tooltip as DS1, verified through the copied tooltip script (0-face/tooltips.ts). Accordion counts each native details once. Overlay counts the browser's alert, confirm and prompt, called globally or on window, as local; DS1's own, imported by name from its feedback module, count as DS1 once that copy and its imports are verified. Table counts a literal table or grid role on an element that is not a table. Attribute values set by an expression are not inferred.",
+      "Tooltip counts each literal, non-empty title attribute as local (not on abbr, iframe or head elements, nor on React components, where title is a prop) and each data-tooltip as DS1, verified through the copied tooltip script (1-root/tooltips.ts). Accordion counts each native details once. Overlay counts the browser's alert, confirm and prompt, called globally or on window, as local; DS1's own, imported by name from its feedback module, count as DS1 once that copy and its imports are verified. Table counts a literal table or grid role on an element that is not a table. Attribute values set by an expression are not inferred.",
       "DS1 has no range control: range inputs and slider roles are kept out of Input and listed as a known gap in the app record. Custom elements defined in a copied shared folder (signIn/, vendor/) are listed as shared parts, with the Sync 1 lock source when it verifies the copy, not as product-local elements.",
       "DS1 means the component and its imported dependencies match a recorded DS1 Git revision. An older verified snapshot still counts as DS1; the detail view shows whether it matches today's source. Modified or unverifiable DS1 is counted separately.",
       "DS1 styles counts native controls with literal ds-button, ds-switch, ds-input, ds-textarea, ds-select, ds-checkbox, ds-radio or ds-overlay classes and verified shared control styles: from a component manifest, or for a product that copies only the tokens and controls.css, from its sync.lock.json (the files match the lock and the lock matches DS1 at its revision). These are not Lit components. Dynamic class expressions are not inferred.",
       "DS1 styles also counts the pieces controls.css draws on any element: ds-field in Form (with ds-field__label, ds-field__hint and ds-field__error on native text in Text), ds-avatar in Avatar, ds-badge in Badge, ds-icon in Icon and the ds-drop zone in File picker, and a button with ds-toggle in Toggle. Each counts only when the verified copy of controls.css defines its class; an older copy that does not is needs review. A native input type=file directly inside label.ds-drop or label.ds-button is that label's frame: the label counts once as a DS1-styled file picker and the input is not counted again.",
-      "DS1 styles also counts any element with a literal ds-empty, ds-notice, ds-stat or ds-progress class in Empty state, Notice, Stat or Progress, a native table with a literal ds-table class in Table, any element with a literal ds-row or ds-sidebar class in Row or Sidebar, and a literal ds-kbd class in Keyboard shortcut, verified through the sheet that draws it (empty.css, notice.css, figures.css, progress.css, table.css, row.css or kbd.css with the component tokens), from a component manifest or the sync.lock.json. Native p and h1-h6 marked with one of their ds-empty__, ds-notice__, ds-stat__ or ds-progress__ parts belong to the block and are not counted again as text; buttons and links inside stay their own sites, except a row's ds-row__target and a sidebar tree's ds-sidebar__ parts, which are the row's or sidebar's own.",
+      "DS1 styles also counts any element with a literal ds-empty, ds-notice, ds-stat or ds-progress class in Empty state, Notice, Stat or Progress, a native table with a literal ds-table class in Table, any element with a literal ds-row class in Row, verified through the sheet that draws it (empty.css, notice.css, figures.css, progress.css, table.css, row.css or kbd.css with the component tokens), from a component manifest or the sync.lock.json. Native p and h1-h6 marked with one of their ds-empty__, ds-notice__, ds-stat__ or ds-progress__ parts belong to the block and are not counted again as text; buttons and links inside stay their own sites, except a row's ds-row__target, which is the row's own.",
       "DS1 styles also counts native p and h1-h6 with a literal ds-text class (ds-text or a ds-text-- size or tone), verified through text.css (or, in an older copy, the one.css that held .ds-text), and native p, h1-h6, ul, ol, table and kbd inside an element marked data-ds-prose, verified through prose.css. The nearest data-ds-prose or data-ds-not-prose ancestor in the same markup or JSX decides; prose is not inferred across components or from DOM creation.",
-      "Design system 1's own app and site import DS1/ directly at the same commit, so their DS1 sites count as DS1 when DS1/ has no uncommitted changes; there is no copied snapshot to verify. A checkout is dirty when the app's own folder has uncommitted changes, not the repository around it.",
+      "Design system 1's own app and site import ds1/ directly at the same commit, so their DS1 sites count as DS1 when ds1/ has no uncommitted changes; there is no copied snapshot to verify. A checkout is dirty when the app's own folder has uncommitted changes, not the repository around it.",
       "Local means recognized ezo-/c9y- components or native button, input/select/textarea, p/headings, ul/ol, table, form, details, meter, dialog and kbd (a kbd with the menu's ds-menu__shortcut class counts as DS1 styles), plus literal dialog/alertdialog roles, including explicit setAttribute sites, title tooltips, table and grid roles and the browser's dialogs. Native semantics can be intentional; these counts are review leads, not automatic defects.",
       "Tests, demos in preview/dev directories, generated files, vendored implementations and shared sign-in internals are excluded. Link's inspected TabPill, TabPillRow and Tooltip/Tooltop adapters and DS1's verified React FilePicker, Input, Textarea, Composer, Menu, ContextMenuContent/SubContent and their Button, Text and FilePicker entries, Checkbox, Radio, Switch, Select, ColorInput, Button, ButtonLink, Token, TokenField, Avatar, Logo, AvatarGroup, Accordion, Split, OverlayContent, Empty, Notice, Kbd, Stat, Meter and Steps adapters count at imported JSX uses, without counting their inner DS1 tags again.",
       "Icons: ds-icon with a literal type in markup, Lit, JSX or h/createElement calls counts as a use of that name; a type set by an expression is a dynamic use, and inline <svg> drawings are counted apart. An app with a copied icon map beside its DS1 snapshot is compared drawing by drawing with today's DS1 map: Differs marks a copy that is not DS1's drawing, or a DS1 name missing from the copy; Local only is a name DS1 does not draw. Apps without a copy resolve names from DS1 itself. Icons drawn other ways count too, each as its own kind: SVG files used as CSS masks or backgrounds, imported or in <img>, compared with DS1 by geometry; icon-font classes (local only); a control whose whole text is one symbol glyph, mapped to the DS1 icon it stands for; SVG built with createElementNS; components from a product's own icon set, recognised by shape; and inline drawings that match a DS1 icon, named after it.",
       "Native dialog/input/button/select/textarea children directly inside ds-overlay/ds-file-picker/ds-checkbox/ds-radio/ds-color/ds-switch/ds-select/ds-composer count as their shared frames, not as extra local controls. Literal file, color, checkbox and radio types have their own columns; switch roles are grouped as Toggle; dynamic types stay in Input. Direct const document.createElement plus append composition, statically imported h factories from inspected DOM helpers and local builders are also recognized. Other React abstractions, dynamic tag names, CSS-only controls, spans and inline SVGs are not inferred. Native apps are outside this scan. A zero means no recognized source site, not that a capability is absent.",
+      "A product that installs the published package is verified against the release it installs: each installed source file must match the release tag's file, and a file that differs counts as needing review. A linked package is verified against the canonical source's commit. A match with today's source is judged file by file. Installed source is not evidence of what is deployed.",
+      "Every registered project and every checkout that installs Design system 1 is scanned or listed here. Not scanned: " + exceptions.map(surface => `${surface.id} (${surface.directory}): ${surface.reason}`).join(" "),
       ...libraryMethod,
       ...markdownMethod,
     ],
@@ -1031,7 +1054,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const report = scanReport(process.env.ADOPTION_STUDIO_ROOT ?? adoptionStudio());
-  const output = join(repository, ".reports/component-adoption.json");
+  const output = resolve(process.env.ADOPTION_OUTPUT ?? ".reports/component-adoption.json");
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
   for (const app of report.apps) console.log(`${app.name}: ${app.status}, ${app.files} files, ${Object.values(app.cells).reduce((sum, c) => sum + c.shared + c.styled + c.local + c.unverified, 0)} source sites`);

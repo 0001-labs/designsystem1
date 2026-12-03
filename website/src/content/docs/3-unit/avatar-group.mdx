@@ -3,7 +3,7 @@ title: Avatar group
 description: Avatars overlapping in a row, with an optional lead that stands apart.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 An avatar group stands several marks together: the people on a record, the members of a workspace. The members overlap by 3px, scaled with the surface, and the first stands on top. The app chooses the people, any overflow count and what pressing one does.
 
@@ -51,6 +51,6 @@ The group adds no role of its own. Where the marks say something together, give 
 
 The element sets `--ds-avatar-group-order` and `--ds-avatar-group-inset` on each member itself; do not set them by hand. It has no events.
 
-Copy `avatar` and `avatar-group` through Sync 1. React uses `AvatarGroup` from `DS1/react/avatar-group`, with `size` and `vertical`, and keeps its children as they are. On Apple platforms and Android it is `DS1AvatarGroup`.
+Copy `avatar` and `avatar-group` through Sync 1. On Apple platforms it is `DS1AvatarGroup`.
 
 [Avatar](/2-core/avatar/) · [Row](/3-unit/row/)

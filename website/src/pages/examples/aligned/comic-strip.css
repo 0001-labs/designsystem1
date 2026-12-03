@@ -1,0 +1,80 @@
+  html { background: #ffe600; }
+  .funnies {
+    --ink: #111;
+    --ds-yellow: #ffe600;
+    --magenta: #ec008c;
+    --cyan: #00aeef;
+    --dot: calc(var(--u) / 3);
+    background: var(--ds-yellow);
+    color: var(--ink);
+    font-family: 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', sans-serif;
+    font-weight: 700;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: calc(16px * var(--ds-sf));
+  }
+  :where(.funnies) :is(p, h1) { margin: 0; }
+
+  .masthead { grid-column: 2 / -2; grid-row: 2 / span 3; display: flex; align-items: end; gap: calc(2 * var(--u)); }
+  .masthead h1 {
+    font: calc(64px * var(--ds-sf)) / calc(3 * var(--u)) Bangers, Impact, sans-serif;
+    letter-spacing: 0.03em;
+    color: #ee2a24;
+    -webkit-text-stroke: calc(2px * var(--ds-sf)) var(--ink);
+    paint-order: stroke fill;
+    text-shadow: calc(4px * var(--ds-sf)) calc(4px * var(--ds-sf)) 0 var(--ink);
+    white-space: nowrap;
+  }
+  .masthead p { font-size: calc(16px * var(--ds-sf)); line-height: var(--u); padding-bottom: calc(var(--u) / 4); }
+
+  .panel { position: relative; overflow: hidden; box-shadow: inset 0 0 0 calc(3px * var(--ds-sf)) var(--ink); background-color: #fff; }
+  .panel::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 calc(3px * var(--ds-sf)) var(--ink); pointer-events: none; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .p1 { background: radial-gradient(circle, var(--magenta) 0 32%, transparent 34%) 0 0 / var(--dot) var(--dot), linear-gradient(#ff9ccc, #ffd9a0); }
+  .p2 { background: radial-gradient(circle, var(--cyan) 0 30%, transparent 32%) 0 0 / var(--dot) var(--dot), #dff4ff; }
+  .p3 { background: #ee2a24; }
+  .p4 { background: radial-gradient(circle, #3b4bb0 0 34%, transparent 36%) 0 0 / var(--dot) var(--dot), #121a52; }
+  .p5 { background: radial-gradient(circle, var(--magenta) 0 22%, transparent 24%) 0 0 / var(--dot) var(--dot), #ffe3ef; }
+
+  .caption {
+    position: absolute;
+    padding: calc(2px * var(--ds-sf)) calc(var(--u) / 2);
+    min-height: var(--u);
+    box-sizing: border-box;
+    background: var(--ds-yellow);
+    box-shadow: 0 0 0 calc(2px * var(--ds-sf)) var(--ink);
+    text-transform: uppercase;
+    font-size: calc(13px * var(--ds-sf));
+  }
+
+  .balloon { position: absolute; display: grid; place-items: center; z-index: 1; }
+  .balloon > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .balloon p { position: relative; width: 76%; text-align: center; text-transform: uppercase; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); }
+  .balloon.shout p { font-size: calc(17px * var(--ds-sf)); }
+  .balloon.small p { font-size: calc(13px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); }
+
+  .sfx {
+    position: absolute;
+    font-family: Bangers, Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    -webkit-text-stroke: calc(3px * var(--ds-sf)) var(--ink);
+    paint-order: stroke fill;
+    letter-spacing: 0.02em;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .tweet { left: var(--u); top: calc(2 * var(--u)); font-size: calc(64px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: var(--ds-yellow); transform: rotate(-8deg); transform-origin: left top; text-shadow: calc(5px * var(--ds-sf)) calc(5px * var(--ds-sf)) 0 var(--ink); }
+  .slam { right: calc(3 * var(--u)); top: calc(2 * var(--u)); font-size: calc(60px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: #ee2a24; transform: rotate(10deg); text-shadow: calc(4px * var(--ds-sf)) calc(4px * var(--ds-sf)) 0 var(--ds-yellow); }
+  .bang { right: calc(12 * var(--u)); top: calc(7 * var(--u)); font-size: calc(40px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--cyan); transform: rotate(-12deg); }
+
+  :root[data-narrow] .funnies { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .masthead { flex-direction: column; align-items: start; gap: 0; grid-row: 2 / span 4; }
+  :root[data-narrow] .masthead h1 { font-size: calc(46px * var(--ds-sf)); line-height: calc(2 * var(--u)); white-space: normal; }
+  :root[data-narrow] .tweet { font-size: calc(54px * var(--ds-sf)); }
+  :root[data-narrow] .balloon { width: calc(10 * var(--u)) !important; }
+  :root[data-narrow] .balloon p { font-size: calc(13px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); }
+  :root[data-narrow] .balloon[style*="left: calc(15"] { left: calc(1 * var(--u)) !important; top: calc(7 * var(--u)) !important; width: calc(9 * var(--u)) !important; height: calc(4 * var(--u)) !important; }
+  :root[data-narrow] .balloon.small { width: calc(7 * var(--u)) !important; height: calc(3 * var(--u)) !important; top: calc(4 * var(--u)) !important; }
+  :root[data-narrow] .balloon.small p { font-size: calc(11px * var(--ds-sf)); }
+  :root[data-narrow] .p5 .balloon:not(.small) { width: calc(7 * var(--u)) !important; }
+  :root[data-narrow] :is(.bang, .slam) { display: none; }

@@ -1,0 +1,132 @@
+  html { background: #121b3d; }
+  .bridge {
+    --ground: #121b3d;
+    --panel: #1b2756;
+    --cyan: #8fe0ff;
+    --amber: #ffb34d;
+    --lilac: #b8a6ff;
+    --coral: #ff6b5e;
+    --dim: #4c5d99;
+    color: var(--cyan);
+    background: var(--ground);
+    font-family: Futura, 'Avenir Next', var(--ds-typeface-regular), sans-serif;
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .bridge h2 { margin: 0; height: var(--u); font-weight: 500; font-size: calc(15px * var(--ds-sf)); color: var(--amber); display: flex; gap: var(--u); align-items: baseline; }
+  .bridge h2 span { color: var(--dim); font-size: calc(12px * var(--ds-sf)); font-weight: normal; }
+
+  /* Capsules: one square high, ends rounded by half a square. */
+  .cap { display: inline-block; height: var(--u); padding-inline: var(--u); border-radius: calc(var(--u) / 2); color: var(--ground); font-weight: 500; white-space: nowrap; }
+  .cap.amber { background: var(--amber); }
+  .cap.lilac { background: var(--lilac); }
+  .cap.cyan { background: var(--cyan); }
+
+  .bar { grid-column: 2 / -2; grid-row: 2 / span 1; display: flex; gap: calc(var(--u) / 2); align-items: center; }
+  .bar .fill { flex: 1; height: calc(var(--u) / 2); border-radius: calc(var(--u) / 4); background: linear-gradient(90deg, var(--panel), var(--dim)); }
+  .clock { color: var(--lilac); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* The scope: a square of 2R + 2 squares, its rings whole squares. */
+  .scope { position: relative; grid-column: 2 / span calc(2 * var(--r, 15) + 2); grid-row: 4 / span calc(2 * var(--r, 15) + 2); }
+  #radar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #radar .ring { fill: none; stroke: var(--dim); stroke-width: 0.04; }
+  #radar .rim { stroke: var(--cyan); stroke-width: 0.08; fill: color-mix(in srgb, var(--panel) 60%, transparent); }
+  #radar .axis { stroke: var(--dim); stroke-width: 0.03; stroke-dasharray: 0.2 0.3; }
+  #radar .tick { stroke: var(--cyan); stroke-width: 0.06; }
+  #radar .bearing { fill: var(--lilac); font-size: 0.55px; text-anchor: middle; dominant-baseline: middle; font-family: Futura, sans-serif; }
+  #radar .range { fill: var(--dim); font-size: 0.45px; font-family: Futura, sans-serif; }
+  #radar .contact { opacity: 0.2; }
+  #radar .contact text { font-size: 0.5px; font-family: Futura, sans-serif; fill: currentColor; }
+  #radar .friend { color: var(--cyan); fill: var(--cyan); }
+  #radar .unknown { color: var(--amber); fill: var(--amber); }
+  #radar .hostile { color: var(--coral); fill: var(--coral); }
+  #radar .own { fill: var(--ground); stroke: var(--cyan); stroke-width: 0.08; }
+  .sweep {
+    position: absolute;
+    inset: var(--u);
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 300deg, color-mix(in srgb, var(--cyan) 6%, transparent) 330deg, color-mix(in srgb, var(--cyan) 38%, transparent) 359.5deg, var(--cyan) 360deg);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Big readouts under the bar, to the right of the scope. */
+  .readout { display: grid; grid-template-rows: var(--u) calc(2 * var(--u)); }
+  .readout span { color: var(--dim); }
+  .readout b { font: calc(40px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-compressed); color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .readout small { font-size: calc(20px * var(--ds-sf)); margin-left: calc(2px * var(--ds-sf)); color: var(--lilac); }
+  .alert b { color: var(--amber); }
+  .heading { grid-column: -30 / span 7; grid-row: 4 / span 3; }
+  .speed { grid-column: -22 / span 7; grid-row: 4 / span 3; }
+  .alert { grid-column: -14 / span 7; grid-row: 4 / span 3; }
+
+  /* The spine: rounded segments down the window, one square wide, each a section's colour. */
+  .spine { grid-column: -33 / span 1; grid-row: 4 / -3; display: grid; grid-template-rows: 3fr 9fr 6fr 7fr 2fr; gap: calc(var(--u) / 2); }
+  .spine i { position: relative; border-radius: calc(var(--u) / 2); }
+  .spine span { position: absolute; left: 50%; top: calc(var(--u) / 2); writing-mode: vertical-rl; transform: translateX(-50%); color: var(--ground); font-style: normal; font-weight: 500; font-size: calc(11px * var(--ds-sf)); }
+  .spine .s1 { background: var(--lilac); }
+  .spine .s2 { background: var(--amber); }
+  .spine .s3 { background: var(--cyan); }
+  .spine .s4 { background: var(--lilac); }
+  .spine .s5 { background: var(--dim); }
+
+  .contacts { grid-column: -31 / -2; grid-row: 8 / span 10; }
+  .contacts table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: var(--u); font-variant-numeric: tabular-nums; }
+  .contacts th { height: var(--u); padding: 0; text-align: left; font-weight: normal; color: var(--dim); font-size: calc(12px * var(--ds-sf)); }
+  .contacts td { height: var(--u); padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .contacts th:first-child { width: calc(4 * var(--u)); }
+  .contacts .r { text-align: right; }
+  .contacts th.r { width: calc(3 * var(--u)); }
+  .contacts tr.unknown { color: var(--amber); }
+  .contacts tr.hostile { color: var(--coral); }
+  .contacts .mark { display: inline-block; width: calc(8px * var(--ds-sf)); height: calc(8px * var(--ds-sf)); margin-right: calc(6px * var(--ds-sf)); background: currentColor; border-radius: 50%; }
+  .contacts .unknown .mark { border-radius: 0; transform: rotate(45deg) scale(0.85); }
+  .contacts .hostile .mark { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+  /* Meters: a label of six squares, sixteen cells of one square, a figure. */
+  .meter { display: grid; grid-template-columns: calc(6 * var(--u)) calc(16 * var(--u)) 1fr; height: var(--u); align-items: center; }
+  .meter span { color: var(--lilac); white-space: nowrap; }
+  .meter .cells { display: grid; grid-template-columns: repeat(16, var(--u)); height: var(--u); }
+  .meter .cells i { margin: calc(3px * var(--ds-sf)) calc(2px * var(--ds-sf)); border-radius: calc(3px * var(--ds-sf)); background: color-mix(in srgb, var(--dim) 45%, transparent); }
+  .meter .cells i.on { background: var(--cyan); }
+  .meter .cells i.on.low { background: var(--coral); }
+  .meter b { text-align: right; font-weight: normal; font-variant-numeric: tabular-nums; }
+  .shields { grid-column: -31 / -2; grid-row: 19 / span 5; }
+  .power { grid-column: -31 / -2; grid-row: 25 / span 6; }
+  .power .cells i.on { background: var(--amber); }
+  .shields h2, .power h2 { margin-bottom: 0; }
+
+  .log { grid-column: -31 / -2; grid-row: 32 / span 5; }
+  .log ol { margin: 0; padding: 0; list-style: none; }
+  .log li { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr; height: var(--u); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--lilac); }
+  .log time { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .helm { grid-column: -31 / -2; grid-row: -3 / span 1; display: flex; gap: var(--u); align-items: center; }
+  .helm .note { color: var(--lilac); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* A narrow window: the scope across the width, the rest in a column. */
+  :root[data-narrow] .bridge { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .bridge > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .bar { grid-row: 2; flex-wrap: wrap; height: auto; }
+  :root[data-narrow] .bar .fill { display: none; }
+  :root[data-narrow] .scope { overflow: hidden; grid-column: 1 / -1; grid-row: 4 / span calc(2 * var(--r, 6) + 2); aspect-ratio: 1; }
+  :root[data-narrow] .readout { grid-column: auto / span 4; grid-row-start: 20; }
+  :root[data-narrow] .heading { grid-column: 2 / span 4; }
+  :root[data-narrow] .speed { grid-column: 6 / span 4; }
+  :root[data-narrow] .alert { grid-column: 10 / span 4; }
+  :root[data-narrow] .readout b { font-size: calc(30px * var(--ds-sf)); }
+  :root[data-narrow] .spine { display: none; }
+  :root[data-narrow] .contacts { grid-row-start: 21; margin-top: var(--u); }
+  :root[data-narrow] .contacts td:nth-child(2), :root[data-narrow] .contacts th:nth-child(2) { display: none; }
+  :root[data-narrow] .contacts th.r { width: calc(2.5 * var(--u)); }
+  :root[data-narrow] .contacts th:first-child { width: calc(3.5 * var(--u)); }
+  :root[data-narrow] .shields { grid-row-start: 22; margin-top: var(--u); }
+  :root[data-narrow] .power { grid-row-start: 23; margin-top: var(--u); }
+  :root[data-narrow] .meter { grid-template-columns: calc(4 * var(--u)) 1fr calc(3 * var(--u)); }
+  :root[data-narrow] .meter span { font-size: calc(11px * var(--ds-sf)); overflow: hidden; }
+  :root[data-narrow] .meter .cells { grid-template-columns: repeat(16, 1fr); }
+  :root[data-narrow] .meter .cells i { margin: calc(4px * var(--ds-sf)) 1px; }
+  :root[data-narrow] .log { grid-row-start: 24; margin-top: var(--u); }
+  :root[data-narrow] .log li { height: auto; white-space: normal; }
+  :root[data-narrow] .helm { grid-row-start: 25; margin-top: var(--u); flex-wrap: wrap; height: auto; }
+  :root[data-narrow] .helm .note { white-space: normal; }

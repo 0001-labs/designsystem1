@@ -1,0 +1,22 @@
+{
+  "name": "@0001-labs/ds1-workspace-client",
+  "private": true,
+  "version": "0.3.3",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev --host 127.0.0.1",
+    "build": "vp exec tsc --noEmit && vp build && node ../scripts/check-app-startup.mjs",
+    "preview": "vp preview --host 127.0.0.1",
+    "deploy": "cd .. && vp run deploy"
+  },
+  "dependencies": {
+    "@0001-labs/design-system-1": "0.6.17",
+    "@lit-labs/signals": "^0.1.3",
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

@@ -1,0 +1,155 @@
+  /*
+   * Everything in squares (--u) and the page's pixels (--p, a twentieth of a square): the plate is
+   * as wide as the whole squares that fit, padded two squares, and the glass is ten squares across.
+   */
+  .loupe {
+    --u: calc(20px * var(--ds-sf, 1));
+    --p: calc(var(--u) / 20);
+    --lens: calc(10 * var(--u));
+    --plate: color-mix(in srgb, var(--ds-yellow) 24%, var(--ds-paper));
+    --rule: var(--ds-sharp-blue);
+    --pixel-line: color-mix(in srgb, var(--ds-text-color) 9%, transparent);
+    --square-line: color-mix(in srgb, var(--ds-text-color) 28%, transparent);
+    width: calc(round(down, 100%, var(--u)));
+    margin: var(--u) 0 calc(2 * var(--u));
+  }
+  .loupe * { box-sizing: border-box; }
+  .loupe-plate {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(2 * var(--u));
+    padding: calc(2 * var(--u));
+    border-radius: var(--ds-corner-size, 4px);
+    background: var(--plate);
+    color: var(--ds-text-color);
+    overflow: hidden;
+  }
+  .loupe-plate > :global(.paper-material) { --material-unit: var(--u); }
+
+  /* The picture at its size, with its squares marked faintly at their corners. */
+  .loupe-scene {
+    position: relative;
+    flex: none;
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    font-size: var(--ds-type-size-default, 14px);
+    touch-action: pan-y;
+  }
+  .loupe-scene:not(.loupe-scene--zoomed)::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--p)) calc(-1 * var(--p)) 0;
+    background:
+      linear-gradient(to right, var(--square-line) var(--p), transparent 0) 0 0 / var(--u) calc(3 * var(--p)),
+      linear-gradient(to bottom, var(--square-line) var(--p), transparent 0) 0 0 / calc(3 * var(--p)) var(--u);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* What the glass sees, ringed on the picture. */
+  .loupe-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--lens) / var(--z));
+    height: calc(var(--lens) / var(--z));
+    border: 1px solid var(--ds-text-color);
+    border-radius: 50%;
+    transform: translate(calc(var(--fx) * var(--p) - 50%), calc(var(--fy) * var(--p) - 50%));
+    transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* The glass: a circle of the plate, a line round it, and the picture under it. */
+  .loupe-lens {
+    position: relative;
+    flex: none;
+    width: var(--lens);
+    height: var(--lens);
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background: var(--plate);
+    box-shadow: 0 0 0 1px var(--ds-text-color);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .loupe-lens > :global(.paper-material) { --material-unit: calc(var(--u) * var(--z)); }
+  .loupe-scene--zoomed {
+    --guide-width: calc(1px / var(--z));
+    --guide-origin: calc(-0.5 * var(--guide-width));
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    transform:
+      translate(calc(var(--lens) / 2 - var(--fx) * var(--p) * var(--z)), calc(var(--lens) / 2 - var(--fy) * var(--p) * var(--z)))
+      scale(var(--z));
+    transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+    pointer-events: none;
+  }
+  [data-looking] .loupe-ring,
+  [data-looking] .loupe-scene--zoomed { transition: none; }
+
+  /* Under the glass every pixel is ruled, and every square more firmly. */
+  .loupe-scene--zoomed::before,
+  .loupe-scene--zoomed::after {
+    content: '';
+    position: absolute;
+    inset: calc(-2 * var(--u));
+    pointer-events: none;
+  }
+  .loupe-scene--zoomed::before {
+    background:
+      linear-gradient(to right, var(--pixel-line) var(--guide-width), transparent 0) var(--guide-origin) 0 / var(--p) var(--p),
+      linear-gradient(to bottom, var(--pixel-line) var(--guide-width), transparent 0) 0 var(--guide-origin) / var(--p) var(--p);
+    z-index: 4;
+  }
+  .loupe-scene--zoomed::after {
+    background:
+      linear-gradient(to right, var(--square-line) var(--guide-width), transparent 0) var(--guide-origin) 0 / var(--u) var(--u),
+      linear-gradient(to bottom, var(--square-line) var(--guide-width), transparent 0) 0 var(--guide-origin) / var(--u) var(--u);
+    z-index: 2;
+  }
+  .loupe-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(70% 55% at 30% 20%, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 60%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+  .loupe-reading {
+    position: absolute;
+    left: 50%;
+    bottom: var(--u);
+    transform: translateX(-50%);
+    padding: 0 calc(4px * var(--ds-sf, 1));
+    border-radius: calc(4px * var(--ds-sf, 1));
+    background: var(--ds-text-color);
+    color: var(--plate);
+    font-size: var(--ds-type-size-small, 10px);
+    line-height: calc(16px * var(--ds-sf, 1));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .loupe figcaption {
+    margin-top: calc(var(--u) / 2);
+    max-width: calc(32 * var(--u));
+    color: var(--ds-text-color-muted);
+    font-size: var(--ds-type-size-default, 14px);
+    line-height: var(--u);
+  }
+
+  /* A phone: one square around the picture, and the glass under it, in the middle. */
+  @media (max-width: 640px) {
+    .loupe-plate { justify-content: center; padding: var(--u); }
+    .loupe-lens { margin-inline: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loupe-ring, .loupe-scene--zoomed { transition: none; }
+  }

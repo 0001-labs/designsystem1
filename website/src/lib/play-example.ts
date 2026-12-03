@@ -6,8 +6,8 @@ const head = (title: string) => `<head>
   <title>${title} · Garden club</title>
 
   <!-- Design system 1: the stylesheet, then the components. -->
-  <link rel="stylesheet" href="https://designsystem1.com/resources/design-system-1.css">
-  <script type="module" src="https://designsystem1.com/resources/design-system-1.js"></script>
+  <link rel="stylesheet" href="https://designsystem1.com/ds1.css">
+  <script type="module" src="https://designsystem1.com/ds1.js"></script>
 </head>`;
 
 const header = (current: string) => `  <ds-header brand="Garden club" href="index.html" label="Main" literal>
@@ -34,9 +34,9 @@ ${header('index.html')}
     <ds-text literal wrap tone="muted">Change anything in the code. The page follows when you pause, and every link on it works.</ds-text>
 
     <ds-bento>
-      <ds-card href="plants.html" tone="apple-green"><span slot="label">Easy</span><span slot="title">Basil</span>Sun, water and a little patience.</ds-card>
+      <ds-card href="plants.html" tone="apple"><span slot="label">Easy</span><span slot="title">Basil</span>Sun, water and a little patience.</ds-card>
       <ds-card href="plants.html" tone="pink"><span slot="label">Pretty</span><span slot="title">Sweet peas</span>They climb whatever you give them.</ds-card>
-      <ds-card href="plants.html" tone="sharp-blue"><span slot="label">Hardy</span><span slot="title">Rosemary</span>Forget it for a month; it will not mind.</ds-card>
+      <ds-card href="plants.html" tone="sharp"><span slot="label">Hardy</span><span slot="title">Rosemary</span>Forget it for a month; it will not mind.</ds-card>
     </ds-bento>
 
     <ds-row>

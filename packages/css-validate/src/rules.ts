@@ -1,5 +1,5 @@
 import * as csstree from "css-tree";
-import { foundationTokenIssue } from "../../../DS1/1-root/foundation";
+import { foundationTokenIssue } from "../../../ds1/1-root/foundation";
 
 import {
   ALLOWED_DATA_URL_TYPES,

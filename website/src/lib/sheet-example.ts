@@ -1,4 +1,4 @@
-import type { DsTable } from "../../../DS1/3-unit/ds-table";
+import type { DsTable } from "../../../ds1/3-unit/ds-table";
 
 export function fillSheetExample(table: DsTable) {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

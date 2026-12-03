@@ -1,0 +1,179 @@
+.architecture-report {
+  --sq: var(--ds-unit, calc(20px * var(--sf, 1)));
+  --half: calc(var(--sq) / 2);
+  --hair: calc(var(--sq) / 5);
+  --ink: var(--text-color);
+  --muted: var(--ds-text-color-muted);
+  --line: var(--ds-border-color);
+  --quiet: var(--ds-paper);
+  --off: color-mix(in srgb, var(--text-color) 8%, var(--background));
+  --none: var(--one-red-for-blood-pastel, light-dark(#fecdd7, #4b1b25));
+  --one: var(--one-orange-pastel, light-dark(#fff2cc, #4c3f1a));
+  --few: var(--one-hysteric-pastel, light-dark(#cdf2fe, #1b3f4b));
+  --many: var(--one-apple-pastel, light-dark(#daffcc, #284c1a));
+  --hatch: color-mix(in srgb, var(--ds-danger-color) 55%, transparent);
+  --small: calc(12px * var(--sf, 1));
+  --tiny: calc(10px * var(--sf, 1));
+  display: grid;
+  gap: calc(var(--sq) * 3);
+  max-width: calc(var(--sq) * 60);
+  min-width: 0;
+  color: var(--ink);
+  font-size: calc(14px * var(--sf, 1));
+  line-height: var(--sq);
+}
+.architecture-report *, .architecture-report *::before, .architecture-report *::after { box-sizing: border-box; }
+.architecture-report h2, .architecture-report h3 { margin: 0; font-size: inherit; line-height: var(--sq); font-weight: 600; text-wrap: balance; }
+.architecture-report p { margin: 0; max-width: 68ch; }
+.architecture-report code, .architecture-report .arch-path { font-family: var(--ds-typeface-mono); font-size: var(--small); }
+.architecture-report section, .architecture-report .arch-lede { display: grid; gap: var(--sq); min-width: 0; }
+.architecture-report section { border-top: 1px solid var(--line); padding-top: var(--sq); scroll-margin-top: var(--sq); }
+.architecture-report .arch-muted { color: var(--muted); }
+.architecture-report .arch-small { font-size: var(--small); }
+.architecture-report .arch-num { font-variant-numeric: tabular-nums; }
+.architecture-report .arch-none { color: var(--ds-danger-color); }
+.architecture-report .arch-note { background: var(--quiet); padding: var(--half) var(--sq); max-width: none; }
+.architecture-report .arch-scroll { overflow-x: auto; min-width: 0; }
+.architecture-report :is(.arch-box, .arch-cell, .arch-folder):focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 1px; }
+.architecture-report .r0 { background: var(--none); }
+.architecture-report .r1 { background: var(--one); }
+.architecture-report .r2 { background: var(--few); }
+.architecture-report .r3 { background: var(--many); }
+.architecture-report .rx { background: var(--off); }
+
+.architecture-report .arch-status { margin-right: var(--hair); }
+.architecture-report .arch-status[data-tone="ready"] { --ds-tag-accent: var(--ds-apple-green); }
+.architecture-report .arch-status[data-tone="decide"] { --ds-tag-accent: var(--ds-orange); }
+.architecture-report .arch-status[data-tone="migrate"] { --ds-tag-accent: var(--ds-zenith-blue); }
+.architecture-report .arch-status[data-tone="design"] { --ds-tag-accent: var(--ds-red-for-blood); }
+.architecture-report .arch-strong { --ds-tag-background: var(--text-color); --ds-tag-color: var(--background); }
+.architecture-report .arch-chips { display: flex; flex-wrap: wrap; gap: var(--hair); }
+
+.architecture-report .arch-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--sq) * 11), 1fr)); gap: var(--sq); }
+.architecture-report .arch-figure { display: grid; min-width: 0; }
+.architecture-report .arch-figure b { font-size: var(--sq); line-height: calc(var(--sq) * 2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.architecture-report .arch-figure span { color: var(--muted); }
+
+.architecture-report .arch-table { border-collapse: collapse; width: 100%; }
+.architecture-report .arch-table thead th { font-size: var(--small); font-weight: 600; color: var(--muted); border-top: 0; }
+.architecture-report .arch-table thead th span { display: block; font-weight: 400; font-variant-numeric: tabular-nums; }
+.architecture-report .arch-compare { min-width: calc(var(--sq) * 36); }
+.architecture-report .arch-compare :is(th, td) { text-align: left; vertical-align: top; padding: var(--half) var(--half) var(--half) 0; border-top: 1px solid var(--line); }
+.architecture-report .arch-compare thead th { padding-top: 0; }
+.architecture-report .arch-compare tbody th { font-weight: 600; width: 22%; }
+.architecture-report .arch-compare td { width: 26%; }
+.architecture-report .arch-compare .same { color: var(--muted); }
+.architecture-report :is(.arch-sizes, .arch-package) { min-width: calc(var(--sq) * 28); max-width: calc(var(--sq) * 40); }
+.architecture-report :is(.arch-sizes, .arch-package) :is(th, td) { height: var(--sq); padding: 0 var(--half) 0 0; text-align: right; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); font-weight: 400; }
+.architecture-report :is(.arch-sizes, .arch-package) :is(th, td):first-child { text-align: left; }
+.architecture-report :is(.arch-sizes, .arch-package) thead th { font-weight: 400; }
+.architecture-report .arch-sizes .sub td:first-child { padding-left: var(--sq); color: var(--muted); }
+.architecture-report .arch-sizes td:last-child { font-weight: 600; }
+.architecture-report .arch-meter-cell { width: 30%; min-width: calc(var(--sq) * 6); }
+.architecture-report .arch-meter { display: block; height: calc(var(--sq) * .4); background: var(--muted); opacity: .55; }
+.architecture-report .arch-package tr:last-child .arch-meter { background: var(--ds-accent-color); opacity: 1; }
+.architecture-report .arch-list { margin: 0; padding-left: var(--sq); display: grid; gap: var(--hair); max-width: 68ch; }
+
+.architecture-report .arch-stack { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--sq) * 14); gap: var(--sq); align-items: start; }
+.architecture-report .arch-tiers { display: grid; min-width: 0; }
+.architecture-report .arch-tier { display: grid; grid-template-columns: calc(var(--sq) * 8) minmax(0, 1fr); gap: var(--sq); padding-block: var(--half); border-bottom: 1px solid var(--line); min-width: 0; }
+.architecture-report .arch-tier:first-child { padding-top: 0; }
+.architecture-report .arch-tier-name { display: grid; align-content: start; }
+.architecture-report .arch-tier-name small { color: var(--muted); font-size: var(--small); line-height: var(--sq); }
+.architecture-report .arch-groups { display: grid; gap: var(--hair); min-width: 0; }
+.architecture-report .arch-boxes { display: flex; flex-wrap: wrap; gap: var(--hair); min-width: 0; }
+.architecture-report .arch-box { flex: var(--grow, 1) 1 calc(var(--sq) * 7); min-width: calc(var(--sq) * 7); display: grid; padding: 0 var(--hair) var(--hair); border: 0; background: var(--quiet); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.architecture-report .arch-box:hover { background: var(--ds-fill-hover); }
+.architecture-report .arch-box b, .architecture-report .arch-way b { font-weight: 600; line-height: var(--sq); }
+.architecture-report .arch-box b, .architecture-report .arch-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.architecture-report .arch-meta { color: var(--muted); font-size: var(--small); line-height: var(--sq); }
+.architecture-report .arch-way .arch-meta { white-space: normal; }
+.architecture-report .arch-reach { display: flex; height: var(--hair); margin-top: calc(var(--hair) / 2); background: var(--off); }
+.architecture-report .arch-reach i { display: block; height: 100%; }
+.architecture-report .arch-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--sq) * 12), 1fr)); gap: var(--hair); }
+.architecture-report .arch-way { display: grid; align-content: start; padding: 0 var(--hair) var(--hair); background: var(--quiet); }
+.architecture-report .arch-around { display: grid; gap: var(--hair); padding: var(--half); background: var(--quiet); }
+.architecture-report .arch-around-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--half); font-size: var(--small); }
+.architecture-report .arch-around-row .arch-track { grid-column: 1 / -1; }
+.architecture-report .arch-track { display: block; height: var(--hair); background: var(--off); overflow: hidden; }
+.architecture-report .arch-track i { display: block; height: 100%; background: var(--muted); }
+.architecture-report .arch-legend { display: flex; flex-wrap: wrap; gap: var(--hair) var(--sq); align-items: center; font-size: var(--small); }
+.architecture-report .arch-legend span { display: inline-flex; gap: var(--hair); align-items: center; }
+.architecture-report .arch-swatch { display: inline-block; width: calc(var(--sq) * .6); height: calc(var(--sq) * .6); }
+
+.architecture-report .arch-mapbar { display: flex; flex-wrap: wrap; gap: var(--hair) var(--sq); align-items: center; }
+.architecture-report .arch-filter { display: flex; flex-wrap: wrap; gap: var(--half); align-items: center; min-height: var(--sq); font-size: var(--small); }
+.architecture-report .arch-mapwrap { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--sq) * 15); gap: var(--sq); align-items: start; }
+.architecture-report .arch-map { position: relative; height: calc(var(--sq) * 32); min-width: 0; overflow: hidden; }
+.architecture-report .arch-group { position: absolute; padding: 0 var(--hair); font-size: var(--small); line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.architecture-report .arch-group.sub { font-weight: 400; color: var(--muted); font-size: var(--tiny); line-height: 16px; }
+.architecture-report .arch-cell { position: absolute; margin: 0; padding: 0 3px; border: 0; color: var(--ink); font: inherit; font-size: var(--tiny); line-height: 16px; text-align: left; overflow: hidden; cursor: pointer; transition: opacity .15s; }
+.architecture-report .arch-cell span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.architecture-report .arch-cell:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.architecture-report .arch-cell.sel, .architecture-report .arch-map.filtering .arch-cell.hit { box-shadow: inset 0 0 0 2px var(--ink); }
+.architecture-report .arch-map.filtering .arch-cell:not(.hit) { opacity: .25; }
+.architecture-report .arch-detail { position: sticky; top: var(--sq); display: grid; gap: var(--half); padding: var(--half); background: var(--quiet); min-width: 0; }
+.architecture-report .arch-path { line-height: var(--sq); overflow-wrap: anywhere; }
+
+.architecture-report .arch-bars { display: grid; }
+.architecture-report .arch-bar, .architecture-report .arch-axis { display: grid; grid-template-columns: calc(var(--sq) * 8) minmax(0, 1fr) calc(var(--sq) * 13); gap: var(--half); align-items: center; }
+.architecture-report .arch-bar { height: var(--sq); }
+.architecture-report .arch-bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.architecture-report .arch-bar-track { position: relative; height: calc(var(--sq) * .6); background: var(--off); }
+.architecture-report .arch-bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--muted); opacity: .55; }
+.architecture-report .arch-bar-part { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--hatch); }
+.architecture-report .arch-bar-caption { font-size: var(--small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.architecture-report .arch-axis { font-size: var(--tiny); color: var(--muted); }
+.architecture-report .arch-axis div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+.architecture-report .arch-matrix { border-collapse: collapse; font-size: var(--small); }
+.architecture-report .arch-matrix :is(th, td) { padding: 0; height: var(--sq); }
+.architecture-report .arch-matrix thead th { vertical-align: bottom; font-weight: 400; color: var(--muted); }
+.architecture-report .arch-matrix thead th div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: var(--hair) 0; width: var(--sq); line-height: var(--sq); }
+.architecture-report .arch-matrix .thin { color: var(--ds-danger-color); font-weight: 600; }
+.architecture-report .arch-matrix :is(tbody, tfoot) th { text-align: left; font-weight: 400; padding-right: var(--half); white-space: nowrap; }
+.architecture-report .arch-matrix td { width: var(--sq); text-align: center; }
+.architecture-report .arch-matrix td i { display: inline-block; width: calc(var(--sq) * .6); height: calc(var(--sq) * .6); background: var(--ink); vertical-align: middle; }
+.architecture-report .arch-matrix tbody tr:hover { background: var(--quiet); }
+.architecture-report .arch-matrix tfoot :is(th, td) { font-variant-numeric: tabular-nums; color: var(--muted); }
+.architecture-report .arch-matrix .sep { border-left: 1px solid var(--line); }
+.architecture-report .arch-matrix td.pin { width: auto; padding: 0 var(--hair); text-align: left; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.architecture-report .arch-candidates { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: candidate; }
+.architecture-report .arch-candidates li { display: grid; grid-template-columns: calc(var(--sq) * 2) minmax(0, 1fr) calc(var(--sq) * 12); gap: var(--sq); padding-block: var(--sq); border-bottom: 1px solid var(--line); counter-increment: candidate; scroll-margin-top: var(--sq); }
+.architecture-report .arch-candidates li::before { content: counter(candidate); color: var(--muted); font-variant-numeric: tabular-nums; }
+.architecture-report .arch-candidate { display: grid; gap: var(--half); min-width: 0; }
+.architecture-report .arch-candidate-head { display: flex; flex-wrap: wrap; gap: var(--hair) var(--half); align-items: center; }
+.architecture-report .arch-candidate-figures { display: grid; align-content: start; font-size: var(--small); }
+.architecture-report .arch-candidate-figures div { display: flex; justify-content: space-between; gap: var(--half); border-bottom: 1px solid var(--line); }
+.architecture-report .arch-candidate-figures b { font-weight: 600; }
+.architecture-report .arch-candidate-figures ds-button { margin-top: var(--half); justify-self: start; }
+
+.architecture-report .arch-tree { padding: var(--half); background: var(--quiet); min-width: 0; font-family: var(--ds-typeface-mono); font-size: var(--small); }
+.architecture-report .arch-tree-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sq); padding-bottom: var(--half); margin-bottom: var(--hair); border-bottom: 1px solid var(--line); font-family: var(--ds-typeface-regular); }
+.architecture-report .arch-row { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--sq) * 3) auto; gap: var(--half); align-items: center; width: 100%; height: var(--sq); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; }
+.architecture-report .arch-row:hover { background: var(--ds-fill-hover); }
+.architecture-report .arch-folder { font-weight: 600; cursor: pointer; }
+.architecture-report .arch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.architecture-report .arch-name::before { content: ""; display: inline-block; width: calc(var(--sq) * .6); }
+.architecture-report .arch-folder .arch-name::before { content: "▸"; color: var(--muted); }
+.architecture-report .arch-folder[aria-expanded="true"] .arch-name::before { content: "▾"; }
+.architecture-report .arch-count { min-width: 7ch; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.architecture-report .arch-tree .arch-track i { background: var(--ds-accent-color); }
+.architecture-report .arch-children { margin-left: calc(var(--sq) / 4); padding-left: calc(var(--sq) * .8); border-left: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .architecture-report :is(.arch-stack, .arch-mapwrap) { grid-template-columns: minmax(0, 1fr); }
+  .architecture-report .arch-detail { position: static; }
+  .architecture-report .arch-candidates li { grid-template-columns: var(--sq) minmax(0, 1fr); }
+  .architecture-report .arch-candidate-figures { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .architecture-report .arch-tier { grid-template-columns: minmax(0, 1fr); gap: var(--hair); }
+  .architecture-report .arch-map { height: calc(var(--sq) * 44); }
+  .architecture-report :is(.arch-bar, .arch-axis) { grid-template-columns: calc(var(--sq) * 5) minmax(0, 1fr); }
+  .architecture-report .arch-bar { height: auto; padding-block: var(--hair); }
+  .architecture-report .arch-bar-caption { grid-column: 1 / -1; text-align: left; }
+  .architecture-report .arch-axis > :last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .architecture-report .arch-cell { transition: none; } }

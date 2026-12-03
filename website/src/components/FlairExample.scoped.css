@@ -1,0 +1,34 @@
+  .flair-example {
+    margin-block: calc(20px * var(--ds-sf, 1));
+    font-size: calc(60px * var(--ds-sf, 1));
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  ds-flair { display: inline-block; }
+  ds-flair-grid {
+    display: block;
+    height: calc(200px * var(--ds-sf, 1));
+    color: var(--ds-text-color);
+  }
+  ds-flair[type=pile] {
+    display: block;
+    height: calc(200px * var(--ds-sf, 1));
+    overflow: hidden;
+    border-block-end: 1px solid color-mix(in srgb, var(--ds-text-color, currentColor) 20%, transparent);
+  }
+  .flair-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(160px * var(--ds-sf, 1)), 1fr));
+    gap: calc(20px * var(--ds-sf, 1));
+    margin-block: calc(20px * var(--ds-sf, 1));
+  }
+  .flair-gallery > div { display: grid; gap: calc(10px * var(--ds-sf, 1)); align-content: space-between; justify-items: start; }
+  .flair-gallery ds-flair {
+    font-size: calc(40px * var(--ds-sf, 1));
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+  }
+  .flair-gallery ds-flair-grid {
+    inline-size: 100%;
+    height: calc(100px * var(--ds-sf, 1));
+  }

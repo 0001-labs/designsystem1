@@ -1,0 +1,57 @@
+  html { background: #fcfcfa; }
+  .chart {
+    --chart-h: 45;
+    background: #fcfcfa;
+    color: #1d1d1a;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .chart-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  .chart-sea, .chart-marks { grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; display: block; }
+  .chart-marks { position: relative; z-index: 1; fill: #1d1d1a; cursor: crosshair; }
+
+  .chart-marks .cm-frame { fill: none; stroke: #1d1d1a; stroke-width: 0.05; }
+  .chart-marks .cm-grat { stroke: #1d1d1a; stroke-width: 0.02; opacity: 0.35; }
+  .chart-marks text { font-family: 'Times New Roman', Times, serif; paint-order: stroke; stroke: rgb(252 253 253 / 0.7); stroke-width: 0.12; }
+  .chart-marks .cm-border { font-size: 0.5px; }
+  .chart-marks .cm-sounding { font-size: 0.62px; font-style: italic; }
+  .chart-marks .cm-dec { font-size: 0.42px; }
+  .chart-marks .cm-small { font-size: 0.5px; font-style: italic; }
+  .chart-marks .cm-water { font-size: 0.7px; font-style: italic; letter-spacing: 0.08em; fill: #24486a; }
+  .chart-marks .cm-land { font-size: 0.66px; letter-spacing: 0.04em; stroke: rgb(243 226 168 / 0.8); }
+  .chart-marks .cm-big { font-size: 1.1px; letter-spacing: 0.12em; }
+  .chart-marks .cm-landname { font-size: 0.55px; }
+  .chart-marks .cm-char { font-size: 0.55px; font-style: italic; fill: #a8247c; }
+  .chart-marks .cm-rose { fill: none; stroke: #a8247c; stroke-width: 0.035; }
+  .chart-marks .cm-rose text { fill: #a8247c; stroke: none; text-anchor: middle; }
+  .chart-marks .cm-deg { font-size: 0.42px; }
+  .chart-marks .cm-var { font-size: 0.42px; font-style: italic; }
+  .chart-marks .cm-needle { fill: #a8247c; }
+  .chart-marks .cm-star { fill: #a8247c; stroke: none; }
+  .chart-marks .cm-flare { fill: #a8247c; opacity: 0.85; }
+  .chart-marks .cm-dot { fill: #1d1d1a; }
+  .chart-marks .cm-hill { fill: #1d1d1a; }
+  .chart-marks .cm-height { font-size: 0.5px; stroke: rgb(243 226 168 / 0.8); }
+  .chart-marks .cm-wreck { fill: #1d1d1a; stroke: #1d1d1a; stroke-width: 0.06; }
+
+  .chart-notes {
+    grid-column: -26 / -3; grid-row: 3 / span 11; z-index: 2;
+    margin: 0; padding: var(--u); box-sizing: border-box;
+    background: #fcfcfa; border: 1px solid #1d1d1a; outline: 1px solid #1d1d1a; outline-offset: calc(3px * var(--ds-sf));
+    font-size: calc(13px * var(--ds-sf)); line-height: var(--u); text-align: center;
+  }
+  .chart-notes h2 { margin: 0; font-weight: normal; font-size: calc(13px * var(--ds-sf)); line-height: var(--u); font-style: italic; }
+  .chart-notes .chart-name { margin: 0 0 var(--u); font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: 0.02em; }
+  .chart-notes p { margin: 0; }
+  .chart-notes p + p:not(.chart-name) { margin-top: 0; }
+
+  .chart-readout {
+    position: fixed; left: calc(2 * var(--u)); bottom: 0; z-index: 3; margin: 0;
+    height: var(--u); line-height: var(--u); padding-inline: calc(var(--u) / 2);
+    background: #1d1d1a; color: #fcfcfa; font-size: calc(12px * var(--ds-sf)); font-variant-numeric: tabular-nums; white-space: pre;
+    opacity: 0; transition: opacity 120ms;
+  }
+  .chart-readout.is-on { opacity: 1; }
+
+  :root[data-narrow] .chart-sea, :root[data-narrow] .chart-marks { grid-row: 1 / span 34; height: calc(34 * var(--u)); }
+  :root[data-narrow] .chart-notes { grid-column: 2 / -2; grid-row: auto; margin-block: var(--u) calc(3 * var(--u)); }
+  :root[data-narrow] .chart-readout { display: none; }

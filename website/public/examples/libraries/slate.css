@@ -1,4 +1,4 @@
-/* DS1 — version 0.3.3+sha256:8a0b55ce3acd */
+/* DS1 — version 0.6.28+sha256:2cbf0109a513 */
 /* Design system 1 component library */
 :root,
 :host,
@@ -136,18 +136,14 @@
   --ds-warning-color: #d9b900;
   --ds-success-color: #4ea56a;
   --ds-danger-color: #df626b;
-  --button-text-color: var(--ds-text-color);
+  --ds-button-text-color: var(--ds-text-color);
   --button-color: var(--ds-text-color);
   --ds-input-height: calc(26px * var(--ds-sf));
-  --background: var(--ds-paper);
-  --dialog-background: var(--ds-paper);
-  --text-color: var(--ds-text-color);
+  --ds-background: var(--ds-paper);
   --ds-tag-accent: var(--ds-accent-color);
   --ds-progress-color: var(--ds-accent-color);
-  --accent-color: var(--ds-accent-color);
-  --button-background-color-primary: var(--ds-accent-color);
-  --button-text-color-on-light: var(--ds-button-text-color-on-accent);
-  --button-background-color-secondary: var(--ds-fill);
+  --ds-button-background-color-primary: var(--ds-accent-color);
+  --ds-button-background-color-secondary: var(--ds-fill);
   /* The section tones of Consistency's native pages: a surface and the ink that reads on it. */
   --c9y-tone-paper: light-dark(#101112, #101112);
   --c9y-tone-paper-ink: light-dark(#bfc2c8, #bfc2c8);
@@ -177,7 +173,7 @@
 
 /* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */
 html {
-  background-color: var(--background) !important;
+  background-color: var(--ds-background) !important;
 }
 
 /* Charts and the heat of a month take the library's colour; they set these on themselves, so the library names them. */

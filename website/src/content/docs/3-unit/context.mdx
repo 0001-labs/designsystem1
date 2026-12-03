@@ -3,7 +3,7 @@ title: Context
 description: "The menu that opens where the pointer is, and the bar over what is selected, in the gap face."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 `ds-context` is the menu that opens where the pointer is: a right click, the
 Context Menu key or Shift+F10, or a touch held half a second on the element
@@ -113,29 +113,24 @@ it never opens an action on the row that moved beneath the pointer.
 
 `openAt({ x, y }, control)` opens it from elsewhere (a title's own gesture, a
 shortcut); `trigger-mode` is always `context`. For a gesture on a surface that
-opens something else, `bindContextMenuTrigger` from `DS1/3-unit/context-trigger`
+opens something else, `bindContextMenuTrigger` from `ds1/3-unit/context-trigger`
 owns the same right click, keys and 500ms touch hold (`LONG_PRESS`).
 
 ## React
 
-`DS1/react/context` composes it: `Context`, `ContextTrigger` (`asChild` keeps
-your element), `ContextContent`, `ContextItem` (`variant="destructive"`,
-`onSelect` may prevent dismissal), `ContextCheckboxItem`, `ContextRadioGroup`
-and `ContextRadioItem`, `ContextSub`, `ContextSubTrigger` and
-`ContextSubContent` for a nested menu, `ContextLabel`, `ContextSeparator`,
-`ContextGroup`, `ContextShortcut` and `ContextFilePicker` (kept mounted
-through the platform's file choice). The adapter owns React composition and
-state; the element owns the face, gestures, focus and placement. Register
-`ds-context` and `ds-select` in the browser before mounting it. A bar is
-`ContextContent bar anchor={rect}` inside a controlled `Context open`.
+React uses the element directly. The element owns the face, gestures, focus and placement; the product owns the rows and what they do. Register `ds-context` in the browser before mounting it.
 
 ```tsx
-<Context>
-  <ContextTrigger asChild><li>{note.title}</li></ContextTrigger>
-  <ContextContent>
-    <ContextItem onSelect={rename}>Rename</ContextItem>
-    <ContextSeparator />
-    <ContextItem variant="destructive" onSelect={remove}>Delete</ContextItem>
-  </ContextContent>
-</Context>
+import "@0001-labs/design-system-1/ds1/3-unit/ds-context";
+
+<ul id="notes">
+  <li>{note.title}</li>
+</ul>
+<ds-context for="notes" aria-label="Note actions">
+  <button role="menuitem" onClick={rename}>Rename</button>
+  <hr data-ds-menu-separator />
+  <button role="menuitem" data-danger onClick={remove}>Delete</button>
+</ds-context>
 ```
+
+For a bar over a selection, set `bar` and call `openOver(rect)` through a ref.

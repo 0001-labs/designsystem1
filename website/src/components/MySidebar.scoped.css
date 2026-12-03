@@ -1,0 +1,4 @@
+  .docs-sidebar-shell { display: flex; flex: 1; min-height: 0; height: 100%; padding: var(--site-unit); overflow: hidden; }
+  #docs-navigation :global(.docs-gap) { flex: none; height: var(--ds-05); }
+  ds-sidebar { width: 100%; height: 100%; }
+  #docs-navigation :global(.sidebar-gap) { flex: none; height: var(--site-unit); }

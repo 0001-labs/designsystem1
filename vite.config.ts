@@ -7,23 +7,15 @@ export default defineConfig({
   fmt: {
     ignorePatterns: [
       ".wrangler/**",
-      "app/**",
-      "convex/signIn/**",
       "dist/**",
-      "move out/**",
-      "sites/**",
       "website/**",
     ],
   },
   lint: {
     ignorePatterns: [
       ".wrangler/**",
-      "app/**",
-      "convex/signIn/**",
       "dist/**",
-      "move out/**",
       "scripts/**",
-      "sites/**",
       "website/**",
     ],
     jsPlugins: [
@@ -37,7 +29,7 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ["DS1/**/ds-*.ts"],
+        files: ["ds1/**/ds-*.ts"],
         rules: { "typescript/unbound-method": "off" },
       },
     ],
@@ -62,7 +54,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "design-system-1": "./DS1",
+      "design-system-1": "./ds1",
     },
   },
 });

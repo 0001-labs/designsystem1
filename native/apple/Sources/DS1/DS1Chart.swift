@@ -96,7 +96,7 @@ public struct DS1Bars: View {
                 }
             }
             .frame(height: height)
-            .background(alignment: .bottom) { Rectangle().fill(DS1Color.slateLight).frame(height: DS1Metrics.line) }
+            .background(alignment: .bottom) { Rectangle().fill(DS1Color.slate200).frame(height: DS1Metrics.line) }
             if captions {
                 DS1LineText(item.caption ?? "", style: .small).frame(height: scale.unit, alignment: .leading).clipped()
             }
@@ -113,7 +113,7 @@ public struct DS1Bars: View {
                 let y = size.height - CGFloat(row + 1) * scale.unit
                 path.addRect(CGRect(x: 0, y: y - DS1Metrics.line / 2, width: size.width, height: DS1Metrics.line))
             }
-            context.fill(path, with: .style(DS1Color.slateLight))
+            context.fill(path, with: .style(DS1Color.slate200))
         }
         .frame(height: height)
         .allowsHitTesting(false)
@@ -130,9 +130,9 @@ public struct DS1Bars: View {
 
     static func fill(_ tone: DS1BarItem.Tone) -> DS1Color {
         switch tone {
-        case .up: .appleGreen
-        case .down: .tunedRed
-        case .ink: .slateLight
+        case .up: .apple
+        case .down: .tuned
+        case .ink: .slate200
         }
     }
 }

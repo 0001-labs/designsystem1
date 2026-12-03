@@ -1,0 +1,30 @@
+  html[data-study='spectrum-lines'] { background: #e7e8e6; }
+  .sl {
+    background: #e7e8e6;
+    color: #000;
+    font-family: Baskerville, 'Big Caslon', Georgia, serif;
+  }
+  .sl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sl-plate { grid-column: 1 / -1; grid-row: 1 / span var(--plate-rows, 45); width: 100%; height: 100%; outline: none; cursor: crosshair; }
+  .sl-plate:focus-visible { outline: calc(2px * var(--ds-sf)) solid #000; outline-offset: calc(-6px * var(--ds-sf)); }
+  .sl-plate text { font-family: Baskerville, 'Big Caslon', Georgia, serif; fill: #000; }
+  .sl-plate .t-plate { font-size: 0.95px; }
+  .sl-plate .t-plate-sub { font-size: 0.66px; font-style: italic; }
+  .sl-plate .t-sub { font-size: 0.62px; font-style: italic; fill: #333; }
+  .sl-plate .t-scale { font-size: 0.55px; text-anchor: middle; font-variant-numeric: lining-nums tabular-nums; }
+  .sl-plate .t-sym { font-size: 1.5px; }
+  .sl-plate .t-name { font-size: 0.66px; }
+  .sl-plate .t-note { font-size: 0.55px; font-style: italic; fill: #444; }
+  .sl-plate .t-letter { font-size: 0.6px; font-style: italic; text-anchor: middle; }
+  .sl-plate .t-name-inline { font-size: 0.6px; font-style: italic; }
+  .sl-plate .t-sym-inline { font-style: normal; font-size: 0.75px; }
+  .sl-plate .t-foot { font-size: 0.55px; font-style: italic; fill: #333; }
+  .sl-plate .tick { stroke: #000; stroke-width: 0.04; }
+  .sl-plate .band { fill: #000; }
+  .sl-plate .prism { fill: rgba(255, 255, 255, 0.55); stroke: #000; stroke-width: 0.05; }
+  .sl-plate .beam { stroke: #fff; stroke-width: 0.16; filter: drop-shadow(0 0 0.03px #000); }
+  .sl-plate .ray { stroke-width: 0.06; opacity: 0.9; }
+  .sl-plate .cursor line { stroke: #fff; stroke-width: 0.04; mix-blend-mode: difference; }
+  .sl-plate #sl-flag { fill: #000; }
+  .sl-plate .t-flag { font-size: 0.55px; fill: #fff; text-anchor: middle; font-variant-numeric: lining-nums; }
+  :root[data-narrow] .sl { padding-bottom: calc(2 * var(--u)); }

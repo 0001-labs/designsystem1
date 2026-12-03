@@ -1,14 +1,9 @@
 {
-  "name": "@0001-labs/app",
-  "version": "0.3.3",
+  "name": "@0001-labs/applike-examples",
+  "version": "0.6.28",
   "private": true,
-  "description": "Internal app-building controls for Design system 1.",
+  "description": "Examples for the open-source AppLike extension.",
   "type": "module",
-  "exports": {
-    "./keyboard-shortcut": "./src/2-core/ds-kbd.ts",
-    "./spacing-handle": "./src/2-core/ds-spacing-handle.ts",
-    "./loading": "./src/2-core/ds-loading.ts"
-  },
   "peerDependencies": {
     "lit": "^3.0.0"
   }

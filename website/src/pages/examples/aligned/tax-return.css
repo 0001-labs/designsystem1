@@ -1,0 +1,209 @@
+  html { background: #fbfdf9; }
+  .taxr {
+    --paper: #fbfdf9;
+    --tint: #ddeedc;
+    --tint-deep: #b9dbbb;
+    --green: #155b35;
+    --line: #6aa57e;
+    --ink: #1e1a3d;
+    background: var(--paper);
+    color: var(--green);
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(12px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .taxr .hand {
+    font-family: "Bradley Hand", "Noteworthy", "Marker Felt", cursive;
+    font-weight: 700;
+    color: var(--ink);
+    font-style: normal;
+  }
+
+  /* The head of the form. */
+  .tx-head { grid-column: 2 / span 40; grid-row: 2 / span 4; }
+  .tx-office { margin: 0; display: flex; gap: calc(var(--u) / 2); align-items: center; font-family: var(--ds-typeface-medium); font-size: calc(13px * var(--ds-sf)); }
+  .tx-crest {
+    width: var(--u); height: var(--u); border-radius: 50%;
+    background: radial-gradient(circle, var(--paper) 0 28%, transparent 29%), conic-gradient(var(--green) 0 25%, var(--line) 0 50%, var(--green) 0 75%, var(--line) 0);
+  }
+  .tx-head h1 { margin: var(--u) 0 0; font-family: var(--ds-typeface-medium); font-weight: 400; font-size: calc(40px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: -0.02em; color: var(--green); white-space: nowrap; }
+  .tx-head h1 span { font-family: var(--ds-typeface-regular); font-size: calc(20px * var(--ds-sf)); letter-spacing: 0; color: var(--line); }
+
+  .tx-meta { grid-column: -24 / -2; grid-row: 2 / span 4; background: var(--tint); padding: 0 var(--u); }
+  .tx-meta-row { display: flex; justify-content: space-between; align-items: center; height: var(--u); }
+  .tx-meta-row + .tx-meta-row { margin-top: var(--u); }
+  .tx-meta-row b { font-family: var(--ds-typeface-medium); font-weight: 400; }
+  .tx-ink { margin: 0; text-align: right; font-style: italic; color: var(--line); }
+
+  /* Comb fields: a square for each character, ruled with the form's green. */
+  .tx-comb {
+    display: inline-grid;
+    grid-template-columns: repeat(var(--n), var(--u));
+    height: var(--u);
+    background: #fff repeating-linear-gradient(90deg, transparent 0 calc(var(--u) - 1px), var(--line) calc(var(--u) - 1px) var(--u));
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    box-shadow: inset 1px 0 var(--line);
+  }
+  .tx-comb i { display: block; text-align: center; font-size: calc(17px * var(--ds-sf)); line-height: var(--u); transform: rotate(var(--t, 0deg)) translateY(var(--y, 0)); }
+  .tx-comb.date { background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--u) - 1px), var(--line) calc(var(--u) - 1px) var(--u)), linear-gradient(90deg, transparent calc(2 * var(--u) - 2px), var(--green) calc(2 * var(--u) - 2px) calc(2 * var(--u) + 1px), transparent 0 calc(4 * var(--u) - 2px), var(--green) calc(4 * var(--u) - 2px) calc(4 * var(--u) + 1px), transparent 0); }
+
+  /* Three columns of sections. */
+  .tx-cols {
+    grid-column: 2 / -2;
+    grid-row: 7 / -2;
+    display: grid;
+    grid-template-columns: repeat(3, calc(var(--tx-colw, 22) * var(--u)));
+    column-gap: var(--u);
+    align-items: start;
+  }
+  .tx-col { position: relative; }
+  .tx-col h2 {
+    margin: 0 0 var(--u);
+    height: var(--u);
+    display: grid;
+    grid-template-columns: var(--u) 1fr;
+    column-gap: calc(var(--u) / 2);
+    background: var(--green);
+    color: var(--paper);
+    font-family: var(--ds-typeface-medium);
+    font-weight: 400;
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .tx-col h2 b { background: var(--paper); color: var(--green); text-align: center; font-weight: 400; outline: 1px solid var(--green); outline-offset: -1px; }
+  .tx-col h2 ~ h2 { margin-top: var(--u); }
+
+  .tx-item { display: grid; grid-template-columns: var(--u) 1fr auto; column-gap: calc(var(--u) / 2); align-items: start; margin-bottom: var(--u); }
+  .tx-item .n, .tx-declaration .n { width: var(--u); height: var(--u); background: var(--tint-deep); text-align: center; font-family: var(--ds-typeface-medium); font-size: calc(10px * var(--ds-sf)); }
+  .tx-item .l { line-height: var(--u); }
+  .tx-item.lined { grid-template-columns: var(--u) 1fr; }
+  .tx-lines {
+    grid-column: 1 / -1;
+    margin: 0;
+    height: calc(var(--lines) * var(--u));
+    background: #fff repeating-linear-gradient(transparent 0 calc(var(--u) - 1px), var(--tint-deep) calc(var(--u) - 1px) var(--u));
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    padding-inline: calc(var(--u) / 2);
+    font-size: calc(17px * var(--ds-sf));
+    line-height: var(--u);
+    overflow: hidden;
+  }
+  .tx-lines .hand { display: block; line-height: var(--u); }
+  .tx-item.money { grid-template-columns: var(--u) 1fr auto; }
+  .tx-money { display: flex; }
+  .tx-money .pound { width: var(--u); text-align: center; font-family: var(--ds-typeface-medium); }
+  .tx-money .pence { margin-left: calc(var(--u) / -2); position: relative; }
+  .tx-money .tx-comb + .pence { margin-left: 0; }
+  .tx-money .pence::before { content: ''; position: absolute; left: -2px; bottom: 3px; width: 3px; height: 3px; background: var(--green); border-radius: 50%; }
+  .tx-note { grid-column: 3; justify-self: end; font-size: calc(15px * var(--ds-sf)); line-height: var(--u); white-space: nowrap; transform: rotate(-1.2deg); }
+  .tx-item.total { padding-top: 0; }
+  .tx-item.total .tx-comb { outline-width: 2px; outline-offset: -2px; }
+
+  /* The amount due, struck through with a single furious stroke, and the offer beneath it. */
+  .tx-item.struck .tx-money { position: relative; }
+  .tx-item.struck .tx-money::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--u) * 0.6);
+    right: calc(var(--u) * -0.3);
+    top: 50%;
+    height: calc(3px * var(--ds-sf));
+    background: var(--ink);
+    border-radius: 2px;
+    transform: rotate(-4deg);
+  }
+  .tx-note.big { font-size: calc(19px * var(--ds-sf)); transform: rotate(-3deg) translateY(2px); }
+
+  .tx-declare { position: relative; background: radial-gradient(70% 60% at 100% 100%, rgba(110,55,10,.38), rgba(150,90,30,.12) 55%, transparent 75%), var(--tint); padding: var(--u); padding-bottom: 0; }
+  .tx-declaration { margin: 0 0 var(--u); display: grid; grid-template-columns: var(--u) 1fr; column-gap: calc(var(--u) / 2); }
+  .tx-sign { display: grid; grid-template-columns: var(--u) 1fr; column-gap: calc(var(--u) / 2); height: calc(3 * var(--u)); margin-bottom: var(--u); }
+  .tx-sign .l { grid-column: 2; grid-row: 1; }
+  .tx-signature {
+    grid-column: 2; grid-row: 1;
+    align-self: end;
+    height: calc(3 * var(--u));
+    background: #fff;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    padding-left: calc(var(--u) * 3);
+    font-family: "Snell Roundhand", "Apple Chancery", cursive;
+    font-size: calc(38px * var(--ds-sf));
+    line-height: calc(3 * var(--u));
+    color: var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+  /* Three claw strokes under the name. */
+  .tx-signature::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--u) * 2.5);
+    right: var(--u);
+    bottom: calc(var(--u) * 0.45);
+    height: calc(var(--u) * 0.5);
+    background:
+      linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 6% 50% / 92% 2px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 12% 100% / 80% 2px no-repeat;
+    transform: rotate(-2deg);
+    opacity: .8;
+  }
+  .tx-sign + .tx-item { margin-bottom: var(--u); }
+  .tx-declare .tx-item { grid-template-columns: var(--u) 1fr auto; }
+
+  .tx-stamp {
+    position: absolute;
+    right: calc(var(--u) * 0.5);
+    top: calc(var(--u) * 3.6);
+    margin: 0;
+    padding: calc(var(--u) / 4) calc(var(--u) / 2);
+    border: 2px solid #c0392b;
+    border-radius: 4px;
+    color: #c0392b;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-size: calc(11px * var(--ds-sf));
+    line-height: calc(16px * var(--ds-sf));
+    text-align: center;
+    transform: rotate(-9deg);
+    opacity: .78;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tx-stamp b { font-size: calc(15px * var(--ds-sf)); }
+  .tx-official {
+    grid-column: 2 / span var(--tx-two, 45);
+    grid-row: -5 / span 2;
+    display: grid;
+    grid-template-columns: calc(9 * var(--u)) calc(7 * var(--u)) 1fr;
+    grid-template-rows: var(--u) var(--u);
+    column-gap: var(--u);
+    background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(21,91,53,.07) 6px 7px), var(--tint);
+    padding-inline: calc(var(--u) / 2);
+  }
+  .tx-official-head { grid-row: 1 / span 2; align-self: center; font-family: var(--ds-typeface-medium); }
+  .tx-official-box { grid-row: 1 / span 2; display: flex; gap: calc(var(--u) / 2); align-items: center; }
+  .tx-pencil { grid-row: 1 / span 2; align-self: center; font-family: "Noteworthy", "Chalkboard SE", cursive; font-size: calc(14px * var(--ds-sf)); color: #6b6b6b; transform: rotate(-1deg); line-height: var(--u); }
+  .tx-foot { grid-column: 2 / span 40; grid-row: -2; margin: 0; color: var(--line); }
+
+  /* Narrow: one column, each comb its own row beneath its label. */
+  :root[data-narrow] .taxr { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .taxr > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .tx-head h1 { white-space: normal; font-size: calc(32px * var(--ds-sf)); }
+  :root[data-narrow] .tx-head h1 span { display: block; line-height: var(--u); margin-top: var(--u); }
+  :root[data-narrow] .tx-meta { margin: var(--u) 0; padding: var(--u); }
+  :root[data-narrow] .tx-meta-row { flex-direction: column; align-items: flex-start; height: auto; }
+  :root[data-narrow] .tx-meta-row .tx-comb { margin-left: calc(var(--u) * -0); }
+  :root[data-narrow] .tx-cols { grid-template-columns: 1fr; row-gap: var(--u); }
+  :root[data-narrow] .tx-official { grid-template-columns: 1fr; grid-template-rows: none; padding: calc(var(--u) / 2); margin-top: var(--u); }
+  :root[data-narrow] .tx-official > * { grid-row: auto; }
+  :root[data-narrow] .tx-item, :root[data-narrow] .tx-item.money, :root[data-narrow] .tx-declare .tx-item { grid-template-columns: var(--u) 1fr; }
+  :root[data-narrow] .tx-item > :is(.tx-comb, .tx-money) { grid-column: 1 / -1; }
+  :root[data-narrow] .tx-note { grid-column: 1 / -1; justify-self: start; white-space: normal; }
+  :root[data-narrow] .tx-declare { margin-inline: calc(var(--u) * -1); }
+  :root[data-narrow] .tx-signature { padding-left: var(--u); }
+  :root[data-narrow] .tx-stamp { top: calc(var(--u) * 5); }
+  :root[data-narrow] .tx-lines { height: auto; min-height: calc(var(--lines) * var(--u)); }

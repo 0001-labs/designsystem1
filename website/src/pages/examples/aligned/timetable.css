@@ -1,0 +1,98 @@
+  html { background: #fbfbf7; }
+  .timetable {
+    --blue: #0b3c8c;
+    --ds-yellow: #ffc81e;
+    --ink: #10213f;
+    --paper: #fbfbf7;
+    --rule: #c8d0dc;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'Avenir Next', 'Avenir', var(--ds-typeface-regular), sans-serif;
+    font-size: calc(12px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  .livery { grid-column: 1 / -1; grid-row: 1 / span 5; display: grid; grid-template-columns: var(--u) calc(4 * var(--u)) 1fr calc(9 * var(--u)) var(--u); grid-template-rows: var(--u) var(--u) calc(2 * var(--u)) var(--u); background: linear-gradient(var(--blue) 0 calc(4 * var(--u)), var(--ds-yellow) calc(4 * var(--u))); color: #fff; }
+  .mark { grid-column: 2; grid-row: 2 / span 2; margin: 0; position: relative; }
+  .mark i { position: absolute; left: 0; width: calc(3 * var(--u)); height: calc(var(--u) * 0.5); border-radius: calc(var(--u) * 0.25); background: var(--ds-yellow); }
+  .mark i:first-child { top: calc(var(--u) * 0.5); }
+  .mark i:last-child { top: calc(var(--u) * 1.5); left: var(--u); background: #fff; }
+  .railway { grid-column: 3; grid-row: 2; margin: 0; font-weight: 600; font-size: calc(13px * var(--ds-sf)); }
+  .livery h1 { grid-column: 3; grid-row: 3; margin: 0; font: 600 calc(30px * var(--ds-sf)) / calc(2 * var(--u)) 'Avenir Next', sans-serif; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .livery h1 span { font-weight: 400; opacity: 0.75; }
+  .table-no { grid-column: 4; grid-row: 2 / span 2; margin: 0; align-self: start; justify-self: end; display: flex; gap: calc(var(--u) / 2); align-items: baseline; text-align: right; }
+  .table-no { color: var(--ds-yellow); font: 700 calc(62px * var(--ds-sf)) / calc(3 * var(--u)) 'Avenir Next', sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .table-no span { font-size: calc(13px * var(--ds-sf)); line-height: var(--u); letter-spacing: 0; font-weight: 600; color: #fff; }
+  .validity { grid-column: 2 / -2; grid-row: 6 / span 1; margin: 0; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .sheet { grid-column: 2 / -2; grid-row: 8 / span 22; display: grid; grid-auto-rows: var(--u); align-content: start; font-variant-numeric: tabular-nums; }
+  .r { display: grid; grid-template-columns: calc(13 * var(--u)) repeat(var(--trains, 16), calc(3 * var(--u))); }
+  .sheet [hidden] { display: none !important; }
+  .c { text-align: center; white-space: nowrap; }
+  .head { font-weight: 700; color: #fff; background: var(--blue); }
+  .head .st { padding-left: calc(var(--u) / 2); font-weight: 600; }
+  .kinds .kind { font-weight: 700; font-size: calc(10px * var(--ds-sf)); }
+  .kind.IC { background: var(--ds-yellow); }
+  .kind.RE { color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue); }
+  .kind.R { color: #5a6a86; }
+  .notes { border-bottom: calc(2px * var(--ds-sf)) solid var(--blue); }
+  .notes .st { color: #5a6a86; padding-left: calc(var(--u) / 2); }
+  .notes .c { display: flex; justify-content: center; align-items: center; gap: 2px; }
+  .notes svg { width: calc(12px * var(--ds-sf)); height: calc(12px * var(--ds-sf)); }
+  .notes b { font-size: calc(10px * var(--ds-sf)); }
+  .c.IC:not(.kind):not(.head *) { }
+
+  .time .st { position: relative; display: flex; align-items: baseline; gap: calc(var(--u) / 4); padding-left: calc(2 * var(--u)); white-space: nowrap; }
+  .time .st em { margin-left: auto; padding-right: calc(var(--u) / 2); font-style: normal; color: #5a6a86; font-size: calc(10px * var(--ds-sf)); }
+  .time .st sup { font-size: calc(9px * var(--ds-sf)); line-height: 0; }
+  .time.major .name { font-weight: 700; }
+  .time .line { position: absolute; left: calc(var(--u) * 0.75); top: 0; bottom: 0; width: calc(var(--u) / 2); }
+  .time .line::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: calc(3px * var(--ds-sf)); transform: translateX(-50%); background: var(--blue); }
+  .time.first .line::after { content: ''; position: absolute; left: 50%; top: 50%; width: calc(8px * var(--ds-sf)); height: calc(8px * var(--ds-sf)); border-radius: 50%; transform: translate(-50%, -50%); background: var(--paper); border: calc(2px * var(--ds-sf)) solid var(--blue); }
+  .time.first.major .line::after { width: calc(12px * var(--ds-sf)); height: calc(12px * var(--ds-sf)); background: var(--ds-yellow); }
+  .sheet .time:nth-child(4) .line::before { top: 50%; }
+  .time.last .line::before { bottom: 50%; }
+  .time:nth-child(odd of .time) { background: color-mix(in srgb, var(--blue) 5%, transparent); }
+  .time .c.pass { color: #9aa6ba; }
+  .time .c.through { font-weight: 600; }
+  .time .c.end { color: var(--blue); }
+  .time.major.first { box-shadow: inset 0 1px 0 var(--rule); }
+  .c.lit { background: color-mix(in srgb, var(--ds-yellow) 55%, transparent); }
+  .head .c.lit { background: var(--ds-yellow); color: var(--blue); }
+
+  .footnotes { grid-column: 2 / span 36; grid-row: 30 / span 7; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(2 * var(--u)); align-content: start; border-top: calc(2px * var(--ds-sf)) solid var(--blue); padding-top: calc(var(--u) - 2px); }
+  .footnotes dl { margin: 0; }
+  .footnotes div { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; }
+  .footnotes dt { font-weight: 700; text-align: center; }
+  .footnotes dt svg { width: calc(12px * var(--ds-sf)); height: calc(12px * var(--ds-sf)); vertical-align: middle; }
+  .footnotes dd { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .footnotes .k { font-size: calc(10px * var(--ds-sf)); }
+  .footnotes .k.IC { background: var(--ds-yellow); }
+  .footnotes .k.RE { color: var(--blue); }
+  .footnotes .k.R { color: #5a6a86; }
+  .connections { grid-column: -25 / -2; grid-row: 30 / span 7; border-top: calc(2px * var(--ds-sf)) solid var(--ds-yellow); padding-top: calc(var(--u) - 2px); }
+  .connections h2 { margin: 0; font: 700 calc(13px * var(--ds-sf)) / var(--u) 'Avenir Next', sans-serif; color: var(--blue); }
+  .connections dl { margin: 0; }
+  .connections dt { font-weight: 600; }
+  .connections dd { margin: 0; }
+  .imprint { grid-column: 2 / -14; grid-row: -2 / span 1; margin: 0; color: #5a6a86; font-size: calc(10px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  :root[data-narrow] .timetable { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .timetable > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .livery { grid-column: 1 / -1; grid-row: 1 / span 6; grid-template-columns: var(--u) 1fr calc(5 * var(--u)) var(--u); grid-template-rows: var(--u) var(--u) auto var(--u) var(--u); background: linear-gradient(to top, var(--ds-yellow) 0 var(--u), var(--blue) var(--u)); }
+  :root[data-narrow] .mark { display: none; }
+  :root[data-narrow] .railway { grid-column: 2; }
+  :root[data-narrow] .livery h1 { grid-column: 2 / span 2; font-size: calc(18px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); white-space: normal; overflow: visible; }
+  :root[data-narrow] .livery { grid-row: 1 / span 1; }
+  :root[data-narrow] .table-no { grid-column: 3; grid-row: 2 / span 1; font-size: calc(26px * var(--ds-sf)); line-height: var(--u); grid-template-rows: var(--u) calc(2 * var(--u)); }
+  :root[data-narrow] .validity { white-space: normal; margin-top: var(--u); }
+  :root[data-narrow] .sheet { overflow-x: auto; margin-top: var(--u); }
+  :root[data-narrow] .r { grid-template-columns: calc(7 * var(--u)) repeat(var(--trains, 22), calc(3 * var(--u))); width: max-content; }
+  :root[data-narrow] .r > .st { position: sticky; left: 0; z-index: 1; background: var(--paper); overflow: hidden; text-overflow: ellipsis; }
+  :root[data-narrow] .head > .st { background: var(--blue); }
+  :root[data-narrow] .time .st em { display: none; }
+  :root[data-narrow] .time .st { font-size: calc(11px * var(--ds-sf)); }
+  :root[data-narrow] .footnotes { grid-template-columns: 1fr; margin-top: var(--u); }
+  :root[data-narrow] .footnotes dd { white-space: normal; }
+  :root[data-narrow] .connections { margin-top: var(--u); }
+  :root[data-narrow] .imprint { white-space: normal; margin-top: var(--u); }

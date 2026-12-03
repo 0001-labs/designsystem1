@@ -1,6 +1,9 @@
-import { constraints } from '../DS1/0-face/constraints';
+import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
+  'motion.transform-opacity': { id: 'C018', tag: 'Light motion' },
+  'field.focus-line': { id: 'C017', tag: 'Focus line' },
+  'message.mark-room': { id: 'C016', tag: 'Mark room' },
   'select.arrow-room': { id: 'C015', tag: 'Arrow room' },
   'window.shape': { id: 'C014', tag: 'Window shape' },
   'overlay.escape-close': { id: 'C013', tag: 'Escape closes sheets' },

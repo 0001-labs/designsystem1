@@ -3,7 +3,7 @@ title: Chart
 description: Pixel-aligned series, sparklines, bars, ratios and ranges.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 
 ## Design examples
@@ -22,7 +22,7 @@ Charts require JavaScript. The [HTML downloads](/start-here/examples/html/) load
 
 Charts belong to `2-core`. They own their drawing and interaction; a chart composed with headings, summaries and range controls belongs to `3-unit`.
 
-Import `DS1/2-core/ds-chart` to register `ds-chart`, `ds-spark`, `ds-bars`, `ds-ratio` and `ds-range`. The same entry exports `GridChart`, `createChart`, `drawSparkline` and the data and option types. With Sync 1, select `"components": ["chart"]` in the components export.
+Import `ds1/2-core/ds-chart` to register `ds-chart`, `ds-spark`, `ds-bars`, `ds-ratio` and `ds-range`. The same entry exports `GridChart`, `createChart`, `drawSparkline` and the data and option types. With Sync 1, select `"components": ["chart"]` in the components export.
 
 ```ts
 import './design/2-core/ds-chart';
@@ -48,11 +48,11 @@ For multiple series, use `createChart(canvas, options)`, `addSeries`, `setData`,
 ## Compact charts
 
 - `ds-spark`: `values`, optional `base`, and `cols` (default four). One square high.
-- `ds-bars`: `items` with `label`, `value`, optional `compare`, `tone` (`up`, `down`, `ink`) and `caption`; `rows` and `span` in squares. Intended for nonnegative values. `axis` adds the scale at the end, two squares wide, as the line chart's: each square of the area one round step (1, 2, 2.5 or 5 times a power of ten, `barStep`), its label in the muted ink just above its line, and the lines run across the bars. `values` writes each bar's value just over it, centred. `format` writes both (compact numbers by default). `fill` lets the bars share the width beside the scale instead of `span` squares each, where twelve bars and a scale must fit a phone. The Swift and Kotlin packages draw the same as `DS1Bars` with `DS1BarItem`.
+- `ds-bars`: `items` with `label`, `value`, optional `compare`, `tone` (`up`, `down`, `ink`) and `caption`; `rows` and `span` in squares. Intended for nonnegative values. `axis` adds the scale at the end, two squares wide, as the line chart's: each square of the area one round step (1, 2, 2.5 or 5 times a power of ten, `barStep`), its label in the muted ink just above its line, and the lines run across the bars. `values` writes each bar's value just over it, centred. `format` writes both (compact numbers by default). `fill` lets the bars share the width beside the scale instead of `span` squares each, where twelve bars and a scale must fit a phone. The Swift package draws the same as `DS1Bars` with `DS1BarItem`.
 - `ds-ratio`: `value` between zero and one; out-of-range values clamp.
 - `ds-range`: `min`, `max`, `from`, `to` and `marks` (`value`, optional `label`, `kind` of `dot` or `tick`). This is a display, not a range input.
 
-One value against its range on one line, spent of a budget or saved of a goal, is a [Meter](/2-core/meter/): a bar drawn as the ratio is, or the range in squares, with an over state and `role="meter"`. A row of such bars, one per category in a table, is a meter in each row rather than a chart.
+One value against its range on one line, spent of a budget or saved of a goal, is a [Progress](/2-core/progress/#a-value-against-its-range): a bar drawn as the ratio is, or the range in squares, with an over state and `role="meter"`. A row of such bars, one per category in a table, is a meter in each row rather than a chart.
 
 Every component has independent `unit` and `grid` settings. There are no global setters. Set `unit` when the containing surface scale changes. Call `refreshTheme()` after changing application theme classes or tokens; system colour-scheme changes redraw automatically.
 

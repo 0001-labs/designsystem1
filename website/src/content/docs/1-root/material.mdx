@@ -3,7 +3,7 @@ title: Material
 description: Solid, paper, glass and wash. Four lightweight finishes for a surface.
 ---
 
-import MaterialSamples from '../../../components/MaterialSamples.astro';
+import MaterialSamples from '../../../components/MaterialSamples';
 
 Material is what a surface feels like. Choose **Solid**, **Paper**, **Glass** or **Wash**. Each keeps the same type, spacing and controls; only the surface changes. All four follow the page's light or dark theme.
 
@@ -40,7 +40,7 @@ Load the optional stylesheet **after** the normal root stylesheet. It adds no Ja
 
 The attribute paints that element's background. It adds no padding, border, corners, elevation or semantics. Compose the normal layout and controls inside it. A material on a custom element paints its host; it does not override a component's internal opaque face. Apply it to the surface that actually draws the background, outside a component's shadow root.
 
-With Sync 1, add `"material": true` to the `root` or `tokens` export, or include `"material.css"` in the root's `styles`. A token bundle includes it when requested. Existing consumers keep their current surfaces until they opt in. These finishes are web foundations; Swift, Kotlin and email do not acquire them automatically.
+With Sync 1, add `"material": true` to the `root` or `tokens` export, or include `"material.css"` in the root's `styles`. A token bundle includes it when requested. Existing consumers keep their current surfaces until they opt in. These finishes are web foundations; Swift and email do not acquire them automatically.
 
 ## Adjust the surface
 

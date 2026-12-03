@@ -19,7 +19,7 @@ public struct DS1ComparisonBars: View {
     let label: String
     let currentColor: DS1Color
     let previousColor: DS1Color
-    public init(current: Double?, previous: Double?, maximum: Double? = nil, label: String, currentColor: DS1Color = .sharpBlue, previousColor: DS1Color = .textMuted) {
+    public init(current: Double?, previous: Double?, maximum: Double? = nil, label: String, currentColor: DS1Color = .sharp, previousColor: DS1Color = .textMuted) {
         values = DS1ComparisonValues(current: current, previous: previous, maximum: maximum)
         self.label = label; self.currentColor = currentColor; self.previousColor = previousColor
     }

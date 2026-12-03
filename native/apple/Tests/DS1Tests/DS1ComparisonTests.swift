@@ -33,7 +33,7 @@ import XCTest
                 let start = y * image.bytesPerRow + x * image.bitsPerPixel / 8
                 return Array(UnsafeBufferPointer(start: bytes + start, count: image.bitsPerPixel / 8))
             }
-            let blue = try pixel(render(Rectangle().fill(DS1Color.sharpBlue)), 1, 1)
+            let blue = try pixel(render(Rectangle().fill(DS1Color.sharp)), 1, 1)
             let grey = try pixel(render(Rectangle().fill(DS1Color.textMuted)), 1, 1)
             let track = try pixel(render(Rectangle().fill(DS1Color.fill)), 1, 1)
             let paper = try pixel(render(Rectangle().fill(DS1Color.paper)), 1, 1)

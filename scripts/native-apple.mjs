@@ -1,25 +1,25 @@
 import { posix } from 'node:path';
 
 export const appleFonts = {
-  'Inter-Arrows.woff2': 'DS1/1-root/fonts/Inter-Arrows.woff2',
-  'Iosevka-Regular.woff2': 'DS1/1-root/fonts/Iosevka-Regular.woff2',
-  'GT-America-Standard-Regular.woff2': 'DS1/1-root/fonts/GT-America-Standard-Regular.woff2',
-  'GT-America-Standard-Medium.woff2': 'DS1/1-root/fonts/GT-America-Standard-Medium.woff2',
-  'GT-America-Compressed-Regular.woff2': 'DS1/1-root/fonts/GT-America-Compressed-Regular.woff2',
+  'Inter-Arrows.woff2': 'ds1/1-root/fonts/Inter-Arrows.woff2',
+  'Iosevka-Regular.woff2': 'ds1/1-root/fonts/Iosevka-Regular.woff2',
+  'GT-America-Standard-Regular.woff2': 'ds1/1-root/fonts/GT-America-Standard-Regular.woff2',
+  'GT-America-Standard-Medium.woff2': 'ds1/1-root/fonts/GT-America-Standard-Medium.woff2',
+  'GT-America-Compressed-Regular.woff2': 'ds1/1-root/fonts/GT-America-Compressed-Regular.woff2',
   'OlivettiDot-Regular.woff2': 'website/src/assets/fonts/OlivettiDot-Regular.woff2',
 };
 export const appleFontsAlways = ['Inter-Arrows.woff2', 'Iosevka-Regular.woff2'];
 const licences = {
-  'Inter-LICENSE.md': 'DS1/1-root/fonts/Inter-LICENSE.md',
-  'Iosevka-LICENSE.md': 'DS1/1-root/fonts/Iosevka-LICENSE.md',
-  'Tabler-LICENSE.md': 'DS1/x-icon/Tabler-LICENSE.md',
+  'Inter-LICENSE.md': 'ds1/1-root/fonts/Inter-LICENSE.md',
+  'Iosevka-LICENSE.md': 'ds1/1-root/fonts/Iosevka-LICENSE.md',
+  'Tabler-LICENSE.md': 'ds1/x-icon/Tabler-LICENSE.md',
 };
 
 const resources = 'Sources/DS1/Resources';
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
 export function iconNames(tree) {
-  return [...tree('DS1/x-icon', { only: /^[^/]+\.svg$/ }).keys()].map(file => file.slice(0, -4)).sort();
+  return [...tree('ds1/x-icon', { only: /^[^/]+\.svg$/ }).keys()].filter(file => !file.startsWith('flag-') && !file.startsWith('app-')).map(file => file.slice(0, -4)).sort();
 }
 
 export function applePackage({ read, tree, fonts = [], sources = true }) {
@@ -34,7 +34,7 @@ export function applePackage({ read, tree, fonts = [], sources = true }) {
   const catalogue = `${resources}/Icons.xcassets`;
   files.set(`${catalogue}/Contents.json`, json({ info: { author: 'xcode', version: 1 } }));
   for (const name of iconNames(tree)) {
-    files.set(posix.join(catalogue, `${name}.imageset`, `${name}.svg`), read(`DS1/x-icon/${name}.svg`));
+    files.set(posix.join(catalogue, `${name}.imageset`, `${name}.svg`), read(`ds1/x-icon/${name}.svg`));
     files.set(
       posix.join(catalogue, `${name}.imageset`, 'Contents.json'),
       json({

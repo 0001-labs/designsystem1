@@ -1,17 +1,10 @@
 {
-  "AI gateway": {
-    "commit": "d5164a8a2d2a65badcd5688fb997c9393d952867",
-    "version": null,
-    "owned": ["services/src/vendor/ai-gateway"],
-    "files": {
-      "services/src/vendor/ai-gateway/README.md": "eddd157b72fb0b3cb0d4b62d63dc545a772717cc8d93a0e4017bef8c053c8b7d",
-      "services/src/vendor/ai-gateway/client.ts": "772c87845194fff4120c08ca5fc607d48b9c2fbc7ffe9f9a31846b8b3209e9d7"
-    }
-  },
   "Aa": {
     "commit": "df78316ba5d6526b98afab681fb0cf1a841610ac",
     "version": "0.14.1",
-    "owned": ["website/src/vendor/aa"],
+    "owned": [
+      "website/src/vendor/aa"
+    ],
     "files": {
       "website/src/vendor/aa/README.md": "1f81b66577d7c7674a3acf4f0e25bf541380f7cc259c03c244e9558a06159da7",
       "website/src/vendor/aa/aa-assist.js": "e2946db883524dc3db41d396dfd942c3ea26099467b3be8b918ba18e337122b6",
@@ -79,70 +72,27 @@
       "website/src/vendor/aa/writer.d.ts": "8a30595abe6fc25e947d8d976a7a23a0f58328a19d5fb3725bebe9ff176faecc"
     }
   },
-  "Drag": {
-    "commit": "26c046cc708d54c4678657a14b0c67b062ca7720",
-    "version": "0.2.0-alpha.0",
-    "owned": ["packages/consistency/src/vendor/drag"],
-    "files": {
-      "packages/consistency/src/vendor/drag/LICENSE": "aca247be6c173c5204eeade83850c7d7942f003013cb2eb331c3dca131db1bf6",
-      "packages/consistency/src/vendor/drag/NOTICE": "9a3ee8064810332a6515ac88b5fbab050a1f58f9c29a89ba702e862d7b9d2985",
-      "packages/consistency/src/vendor/drag/README.md": "2f45f76f53ad71dca6d423868d306bb30029a4bbcd8095aeea4087db2d885fb9",
-      "packages/consistency/src/vendor/drag/flow.ts": "56053b571ad4de829ac10cb38d39616465a3ddd60d358819ecec47566ad83d75",
-      "packages/consistency/src/vendor/drag/sortable.ts": "5b5cfe603aa3a96bca72e5bd53cee6737598e93cc4fd9608c9267016519e07e6",
-      "packages/consistency/src/vendor/drag/types.ts": "7ba2e49e0cd117f292dd6a5c612a82299b3aecd8fbb1043a2d7558d8f7508ccc",
-      "packages/consistency/src/vendor/drag/util.ts": "20ea31f691c42d2b127fbb4d9ac565f1abd19323e64fc4ab64fb7c7f42640ba9"
-    }
-  },
   "Feedback loop": {
-    "commit": "382e7be1afba9137c75157ff35d6ec0a82758c00",
+    "commit": "9a04ae59a50f68f04db2aab08ec1dba5a7454a4f",
     "version": null,
-    "owned": ["website/src/vendor/feedback-loop"],
+    "owned": [
+      "website/src/vendor/feedback-loop"
+    ],
     "files": {
       "website/src/vendor/feedback-loop/README.md": "18628e25dc23a90715383a435c82684b582ca714c131a0d049e3ce26891fa892",
-      "website/src/vendor/feedback-loop/client.ts": "423c1323a7c845e8686a813418afd0d5f0a22e2449fca2c432b07dd521b11f76",
+      "website/src/vendor/feedback-loop/client.ts": "471c55d08e0a89e302d5d2d525c09de9fccac5e1749709252b05c3846689d8f8",
       "website/src/vendor/feedback-loop/error-outbox.ts": "b583a096726c2db38ee5868d1374bdefb1f800a585790168f1ed055490a858bd",
       "website/src/vendor/feedback-loop/events.ts": "013b35adb3b90073791d427875dd19ca08f4ac07aff9d67844d6f4adf082d0e9",
       "website/src/vendor/feedback-loop/idv1/advanced.ts": "9516a1706baf856caaabbb4ca62521aeb0ac0c12120347496d834874148d9f55",
       "website/src/vendor/feedback-loop/idv1/shapes.ts": "847786dd6a9cac468a9c39742385897aa7975b825c8c73b99032dbdc988df8b7",
       "website/src/vendor/feedback-loop/idv1/words.ts": "d68e87838ec0e406e2f127289bf8f71e4ee094931696e2611e0d5247ba47cd6a",
-      "website/src/vendor/feedback-loop/replay-start.ts": "1328f03622eebaa4ccfb5bfe613c64143bcc950ce630042d9b2a63d78a4cadda",
-      "website/src/vendor/feedback-loop/report-sheet.ts": "702266a48b447b532f68ed165d829ecaf43dc6b4d4e0ab6d311377fd77099b57",
-      "website/src/vendor/feedback-loop/report-wake.ts": "083bfa7e9822126d53b0efc979315f359760d8fe56a3e55f9778d9cd5ff82b61",
+      "website/src/vendor/feedback-loop/replay-start.ts": "a02e1910563131a806c8ebb65d2090b5b2a3b420a9b29e0cfd8d27c60158d841",
+      "website/src/vendor/feedback-loop/report-sheet.ts": "a9e7798dde71ace410a8e3195bdf131a56c88b368ed4089b772026bf241126e0",
+      "website/src/vendor/feedback-loop/report-wake.ts": "c0f414f09f6292de172f0f1fb6cda35520370aa1596604711669f796ec59d3ed",
       "website/src/vendor/feedback-loop/report.ts": "430edca405be560c8a17ec1ce7fbd254d5d5c95dbf6cdf4eafe6437af78d60ac",
       "website/src/vendor/feedback-loop/stale-reload.ts": "347ba428cd422d7d00fbe79bedf2e87bbe560e48fca0e727d1314a7d361cdeef",
-      "website/src/vendor/feedback-loop/sudden-leave-model.ts": "c7c6d8a2ada75bba939f93a561500913256532bbc27787c732824dc58649103f",
-      "website/src/vendor/feedback-loop/sudden-leave.ts": "6b90f138ed0c16d013d8d790999484f77ec77be5b3a352b5932cd41cd741f844"
-    }
-  },
-  "Flavo website": {
-    "commit": "83f3e5d72a9de709dc8679bea7ba2571dba81196",
-    "version": "0.6.0",
-    "owned": ["packages/consistency/src/sites/flavo"],
-    "files": {
-      "packages/consistency/src/sites/flavo/README.md": "5329adcd56576dea8e3e13b708f5d2a55b0c513bd45d9ac333d318a72cdae4f8",
-      "packages/consistency/src/sites/flavo/core.ts": "b67a0938058f85629d5b58b864383136ae5bbcaa6556bd43e63cc43e60986156",
-      "packages/consistency/src/sites/flavo/index.ts": "9dc22353d7c8ebd6496eaad23b766bf2facbab177c47742a12814aed9613c621",
-      "packages/consistency/src/sites/flavo/keep.ts": "7fa8630dd2b63e5801eb0906fa95ea5fce944d20c8c67a2e18af7fba09356e5d",
-      "packages/consistency/src/sites/flavo/media.ts": "da850f2bef2150449d56f557bfa4ef78ca4c16ef880fe311beeb035bb4266e33",
-      "packages/consistency/src/sites/flavo/members.ts": "f97f778992bf856ca2f86800d15423ff06df7332b13d5714728bebaecf04a4a7",
-      "packages/consistency/src/sites/flavo/pages.ts": "e69d5572fea8742d7f243354b20caf5bd2d9cfc1d498189be6112ee036edb799",
-      "packages/consistency/src/sites/flavo/places.css": "c0917313d7d9031c9016888d3473c17f1d2aa069520c08be2d87bf82670a7668",
-      "packages/consistency/src/sites/flavo/products.ts": "f1a47676eca1936fa0bb8226d6d27c53e98dcdbec0374dd47b6e1d5955860ce1",
-      "packages/consistency/src/sites/flavo/profile.ts": "d2c25ec5fb2ad4f81cfb1fb034f5963925be7e48b798e054ec484fabde4d4d73"
-    }
-  },
-  "Site engine": {
-    "commit": "ee36fdf2016ba3449b274954d02c9736d7c9e084",
-    "version": null,
-    "owned": ["packages/consistency/src/vendor/site-engine"],
-    "files": {
-      "packages/consistency/src/vendor/site-engine/README.md": "b142d32c36c2180c989a63e139f4e6e654ce666bcea377fd6dfe42998eb334a9",
-      "packages/consistency/src/vendor/site-engine/bookings-shared.ts": "1e3b0e1556ded579caffac55cd67bba46e76140031a2efb3df446c70dd8ace6d",
-      "packages/consistency/src/vendor/site-engine/composition-workspace.css": "167c43fda98601efab91656d9f32f9094e38e8bfb2d9931827fbce3042d66701",
-      "packages/consistency/src/vendor/site-engine/composition-workspace.ts": "72a5d1353989b7d418156f4205a49d34e87198a76a134b2a17cf7f55af2bb75e",
-      "packages/consistency/src/vendor/site-engine/dom.ts": "42c4cb6c5ad6d8dc0de74aaa958345ead73d0ecac50d8b7472c46439db03b265",
-      "packages/consistency/src/vendor/site-engine/markdown.ts": "4f39d2a2661dd71f8608320cda6562f7a6ebc22dc127514116d0ec4ab0f4de72",
-      "packages/consistency/src/vendor/site-engine/placing.ts": "d2c4bbb206f59a0cb6fca0d4d89f7ccfa6bc097bccbc2b313a013b0045018f22"
+      "website/src/vendor/feedback-loop/sudden-leave-model.ts": "6944a8e190dcf6addc6f12c6bde07c8919af7f215f83416e250e54c889af136b",
+      "website/src/vendor/feedback-loop/sudden-leave.ts": "90412a871e4710b3dd07d3f880a131b9fc287a78cb1409846b0c78cdb9c3c3fd"
     }
   }
 }

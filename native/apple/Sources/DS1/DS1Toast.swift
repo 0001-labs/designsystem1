@@ -97,7 +97,7 @@ public struct DS1ToastHost: View {
         .padding(scale.unit)
         .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in held = true }.onEnded { _ in held = false })
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(DS1Words.shared.text("Notifications"))
+        .accessibilityLabel(DS1Words.shared.text("Messages"))
     }
 }
 
@@ -120,7 +120,7 @@ struct DS1ToastChip: View {
         }
         let icon: DS1IconName? = switch item.kind {
         case .success: .check
-        case .info: .notifications
+        case .info: .bell
         case .warning, .error: .warning
         default: nil
         }

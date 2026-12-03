@@ -1,0 +1,50 @@
+  html { background: #fbfbf6; }
+  .topo {
+    --paper: #fbfbf6;
+    --ink: #1d1d1b;
+    --blue: #2f83c5;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .tp-map { grid-column: 2 / span var(--tp-w, 56); grid-row: 2 / span var(--tp-h, 43); position: relative; cursor: crosshair; }
+  .tp-map canvas { position: absolute; left: var(--u); top: var(--u); width: calc(100% - 2 * var(--u)); height: calc(100% - 2 * var(--u)); }
+  .tp-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .tp-nums text { font-size: 0.5px; text-anchor: middle; dominant-baseline: central; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .tp-place { font-size: 0.5px; fill: var(--ink); }
+  .tp-spot { font-size: 0.4px; fill: var(--ink); }
+  .tp-fell { font-size: 0.62px; letter-spacing: 0.12px; text-anchor: middle; fill: #5a3a1c; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 0.16px; }
+  .tp-water { font-family: "Hoefler Text", "Baskerville", Georgia, serif; font-style: italic; font-size: 0.72px; text-anchor: middle; fill: #1f6aa5; letter-spacing: 0.06px; }
+  .tp-woodname { font-family: "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.5px; text-anchor: middle; fill: #2d6324; paint-order: stroke; stroke: #e2efd4; stroke-width: 0.14px; }
+  .tp-beck { font-family: "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.42px; fill: #1f6aa5; paint-order: stroke; stroke: var(--paper); stroke-width: 0.12px; }
+
+  .tp-panel { grid-column: -14 / -2; grid-row: 2 / -2; display: grid; grid-template-rows: auto auto auto auto auto auto 1fr; align-content: start; }
+  .tp-sheet { margin: 0; font-size: calc(54px * var(--ds-sf)); line-height: calc(3 * var(--u)); font-weight: 600; letter-spacing: -0.02em; }
+  .tp-panel h1 { margin: 0; font-size: calc(22px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); font-weight: 400; padding-bottom: calc(var(--u) / 2); border-bottom: calc(4px * var(--ds-sf)) solid var(--ink); }
+  .tp-scale-words { margin: var(--u) 0 0; color: #555; }
+
+  .tp-bar { margin-top: var(--u); }
+  .tp-bar-blocks { display: grid; grid-template-columns: repeat(8, var(--u)); height: calc(var(--u) / 2); }
+  .tp-bar-blocks i { border: 1px solid var(--ink); border-left-width: 0; }
+  .tp-bar-blocks i:first-child { border-left-width: 1px; }
+  .tp-bar-blocks i:nth-child(odd) { background: var(--ink); }
+  .tp-bar-nums { display: grid; grid-template-columns: repeat(2, calc(4 * var(--u))) auto; height: calc(var(--u) * 1.5); line-height: calc(var(--u) * 1.5); font-size: calc(12px * var(--ds-sf)); }
+  .tp-bar-nums span { transform: translateX(-0.3em); }
+
+  .tp-legend { list-style: none; margin: var(--u) 0 0; padding: var(--u) 0 0; border-top: 1px solid var(--ink); }
+  .tp-legend li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; column-gap: calc(var(--u) / 2); height: var(--u); align-items: center; font-size: calc(13px * var(--ds-sf)); }
+  .tp-legend svg { width: calc(2 * var(--u)); height: var(--u); display: block; }
+
+  .tp-here { margin: var(--u) 0 0; display: grid; border-top: 1px solid var(--ink); padding-top: calc(var(--u) / 2); }
+  .tp-here span { font-size: calc(12px * var(--ds-sf)); color: #555; }
+  .tp-here output { font-size: calc(22px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); font-variant-numeric: tabular-nums; }
+  .tp-note { margin: 0; align-self: end; font-size: calc(11px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); color: #555; padding-bottom: var(--u); }
+
+  :root[data-narrow] .topo { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .tp-map { grid-column: 2 / -2; grid-row: 6 / span 24; }
+  :root[data-narrow] .tp-panel { grid-column: 2 / -2; grid-row: 1 / span 5; display: contents; }
+  :root[data-narrow] .tp-sheet { grid-column: 2 / -2; grid-row: 1 / span 3; margin-top: var(--u); }
+  :root[data-narrow] .tp-panel h1 { grid-column: 2 / -2; grid-row: 4 / span 2; font-size: calc(18px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .tp-panel > :is(.tp-scale-words, .tp-bar, .tp-legend, .tp-here, .tp-note) { grid-column: 2 / -2; grid-row: auto; }

@@ -1,0 +1,63 @@
+  html { background: #141c33; }
+  .score {
+    --night: #141c33;
+    --ink: #e7e9f2;
+    --quiet: #8c96b3;
+    --steam: #c9d6f2;
+    background: radial-gradient(90% 60% at 80% 100%, rgba(120,140,190,.12), transparent 70%), var(--night);
+    color: var(--ink);
+    font-family: "Bodoni 72", "Didot", "Bodoni MT", serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .sc-house, .sc-op { grid-row: 2; margin: 0; font-size: calc(13px * var(--ds-sf)); color: var(--quiet); }
+  .sc-house { grid-column: 3 / span 20; font-variant: small-caps; letter-spacing: .04em; }
+  .sc-op { grid-column: -23 / -3; text-align: right; font-style: italic; }
+  .sc-title {
+    grid-column: 3 / -3;
+    grid-row: 3 / span 3;
+    margin: 0;
+    text-align: center;
+    font-family: "Bodoni 72", "Didot", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(48px * var(--ds-sf));
+    line-height: calc(3 * var(--u));
+    letter-spacing: -.01em;
+  }
+  .sc-sub { grid-column: 3 / -3; grid-row: 6; margin: 0; text-align: center; color: var(--quiet); font-style: italic; }
+  .sc-words { grid-column: 3 / span 20; grid-row: 8; margin: 0; font-style: italic; font-size: calc(13px * var(--ds-sf)); }
+  .sc-composer { grid-column: -26 / -3; grid-row: 7 / span 2; margin: 0; text-align: right; font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-variant: small-caps; letter-spacing: .03em; }
+  .sc-tempo { grid-column: 3 / span 30; grid-row: 9; margin: 0; }
+  .sc-tempo b { font-weight: 700; }
+  .sc-tempo span { color: var(--quiet); }
+
+  .sc-music { grid-column: 3 / -3; grid-row: var(--sc-top-line, 11) / span var(--sc-rows, 28); width: 100%; height: 100%; overflow: visible; color: var(--ink); }
+  .sc-music .stroke { stroke: currentColor; }
+  .sc-music .ink { fill: currentColor; }
+  .sc-music .paper { fill: var(--night); }
+  .sc-music .box { fill: none; stroke: currentColor; stroke-width: 0.05; }
+  .sc-music text { font-size: 0.6px; fill: currentColor; font-family: "Bodoni 72", "Didot", serif; }
+  .sc-music .clef { font-family: "Apple Symbols", "Noto Music", "Bravura", "Segoe UI Symbol", serif; font-size: 2.6px; }
+  .sc-music .time { font-size: 1.35px; font-weight: 700; text-anchor: middle; }
+  .sc-music .barno { font-size: 0.5px; font-style: italic; fill: var(--quiet); }
+  .sc-music .letter { font-size: 0.55px; font-weight: 700; }
+  .sc-music .lyric { font-size: 0.62px; }
+  .sc-music .name { font-size: 0.62px; font-style: italic; }
+  .sc-music .dyn { font-size: 0.75px; font-weight: 700; font-style: italic; }
+  .sc-music .expr { font-size: 0.55px; font-style: italic; }
+  .sc-music .expr.small { font-size: 0.45px; }
+  .sc-music .vapour { fill: none; stroke: var(--steam); stroke-width: 0.06; stroke-linecap: round; opacity: .45; transform-box: view-box; }
+
+  .sc-foot { grid-column: 3 / -15; grid-row: -2; margin: 0; font-size: calc(12px * var(--ds-sf)); color: var(--quiet); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-foot span { font-style: normal; margin-right: var(--u); color: var(--ink); }
+
+  :root[data-narrow] .score { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .score > * { grid-column: 2 / -2; grid-row: auto; text-align: left; }
+  :root[data-narrow] .sc-house { margin-top: var(--u); }
+  :root[data-narrow] .sc-title { font-size: calc(32px * var(--ds-sf)); line-height: calc(2 * var(--u)); margin: var(--u) 0; }
+  :root[data-narrow] .sc-composer { font-size: calc(18px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .sc-tempo { margin-bottom: var(--u); }
+  :root[data-narrow] .sc-music { height: calc(var(--sc-rows, 70) * var(--u)); }
+  :root[data-narrow] .sc-music .lyric { font-size: 0.48px; }
+  :root[data-narrow] .sc-foot { white-space: normal; margin-top: var(--u); }

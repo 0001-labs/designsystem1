@@ -3,7 +3,7 @@ title: Select
 description: "Every menu that opens from a button: a field's choices, a button's actions, a list in place."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 `ds-select` is every menu that opens from a button. Around a native `<select>`
 it is a field and its list of choices; with entries of its own it is an action
@@ -126,46 +126,34 @@ field and `activeId` to the chosen option: arrows request the next option with
 
 ## React
 
-`Select` from `DS1/react/select` is both. With `<option>` children it is a
-field, the native select's props, children and ref passing through:
+React uses the elements directly. Around a native select, `ds-select` is a field and the select's own props, children and ref stay on the native element:
 
 ```tsx
-<Select name="project" value={project} onChange={event => setProject(event.currentTarget.value)}>
-  <option value="alpha">Alpha</option>
-  <option value="beta" data-details="Shared">Beta</option>
-</Select>
+import "@0001-labs/design-system-1/ds1/3-unit/ds-select";
+
+<ds-select>
+  <select name="project" value={project} onChange={event => setProject(event.currentTarget.value)}>
+    <option value="alpha">Alpha</option>
+    <option value="beta" data-details="Shared">Beta</option>
+  </select>
+</ds-select>
 ```
 
-With `trigger` (or `open`, or `items`) it is a menu. Its entries are children,
-or `items`, entries as data after Link's dropdowns:
+As a menu, name the opener with `for` and write the entries as children, each entry's handler on the entry:
 
 ```tsx
-<Select trigger={button} open={open} onOpenChange={setOpen} items={[
-  { heading: "Workspace" },
-  { label: "Rename", icon: "pen", shortcut: "mod+r", onSelect: rename },
-  { label: "Pinned", checked: pinned, keepOpen: true, onSelect: togglePin },
-  { label: "Move to", items: lists.map(list => ({ label: list.name, onSelect: () => move(list) })) },
-  { separator: true },
-  { label: "Delete", danger: true, onSelect: remove },
-]} />
+<ds-button id="more" icon aria-label="More"><ds-icon type="more" /></ds-button>
+<ds-select for="more" aria-label="Recording actions">
+  <ds-button menu-item role="menuitem" onClick={rename}>Rename</ds-button>
+  <hr data-ds-menu-separator />
+  <ds-button menu-item role="menuitem" danger onClick={remove}>Delete</ds-button>
+</ds-select>
 ```
 
-An entry has a `label`, and may have `details`, an `icon`, a `shortcut`, an
-`href`, `danger`, `disabled`, `checked` (a checkbox row), `keepOpen`,
-`onSelect(event)` (prevent the event to keep the menu open) and `items` (a
-nested menu beside it). `{ heading }` and `{ separator: true }` stand between
-entries. An entry with an `href` is a real link: the browser follows it, with
-Enter, Space and modified clicks, and the menu closes after it. Register
-`ds-select` in the browser before hydrating.
-
-Remove product select styles, popup positioning, keyboard listeners and
-duplicate arrows when moving to Select. Keep data and callbacks in the product,
-and check required validation, controlled changes, labels, reset, keyboard
-choices and disabled state on light and dark paper, at the product's scale and
-at phone width.
+Register `ds-select` in the browser before hydrating. Remove product select styles, overlay positioning, keyboard listeners and duplicate arrows when moving to Select. Keep data and callbacks in the product, and check required validation, controlled changes, labels, reset, keyboard choices and disabled state on light and dark paper, at the product's scale and at phone width.
 
 
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ConstraintList from "../../../components/ConstraintList";
 
 <ConstraintList component="ds-select" />
 

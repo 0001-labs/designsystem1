@@ -1,0 +1,95 @@
+  html { background: #d9d8d2; }
+  .obit {
+    --paper: #d9d8d2;
+    --ink: #232220;
+    --soft: #55534e;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--ds-typeface-canon);
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .obit :is(h1, h2, h3, p, figure) { margin: 0; }
+
+  .obit-folio { grid-column: 3 / -3; grid-row: 2; display: flex; justify-content: space-between; font-size: calc(11px * var(--ds-sf)); border-bottom: 1px solid var(--ink); font-variant-numeric: oldstyle-nums; }
+  .obit-section { grid-column: 3 / span 30; grid-row: 3 / span 3; font: calc(64px * var(--ds-sf)) / calc(3 * var(--u)) 'Bodoni 72', Didot, 'Bodoni MT', serif; letter-spacing: -0.01em; }
+  .obit-desk { grid-column: -16 / -3; grid-row: 4 / span 2; font-style: italic; font-size: calc(12px * var(--ds-sf)); color: var(--soft); align-self: end; }
+  .obit-rule { grid-column: 3 / -3; grid-row: 6; border-top: 3px solid var(--ink); }
+  .obit-rule::after { content: ''; display: block; margin-top: 2px; border-top: 1px solid var(--ink); }
+
+  .obit-head { grid-column: 3 / -17; grid-row: 7 / span 4; font: calc(46px * var(--ds-sf)) / calc(2 * var(--u)) 'Bodoni 72', Didot, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .obit-deck { grid-column: 3 / -17; grid-row: 12 / span 2; font-style: italic; font-size: calc(15px * var(--ds-sf)); color: var(--soft); text-wrap: pretty; }
+
+  .obit-left { grid-column: 3 / span 15; grid-row: 14 / -3; overflow: hidden; --plate: calc((var(--down) - 28) * var(--u)); }
+  .obit-portrait { display: grid; grid-template-rows: var(--plate) auto; }
+  .obit-plate {
+    position: relative;
+    overflow: hidden;
+    background-color: #c4c3bc;
+    background-image: radial-gradient(circle at center, rgba(35, 34, 32, 0.38) 0 1.1px, transparent 1.4px);
+    background-size: 4px 4px;
+    border: 1px solid var(--ink);
+    box-sizing: border-box;
+  }
+  .obit-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 40% 35%, rgba(217, 216, 210, 0.85), transparent 65%);
+  }
+  .obit-ag {
+    position: absolute;
+    left: calc(var(--u) * 0.6);
+    top: calc(var(--u) * 1);
+    font: calc(var(--plate) * 0.62) / 1 'Hoefler Text', 'Big Caslon', Georgia, serif;
+    letter-spacing: -0.03em;
+    color: #1a1918;
+    filter: contrast(1.2);
+  }
+  .obit-abc { position: absolute; left: 0; right: 0; bottom: var(--u); padding-inline: calc(var(--u) / 2); font: italic calc(15px * var(--ds-sf)) / var(--u) 'Hoefler Text', Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: clip; color: #1a1918; }
+  .obit-portrait figcaption { padding-top: var(--u); font-size: calc(12px * var(--ds-sf)); font-style: italic; }
+  .obit-portrait figcaption span { display: block; font-style: normal; font-size: calc(10px * var(--ds-sf)); color: var(--soft); }
+
+  .obit-funeral { margin-top: var(--u); border-top: 1px solid var(--ink); padding-top: calc(var(--u) - 1px); }
+  .obit h3 { font: calc(17px * var(--ds-sf)) / var(--u) 'Bodoni 72', Didot, serif; font-weight: 700; }
+  .obit-funeral p { font-size: calc(12px * var(--ds-sf)); text-align: justify; hyphens: auto; }
+
+  .obit-body {
+    grid-column: 19 / -17;
+    grid-row: 14 / -3;
+    columns: calc(12 * var(--u)) auto;
+    column-gap: var(--u);
+    column-rule: 1px solid rgba(35, 34, 32, 0.45);
+    column-fill: auto;
+    overflow: hidden;
+    text-align: justify;
+    hyphens: auto;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .obit-body p + p { text-indent: var(--u); }
+  .obit-drop { float: left; font: calc(50px * var(--ds-sf)) / calc(2 * var(--u)) 'Bodoni 72', Didot, serif; height: calc(2 * var(--u)); margin: 2px calc(var(--u) / 4) 0 0; }
+  .obit-sc { font-variant: small-caps; letter-spacing: 0.03em; }
+  .obit-lede .obit-sc { font-weight: 700; }
+  .obit-body .obit-dates, .obit-body .obit-survivors { text-indent: 0; margin-top: var(--u); }
+  .obit-dates b { font-weight: 700; }
+  .obit-onum { font-variant-numeric: oldstyle-nums; font-family: 'Hoefler Text', Georgia, serif; }
+  .obit-continued { grid-column: 19 / -17; grid-row: -3; text-align: right; font-style: italic; font-size: calc(12px * var(--ds-sf)); border-top: 1px solid var(--ink); }
+
+  .obit-elsewhere { grid-column: -16 / -3; grid-row: 7 / -3; border-left: 1px solid var(--ink); padding-left: calc(var(--u) - 1px); overflow: hidden; }
+  .obit-elsewhere p { font-size: calc(12px * var(--ds-sf)); text-align: justify; hyphens: auto; margin-bottom: var(--u); }
+  .obit-elsewhere h3 + p { margin-top: var(--u); }
+  .obit-elsewhere h3:not(:first-child) { border-top: 1px solid var(--ink); padding-top: calc(var(--u) - 1px); }
+  .obit-memoriam { font-style: italic; }
+  .obit-memoriam i { font-style: normal; }
+
+  :root[data-narrow] .obit { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .obit > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .obit-folio { flex-direction: column; border-bottom: 0; }
+  :root[data-narrow] .obit-section { font-size: calc(48px * var(--ds-sf)); }
+  :root[data-narrow] .obit-desk { margin-bottom: var(--u); }
+  :root[data-narrow] .obit-head { font-size: calc(28px * var(--ds-sf)); margin-top: var(--u); }
+  :root[data-narrow] .obit-deck { line-height: var(--u); font-size: calc(15px * var(--ds-sf)); margin-bottom: var(--u); }
+  :root[data-narrow] .obit-left { --plate: calc(12 * var(--u)); overflow: visible; }
+    :root[data-narrow] .obit-body { columns: auto; overflow: visible; margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .obit-continued { display: none; }
+    :root[data-narrow] .obit-elsewhere { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); padding-top: calc(var(--u) - 1px); margin-top: var(--u); }

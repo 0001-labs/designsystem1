@@ -36,14 +36,14 @@ Every line is one square. One square stands between two blocks, and two before a
 | `code`, `kbd`, `samp` | 13px in the code face on the fill, with 4px corners |
 | `pre` | 13px in the code face, a square of room inside a hairline frame |
 | `hr` | A hairline that takes no room |
-| `table` | Rows of two squares, a hairline under each; a wide table scrolls on its own |
+| `table` | In the docs, cells share single grid lines and text starts 4px in. Drag a divider to resize a column. |
 | `img`, `video` | No wider than the writing, with 4px corners |
 
 The sizes follow `--ds-sf`, and the colours and faces come from the component tokens, so dark mode and the page's scale apply without a second sheet.
 
 ## Leaving a part out
 
-An example, a widget or a code frame inside the writing that draws itself carries `data-ds-not-prose`. The block still takes its square of room, and nothing inside it is drawn by the sheet.
+An example, a component or a code frame inside the writing that draws itself carries `data-ds-not-prose`. The block still takes its square of room, and nothing inside it is drawn by the sheet.
 
 ```html
 <article data-ds-prose>

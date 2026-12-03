@@ -5,10 +5,10 @@ import { composition as site } from './library-sites';
 const at = (page = '') => `/examples/layouts/birdie${page && `-${page}`}/`;
 
 const composition = `${site}<style>
-.birdie-hero { margin:0; max-width:calc(46 * var(--ds-unit)); font-family:var(--ds-typeface-medium, var(--typeface-medium)); font-weight:500; font-size:calc(2 * var(--ds-unit)); line-height:calc(2.5 * var(--ds-unit)); letter-spacing:-0.02em; text-wrap:balance; }
+.birdie-hero { margin:0; max-width:calc(46 * var(--ds-unit)); font-family:var(--ds-typeface-medium); font-weight:500; font-size:calc(2 * var(--ds-unit)); line-height:calc(2.5 * var(--ds-unit)); letter-spacing:-0.02em; text-wrap:balance; }
 .birdie-hero mark { padding:0 calc(0.2 * var(--ds-unit)); border-radius:var(--ds-radius); background:var(--brand-highlight); color:var(--c9y-tone-highlight-ink); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .birdie-title { --ds-display-text-size:28px; }
-.birdie-lede { --ds-sf:calc(1.3 * var(--sf, 1)); }
+.birdie-lede { --ds-sf:calc(1.3 * var(--ds-sf, 1)); }
 .birdie-cover { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); align-content:start; min-width:0; color:inherit; text-decoration:none; }
 .birdie-cover > span, .birdie-words { display:grid; grid-template-columns:minmax(0,1fr); min-width:0; }
 .birdie-cover ds-image, .birdie-mosaic ds-image { display:block; width:100%; }
@@ -17,7 +17,7 @@ const composition = `${site}<style>
 .birdie-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:calc(2 * var(--ds-unit)) var(--ds-unit); }
 .birdie-grid[data-columns="4"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .birdie-grid[data-columns="3"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.birdie-band { box-sizing:border-box; padding:calc(2 * var(--ds-unit)); border-radius:var(--ds-radius-card); color:var(--brand-band-ink); background:var(--brand-band); --ds-paper:var(--brand-band); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 86%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 30%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-fill-hover:color-mix(in srgb, var(--brand-band-ink) 20%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); --button-text-color:var(--brand-band-ink); --ds-button-secondary-fill:var(--ds-fill); }
+.birdie-band { box-sizing:border-box; padding:calc(2 * var(--ds-unit)); border-radius:var(--ds-radius-card); color:var(--brand-band-ink); background:var(--brand-band); --ds-paper:var(--brand-band); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 86%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 30%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-fill-hover:color-mix(in srgb, var(--brand-band-ink) 20%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); --ds-button-secondary-fill:var(--ds-fill); }
 .birdie-mosaic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; border-radius:var(--ds-radius); overflow:hidden; }
 .birdie-mosaic ds-image { --ds-radius:0px; }
 .birdie-person { display:flex; align-items:flex-end; gap:calc(4px * var(--ds-sf, 1)); min-height:var(--ds-unit); min-width:0; }
@@ -43,7 +43,7 @@ const composition = `${site}<style>
 /* Writing on the grid: a square a line, a square between blocks and two before a heading. */
 .birdie-writing { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--ds-unit); max-width:calc(32 * var(--ds-unit)); }
 .birdie-writing > * { margin:0; line-height:var(--ds-unit); }
-.birdie-writing h2 { margin-top:var(--ds-unit); font-family:var(--ds-typeface-medium, var(--typeface-medium)); font-weight:500; font-size:var(--ds-type-size-display); line-height:calc(2 * var(--ds-unit)); }
+.birdie-writing h2 { margin-top:var(--ds-unit); font-family:var(--ds-typeface-medium); font-weight:500; font-size:var(--ds-type-size-display); line-height:calc(2 * var(--ds-unit)); }
 .birdie-writing ul { padding-inline-start:var(--ds-unit); }
 .birdie-aside { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--ds-unit); align-items:start; padding:var(--ds-unit); border-radius:var(--ds-radius-card); background:var(--ds-fill); color:inherit; text-decoration:none; }
 .birdie-aside ds-image { width:calc(6 * var(--ds-unit)); }
@@ -56,7 +56,7 @@ const composition = `${site}<style>
 @media(max-width:600px) {
  .birdie-hero { font-size:calc(1.3 * var(--ds-unit)); line-height:calc(1.75 * var(--ds-unit)); }
  .birdie-title { --ds-display-text-size:22px; }
- .birdie-lede { --ds-sf:var(--sf, 1); }
+ .birdie-lede { }
  .birdie-grid, .birdie-grid[data-columns="4"], .birdie-grid[data-columns="3"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .birdie-band, .birdie-box { padding:var(--ds-unit); }
  .birdie-aside ds-image { width:calc(4 * var(--ds-unit)); }
@@ -159,9 +159,9 @@ const home = page('', `
     ${head('Life lists by watchers', 'A life list is every bird one person has met. These three are worth following.', more('See a life list', at('watcher')))}
     <div class="site-three">
       ${[
-        ['Balcony birds', '31 species from one fourth-floor balcony', 'Proof that you do not need a forest. Counted with coffee, mostly before nine.', 'Jonas Lind', 'var(--one-orange-pastel)', ['blue-tit', 'great-tit', 'starling', 'blackbird']],
-        ['A year on the estuary', '118 species over 46 visits', 'The same mile of mud in every month of the year. February is better than it sounds.', 'Nadia Rahman', 'var(--one-pink-pastel)', ['oystercatcher', 'heron', 'swan', 'mallard']],
-        ['Hokkaido in winter', '54 species in nine days', 'Cranes, owls and a great deal of snow. Bring two pairs of gloves.', 'Aiko Mori', 'var(--one-zenith-blue)', ['crane', 'long-tailed-tit', 'great-tit', 'kestrel']],
+        ['Balcony birds', '31 species from one fourth-floor balcony', 'Proof that you do not need a forest. Counted with coffee, mostly before nine.', 'Jonas Lind', 'var(--ds-palette-orange-pastel)', ['blue-tit', 'great-tit', 'starling', 'blackbird']],
+        ['A year on the estuary', '118 species over 46 visits', 'The same mile of mud in every month of the year. February is better than it sounds.', 'Nadia Rahman', 'var(--ds-palette-pink-pastel)', ['oystercatcher', 'heron', 'swan', 'mallard']],
+        ['Hokkaido in winter', '54 species in nine days', 'Cranes, owls and a great deal of snow. Bring two pairs of gloves.', 'Aiko Mori', 'var(--ds-palette-sharp-pastel)', ['crane', 'long-tailed-tit', 'great-tit', 'kestrel']],
       ].map(([name, count, words, by, colour, birds]) => `<a class="birdie-cover" href="${at('watcher')}"><div class="birdie-mosaic">${(birds as string[]).map(id => picture(id)).join('')}</div><span>${text(name as string, 'strong wrap')}${muted(count as string, 'wrap')}${muted(words as string, 'wrap')}</span>${person(by as string, colour as string)}</a>`).join('')}
     </div>
   </section>
@@ -232,11 +232,11 @@ const species = page('species', `
       <div class="birdie-tags">${['Garden', 'Woodland', 'Resident', 'Songbird', 'Sings in winter', 'Easy to see'].map(name => `<ds-tag>${name}</ds-tag>`).join('')}</div>
     </div>
     <aside class="site-section">
-      <div class="site-tight">${text('On 12,480 life lists', 'strong')}<ds-avatar-group role="group" aria-label="Watchers who have met a robin"><ds-avatar initial="I" color="var(--one-zenith-blue)" outlined></ds-avatar><ds-avatar initial="J" color="var(--one-orange-pastel)" outlined></ds-avatar><ds-avatar initial="N" color="var(--one-pink-pastel)" outlined></ds-avatar><ds-avatar initial="A" color="var(--one-apple-green-pastel)" outlined></ds-avatar><ds-avatar initial="T" color="var(--one-yellow-pastel)" outlined></ds-avatar></ds-avatar-group></div>
+      <div class="site-tight">${text('On 12,480 life lists', 'strong')}<ds-avatar-group role="group" aria-label="Watchers who have met a robin"><ds-avatar initial="I" color="var(--ds-palette-sharp-pastel)" outlined></ds-avatar><ds-avatar initial="J" color="var(--ds-palette-orange-pastel)" outlined></ds-avatar><ds-avatar initial="N" color="var(--ds-palette-pink-pastel)" outlined></ds-avatar><ds-avatar initial="A" color="var(--ds-palette-apple-pastel)" outlined></ds-avatar><ds-avatar initial="T" color="var(--ds-palette-yellow-pastel)" outlined></ds-avatar></ds-avatar-group></div>
       <div class="site-stack">
-        ${note('It sat on the fork handle while I dug the potatoes, and left when I did.', 'Ingrid Solberg', 'var(--one-zenith-blue)', 'Bergen')}
-        ${note('Singing at four in the morning by the tram stop. I thought it was a nightingale.', 'Jonas Lind', 'var(--one-orange-pastel)', 'Gothenburg')}
-        ${note('First bird on my list and still the one I look for.', 'Nadia Rahman', 'var(--one-pink-pastel)', 'Leeds')}
+        ${note('It sat on the fork handle while I dug the potatoes, and left when I did.', 'Ingrid Solberg', 'var(--ds-palette-sharp-pastel)', 'Bergen')}
+        ${note('Singing at four in the morning by the tram stop. I thought it was a nightingale.', 'Jonas Lind', 'var(--ds-palette-orange-pastel)', 'Gothenburg')}
+        ${note('First bird on my list and still the one I look for.', 'Nadia Rahman', 'var(--ds-palette-pink-pastel)', 'Leeds')}
       </div>
       <ds-list heading="More garden birds" literal>
         ${['blue-tit', 'great-tit', 'blackbird', 'goldfinch'].map(id => `<ds-row href="${at('species')}"><ds-avatar shape="square" src="/examples/images/birdie-${id}.jpg" label="${bird(id).name}"></ds-avatar><ds-text class="ds-row__name" literal>${bird(id).name}</ds-text><ds-text class="ds-row__value" literal>${bird(id).seen}</ds-text></ds-row>`).join('')}
@@ -297,13 +297,13 @@ const watcher = page('watcher', `
       ${cover('puffin', ['Runde, in June'])}${cover('crane', ['Hokkaido, one winter'])}${cover('barn-owl', ['Anywhere, at dusk'])}${cover('long-tailed-tit', ['The white-headed ones, up north'])}
     </div>
     <div id="birdie-following" role="tabpanel" class="birdie-read" hidden>
-      <ds-list heading="Watchers" literal>${follow('Jonas Lind', '31 species', 'var(--one-orange-pastel)')}${follow('Nadia Rahman', '118 species', 'var(--one-pink-pastel)')}${follow('Aiko Mori', '402 species', 'var(--one-apple-green-pastel)')}${follow('Tomás Rivera', '266 species', 'var(--one-yellow-pastel)')}</ds-list>
+      <ds-list heading="Watchers" literal>${follow('Jonas Lind', '31 species', 'var(--ds-palette-orange-pastel)')}${follow('Nadia Rahman', '118 species', 'var(--ds-palette-pink-pastel)')}${follow('Aiko Mori', '402 species', 'var(--ds-palette-apple-pastel)')}${follow('Tomás Rivera', '266 species', 'var(--ds-palette-yellow-pastel)')}</ds-list>
     </div>
   </section>
   <section class="site-section site-two site-rule">
     <div class="site-stack">${title('What Ingrid wrote', 2)}
-      ${note('Kingfisher, at last. Six years of looking at that ditch and it was there for four seconds.', 'Ingrid Solberg', 'var(--one-zenith-blue)', '9 October 2025')}
-      ${note('The starlings left the reeds at 07:02. I counted until I could not.', 'Ingrid Solberg', 'var(--one-zenith-blue)', '24 September 2023')}
+      ${note('Kingfisher, at last. Six years of looking at that ditch and it was there for four seconds.', 'Ingrid Solberg', 'var(--ds-palette-sharp-pastel)', '9 October 2025')}
+      ${note('The starlings left the reeds at 07:02. I counted until I could not.', 'Ingrid Solberg', 'var(--ds-palette-sharp-pastel)', '24 September 2023')}
     </div>
     <div class="birdie-box">${big('Keep a list of your own.', 3)}${muted('Log the birds you meet, with the day and the place. Your list is yours, and it is free.', 'wrap')}<div class="site-actions"><ds-button primary data-size="medium" href="${at('discover')}"><span>Start with a robin</span></ds-button></div></div>
   </section>`);
@@ -339,7 +339,7 @@ const storyPage = page('notes', `
       <span class="birdie-tags"><ds-tag>Feature</ds-tag></span>
       <h1 class="birdie-hero">The cranes that dance on snow</h1>
       ${lead('Every winter the red-crowned cranes of eastern Hokkaido gather on frozen fields and leap at each other. We spent a week watching them warm up.')}
-      ${person('Aiko Mori', 'var(--one-apple-green-pastel)', small('8 November 2026, 7 minutes'))}
+      ${person('Aiko Mori', 'var(--ds-palette-apple-pastel)', small('8 November 2026, 7 minutes'))}
     </div>
     <figure class="site-slide">${photo('birdie-crane-wide.jpg', 'A red-crowned crane bending to the snow', '2 / 1', 'loading="eager"')}${muted('A crane feeding at first light, minus eighteen degrees.', 'wrap')}</figure>
     <div class="birdie-writing">

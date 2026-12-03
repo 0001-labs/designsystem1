@@ -1,0 +1,85 @@
+  html { background: #000; --ph-below: 34; --ph-note: 35; }
+  .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pharmacy {
+    --gilt: linear-gradient(180deg, #f4dc96 0%, #c99a3c 48%, #8a6420 52%, #e3c172 100%);
+    color: #d8c690;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 calc(2 * var(--u) - 1px), rgba(255, 255, 255, 0.045) calc(2 * var(--u) - 1px) calc(2 * var(--u))),
+      #000;
+  }
+  .ph-glow { background: radial-gradient(closest-side, rgba(20, 200, 80, 0.16), transparent); pointer-events: none; }
+  .ph-cross { position: relative; z-index: 1; }
+  .ph-cross canvas { display: block; width: 100%; height: 100%; }
+  .ph-bolt { position: absolute; width: calc(var(--u) / 4); height: calc(var(--u) / 4); margin: calc(var(--u) / -8); border-radius: 50%; background: #2a2a2a; box-shadow: inset 0 1px 0 #555; display: none; }
+
+  .ph-plaque {
+    grid-row: var(--ph-below) / -2;
+    z-index: 1;
+    box-sizing: border-box;
+    padding: var(--u) calc(2 * var(--u));
+    border: 1px solid #3a3122;
+    outline: calc(var(--u) / 4) solid #000;
+    outline-offset: calc(var(--u) / -2);
+    background: linear-gradient(160deg, #0d0d0d, #000 40%, #0a0a0a);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    font-family: Didot, 'Bodoni 72', 'Times New Roman', serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+    overflow: hidden;
+  }
+  .ph-plaque p, .ph-plaque dl { margin: 0; }
+  .ph-name {
+    font-size: calc(32px * var(--ds-sf));
+    line-height: calc(2 * var(--u));
+    font-style: italic;
+    background: var(--gilt);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ph-who { font-size: calc(13px * var(--ds-sf)); font-style: italic; color: #a8956a; margin-bottom: var(--u) !important; }
+  .ph-hours div { display: grid; grid-template-columns: calc(9 * var(--u)) auto; }
+  .ph-hours dt { color: #a8956a; }
+  .ph-hours dd { margin: 0; font-variant-numeric: lining-nums; color: #efdca4; }
+  .ph-trade { margin-top: var(--u) !important; font-size: calc(12px * var(--ds-sf)); color: #8d7c56; }
+  .ph-again {
+    all: unset;
+    justify-self: start;
+    margin-top: var(--u);
+    height: var(--u);
+    line-height: var(--u);
+    font: italic calc(13px * var(--ds-sf)) / var(--u) Didot, 'Bodoni 72', serif;
+    color: #4fe58a;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(79, 229, 138, 0.4);
+  }
+  .ph-again:hover { border-bottom-color: #4fe58a; }
+  .ph-again:focus-visible { outline: 1px solid #4fe58a; outline-offset: calc(var(--u) / 8); }
+
+  .ph-notice {
+    grid-column: 3 / span 13;
+    grid-row: -12 / span 9;
+    z-index: 1;
+    box-sizing: border-box;
+    padding: var(--u);
+    background: #e9ebe6;
+    color: #1d1d1d;
+    font: calc(13px * var(--ds-sf)) / var(--u) 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 calc(var(--u) / 4) calc(var(--u) / 2) rgba(0, 0, 0, 0.6);
+  }
+  .ph-notice::before, .ph-notice::after { content: ''; position: absolute; top: calc(var(--u) / -4); width: calc(2 * var(--u)); height: calc(var(--u) / 2); background: rgba(232, 226, 190, 0.55); }
+  .ph-notice::before { left: calc(var(--u) / 2); transform: rotate(-6deg); }
+  .ph-notice::after { right: calc(var(--u) / 2); transform: rotate(5deg); }
+  .ph-notice p { margin: 0 0 var(--u); }
+  .ph-notice p:last-child { margin: 0; }
+  .ph-hand { font-family: 'Bradley Hand', 'Noteworthy', cursive; font-size: calc(15px * var(--ds-sf)); color: #1b3d8f; }
+
+  :root[data-narrow] .ph-plaque, :root[data-narrow] .ph-notice { grid-column: 2 / -2; grid-row: var(--ph-below) / span 1; }
+  :root[data-narrow] .ph-notice { grid-row: var(--ph-note) / span 1; }
+  :root[data-narrow] .ph-plaque { margin-top: var(--u); padding: var(--u); }
+  :root[data-narrow] .ph-name { font-size: calc(24px * var(--ds-sf)); }
+  :root[data-narrow] .ph-hours div { grid-template-columns: 1fr; }
+  :root[data-narrow] .ph-notice { margin: calc(2 * var(--u)) 0 calc(3 * var(--u)); }

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { DEFAULT_ALLOWED_HOSTS, validateCss, type IssueCode } from "../src/index";
 
-const STOCK_SHEET = new URL("../../../DS1/1-root/component-tokens.css", import.meta.url);
+const STOCK_SHEET = new URL("../../../ds1/1-root/component-tokens.css", import.meta.url);
 
 const NUL = String.fromCharCode(0);
 const LONE_HIGH_SURROGATE = String.fromCharCode(0xd800);

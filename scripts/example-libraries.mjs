@@ -1,15 +1,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { faceCorrection } from '../DS1/0-face/face-correction.ts';
+import { faceCorrection } from '../ds1/1-root/face-correction.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
 const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
-const revision = /LIBRARY_REVISION = "([^"]+)"/.exec(readFileSync(join(root, 'DS1/1-root/library-tokens.ts'), 'utf8'))[1];
+const revision = /LIBRARY_REVISION = "([^"]+)"/.exec(readFileSync(join(root, 'ds1/1-root/library-tokens.ts'), 'utf8'))[1];
 const withoutImports = css => css.replace(/^@import[^;]+;\s*/gm, '');
-const metrics = withoutImports(readFileSync(join(root, 'DS1/1-root/component-metrics.css'), 'utf8'));
-const tokens = withoutImports(readFileSync(join(root, 'DS1/1-root/component-tokens.css'), 'utf8'));
+const metrics = withoutImports(readFileSync(join(root, 'ds1/1-root/component-metrics.css'), 'utf8'));
+const tokens = withoutImports(readFileSync(join(root, 'ds1/1-root/component-tokens.css'), 'utf8'));
 const template = `/* DS1 — version ${version}+${revision} */\n/* Design system 1 component library */\n${metrics}\n${tokens}`;
 
 const lum = hex => {
@@ -58,9 +58,8 @@ html {
 /* A band: a stretch of the page in a colour of its own. */
 [data-band="night"] {
   --ds-paper: #0e0f11;
-  --background: #0e0f11;
+  --ds-background: #0e0f11;
   --ds-text-color: #f4f4f2;
-  --text-color: #f4f4f2;
   --ds-text-color-muted: #9ea2a9;
   --ds-title-color: #9ea2a9;
   --ds-border-color: #2e3036;
@@ -349,7 +348,7 @@ export const LIBRARIES = {
     chart: ['#8589eb', '#8589eb'], chartInk: ['#101112', '#101112'],
     corner: '4px', inset: '10px', card: '4px',
     componentRules: 'ds-text { --ds-1: 20px; --ds-control-size: 20px; }\nds-select { --ds-1: 20px; }',
-    metrics: { '--ds-1': '10px', '--ds-row-size': '30px', '--ds-control-size': '26px', '--ds-text-leading': '20px', '--ds-small-text-size': '12px', '--ds-card-text-inset-min': '10px', '--ds-icon-size': '16px', '--slate-icon-color': '#737780', '--slate-milestone-color': '#6871d8', '--ds-warning-color': '#d9b900', '--ds-success-color': '#4ea56a', '--ds-danger-color': '#df626b', '--button-text-color': 'var(--ds-text-color)', '--button-color': 'var(--ds-text-color)', '--ds-input-height': 'calc(26px * var(--ds-sf))' },
+    metrics: { '--ds-1': '10px', '--ds-row-size': '30px', '--ds-control-size': '26px', '--ds-text-leading': '20px', '--ds-small-text-size': '12px', '--ds-card-text-inset-min': '10px', '--ds-icon-size': '16px', '--slate-icon-color': '#737780', '--slate-milestone-color': '#6871d8', '--ds-warning-color': '#d9b900', '--ds-success-color': '#4ea56a', '--ds-danger-color': '#df626b', '--ds-button-text-color': 'var(--ds-text-color)', '--button-color': 'var(--ds-text-color)', '--ds-input-height': 'calc(26px * var(--ds-sf))' },
   },
   lagoon: {
     name: 'Lagoon', note: 'Hysteric blue water and Sharp blue, every control a pill and soft pictures.',
@@ -485,16 +484,12 @@ export function draft(lib) {
     `  --ds-button-primary-text: ${ld(...lib.onAccent)};`,
     ...Object.entries(lib.metrics ?? {}).map(([name, value]) => `  ${name}: ${value};`),
     ...(lib.tracking ? [`  --ds-text-tracking: ${lib.tracking};`] : []),
-    '  --background: var(--ds-paper);',
-    '  --dialog-background: var(--ds-paper);',
-    '  --text-color: var(--ds-text-color);',
+    '  --ds-background: var(--ds-paper);',
     '  --ds-tag-accent: var(--ds-accent-color);',
     '  --ds-progress-color: var(--ds-accent-color);',
-    '  --accent-color: var(--ds-accent-color);',
-    '  --button-background-color-primary: var(--ds-accent-color);',
-    '  --button-text-color-on-light: var(--ds-button-text-color-on-accent);',
-    '  --button-background-color-secondary: var(--ds-fill);',
-    ...(lib.typeface ? [`  --typeface-regular: ${lib.typeface};`, `  --typeface-medium: ${lib.typefaceMedium ?? lib.typeface};`] : []),
+    '  --ds-button-background-color-primary: var(--ds-accent-color);',
+    '  --ds-button-background-color-secondary: var(--ds-fill);',
+    ...(lib.typeface ? [`  --ds-typeface-regular: ${lib.typeface};`, `  --ds-typeface-medium: ${lib.typefaceMedium ?? lib.typeface};`] : []),
     ...(lib.band ? [`  --brand-band: ${ld(...lib.band)};`, `  --brand-band-ink: ${ld(...lib.bandInk)};`, `  --brand-highlight: ${ld(...lib.highlight)};`] : []),
     "  /* The section tones of Consistency's native pages: a surface and the ink that reads on it. */",
     ...Object.entries(sectionTones(lib)).flatMap(([tone, [surface, ink]]) => [`  --c9y-tone-${tone}: ${ld(...surface)};`, `  --c9y-tone-${tone}-ink: ${ld(...ink)};`]),
@@ -502,7 +497,7 @@ export function draft(lib) {
     '',
     "/* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */",
     'html {',
-    '  background-color: var(--background) !important;',
+    '  background-color: var(--ds-background) !important;',
     '}',
     '',
     "/* Charts and the heat of a month take the library's colour; they set these on themselves, so the library names them. */",

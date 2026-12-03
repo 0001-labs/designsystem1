@@ -1,0 +1,204 @@
+:host {
+  display: inline-flex;
+  vertical-align: bottom;
+  min-width: 0;
+  flex: 0 0 auto;
+  width: var(--ds-button-width, var(--_button-inline-size, max-content));
+  max-width: 100%;
+  overflow: visible;
+  --_button-size: var(--ds-button-size);
+  --_button-height: calc(var(--_button-size) * var(--ds-sf));
+  --_button-corner-size: var(--ds-button-corner-size);
+  --_button-radius: calc(var(--_button-corner-size) * var(--ds-sf));
+  --_button-text-size: var(--ds-button-text-size);
+  --_button-font-size: calc(var(--_button-text-size) * var(--ds-sf));
+  --_button-padding-size: var(--ds-button-padding-size);
+  --_button-padding: calc(var(--_button-padding-size) * var(--ds-sf));
+  --_button-inline-size: var(--ds-button-inline-size);
+}
+
+:host(:is([icon], [square], [split], [menu-item], [role="option"], [role^="menuitem"], [role="tab"], [choice], [segment], [paper])) {
+  --_button-height: initial;
+  --_button-radius: initial;
+  --_button-font-size: initial;
+  --_button-padding: initial;
+  --_button-inline-size: initial;
+}
+
+:host([fixed]) { width: var(--ds-button-width, calc(4 * var(--ds-unit))); }
+:host([wide]) { width: var(--ds-button-width, calc(8 * var(--ds-unit))); }
+:host([fit]) {
+  flex: 0 0 auto;
+  width: max-content;
+}
+:host([fit]) :is(button, a) {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: var(--ds-button-min-width, 0px);
+  justify-content: var(--ds-button-align, flex-start);
+}
+:host([fit]) :is(button, a) ds-text,
+:host([fit]) :is(button, a) ::slotted(*) {
+  flex: 0 0 auto;
+  width: max-content;
+}
+
+:is(button, a) {
+  box-sizing: border-box;
+  max-height: var(--_button-height, var(--ds-control-height));
+  height: var(--_button-height, var(--ds-control-height));
+  min-height: var(--_button-height, var(--ds-control-height));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  border-radius: var(--_button-radius, var(--ds-radius));
+  corner-shape: var(--ds-corner-shape, round);
+  cursor: pointer;
+  padding: var(--ds-text-tab-padding, 0);
+  color: var(--button-color, var(--ds-button-text-color));
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  font-size: var(--_button-font-size, var(--ds-type-size-default));
+  line-height: var(--ds-type-lineheight-default);
+  letter-spacing: var(--ds-type-letterspacing-default);
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: clip;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+:is(button, a) ds-text,
+:is(button, a) ::slotted(*) {
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  color: inherit;
+}
+
+:is(button, a) ds-text {
+  --ds-type-size-default: var(--_button-font-size, calc(var(--ds-text-size, 14px) * var(--ds-sf, 1)));
+}
+
+:is(button, a)[primary] {
+  background-color: var(--ds-button-primary-fill, var(--ds-accent-color));
+  color: var(--ds-button-primary-text, var(--ds-button-text-color-on-accent, var(--ds-black)));
+  text-decoration-line: none;
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  padding: 0 var(--_button-padding, calc(var(--ds-button-inset, 4px) * var(--ds-sf)));
+}
+
+:is(button, a)[secondary] {
+  background-color: var(--ds-button-secondary-fill, var(--ds-button-background-color-secondary));
+  color: var(--ds-button-color, var(--ds-button-text-color));
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  padding: 0 var(--_button-padding, calc(var(--ds-button-inset, 4px) * var(--ds-sf)));
+}
+
+:host(:is([menu-item], [role="option"], [role^="menuitem"])) :is(button, a) {
+  align-items: flex-end;
+  height: var(--ds-button-height, var(--ds-row-height));
+  min-height: var(--ds-button-height, var(--ds-row-height));
+  max-height: var(--ds-button-height, var(--ds-row-height));
+  justify-content: var(--ds-button-align, flex-start);
+  padding: 0 calc(var(--ds-button-inset, 4px) * var(--ds-sf));
+}
+
+:host([danger]) :is(button, a) {
+  color: var(--ds-danger-color, var(--ds-tuned-red));
+}
+
+:is(button:disabled, a[aria-disabled="true"]) {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.loading {
+  opacity: 0.7;
+}
+
+:host([icon]) {
+  flex: 0 0 auto;
+  width: var(--ds-control-height);
+  height: var(--ds-control-height);
+}
+:host([icon]) :is(button, a) {
+  width: var(--ds-control-height);
+  padding: 0 !important;
+  justify-content: center;
+}
+:host([icon]) ::slotted(ds-icon) {
+  flex: 0 0 auto;
+  width: var(--ds-control-height);
+  height: var(--ds-control-height);
+}
+
+:host([square]) {
+  flex: 0 0 auto;
+  width: var(--ds-control-height);
+}
+:host([square]) :is(button, a) {
+  width: var(--ds-control-height);
+  padding: 0 !important;
+  justify-content: center;
+}
+
+:host(:is([primary], [secondary]):not([icon])) ::slotted(ds-icon:nth-last-child(1 of :not(.c9y-native-text)):not(:nth-child(1 of :not(.c9y-native-text)))) {
+  margin-inline-end: calc(-4px * var(--ds-sf));
+}
+:host(:is([primary], [secondary]):not([icon])) ::slotted(ds-icon:nth-child(1 of :not(.c9y-native-text)):not(:nth-last-child(1 of :not(.c9y-native-text)))) {
+  margin-inline-start: calc(-4px * var(--ds-sf));
+}
+
+:host([paper]) :is(button, a) {
+  height: var(--ds-row-height);
+  min-height: var(--ds-row-height);
+  max-height: var(--ds-row-height);
+  align-items: flex-end;
+  padding: 0 calc(4px * var(--ds-sf));
+  border-radius: var(--ds-radius) var(--ds-radius) 0 0;
+  background-color: var(--ds-button-background, transparent);
+  color: var(--ds-button-color, var(--ds-button-text-color));
+}
+
+:host([segment]) :is(button, a) {
+  border-radius: 0 !important;
+}
+:host(:is([segment="first"], [segment="only"])) :is(button, a) {
+  border-start-start-radius: var(--ds-radius) !important;
+  border-end-start-radius: var(--ds-radius) !important;
+}
+:host(:is([segment="last"], [segment="only"])) :is(button, a) {
+  border-start-end-radius: var(--ds-radius) !important;
+  border-end-end-radius: var(--ds-radius) !important;
+}
+
+:host(:not([icon]):not([split]):not([menu-item]):not([segment]):not([paper]):not([role="tab"])) {
+  min-width: var(--_ds-hug, max-content);
+}
+@supports (width: calc-size(max-content, round(up, size, 20px))) {
+  :host(:not([icon]):not([split]):not([menu-item]):not([segment]):not([paper]):not([role="tab"])) {
+    min-width: calc-size(max-content, round(up, size, var(--ds-unit)));
+  }
+}
+:host(:not([icon]):not([split]):not([menu-item]):not([role="option"]):not([role^="menuitem"])) :is(button, a) {
+  justify-content: var(--ds-button-align, center);
+}
+:host(:not([menu-item])) :is(button, a),
+:host(:not([menu-item])) :is(button, a) ds-text,
+:host(:not([menu-item])) :is(button, a) ::slotted(*) {
+  overflow: visible;
+  mask-image: none;
+  text-overflow: clip;
+}
+
+:host([segment][active]) :is(button, a) { color: var(--_ds-choice-ink, var(--ds-button-color, var(--ds-button-text-color))); }

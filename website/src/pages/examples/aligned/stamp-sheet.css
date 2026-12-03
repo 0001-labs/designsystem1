@@ -1,0 +1,138 @@
+  html { background: #dfe4e2; }
+  .stamps {
+    --ground: #dfe4e2;
+    --sheet: #fbfbf8;
+    --ink-text: #1d2328;
+    background: var(--ground);
+    color: var(--ink-text);
+    font-family: 'Gill Sans', 'Gill Sans MT', Optima, sans-serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  /* The sheet: three squares of selvage at the sides, four above, three below. */
+  .sheet {
+    grid-column: 3 / span 38;
+    grid-row: var(--top, 4) / span 27;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(38, var(--u));
+    grid-template-rows: repeat(27, var(--u));
+    background: var(--sheet);
+    box-shadow: 0 calc(1px * var(--ds-sf)) calc(2px * var(--ds-sf)) rgb(30 40 40 / 0.18);
+  }
+  .sel-top { grid-column: 4 / -4; grid-row: 2; margin: 0; display: flex; justify-content: space-between; font-size: calc(12px * var(--ds-sf)); color: #5b6670; }
+  .sel-bottom { grid-column: 4 / -4; grid-row: -2; margin: 0; font-size: calc(11px * var(--ds-sf)); color: #5b6670; text-align: center; }
+  .plate { margin: 0; font-size: calc(12px * var(--ds-sf)); color: #5b6670; text-align: center; }
+  .plate.tl { grid-column: 1 / span 3; grid-row: 2; }
+  .plate.tr { grid-column: -4 / span 3; grid-row: 2; }
+  .plate.bl { grid-column: 1 / span 3; grid-row: -2; }
+  .plate.br { grid-column: -4 / span 3; grid-row: -2; }
+  .dots { grid-column: 2; grid-row: 7 / span 8; display: grid; grid-auto-rows: calc(2 * var(--u)); place-items: center; }
+  .dots i { width: calc(12px * var(--ds-sf)); height: calc(12px * var(--ds-sf)); border-radius: 50%; background: var(--dot); }
+  .bars { grid-column: -3; grid-row: 17 / span 8; display: grid; grid-auto-rows: calc(2 * var(--u)); }
+  .bars i { background: var(--dot); margin: calc(var(--u) / 4) calc(var(--u) / 4); opacity: 0.9; }
+  .arrow { width: var(--u); height: var(--u); background: #8a949c; }
+  .arrow.top { grid-column: 19 / span 2; grid-row: 4; clip-path: polygon(30% 20%, 70% 20%, 50% 90%); width: calc(2 * var(--u)); }
+  .arrow.bottom { grid-column: 19 / span 2; grid-row: -3; clip-path: polygon(50% 10%, 70% 80%, 30% 80%); width: calc(2 * var(--u)); }
+  .arrow.left { grid-column: 3; grid-row: 14 / span 2; clip-path: polygon(20% 30%, 90% 50%, 20% 70%); height: calc(2 * var(--u)); }
+  .arrow.right { grid-column: -4; grid-row: 14 / span 2; clip-path: polygon(80% 30%, 10% 50%, 80% 70%); height: calc(2 * var(--u)); }
+
+  /* The block of stamps, four by two, each eight squares by ten. */
+  .block { grid-column: 4 / span 32; grid-row: 5 / span 20; position: relative; display: grid; grid-template-columns: repeat(4, calc(8 * var(--u))); grid-template-rows: repeat(2, calc(10 * var(--u))); }
+
+  .stamp {
+    all: unset;
+    --su: var(--u);
+    --hole: calc(var(--su) * 0.15);
+    position: relative;
+    display: block;
+    width: calc(8 * var(--su));
+    height: calc(10 * var(--su));
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+  /* Perforation: two holes a square along every edge, centred on the square lines. */
+  .stamp::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--su) / -4);
+    pointer-events: none;
+    background:
+      radial-gradient(circle, var(--ground) var(--hole), transparent calc(var(--hole) + 0.6px)) 0 0 / calc(var(--su) / 2) calc(var(--su) / 2) repeat-x,
+      radial-gradient(circle, var(--ground) var(--hole), transparent calc(var(--hole) + 0.6px)) 0 100% / calc(var(--su) / 2) calc(var(--su) / 2) repeat-x,
+      radial-gradient(circle, var(--ground) var(--hole), transparent calc(var(--hole) + 0.6px)) 0 0 / calc(var(--su) / 2) calc(var(--su) / 2) repeat-y,
+      radial-gradient(circle, var(--ground) var(--hole), transparent calc(var(--hole) + 0.6px)) 100% 0 / calc(var(--su) / 2) calc(var(--su) / 2) repeat-y;
+    z-index: 2;
+  }
+  .paper {
+    position: absolute;
+    inset: calc(var(--su) / 2);
+    display: grid;
+    grid-template-rows: 1fr calc(2 * var(--su));
+    background: var(--sheet);
+    outline: calc(1px * var(--ds-sf)) solid var(--ink);
+    outline-offset: calc(var(--su) / -8);
+    padding: calc(var(--su) / 4);
+    box-sizing: border-box;
+  }
+  .paper img { display: block; width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+  .name { position: absolute; left: calc(var(--su) / 2); top: calc(var(--su) * 5.75); }
+  .stamp .name { font-style: italic; color: #fff; text-shadow: 0 0 calc(4px * var(--ds-sf)) rgb(0 0 0 / 0.5); font-size: calc(var(--su) * 0.6); line-height: var(--su); }
+  .band { display: flex; justify-content: space-between; align-items: baseline; padding-inline: calc(var(--su) / 4); background: var(--ink); color: #fff; }
+  .band b { font-weight: 600; font-size: calc(var(--su) * 1.2); line-height: calc(2 * var(--su) - var(--su) / 4); letter-spacing: -0.01em; }
+  .band span { font-size: calc(var(--su) * 0.55); letter-spacing: 0.04em; }
+  .stamp:focus-visible .paper { outline: calc(3px * var(--ds-sf)) solid var(--ink); }
+  .stamp.chosen .paper { background: #fff; }
+  .stamp:not(.label):hover { transform: none; }
+
+  .stamp.label .paper { grid-template-rows: 1fr; outline-color: #9aa3a9; outline-style: dashed; }
+  .label-text { display: grid; align-content: center; justify-items: center; text-align: center; gap: calc(var(--u) / 2); color: #4c565e; }
+  .label-text b { font-weight: normal; font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--ink-text); font-style: italic; }
+  .label-text .fdc { margin-top: var(--u); font-size: calc(12px * var(--ds-sf)); }
+
+  /* The cancellation over the heron, struck a little crooked as cancellations are. */
+  .cancel { position: absolute; left: calc(14 * var(--u)); top: calc(4 * var(--u)); width: calc(16 * var(--u)); height: calc(10 * var(--u)); transform: rotate(-9deg); pointer-events: none; z-index: 3; fill: none; stroke: #1b1d2a; stroke-width: 2; opacity: 0.78; mix-blend-mode: multiply; }
+  .cancel text { stroke: none; fill: #1b1d2a; font-family: 'Gill Sans', sans-serif; }
+  .cancel .ring { font-size: 10px; letter-spacing: 2px; }
+  .cancel .day { font-size: 11px; }
+  .cancel .hour { font-size: 8px; }
+  .cancel .waves { stroke-width: 2.4; }
+
+  /* The loupe: the chosen stamp on squares half as big again, its facts beside it. */
+  .loupe { grid-column: 44 / -3; grid-row: var(--top, 4) / span 18; display: grid; grid-template-columns: calc(12 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); }
+  .big .stamp { --su: calc(var(--u) * 1.5); cursor: default; }
+  .big .stamp.chosen .paper { background: var(--sheet); }
+  .facts h1 { margin: 0; font-weight: normal; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  .facts .latin { margin: 0 0 var(--u); font-style: italic; color: #56616a; }
+  .facts p { margin: 0 0 var(--u); }
+  .facts .value { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+
+  .issue { grid-column: 44 / span 22; grid-row: -10 / span 8; align-self: end; }
+  .issue h2 { margin: 0; font-weight: normal; font-size: calc(20px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  .issue p { margin: 0 0 var(--u); }
+  .issue .hint { color: #56616a; margin: 0; }
+
+  @media (max-width: 1360px) {
+    .stamps .loupe { grid-template-columns: calc(12 * var(--u)); grid-template-rows: calc(15 * var(--u)) auto; grid-row: var(--top, 4) / span 27; row-gap: var(--u); }
+    .stamps .facts h1 { font-size: calc(24px * var(--ds-sf)); }
+    .stamps .facts .value { display: none; }
+    .stamps .issue { grid-column: 3 / span 38; grid-row: -6 / span 4; }
+    .stamps .issue h2, .stamps .issue .hint { display: none; }
+    .stamps .issue p:not(.hint) { max-width: calc(36 * var(--u)); }
+  }
+
+  /* Narrow: the block two stamps across, the loupe and words after it. */
+  :root[data-narrow] .stamps { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .sheet { grid-column: 2 / -2; grid-row: auto; grid-template-columns: repeat(12, var(--u)); grid-template-rows: var(--u) var(--u) repeat(80, var(--u)) var(--u) var(--u); margin-top: var(--u); overflow: hidden; }
+  :root[data-narrow] .sheet > :not(.block) { display: none; }
+  :root[data-narrow] .sheet > .sel-bottom { display: block; grid-column: 1 / -1; grid-row: -3 / span 2; font-size: calc(10px * var(--ds-sf)); }
+  :root[data-narrow] .sheet > .sel-top { display: block; grid-column: 1 / -1; grid-row: 1 / span 2; text-align: center; }
+  :root[data-narrow] .sheet > .sel-top span:not(:first-child) { display: none; }
+  /* A coil of stamps, one above another. */
+  :root[data-narrow] .block { grid-column: 3 / span 8; grid-row: 3 / span 80; grid-template-columns: calc(8 * var(--u)); grid-template-rows: repeat(8, calc(10 * var(--u))); }
+  :root[data-narrow] .cancel { left: calc(-1 * var(--u)); top: calc(22 * var(--u)); width: calc(11 * var(--u)); height: calc(7 * var(--u)); }
+  :root[data-narrow] .loupe { grid-column: 2 / -2; grid-row: auto; grid-template-columns: 1fr; grid-template-rows: auto; margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .big { display: none; }
+  :root[data-narrow] .facts .value { display: block; }
+  :root[data-narrow] .issue { grid-column: 2 / -2; grid-row: auto; }

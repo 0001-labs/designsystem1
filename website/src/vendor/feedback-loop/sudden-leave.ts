@@ -20,8 +20,14 @@ function rendered(element: Element, budget = { left: 32 }): boolean {
   return false;
 }
 
-function showing(root: ParentNode, selector: string): boolean {
-  return Array.from(root.querySelectorAll(selector)).some(element => rendered(element));
+/** Incremental content (carousels, lazy pictures) may use aria-busy without blocking the page. */
+function partialLoadRegion(element: Element): Element | null {
+  return element.closest('[data-feedback-partial-load]');
+}
+
+function showing(root: ParentNode, selector: string, { pageLoading = false } = {}): boolean {
+  return Array.from(root.querySelectorAll(selector)).some(element =>
+    rendered(element) && (!pageLoading || !partialLoadRegion(element)));
 }
 
 /** Whether a Design system 1 toast of a type is showing: both toasters draw `li.toast[data-type]` in an open shadow root. */
@@ -41,7 +47,7 @@ function toastShowing(root: ParentNode, type: 'error' | 'loading'): boolean {
 export function leaveContext(root: ParentNode = document): FeedbackEvent['props'] {
   try {
     const props: Record<string, string | number> = {};
-    if (showing(root, LOADING) || toastShowing(root, 'loading')) props.loading = 1;
+    if (showing(root, LOADING, { pageLoading: true }) || toastShowing(root, 'loading')) props.loading = 1;
     if (showing(root, DIALOG)) props.dialog = 1;
     if (toastShowing(root, 'error')) props.toast = 'error';
     return Object.keys(props).length ? props : undefined;

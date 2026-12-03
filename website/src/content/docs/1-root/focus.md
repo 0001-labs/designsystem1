@@ -3,7 +3,7 @@ title: Image focus
 description: Where a photo's subject is, so a picture cut to its box keeps the subject in view
 ---
 
-A picture cut to its box (`object-fit: cover`: a card's photo, a hero, a tile) keeps its middle by default, and a portrait loses its head. The focus module (`DS1/0-face/focus.ts`) finds where the subject is and writes it as the picture's `object-position`, so the crop keeps it in view at any shape.
+A picture cut to its box (`object-fit: cover`: a card's photo, a hero, a tile) keeps its middle by default, and a portrait loses its head. The focus module (`ds1/1-root/focus.ts`) finds where the subject is and writes it as the picture's `object-position`, so the crop keeps it in view at any shape.
 
 ## What it looks for
 
@@ -18,8 +18,8 @@ The first two come from Apple's Vision framework, through `focus-vision.swift` (
 Work the focus out where the page is built and write it into the markup, so the first paint is already cut right:
 
 ```ts
-// swift 0-face/focus-vision.swift photos/*.jpg > regions.json   (on a Mac)
-import { focusFromRegions, focusOf, objectPosition } from "./0-face/focus.ts";
+// swift 1-root/focus-vision.swift photos/*.jpg > regions.json   (on a Mac)
+import { focusFromRegions, focusOf, objectPosition } from "./1-root/focus.ts";
 
 const focus = focusFromRegions(regions[name]) ?? focusOf(pixels, width, height, channels);
 // <img src="photos/alex.jpg" style="object-position: 50% 15%">
@@ -39,4 +39,4 @@ The browser has no face detector to rely on, so prefer the build step wherever t
 "root": { "to": "web/ds1", "modules": ["focus"] }
 ```
 
-copies `0-face/focus.ts` and `0-face/focus-vision.swift`.
+copies `1-root/focus.ts` and `1-root/focus-vision.swift`.

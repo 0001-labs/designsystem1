@@ -1,9 +1,10 @@
 import { mountShowcase } from "./showcase-runtime";
 import { mountChartExample } from './chart-example';
 import { fillSheetExample } from './sheet-example';
-import { EXAMPLES, MATRIX_DATA, TABLE_DATA, TABLE_FOOTER, calendarEvents } from './examples';
-import type { DsTable } from '../../../DS1/3-unit/ds-table';
-import type { SidebarItem } from '../../../DS1/3-unit/ds-sidebar';
+import { TABLE_DATA, TABLE_FOOTER, calendarEvents, mountCmsSidebarExample } from './examples';
+import { loadDocElements } from './doc-elements';
+import type { DsTable } from '../../../ds1/3-unit/ds-table';
+import type { SidebarItem } from '../../../ds1/3-unit/ds-sidebar';
 
 const preferences = new Map<string, string>();
 Object.defineProperty(window, 'localStorage', {
@@ -17,24 +18,22 @@ Object.defineProperty(window, 'localStorage', {
   } satisfies Storage,
 });
 window.DS_ONE_I18N = { autoLoad: false, persist: false };
-await import('../../../DS1/index');
+await import('../../../ds1/1-root/device');
 const followDocumentScale = () => {
   if (parent === window) return;
   try { if (parent.location.origin !== location.origin) return; } catch { return; }
-  const scale = parseFloat(getComputedStyle(parent.document.documentElement).getPropertyValue('--sf')) || 1;
-  document.documentElement.style.setProperty('--sf', String(scale));
+  const scale = parseFloat(getComputedStyle(parent.document.documentElement).getPropertyValue('--ds-sf')) || 1;
   document.documentElement.style.setProperty('--ds-sf', String(scale));
 };
 followDocumentScale();
 window.addEventListener('resize', followDocumentScale);
-const { configureI18n, loadTranslations, setLanguage } = await import('../../../DS1/0-face/i18n');
+const { configureI18n, loadTranslations, setLanguage } = await import('../../../ds1/1-root/i18n');
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true });
 loadTranslations({ en: { Save: 'Save' }, da: { Save: 'Gem' }, ja: { Save: '保存' } });
 setLanguage('en');
 const output = document.querySelector<HTMLOutputElement>('#event-output')!;
 const sample = document.querySelector<HTMLElement>('#sample')!;
-const example = EXAMPLES[document.body.dataset.exampleId!];
-sample.innerHTML = example.html;
+await loadDocElements(sample);
 sample.querySelectorAll<HTMLButtonElement>('ds-switch button').forEach(button => {
   button.addEventListener('click', () => {
     const checked = button.getAttribute('aria-checked') !== 'true';
@@ -74,7 +73,6 @@ sample.querySelectorAll('ds-calendar[heat]:not([data-showcase-props])').forEach(
 sample.querySelectorAll('ds-calendar:not([compact])').forEach(calendar => { (calendar as HTMLElement & { events: unknown }).events = calendarEvents('month'); });
 sample.querySelectorAll('ds-calendar[view="swimlane"]').forEach(calendar => { (calendar as HTMLElement & { events: unknown }).events = calendarEvents('swimlane'); });
 sample.querySelectorAll('ds-calendar[activity]').forEach(calendar => { (calendar as HTMLElement & { events: unknown }).events = calendarEvents('activity'); });
-sample.querySelectorAll('ds-matrix:not([data-showcase-props])').forEach(matrix => { Object.assign(matrix, MATRIX_DATA); });
 sample.addEventListener('cell-press', event => { const { row, column, cell } = (event as CustomEvent).detail; output.textContent = `cell-press: ${row.label}, ${column.label}${cell ? ` (${cell.mark})` : ''}`; });
 for (const name of ['row-press', 'column-press']) sample.addEventListener(name, event => { const detail = (event as CustomEvent).detail; output.textContent = `${name}: ${(detail.row ?? detail.column).label}`; });
 for (const name of ['day-press', 'event-press', 'navigate']) sample.addEventListener(name, event => {
@@ -101,8 +99,8 @@ for (const name of ['change', 'press']) sample.addEventListener(name, event => {
     output.textContent = `${name}: ${(event as CustomEvent).detail.value}`;
 });
 
-const { toast } = await import('../../../DS1/2-core/ds-toast');
-sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.addEventListener('click', () => {
+sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.addEventListener('click', async () => {
+  const { toast } = await import('../../../ds1/2-core/ds-toast');
   const kind = button.dataset.toast;
   if (kind === 'success') toast.success('Changes saved');
   else if (kind === 'persistent') toast('Review required', { duration: Infinity });
@@ -113,7 +111,9 @@ sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.ad
   else toast('Event created', { description: 'Monday at 9:00' });
 }));
 
-const sidebar = sample.querySelector('ds-sidebar');
+const cmsSidebarPage = sample.querySelector<HTMLElementTagNameMap['ds-page']>('ds-page[sidebar-rail]');
+if (cmsSidebarPage) mountCmsSidebarExample(cmsSidebarPage);
+const sidebar = sample.querySelector('ds-sidebar:not([variant="cms"])');
 if (sidebar && !sidebar.hasAttribute("data-showcase-props")) {
   let expanded = true;
   let selected = 'overview';
@@ -131,28 +131,6 @@ if (sidebar && !sidebar.hasAttribute("data-showcase-props")) {
   };
   sidebar.addEventListener('sidebar-toggle', event => { expanded = (event as CustomEvent).detail.expanded; render(); });
   sidebar.addEventListener('sidebar-activate', event => { selected = (event as CustomEvent).detail.id; render(); output.textContent = `Selected: ${selected}`; });
-  render();
-}
-const tree = sample.querySelector('ds-sidebar[tree]');
-if (tree) {
-  type File = { id: string; label: string; icon: string; meta?: string; children?: File[] };
-  const files: File[] = [
-    { id: 'projects', label: 'Projects', icon: 'folder', children: [
-      { id: 'atlas', label: 'Atlas', icon: 'folder', children: [{ id: 'intro', label: 'intro.mp4', icon: 'video', meta: '12 MB' }, { id: 'notes', label: 'notes.md', icon: 'page', meta: '2 KB' }] },
-      { id: 'harbor', label: 'Harbor', icon: 'folder', children: [{ id: 'plan', label: 'plan.pdf', icon: 'pdf', meta: '340 KB' }] },
-    ] },
-    { id: 'trash', label: 'Trash', icon: 'delete', children: [] },
-  ];
-  const open = new Set(['projects', 'atlas']);
-  let selected = 'notes';
-  const rows = (nodes: File[], depth = 0): SidebarItem[] => nodes.flatMap(node => [
-    { id: node.id, label: node.label, icon: node.icon, meta: node.meta, depth, selected: node.id === selected, expanded: node.children ? open.has(node.id) : undefined },
-    ...(node.children && open.has(node.id) ? rows(node.children, depth + 1) : []),
-  ]);
-  const render = () => { tree.items = rows(files); };
-  tree.addEventListener('sidebar-toggle', event => { const { id, expanded } = (event as CustomEvent<{ id: string; expanded: boolean }>).detail; if (expanded) open.add(id); else open.delete(id); render(); });
-  tree.addEventListener('sidebar-select', event => { selected = (event as CustomEvent<{ id: string }>).detail.id; render(); output.textContent = `sidebar-select: ${selected}`; });
-  tree.addEventListener('sidebar-activate', event => { output.textContent = `sidebar-activate: ${(event as CustomEvent<{ id: string }>).detail.id}`; });
   render();
 }
 sample.addEventListener('ds-row-press', event => {
@@ -187,7 +165,7 @@ let libraryRequestId: number | undefined;
 let libraryHoverRegion: string | null = null;
 const boxOverlay = document.createElement('div');
 boxOverlay.setAttribute('aria-hidden', 'true');
-Object.assign(boxOverlay.style, { position: 'fixed', pointerEvents: 'none', zIndex: '1000', outline: '1px dashed var(--sharp-blue)', background: 'color-mix(in srgb, var(--sharp-blue) 12%, transparent)', display: 'none' });
+Object.assign(boxOverlay.style, { position: 'fixed', pointerEvents: 'none', zIndex: '1000', outline: '1px dashed var(--ds-sharp-blue)', background: 'color-mix(in srgb, var(--ds-sharp-blue) 12%, transparent)', display: 'none' });
 document.body.append(boxOverlay);
 function buttonMetrics() {
   if (libraryRequestId === undefined) return;

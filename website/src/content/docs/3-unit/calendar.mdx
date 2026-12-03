@@ -3,7 +3,7 @@ title: Calendar
 description: Days on whole squares — a month four squares a day, a week, a day, a swimlane of weeks or a grid of activity squares — and the picker, a field that opens the small month to choose one day or a range.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 There is one calendar, `ds-calendar`, and every way of drawing days is a mode of it.
 
@@ -105,7 +105,7 @@ calendar.events = [
 | 3 | The accent (Apple green) | The accent's dark version | The ink |
 | 4 | The accent deepened with 40% of the ink | The full accent | The ink |
 
-The fill is the date's mark, the same size as today's disc and the selected square, with a picture's corners, so it stays inside the day's square and the grid; in a compact month the marks stand a pixel apart, as a contribution graph's squares do. Every step keeps its date at 4.5:1 or more. Today and the selection draw over the heat. The fills are the palette's tokens (`--one-apple-green-pastel`, `--one-apple-green`), each `light-dark()`; a page lights the month in another colour by setting `--ds-calendar-heat-1` … `-4` and their `--ds-calendar-heat-ink-1` … `-4` from the palette.
+The fill is the date's mark, the same size as today's disc and the selected square, with a picture's corners, so it stays inside the day's square and the grid; in a compact month the marks stand a pixel apart, as a contribution graph's squares do. Every step keeps its date at 4.5:1 or more. Today and the selection draw over the heat. The fills are the palette's tokens (`--ds-palette-apple-pastel`, `--ds-palette-apple`), each `light-dark()`; a page lights the month in another colour by setting `--ds-calendar-heat-1` … `-4` and their `--ds-calendar-heat-ink-1` … `-4` from the palette.
 
 ## Choosing a day or a range
 
@@ -244,7 +244,7 @@ A day is written `YYYY-MM-DD` and stays on its date in every time zone. The week
 calendar.dayAllowed = day => room.has(day);
 ```
 
-The day arithmetic the calendars use is `DS1/0-face/calendar.ts`, plain TypeScript without Lit: `monthWeeks`, `addDays`, `addMonths`, `firstWeekday`, `weekdayNames`, `isoWeek`, `eventsByDay` and the rest.
+The day arithmetic the calendars use is `ds1/1-root/calendar.ts`, plain TypeScript without Lit: `monthWeeks`, `addDays`, `addMonths`, `firstWeekday`, `weekdayNames`, `isoWeek`, `eventsByDay` and the rest.
 
 ## Accessibility
 
@@ -344,7 +344,7 @@ Properties only: `events`, the days' events; `viewNames`, `Record<string, string
 Set `events` as a property, as with a month. Days without events stay quiet; more events on one day do not deepen the colour (use [`heat`](#heat) for amounts). This replaces the large calendar's months in squares, which is retired: a long piece of work over weeks is a [swimlane](#swimlane).
 
 
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ConstraintList from "../../../components/ConstraintList";
 
 <ConstraintList component="ds-calendar" />
 

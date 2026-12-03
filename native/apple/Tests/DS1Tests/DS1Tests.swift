@@ -5,11 +5,11 @@ import XCTest
 
 final class DS1Tests: XCTestCase {
     func testPaletteFollowsItsSource() {
-        XCTAssertEqual(DS1Color.appleGreen.light, 0x99ff73)
-        XCTAssertEqual(DS1Color.appleGreen.dark, 0x529d36)
-        XCTAssertEqual(DS1Color.zenithBlue.light, 0xccccff)
+        XCTAssertEqual(DS1Color.apple.light, 0x99ff73)
+        XCTAssertEqual(DS1Color.apple.dark, 0x529d36)
+        XCTAssertEqual(DS1Color.sharpPastel.light, 0xccccff)
         XCTAssertEqual(DS1Color.accent, DS1Color(0x99ff73))
-        XCTAssertEqual(DS1Color.palette.count, 28)
+        XCTAssertEqual(DS1Color.palette.count, 25)
     }
 
     func testScaleMatchesScalingTs() {
@@ -28,20 +28,27 @@ final class DS1Tests: XCTestCase {
         XCTAssertEqual(scale.wholeSquares(in: 393 - 2 * scale.unit), 11 * scale.unit, accuracy: 0.0001)
     }
 
-    func testEveryCopiedFaceLoads() {
-        for face in DS1Font.Face.allCases {
-            XCTAssertTrue(DS1Font.isAvailable(face), "\(face.rawValue) did not register")
+    func testEveryCopiedFaceLoads() throws {
+        let folder = try XCTUnwrap(Bundle.module.url(forResource: "Fonts", withExtension: nil))
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "woff2" }
+        let copied = DS1Font.Face.allCases.filter(DS1Font.isAvailable)
+        XCTAssertEqual(copied.count, files.count, "\(files.map(\.lastPathComponent).sorted()) registered \(copied.map(\.rawValue))")
+        XCTAssertTrue(copied.contains(.mono) && copied.contains(.arrows))
+        for face in copied {
             XCTAssertEqual(CTFontCopyPostScriptName(DS1Font.ctFont(face, size: 14)) as String, face.rawValue)
         }
     }
 
     func testFiguresAreDigitsAndTheSignsOfNumbers() {
-        for character in "0123456789$€¥£₩−-+.,%".unicodeScalars { XCTAssertTrue(DS1Font.figureCharacters.contains(character), "\(character)") }
-        for character in "aZ ()".unicodeScalars { XCTAssertFalse(DS1Font.figureCharacters.contains(character), "\(character)") }
         XCTAssertTrue(DS1Font.arrowCharacters.contains("→"))
+        for character in "aZ ()".unicodeScalars { XCTAssertFalse(DS1Font.figureCharacters.contains(character), "\(character)") }
+        for character in "0123456789$€¥£₩−-+.,%".unicodeScalars {
+            XCTAssertEqual(DS1Font.figureCharacters.contains(character), DS1Font.isAvailable(.figures), "\(character)")
+        }
     }
 
-    func testDigitsStandInCellsOfOneWidth() {
+    func testDigitsStandInCellsOfOneWidth() throws {
+        try XCTSkipUnless(DS1Font.isAvailable(.figures), "The figures face is not among the copied fonts")
         let font = DS1Font.ctFont(.figures, size: 14)
         let cell = DS1Font.advance(of: "0", in: font)
         XCTAssertEqual(cell, 14 * 0.77, accuracy: 0.01)

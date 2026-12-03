@@ -3,7 +3,7 @@ title: Cycle
 description: A button that advances through a built-in setting or its own values.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A button that advances through a built-in setting or a list of its own.
 
@@ -34,7 +34,7 @@ A button that advances through a built-in setting or a list of its own.
 `type="language"` is the language picker. It cycles through the languages supplied to `configureI18n`, each shown by its own name (`Dansk`, `日本語`), sets the language on a press, remembers it and follows it when something else changes it. It is announced as "Language: Dansk".
 
 ```js
-import { configureI18n } from './DS1/0-face/i18n';
+import { configureI18n } from './ds1/1-root/i18n';
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true });
 ```
 

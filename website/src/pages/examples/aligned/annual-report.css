@@ -1,0 +1,72 @@
+  html { background: #fff; }
+  .report {
+    --ink: #1c2426;
+    --sea: #0d4a52;
+    --rule: #d5dcdc;
+    --panel: #0d4a52;
+    --on-panel: #eaf1f0;
+    background: linear-gradient(to left, var(--panel) calc(42 * var(--u)), #fff 0);
+    color: var(--ink);
+    font-family: 'Avenir Next', Avenir, var(--ds-typeface-regular), sans-serif;
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  .masthead { grid-column: 3 / -3; grid-row: 2 / span 2; display: flex; justify-content: space-between; align-items: start; border-top: calc(4px * var(--ds-sf)) solid var(--sea); padding-top: calc(var(--u) / 2); box-sizing: border-box; }
+  .masthead p { margin: 0; }
+  .company { font-family: Optima, 'Avenir Next', sans-serif; font-size: calc(18px * var(--ds-sf)); font-weight: 600; color: var(--sea); }
+  .year { color: #a9c4c4; }
+
+  /* The figure the year will be remembered by, five squares tall. */
+  .headline { grid-column: 3 / span 19; grid-row: 6 / span 10; }
+  .figure { margin: 0; font-family: 'Avenir Next Condensed', 'Avenir Next', sans-serif; font-weight: 700; font-size: calc(124px * var(--ds-sf)); line-height: calc(5 * var(--u)); letter-spacing: -0.03em; color: var(--sea); white-space: nowrap; }
+  .headline h1 { margin: var(--u) 0 0; font-family: Optima, 'Avenir Next', sans-serif; font-weight: normal; font-size: calc(22px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); max-width: calc(20 * var(--u)); }
+
+  .letter { grid-column: 3 / span 18; grid-row: 18 / -3; font-family: Charter, 'Iowan Old Style', Georgia, serif; font-size: calc(14px * var(--ds-sf)); border-top: calc(1px * var(--ds-sf)) solid var(--rule); padding-top: calc(var(--u) - 1px * var(--ds-sf)); overflow: hidden; }
+  .letter h2 { margin: 0 0 var(--u); font-family: Optima, sans-serif; font-weight: 600; font-size: calc(13px * var(--ds-sf)); color: var(--sea); }
+  .letter p { margin: 0 0 var(--u); }
+  .letter .sign { font-style: italic; }
+
+  /* Waffles: a cell a square, a hair of white between, so the squares count. */
+  .chart { color: var(--on-panel); }
+  .chart h2 { margin: 0 0 var(--u); font-family: Optima, sans-serif; font-weight: 600; font-size: calc(15px * var(--ds-sf)); color: #fff; line-height: var(--u); }
+  .waffle { display: grid; grid-template-columns: repeat(var(--cols), var(--u)); grid-auto-rows: var(--u); }
+  .waffle i { display: block; background: var(--c); box-shadow: inset 0 0 0 calc(1.5px * var(--ds-sf)) var(--panel); transition: opacity 120ms; }
+  .waffle i.hollow { background: none; box-shadow: inset 0 0 0 calc(1.5px * var(--ds-sf)) var(--panel), inset 0 0 0 calc(2.5px * var(--ds-sf)) var(--c); }
+  .waffle[data-pick] i:not(.picked) { opacity: 0.18; }
+  .key { margin: var(--u) 0 0; padding: 0; list-style: none; }
+  .key li { display: grid; grid-template-columns: var(--u) calc(3 * var(--u)) 1fr; cursor: default; outline: none; }
+  .key li::before { content: ''; height: calc(var(--u) - 10px * var(--ds-sf)); margin: calc(5px * var(--ds-sf)); background: var(--c); }
+  .key li.hollow-key::before { background: none; box-shadow: inset 0 0 0 calc(1px * var(--ds-sf)) #fff; }
+  .key li:focus-visible, .key li:hover { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .key b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .mark { grid-column: -14 / span 11; grid-row: -10 / span 8; display: grid; grid-template-columns: repeat(11, var(--u)); grid-auto-rows: var(--u); }
+  .mark i { background: var(--c, transparent); }
+  .note { grid-column: 3 / span 18; grid-row: -5 / span 3; margin: 0; align-self: end; color: #6b7679; font-size: calc(12px * var(--ds-sf)); }
+
+  .revenue { grid-column: -40 / span 16; grid-row: 6 / span 18; }
+  .emissions { grid-column: -20 / span 17; grid-row: 6 / span 18; }
+  .emissions .key li { grid-template-columns: var(--u) calc(3 * var(--u)) 1fr; }
+  .staff { grid-column: -40 / span 37; grid-row: 25 / span 14; display: grid; grid-template-columns: calc(20 * var(--u)) var(--u) 1fr; grid-template-rows: calc(2 * var(--u)) auto; }
+  .staff h2 { grid-column: 1 / -1; }
+  .staff .key { margin: 0; grid-column: 3; }
+
+  @media (max-width: 1360px) {
+    .report .figure { font-size: calc(108px * var(--ds-sf)); }
+    .report .letter p:nth-of-type(3) { display: none; }
+  }
+
+  /* Narrow: one column; the people waffle twelve across. */
+  :root[data-narrow] .report { padding-bottom: calc(3 * var(--u)); background: #fff; }
+  :root[data-narrow] .chart, :root[data-narrow] .mark { background: var(--panel); margin-inline: calc(var(--u) * -1); padding: var(--u); }
+  :root[data-narrow] .chart { margin-top: 0 !important; }
+  :root[data-narrow] .mark { padding-bottom: 0; }
+  :root[data-narrow] .report > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .masthead { flex-direction: column; margin-top: var(--u); height: auto; }
+  :root[data-narrow] .figure { font-size: calc(64px * var(--ds-sf)); line-height: calc(3 * var(--u)); margin-top: var(--u); }
+  :root[data-narrow] .chart { margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .staff { display: block; }
+  :root[data-narrow] .staff .waffle { --cols: 12 !important; grid-template-columns: repeat(12, var(--u)); }
+  :root[data-narrow] .staff .key { margin-top: var(--u); }
+  :root[data-narrow] .letter { margin-top: calc(2 * var(--u)); overflow: visible; }

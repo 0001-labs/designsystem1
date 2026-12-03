@@ -34,8 +34,8 @@ public struct DS1Calendar: View {
                             .foregroundStyle(value == day.id || day.today ? DS1Color.white : day.marks.isEmpty ? DS1Color.title : DS1Color.text)
                             .frame(width: scale.unit * 0.9, height: scale.unit * 0.9)
                             .background {
-                                if value == day.id { RoundedRectangle(cornerRadius: scale.radius).fill(DS1Color.sharpBlue) }
-                                else if day.today { Circle().fill(DS1Color.redForBlood) }
+                                if value == day.id { RoundedRectangle(cornerRadius: scale.radius).fill(DS1Color.sharp) }
+                                else if day.today { Circle().fill(DS1Color.tuned600) }
                                 else if !day.marks.isEmpty {
                                     HStack(spacing: 0) { ForEach(Array(day.marks.enumerated()), id: \.offset) { _, colour in Rectangle().fill(colour) } }
                                         .clipShape(RoundedRectangle(cornerRadius: scale.radius))

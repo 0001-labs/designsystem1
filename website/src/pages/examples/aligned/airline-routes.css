@@ -1,0 +1,99 @@
+  html { background: #e9f0f1; }
+  .air {
+    --sea: #e9f0f1;
+    --land: #b4c3c6;
+    --navy: #13294b;
+    --beak: #f26a21;
+    --paper: #fdfdfb;
+    color: var(--navy);
+    font-family: 'Iowan Old Style', Charter, Georgia, serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+    background: var(--sea);
+  }
+  .air h1, .air h2, .air b, .air-head, .air-list, .air-card { font-family: Futura, 'Trebuchet MS', sans-serif; }
+
+  .air-head { grid-column: 2 / -2; grid-row: 2 / span 2; display: grid; grid-template-columns: 1fr auto calc(4 * var(--u)); align-items: start; border-bottom: 2px solid var(--navy); }
+  .air-head p { margin: 0; }
+  .air-brand { display: flex; align-items: center; gap: calc(var(--u) / 2); font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 700; letter-spacing: -0.01em; }
+  .air-puffin { width: var(--u); height: var(--u); border-radius: 50% 50% 50% 0; background: linear-gradient(135deg, var(--navy) 0 50%, var(--beak) 50%); }
+  .air-issue { font-size: calc(12px * var(--ds-sf)); text-align: right; padding-right: var(--u); }
+  .air-folio { font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 700; text-align: right; color: var(--beak); }
+
+  .air-map-wrap { display: contents; }
+  .air-title { grid-column: 2 / span 18; white-space: nowrap; grid-row: 5 / span 3; margin: 0; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); font-weight: 700; letter-spacing: -0.02em; }
+  .air-lede { grid-column: 21 / span var(--lede-w, 23); grid-row: 5 / span 3; margin: 0; align-self: end; font-size: calc(13px * var(--ds-sf)); }
+  .air-map { grid-column: 2 / span var(--map-w, 43); grid-row: 9 / span var(--map-h, 28); width: 100%; height: 100%; background: var(--paper); overflow: hidden; }
+  .air-grat { stroke: #dbe4e6; stroke-width: 0.05; fill: none; }
+  .air-land { fill: var(--land); }
+  .air-windows { stroke: #9fb3c8; stroke-width: 0.16; stroke-dasharray: 0.1 0.3; }
+  .air-arc { fill: none; stroke: var(--beak); stroke-width: 0.1; stroke-linecap: round; transition: stroke-width 0.15s, opacity 0.15s; }
+  .air-arc.seasonal { stroke-dasharray: 0.3 0.25; }
+  .air-map.choosing .air-arc { opacity: 0.25; }
+  .air-map.choosing .air-arc.on { opacity: 1; stroke: var(--navy); stroke-width: 0.18; }
+  .air-hub circle { fill: var(--beak); }
+  .air-hub .inner { fill: var(--navy); }
+  .air-hub text, .air-city text { font: 700 0.7px Futura, 'Trebuchet MS', sans-serif; fill: var(--navy); }
+  .air-hub text { font-size: 0.9px; }
+  .air-city { cursor: pointer; outline: none; }
+  .air-city .hit { fill: transparent; }
+  .air-city .dot { fill: var(--paper); stroke: var(--navy); stroke-width: 0.1; }
+  .air-city text { paint-order: stroke; stroke: var(--paper); stroke-width: 0.18; stroke-linejoin: round; }
+  .air-city.on .dot, .air-city:focus-visible .dot { fill: var(--beak); }
+  .air-city:focus-visible .hit { stroke: var(--navy); stroke-width: 0.08; }
+
+  .air-card { grid-column: 2 / span var(--map-w, 43); grid-row: 8 / span 1; margin: 0; font-size: calc(13px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .air-card b { color: var(--beak); margin-right: calc(var(--u) / 2); }
+
+  .air-times { grid-column: 2 / span var(--map-w, 43); grid-row: var(--times-from, -10) / -2; }
+  .air-list { margin: 0; padding: 0; list-style: none; column-count: var(--times-cols, 4); column-gap: var(--u); font-size: calc(12px * var(--ds-sf)); }
+  .air-list li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr auto; height: var(--u); break-inside: avoid; border-bottom: 1px solid rgb(19 41 75 / 0.15); box-sizing: border-box; cursor: default; }
+  .air-list li.on { color: var(--beak); }
+  .air-list b { font-weight: 700; }
+  .air-list em { font-style: normal; font-variant-numeric: tabular-nums; }
+
+  .air-side { display: flex; flex-direction: column; grid-column: -26 / -1; grid-row: 4 / -1; padding: var(--u) var(--u) calc(2 * var(--u)) var(--u); background: var(--navy); color: var(--paper); box-sizing: border-box; }
+  .air-side h2 { margin: 0 0 var(--u); font-size: calc(20px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 700; }
+  .air-fleet { margin: 0 0 var(--u); padding: 0; list-style: none; }
+  .air-fleet li { display: grid; grid-template-rows: calc(3 * var(--u)) auto; margin-bottom: var(--u); }
+  .air-plane { width: calc(24 * var(--u)); max-width: 100%; height: calc(3 * var(--u)); }
+  .air-body { fill: var(--paper); }
+  .air-tail { fill: var(--tail); }
+  .air-cheat { stroke: var(--beak); stroke-width: 0.12; }
+  .air-wing { fill: #c9d3dc; }
+  .air-engine { fill: #c9d3dc; }
+  .air-fleet p { margin: 0; font-size: calc(12px * var(--ds-sf)); }
+  .air-fleet p b { font-size: calc(16px * var(--ds-sf)); margin-right: calc(var(--u) / 4); }
+  .air-fleet p span { opacity: 0.8; }
+
+  .air-seats-wrap { width: calc(var(--sw, 23) * var(--u)); max-width: 100%; }
+  .air-seats { display: block; width: 100%; aspect-ratio: var(--sw, 23) / var(--sh, 6); }
+  .air-hull { fill: #1f3a63; stroke: #3b5b88; stroke-width: 0.05; }
+  .air-seat { fill: var(--paper); cursor: pointer; outline: none; }
+  .air-seat.front { fill: #ffd8bf; }
+  .air-seat.exit { fill: var(--beak); }
+  .air-seat:hover, .air-seat:focus-visible { stroke: #fff; stroke-width: 0.12; }
+  .air-seat.picked { fill: #ffe14d; }
+  .air-row { font: 700 0.5px Futura, sans-serif; fill: #8ea6c4; }
+  .air-prop { fill: #c9d3dc; }
+  .air-galley { fill: #2d4c78; }
+  .air-seat-note { margin: var(--u) 0 0; font-size: calc(12px * var(--ds-sf)); max-width: calc(22 * var(--u)); min-height: calc(2 * var(--u)); }
+
+  .air-stop { margin: auto 0 0; padding-top: var(--u); border-top: 2px solid var(--beak); font-size: calc(12px * var(--ds-sf)); max-width: calc(22 * var(--u)); }
+  .air-stop b { display: block; color: var(--beak); font-size: calc(16px * var(--ds-sf)); }
+
+  .air[data-short] .air-stop { display: none; }
+
+  :root[data-narrow] .air { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .air > *, :root[data-narrow] .air-map-wrap > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .air-head { grid-template-columns: 1fr calc(3 * var(--u)); }
+  :root[data-narrow] .air-issue { display: none; }
+  :root[data-narrow] .air-title { margin-top: var(--u); font-size: calc(36px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .air-lede { margin-bottom: var(--u); }
+  :root[data-narrow] .air-map { height: auto; aspect-ratio: var(--map-w) / var(--map-h); }
+  :root[data-narrow] .air-city text { display: none; }
+  :root[data-narrow] .air-card { white-space: normal; margin-top: calc(var(--u) / 2); }
+  :root[data-narrow] .air-times { margin: var(--u) 0; }
+  :root[data-narrow] .air-list { columns: 1; }
+  :root[data-narrow] .air-side { grid-column: 1 / -1; padding: var(--u); }
+  :root[data-narrow] .air-seats-wrap { margin-inline: auto; }

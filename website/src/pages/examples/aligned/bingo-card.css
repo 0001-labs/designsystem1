@@ -1,0 +1,170 @@
+  html { background: #ffd2dc; }
+  .bingo {
+    --paper: #ffd2dc;
+    --ink: #1f2c8f;
+    --daub: rgba(216, 0, 124, 0.62);
+    --c: 4;
+    --cell: calc(var(--c) * var(--u));
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .bingo p { margin: 0; }
+  .bingo button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .bg-hall { grid-column: 3 / span 40; grid-row: 2 / span 3; }
+  .bg-name { font: calc(32px * var(--ds-sf)) / calc(2 * var(--u)) Superclarendon, 'Rockwell', Georgia, serif; letter-spacing: -0.01em; }
+  .bg-game { grid-column: -16 / -3; grid-row: 2 / span 3; text-align: right; }
+  .bg-game b { font-family: var(--ds-typeface-medium); font-weight: normal; }
+
+  .bg-card {
+    grid-column: 3 / span var(--card-w);
+    grid-row: 6 / span var(--card-h);
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: calc(3 * var(--u)) calc(5 * var(--cell)) var(--u) var(--u);
+    padding: 0 var(--u);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .bg-letters { display: grid; grid-template-columns: repeat(5, var(--cell)); align-items: center; text-align: center; font: calc(36px * var(--ds-sf)) / calc(2 * var(--u)) Superclarendon, Rockwell, Georgia, serif; }
+  .bg-cells { display: grid; grid-template-rows: repeat(5, var(--cell)); }
+  .bg-row { display: grid; grid-template-columns: repeat(5, var(--cell)); }
+  .bg-cell {
+    all: unset;
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 1px var(--ink);
+    margin: 0 -1px -1px 0;
+    font-family: var(--ds-typeface-compressed);
+    font-size: calc(var(--c) * 11px * var(--ds-sf));
+    line-height: 1;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .bg-cell > span, .bg-cell > em { position: relative; z-index: 1; }
+  .bg-free em { font-family: Superclarendon, Rockwell, Georgia, serif; font-style: normal; font-size: calc(var(--c) * 4px * var(--ds-sf)); }
+  .bg-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+  .bg-daub {
+    position: absolute;
+    inset: calc(var(--u) / 2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 48% 52%, var(--daub) 0 62%, rgba(176, 0, 102, 0.72) 70%, var(--daub) 100%);
+    mix-blend-mode: multiply;
+    transform: scale(0);
+    transition: transform 160ms cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .bg-cell.is-dabbed .bg-daub { transform: scale(1); }
+  .bg-strike { position: absolute; left: var(--u); top: calc(3 * var(--u)); width: calc(5 * var(--cell)); height: calc(5 * var(--cell)); pointer-events: none; overflow: visible; }
+  .bg-strike line { stroke: var(--ink); stroke-width: 0.07; stroke-linecap: round; stroke-dasharray: 1; }
+  .bg-serial { grid-row: 4; display: flex; justify-content: space-between; font-size: calc(12px * var(--ds-sf)); }
+
+  .bg-caller { grid-column: var(--right) / -3; grid-row: 6 / span 7; display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; grid-template-rows: calc(5 * var(--u)) var(--u) calc(2 * var(--u)); column-gap: var(--u); }
+  .bg-ball {
+    grid-row: 1 / span 3;
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 35% 30%, #fff 0 30%, #f3f1f6 60%, #d9d4e2 100%);
+    box-shadow: inset 0 0 0 calc(var(--u) * 0.75) var(--band, #1f2c8f), inset 0 0 0 calc(var(--u) * 0.75 + 2px) #fff;
+  }
+  .bg-ball[data-letter='B'] { --band: #1f6fd1; }
+  .bg-ball[data-letter='I'] { --band: #d7262e; }
+  .bg-ball[data-letter='N'] { --band: #e0a800; }
+  .bg-ball[data-letter='G'] { --band: #1c9a4f; }
+  .bg-ball[data-letter='O'] { --band: #7a3cc2; }
+  .bg-ball-letter { font: calc(16px * var(--ds-sf)) / var(--u) var(--ds-typeface-medium); }
+  .bg-ball-n { font: calc(48px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-compressed); color: #1a1a2e; }
+  .bg-call { grid-column: 2; grid-row: 1 / span 2; }
+  .bg-said { font: italic calc(28px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-canon); }
+  .bg-count { font-family: var(--ds-typeface-medium); }
+  .bg-hint { color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
+  .bg-go, .bg-again {
+    all: unset;
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+    align-self: end;
+    height: calc(2 * var(--u));
+    padding: 0 var(--u);
+    line-height: calc(2 * var(--u));
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--ds-typeface-medium);
+    border-radius: var(--u);
+    cursor: pointer;
+  }
+  .bg-go:hover, .bg-again:hover { background: #0e1666; }
+  .bg-go:disabled { opacity: 0.35; cursor: default; }
+
+  .bg-board { grid-column: var(--right) / -3; grid-row: 15 / span 11; }
+  .bg-board svg { display: block; width: calc(var(--board-w, 32) * var(--u)); height: calc(var(--board-h, 10) * var(--u)); overflow: visible; }
+  .bg-board text { text-anchor: middle; dominant-baseline: central; font-family: var(--ds-typeface-compressed); font-size: 0.72px; fill: var(--ink); }
+  .bg-board .bg-b-letter { font-family: Superclarendon, Rockwell, Georgia, serif; font-size: 0.8px; }
+  :root:not([data-narrow]) .bg-board svg[viewBox$=' 5'] .bg-b-letter { font-size: 0.7px; }
+  .bg-bulb circle { fill: none; stroke: var(--ink); stroke-width: 0.04; stroke-dasharray: 0.06 0.08; }
+  .bg-bulb.is-on circle { fill: var(--ink); stroke: none; }
+  .bg-bulb.is-on text { fill: var(--paper); }
+  .bg-bulb.is-last circle { fill: #d8007c; }
+
+  .bg-night { grid-column: var(--right) / -3; grid-row: 27 / -4; overflow: hidden; }
+  .bg-night h2 { margin: 0; font: calc(16px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-medium); }
+  .bg-night ol { margin: 0; padding: 0; list-style: none; columns: 3 calc(10 * var(--u)); column-gap: var(--u); counter-reset: game; }
+  .bg-night li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr auto; break-inside: avoid; box-shadow: inset 0 -1px color-mix(in srgb, var(--ink) 35%, transparent); counter-increment: game; column-gap: calc(var(--u) / 2); }
+  .bg-night li::before { content: counter(game); font-family: var(--ds-typeface-compressed); }
+  .bg-night li > span:last-child { font-variant-numeric: tabular-nums; }
+  .bg-night li.is-now { background: var(--ink); color: var(--paper); box-shadow: none; padding-inline-end: calc(var(--u) / 2); }
+  .bg-night li.is-now::before { padding-inline-start: calc(var(--u) / 2); }
+  .bg-small { grid-column: 3 / span 36; grid-row: -3 / span 1; font-size: calc(12px * var(--ds-sf)); }
+
+  .bg-win {
+    grid-column: var(--right) / -3;
+    grid-row: 6 / span 10;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+    align-content: start;
+    padding: var(--u);
+    background: #d8007c;
+    color: #fff;
+  }
+  .bg-win[hidden] { display: none; }
+  .bg-win-word { font: calc(72px * var(--ds-sf)) / calc(4 * var(--u)) Superclarendon, Rockwell, Georgia, serif; letter-spacing: -0.02em; }
+  .bg-win-line { max-width: calc(26 * var(--u)); font-size: calc(16px * var(--ds-sf)); }
+  .bg-again { grid-column: auto; grid-row: auto; align-self: start; background: #fff; color: #d8007c; }
+  .bg-again:hover { background: #ffe6f0; }
+  .bg-again:focus-visible { outline-color: #fff; }
+
+  :root[data-narrow] .bingo { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .bingo > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .bg-name { font-size: calc(28px * var(--ds-sf)); }
+  :root[data-narrow] .bg-hall { margin-top: var(--u); }
+  :root[data-narrow] .bg-game { text-align: left; margin: var(--u) 0; }
+  :root[data-narrow] .bg-caller { grid-template-columns: calc(5 * var(--u)) 1fr; grid-template-rows: auto; row-gap: 0; }
+  :root[data-narrow] .bg-hint { margin-bottom: var(--u); }
+  :root[data-narrow] .bg-ball { margin-bottom: var(--u); }
+  :root[data-narrow] .bg-ball { grid-row: 1; width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
+  :root[data-narrow] .bg-ball-n { font-size: calc(36px * var(--ds-sf)); }
+  :root[data-narrow] .bg-call { display: contents; }
+  :root[data-narrow] .bg-said { grid-column: 2; grid-row: 1; align-self: center; }
+  :root[data-narrow] .bg-count { grid-column: 1 / -1; grid-row: 2; }
+  :root[data-narrow] .bg-said { font-size: calc(20px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .bg-hint { grid-column: 1 / -1; grid-row: 3; }
+  :root[data-narrow] .bg-daub { inset: calc(var(--u) / 4); }
+  :root[data-narrow] .bg-go { grid-column: 1 / -1; grid-row: 4; }
+  :root[data-narrow] .bg-card { margin: var(--u) 0; justify-self: center; width: calc(var(--card-w) * var(--u)); }
+  :root[data-narrow] .bg-letters { font-size: calc(24px * var(--ds-sf)); }
+  :root[data-narrow] .bg-board { margin-bottom: var(--u); justify-self: center; }
+  :root[data-narrow] .bg-board .bg-b-letter { font-size: 0.7px; }
+  :root[data-narrow] .bg-board text { font-size: 0.55px; }
+  :root[data-narrow] .bg-small { margin-bottom: var(--u); }
+  :root[data-narrow] .bg-night { margin-bottom: var(--u); }
+  :root[data-narrow] .bg-night ol { columns: 1; }
+  :root[data-narrow] .bg-win { position: fixed; inset: auto 0 var(--u) 0; grid-template-rows: calc(3 * var(--u)) auto calc(2 * var(--u)); row-gap: var(--u); }
+  :root[data-narrow] .bg-win-word { font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); }

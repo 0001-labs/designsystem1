@@ -1,0 +1,54 @@
+  html { background: #efece4; --sts: 53; --rounds: 41; --after: 46; }
+  .knit {
+    --table: #efece4;
+    --ink: #2b2420;
+    --soft: #7a6f63;
+    --line: #cfc8bb;
+    --madder: #a8322d;
+    color: var(--ink);
+    background: var(--table);
+    font-family: "Gill Sans", "Gill Sans MT", var(--ds-typeface-regular);
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .knit h1, .knit h2, .knit p, .knit ul { margin: 0; padding: 0; list-style: none; }
+
+  .chart-wrap { grid-column: 3 / span var(--sts); grid-row: 2 / span var(--rounds); position: relative; cursor: row-resize; outline: none; box-shadow: 0 0 0 2px var(--ink); }
+  .chart-wrap:focus-visible { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--madder); }
+  .chart-wrap svg { display: block; width: 100%; height: 100%; }
+  .chart-wrap .lines path { stroke: var(--line); stroke-width: 0.04; }
+  .chart-wrap .lines path.ten { stroke: #8f8678; stroke-width: 0.07; }
+  .chart-wrap .marks text { fill: #fff; fill-opacity: 0.55; font: 0.62px "Gill Sans", sans-serif; text-anchor: middle; }
+  .chart-wrap .repeat { fill: none; stroke: var(--madder); stroke-width: 0.12; }
+
+  .magnet, .current { position: absolute; left: 0; right: 0; pointer-events: none; transition: top 160ms ease-out, height 160ms ease-out; }
+  .magnet { background: linear-gradient(rgb(255 255 255 / 0.12), transparent 40%), rgb(38 62 56 / 0.82); box-shadow: 0 3px 0 rgb(0 0 0 / 0.18); border-radius: 2px; }
+  .current { height: var(--u); box-shadow: inset 0 0 0 2px var(--madder); }
+  @media (prefers-reduced-motion: reduce) { .magnet, .current { transition: none; } }
+
+  .nums { display: grid; color: var(--soft); font-size: calc(11px * var(--ds-sf)); font-variant-numeric: tabular-nums; }
+  .nums span { height: var(--u); line-height: var(--u); text-align: center; }
+  .nums.left { grid-column: 2; grid-row: 2 / span var(--rounds); grid-auto-rows: var(--u); }
+  .nums.right { grid-column: 3 / span 1; grid-row: 2 / span var(--rounds); grid-auto-rows: var(--u); margin-left: calc(var(--sts) * var(--u)); width: var(--u); }
+  .nums.bottom { grid-column: 3 / span var(--sts); grid-row: 2 / span 1; margin-top: calc(var(--rounds) * var(--u)); height: var(--u); grid-auto-flow: column; grid-auto-columns: var(--u); }
+
+  .leaflet { grid-column: -15 / -2; grid-row: 2 / -3; display: flex; flex-direction: column; }
+  .maker { color: var(--soft); font-size: calc(13px * var(--ds-sf)); }
+  .leaflet h1 { font-weight: 300; font-size: calc(46px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: -0.01em; margin-top: var(--u); }
+  .what { margin-top: var(--u); }
+  .leaflet h2 { margin-top: var(--u); font-weight: 600; font-size: calc(15px * var(--ds-sf)); padding-top: var(--u); border-top: 2px solid var(--ink); }
+  .key li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr auto; align-items: center; height: var(--u); }
+  .sw { width: var(--u); height: var(--u); box-sizing: border-box; background: var(--c); color: #fff; font-size: calc(12px * var(--ds-sf)); text-align: center; line-height: var(--u); box-shadow: inset 0 0 0 1px #0002; }
+  .sw.repeat { background: none; box-shadow: inset 0 0 0 2px var(--madder); }
+  .shade { color: var(--soft); font-variant-numeric: tabular-nums; }
+
+  .counter { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr calc(3 * var(--u)); height: calc(4 * var(--u)); align-items: center; margin-top: var(--u); }
+  .counter button { all: unset; width: calc(3 * var(--u)); height: calc(3 * var(--u)); display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--table); font-size: calc(26px * var(--ds-sf)); cursor: pointer; }
+  .counter button:focus-visible { outline: 3px solid var(--madder); outline-offset: 2px; }
+  .counter output { text-align: center; font-weight: 300; font-size: calc(72px * var(--ds-sf)); line-height: calc(4 * var(--u)); font-variant-numeric: tabular-nums; }
+  .band { color: var(--soft); text-align: center; margin-top: var(--u); }
+  .gauge { grid-column: -15 / -2; grid-row: span 4 / -3; align-self: end; font-size: calc(13px * var(--ds-sf)); color: var(--soft); }
+
+  :root[data-narrow] .knit { padding-bottom: calc(3 * var(--u)); grid-template-rows: repeat(47, var(--u)); grid-auto-rows: auto; }
+  :root[data-narrow] .leaflet { grid-column: 2 / -2; grid-row: var(--after); margin-top: var(--u); }
+  :root[data-narrow] .gauge { grid-column: 2 / -2; grid-row: var(--after2); margin-top: var(--u); }

@@ -1,0 +1,85 @@
+  html[data-study='sardine-tin'] { background: #d8ece7; }
+  .tin {
+    --teal: #127464;
+    --navy: #17305e;
+    --red: #cf2f26;
+    background:
+      repeating-linear-gradient(to right, rgb(18 116 100 / 0.5) 0 var(--u), transparent var(--u) calc(2 * var(--u))),
+      repeating-linear-gradient(to bottom, rgb(18 116 100 / 0.5) 0 var(--u), transparent var(--u) calc(2 * var(--u))),
+      #eef6f3;
+    font-family: 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular), sans-serif;
+    color: var(--navy);
+  }
+  .tin-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tin p, .tin h2, .tin dl, .tin dd { margin: 0; }
+
+  .tin-can { all: unset; display: block; cursor: pointer; filter: drop-shadow(calc(0.4 * var(--u)) calc(0.6 * var(--u)) calc(0.4 * var(--u)) rgb(10 50 44 / 0.45)); border-radius: calc(3 * var(--u)); }
+  .tin-can:focus-visible { outline: calc(0.15 * var(--u)) solid var(--navy); outline-offset: calc(0.5 * var(--u)); }
+  .tin-can svg { display: block; width: 100%; height: 100%; }
+  .tin-can .brand { font-family: Copperplate, 'Copperplate Gothic Light', var(--ds-typeface-medium), serif; fill: #fff6d8; letter-spacing: 0.12em; }
+  .tin-can .script { font-family: 'Snell Roundhand', 'Apple Chancery', cursive; fill: var(--red); stroke: #fff6d8; stroke-width: 0.22; paint-order: stroke; font-weight: bold; }
+  .tin-can .small { font-family: Copperplate, var(--ds-typeface-medium), serif; fill: var(--navy); letter-spacing: 0.18em; }
+  .tin-can .roundel { font-family: Copperplate, var(--ds-typeface-medium), serif; fill: #fff6d8; letter-spacing: 0.1em; }
+  .tin-can .roundel-year { font-family: 'Bodoni 72', Didot, serif; fill: #fff6d8; font-weight: bold; }
+  .tin-key { filter: drop-shadow(calc(0.15 * var(--u)) calc(0.3 * var(--u)) calc(0.15 * var(--u)) rgb(10 50 44 / 0.45)); }
+  .tin-key svg { display: block; width: 100%; height: 100%; }
+  .tin-hint { align-self: center; font-size: calc(15px * var(--ds-sf)); line-height: var(--u); background: #eef6f3; padding-inline: calc(0.5 * var(--u)); width: max-content; max-width: 100%; box-sizing: border-box; }
+  .tin-hint span { font-style: italic; }
+
+  .tin-paper {
+    grid-column: -26 / -4;
+    grid-row: 3 / -3;
+    box-sizing: border-box;
+    padding: var(--u) calc(1.5 * var(--u));
+    display: flex;
+    flex-direction: column;
+    gap: var(--u);
+    background: #fffdf7;
+    box-shadow: inset 0 calc(0.5 * var(--u)) 0 var(--red), inset 0 calc(0.6 * var(--u)) 0 #fffdf7, inset 0 calc(0.75 * var(--u)) 0 var(--navy), calc(0.3 * var(--u)) calc(0.4 * var(--u)) calc(0.3 * var(--u)) rgb(10 50 44 / 0.3);
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+    overflow: hidden;
+  }
+  .tin-maker { padding-top: var(--u); font-family: Copperplate, var(--ds-typeface-medium), serif; font-size: calc(15px * var(--ds-sf)); letter-spacing: 0.08em; color: var(--red); }
+  .tin-maker span { font-family: 'Gill Sans', sans-serif; font-size: calc(12px * var(--ds-sf)); letter-spacing: 0; color: var(--navy); font-style: italic; }
+  .tin-paper h2 { font-family: 'Snell Roundhand', 'Apple Chancery', cursive; font-weight: bold; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--navy); }
+  .tin-paper h2 span { display: block; font-family: 'Gill Sans', sans-serif; font-weight: normal; font-size: calc(13px * var(--ds-sf)); line-height: var(--u); }
+  .tin-paper b { font-weight: 600; }
+  .tin-facts { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .tin-facts caption { text-align: left; font-weight: 600; height: var(--u); }
+  .tin-facts th, .tin-facts td { height: var(--u); padding: 0; line-height: calc(var(--u) - 1px); border-top: 1px solid rgb(23 48 94 / 0.3); font-weight: normal; text-align: left; }
+  .tin-facts td { text-align: right; }
+  .tin-facts .tin-sub { padding-left: var(--u); font-style: italic; }
+  .tin-care span { font-style: italic; color: var(--red); }
+  .tin-sisters { font-style: italic; }
+  .tin-stamp {
+    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: calc(5 * var(--u));
+    height: calc(5 * var(--u));
+    margin-top: auto !important;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 calc(0.12 * var(--u)) var(--red), inset 0 0 0 calc(0.3 * var(--u)) transparent, inset 0 0 0 calc(0.36 * var(--u)) var(--red);
+    color: var(--red);
+    font-family: Copperplate, var(--ds-typeface-medium), serif;
+    font-size: calc(11px * var(--ds-sf));
+    line-height: var(--u);
+    text-align: center;
+    align-content: center;
+    transform: rotate(-12deg);
+    opacity: 0.85;
+  }
+  .tin-lot { display: grid; grid-template-columns: 1fr 1fr; font-size: calc(12px * var(--ds-sf)); }
+  .tin-lot dt { color: var(--red); }
+  .tin-lot dd { font-family: 'Bodoni 72', Didot, serif; font-size: calc(15px * var(--ds-sf)); }
+
+  @media (max-height: 820px) {
+    :root:not([data-narrow]) .tin-paper { grid-row: 2 / -2; }
+    :root:not([data-narrow]) .tin-paper > p:nth-of-type(3), :root:not([data-narrow]) .tin-sisters { display: none; }
+  }
+
+  :root[data-narrow] .tin { padding-bottom: calc(3 * var(--u)); row-gap: var(--u); }
+  :root[data-narrow] .tin > :not(.tin-can, .tin-key, .tin-sr) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .tin-can { margin-top: calc(2 * var(--u)); border-radius: var(--u); }
+  :root[data-narrow] .tin-paper { overflow: visible; }

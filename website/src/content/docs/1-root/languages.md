@@ -7,7 +7,7 @@ Design system 1 owns languages for every product built on it: the list of langua
 
 ## The list and a product's subset
 
-There is one list, `LANGUAGES` (`DS1/0-face/languages.ts`):
+There is one list, `LANGUAGES` (`ds1/1-root/i18n.ts`):
 
 | Code | English name | Own name |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ One format for every product's words:
 - Placeholders are `{name}` or `{{name}}`.
 - Sentence case everywhere, never all caps.
 
-By default the module loads the whole table from `./translations.json` (or the file `translationsFile`, `window.DS_ONE_TRANSLATIONS_FILE` or a `data-ds-one-translations` attribute names).
+By default the module loads the whole table from `./translations.json` (or the file `translationsFile`, `window.DS_ONE_TRANSLATIONS_FILE` or a `data-ds-one-translations` attribute names). A page that wants its words translated imports `1-root/i18n`, or names its table with `window.DS_ONE_I18N`, `window.DS_ONE_TRANSLATIONS`, `window.DS_ONE_TRANSLATIONS_FILE`, a `data-ds-one-translations` script, a `ds-one:translations` meta or a `ds-one-translations` link. Components that only look up their own words read them through `1-root/words`, which uses the translator once the module has loaded, shows the English key until then, and loads the module itself only when the page names a table, so a page without languages never downloads it.
 
 `validateTranslations(file)` checks a file: errors for what cannot load (not an object of language tables, a text that is not a string), warnings for a language outside the list, an id key with no English text, and a translation whose placeholders differ from its English text's.
 
@@ -151,7 +151,7 @@ loadTranslations("da", { "settings.language": "Sprog" });
 
 ## The shared words
 
-Design system 1 carries the interface words every product shares, in `DS1/0-face/translations/<language>.json`, keyed by the English sentence:
+Design system 1 carries the interface words every product shares, in `ds1/1-root/translations/<language>.json`, keyed by the English sentence:
 
 - buttons: Save, Cancel, Delete, Close, Back, Next, Done, Continue, Search, Edit, Yes, No;
 - actions: Try again, Undo, Redo, Copy, Copy link, Remove, Rename, Duplicate, Download, Refresh, Open, Send, Clear;
@@ -160,14 +160,14 @@ Design system 1 carries the interface words every product shares, in `DS1/0-face
 - empty states: Nothing here yet;
 - dates: Today, Yesterday, Tomorrow;
 - settings: Settings, Language, Theme, Light, Dark, Note, Page and the accent colours `ds-cycle` shows;
-- `ds-notice`'s words;
+- `ds-message`'s words;
 - the language names (`translate("Japanese")`).
 
-Use them rather than a word of the product's own: "Try again" after a failure, never a local "Retry", and Close for a dismiss button. They are translated into every language of the list except `nn` and `no`, which read `nb`'s; a word left out of a language reads English. Turn them on with `configureI18n({ sharedWords: true })` (or `await loadSharedWords()`). They arrive in a chunk of their own, so products that do not use them do not carry them, and they never change which languages a product offers.
+Use them rather than a word of the product's own: "Try again" after a failure, never a local "Retry", and Close for a dismiss button. They are translated into every language of the list except `nn` and `no`, which read `nb`'s; a word left out of a language reads English. Turn them on with `configureI18n({ sharedWords: true })` (or `await loadSharedWords()`). They arrive in chunks of their own, one per language: the reader's language, the languages it falls back to and English, never all fifteen, and a language switch fetches only the new one. Products that do not use them do not carry them, and they never change which languages a product offers.
 
 ## Language-aware addresses
 
-`/ja/pricing` is the pricing page in Japanese, `/pricing` the same page in the default language. The functions are pure, for a browser, a Worker or a test alike (`DS1/0-face/language-routing.ts`):
+`/ja/pricing` is the pricing page in Japanese, `/pricing` the same page in the default language. The functions are pure, for a browser, a Worker or a test alike (`ds1/1-root/i18n.ts`):
 
 ```javascript
 import {
@@ -206,21 +206,18 @@ configureI18n({
 
 A prefix already there is replaced, never doubled, and a query and hash stay on the address. Product-specific rules (which pages never carry a language) stay in the product.
 
-## The Convex validator
+## Checking a language on a server
 
-The server checks languages with a validator built from the same list, so it cannot drift from the interface. Import it by path in the product's `convex/` folder; it is not in the browser bundle:
+A server checks a language against the same codes the interface offers, but it does not import them from Design system 1: `i18n.ts` loads each language through a dynamic import, which a Convex schema may not contain, and the package keeps no `convex` dependency. Build the validator in the product from its own list of codes, in a file that imports only `convex/values`:
 
 ```typescript
-import { languageValidator, languageValidatorFor } from "@0001-labs/design-system-1/DS1/0-face/language-validator.ts";
+import { v } from "convex/values";
 
-export const setLanguage = mutation({
-  args: { language: languageValidatorFor(["en", "da", "nb", "pt-BR"]) },
-  handler: async (ctx, { language }) => { /* … */ },
-});
+export const languages = ["en", "da", "nb", "pt-BR"] as const;
+export const languageValidator = v.union(...languages.map(code => v.literal(code)));
 ```
 
-`languageValidator` accepts every language in the list; `languageValidatorFor(subset)` only the subset. `convex` is an optional peer dependency of Design system 1. A product with a vendored copy imports the file from its copy instead.
-
+A product that offers every language of the list writes all of its codes there.
 ## The picker
 
 ```html

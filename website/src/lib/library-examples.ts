@@ -12,7 +12,7 @@ const composition = `<style>
 .lib-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(2 * var(--ds-unit)); align-items:start; }
 .lib-hero { display:grid; grid-template-columns:1fr 1fr; gap:calc(2 * var(--ds-unit)); align-items:stretch; }
 .lib-hero-copy { display:flex; flex-direction:column; justify-content:space-between; gap:calc(2 * var(--ds-unit)); padding-block:var(--ds-unit); }
-.lib-title { --ds-sf:calc(1.5 * var(--sf, 1)); --ds-display-text-size:32px; }
+.lib-title { --ds-sf:calc(1.5 * var(--ds-sf, 1)); --ds-display-text-size:32px; }
 .lib-copy { max-width:calc(24 * var(--ds-unit)); }
 .lib-caption { display:flex; justify-content:space-between; gap:var(--ds-unit); }
 .lib-caption > * { min-width:0; }
@@ -24,14 +24,14 @@ const composition = `<style>
 .lib-menu { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:calc(2 * var(--ds-unit)); align-items:start; }
 .lib-dish { box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:var(--ds-unit); align-items:end; min-height:calc(2 * var(--ds-unit)); padding-bottom:calc(var(--ds-unit) / 2 - 1px); border-bottom:1px solid var(--ds-border-color); }
 .lib-order { --ds-progress-track:var(--ds-paper); display:grid; gap:var(--ds-unit); padding:var(--ds-unit); background:var(--ds-fill); border-radius:var(--ds-radius-card); }
-.lib-line { display:flex; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); min-height:var(--ds-unit); line-height:calc(16px * var(--sf, 1)); }
+.lib-line { display:flex; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
 .lib-status:empty { display:none; }
 .lib-week { display:grid; grid-template-columns:minmax(0,2fr) minmax(calc(14 * var(--ds-unit)),1fr); gap:calc(2 * var(--ds-unit)); align-items:start; }
 .lib-services { display:grid; gap:0; }
-.lib-service { display:grid; grid-template-columns:minmax(0,1fr) calc(6 * var(--ds-unit)) auto; gap:var(--ds-unit); align-items:end; min-height:var(--ds-unit); padding-block:calc(var(--ds-unit) / 2) calc(var(--ds-unit) / 2 - 1px); border-bottom:1px solid var(--ds-border-color); line-height:calc(16px * var(--sf, 1)); }
+.lib-service { display:grid; grid-template-columns:minmax(0,1fr) calc(6 * var(--ds-unit)) auto; gap:var(--ds-unit); align-items:end; min-height:var(--ds-unit); padding-block:calc(var(--ds-unit) / 2) calc(var(--ds-unit) / 2 - 1px); border-bottom:1px solid var(--ds-border-color); line-height:calc(16px * var(--ds-sf, 1)); }
 .lib-service ds-spark { height:var(--ds-unit); }
 .lib-stack [hidden], .lib-three [hidden], .lib-tight [hidden] { display:none!important; }
-@media(max-width:900px) { .lib-title { --ds-sf:var(--sf, 1); --ds-display-text-size:30px; } .lib-menu, .lib-week { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:900px) { .lib-title { --ds-display-text-size:30px; } .lib-menu, .lib-week { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:600px) {
  .lib-hero, .lib-two { grid-template-columns:1fr; gap:var(--ds-unit); }
  .lib-hero-copy { padding-block:0; gap:var(--ds-unit); }
@@ -178,7 +178,7 @@ renderMenu(); renderOrder();`,
     name: 'Walking log', use: 'A walker\'s week in the Grove library: Comfortable green paper, Metal green and square corners.', height: 820,
     library: library('grove'),
     html: `${composition}<ds-page layout="sidebar" drawer divided fill class="lib-workspace" data-ds-surface>
-      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="T" color="var(--one-metal-green-pastel)"></ds-avatar>${text('Trailhead', 'strong')}</ds-row><ds-sidebar label="Walks" id="trail-nav"></ds-sidebar><div class="lib-tight">${text('Next weekend', 'size="small" tone="muted"')}${photo('forest.webp', 'A sunlit trail through a green forest', '4 / 3')}${text('Pine ridge loop', 'strong')}${text('14 km · 420 m of climb', 'size="small" tone="muted"')}</div></div>
+      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="T" color="var(--ds-palette-metal-pastel)"></ds-avatar>${text('Trailhead', 'strong')}</ds-row><ds-sidebar label="Walks" id="trail-nav"></ds-sidebar><div class="lib-tight">${text('Next weekend', 'size="small" tone="muted"')}${photo('forest.webp', 'A sunlit trail through a green forest', '4 / 3')}${text('Pine ridge loop', 'strong')}${text('14 km · 420 m of climb', 'size="small" tone="muted"')}</div></div>
       <div slot="header" class="lib-between"><ds-text id="trail-heading" literal strong>This week</ds-text><ds-button id="log-walk" primary>${icon('plus')} Log a walk</ds-button></div>
       <div class="lib-stack">
         <div class="lib-tight">${heading('Good legs this week.', 1)}<ds-text id="trail-summary" literal tone="muted" wrap>Four walks, and your longest climb since the spring.</ds-text></div>
@@ -224,7 +224,7 @@ render();`,
     name: 'Deploy console', use: 'A service dashboard in the Signal library: code type throughout, Egg paper and Drip yellow.', height: 820,
     library: library('signal'),
     html: `${composition}<ds-page layout="sidebar" drawer divided fill class="lib-workspace" data-ds-surface>
-      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="r" color="var(--one-drip-yellow)"></ds-avatar>${text('relay', 'strong')}</ds-row><ds-sidebar label="Console" id="console-nav"></ds-sidebar><div class="lib-tight">${text('Environment', 'size="small" tone="muted"')}<ds-select><select id="environment" aria-label="Environment"><option value="production">production</option><option value="staging">staging</option></select></ds-select><ds-row fill>${text('Deploy on merge')}<ds-switch><button type="button" role="switch" id="auto-deploy" aria-label="Deploy on merge" aria-checked="true"></button></ds-switch></ds-row></div></div>
+      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="r" color="var(--ds-palette-orange-300)"></ds-avatar>${text('relay', 'strong')}</ds-row><ds-sidebar label="Console" id="console-nav"></ds-sidebar><div class="lib-tight">${text('Environment', 'size="small" tone="muted"')}<ds-select><select id="environment" aria-label="Environment"><option value="production">production</option><option value="staging">staging</option></select></ds-select><ds-row fill>${text('Deploy on merge')}<ds-switch><button type="button" role="switch" id="auto-deploy" aria-label="Deploy on merge" aria-checked="true"></button></ds-switch></ds-row></div></div>
       <div slot="header" class="lib-between"><div class="lib-actions">${text('Overview', 'strong')}<ds-tag id="env-tag">production</ds-tag></div><ds-button id="deploy" primary>${icon('up')} Deploy main</ds-button></div>
       <div class="lib-stack">
         <div class="lib-three"><ds-stat value="0.9998" format="percent" digits="2" label="Uptime, 30 days" caption="One short blip on 2 Oct" literal></ds-stat><ds-stat figure="182 ms" label="p95 latency" change="-0.08" change-format="percent" caption="Since last deploy" literal></ds-stat><ds-stat id="error-rate" value="0.0002" format="percent" digits="2" label="Errors" caption="Below the 0.1% budget" literal></ds-stat></div>

@@ -1,10 +1,5 @@
 {
   "sources": {
-    "Drag": {
-      "sortable": {
-        "to": "packages/consistency/src/vendor/drag"
-      }
-    },
     "Aa": {
       "build": {
         "to": "website/src/vendor/aa",
@@ -14,24 +9,9 @@
         ]
       }
     },
-    "Site engine": {
-      "workspace": {
-        "to": "packages/consistency/src/vendor/site-engine"
-      }
-    },
-    "Flavo website": {
-      "places": {
-        "to": "packages/consistency/src/sites/flavo"
-      }
-    },
     "Feedback loop": {
       "client": {
         "to": "website/src/vendor/feedback-loop"
-      }
-    },
-    "AI gateway": {
-      "client": {
-        "to": "services/src/vendor/ai-gateway"
       }
     }
   }

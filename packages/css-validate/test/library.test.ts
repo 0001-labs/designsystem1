@@ -4,7 +4,7 @@ import { join } from "node:path";
 import * as csstree from "css-tree";
 import { describe, expect, it } from "vite-plus/test";
 import { prepareLibrary, validateCss } from "../src/index";
-import { LIBRARY_BUTTON_LINK_BASE, LIBRARY_REVISION, LIBRARY_SELECTORS, LIBRARY_TOKENS, libraryRevision, libraryStamp } from "../../../DS1/1-root/library-tokens";
+import { LIBRARY_BUTTON_LINK_BASE, LIBRARY_REVISION, LIBRARY_SELECTORS, LIBRARY_TOKENS, libraryRevision, libraryStamp } from "../../../ds1/1-root/library-tokens";
 
 const root = join(import.meta.dirname, "../../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -17,7 +17,7 @@ const componentSources = () => {
       else if (/\.(css|ts)$/.test(entry.name)) files.push(read(path));
     }
   };
-  for (const dir of ["DS1/1-root", "DS1/2-core", "DS1/3-unit"]) walk(dir);
+  for (const dir of ["ds1/1-root", "ds1/2-core", "ds1/3-unit"]) walk(dir);
   return files.join("\n");
 };
 
@@ -56,7 +56,7 @@ const library = [
   '  --one-background: #ffffff;',
   '}',
   '@media (prefers-color-scheme: dark) { :root { --one-accent-color: #8a2be2; } }',
-  ':where(button) { border-radius: calc(var(--one-radius) * var(--sf, 1)); background: var(--one-accent-color); }',
+  ':where(button) { border-radius: calc(var(--one-radius) * var(--ds-sf, 1)); background: var(--one-accent-color); }',
   'button[variant="neutral"]:hover, nav a, button:disabled, input:disabled { opacity: 0.5; }',
   'a[data-library-button].own { color: blue; }',
   '@keyframes pulse { from { opacity: 0; } to { opacity: 1; } }',
@@ -65,7 +65,7 @@ const library = [
 describe("the component token bridge", () => {
   it("is stamped with the revision of its own rules", () => {
     const hash = createHash("sha256").update(JSON.stringify({ tokens: LIBRARY_TOKENS, selectors: LIBRARY_SELECTORS, base: LIBRARY_BUTTON_LINK_BASE })).digest("hex").slice(0, 12);
-    expect(LIBRARY_REVISION, "Update LIBRARY_REVISION in DS1/1-root/library-tokens.ts").toBe(`sha256:${hash}`);
+    expect(LIBRARY_REVISION, "Update LIBRARY_REVISION in ds1/1-root/library-tokens.ts").toBe(`sha256:${hash}`);
     expect(libraryRevision(`${libraryStamp()}\n:root {}`)).toBe(LIBRARY_REVISION);
     expect(libraryRevision(':root {}')).toBeUndefined();
     expect(libraryRevision(`:root {}\n${libraryStamp()}`), "only a first line counts").toBeUndefined();
@@ -81,7 +81,7 @@ describe("the component token bridge", () => {
   });
 
   it("leaves DS1's own defaults alone: the component sheets never read a library token", () => {
-    for (const sheet of ["component-tokens.css", "component-metrics.css", "component-appearance.css"]) expect(read(`DS1/1-root/${sheet}`), sheet).not.toMatch(/--one-/);
+    for (const sheet of ["component-tokens.css", "component-metrics.css", "component-appearance.css"]) expect(read(`ds1/1-root/${sheet}`), sheet).not.toMatch(/--one-/);
   });
 });
 
@@ -89,10 +89,10 @@ describe("preparing a library for publishing", () => {
   const prepared = prepareLibrary(library);
 
   it("follows each library token with its component token, in the same rule, where the rule does not set it", () => {
-    expect(prepared.css).toContain("  --one-accent-color: #d357fe;\n  --ds-accent-color: var(--one-accent-color);\n  --accent-color: var(--one-accent-color);");
+    expect(prepared.css).toContain("  --one-accent-color: #d357fe;\n  --ds-accent-color: var(--one-accent-color);");
     expect(prepared.css).toContain("  --one-radius: 8px !important;\n  --ds-corner-size: var(--one-radius) !important;\n  --ds-card-corner-size: var(--one-radius) !important;");
     expect(prepared.css).toContain("--ds-text-size: var(--one-font-size)");
-    expect(prepared.css).toContain("@media (prefers-color-scheme: dark) { :root { --one-accent-color: #8a2be2; --ds-accent-color: var(--one-accent-color); --accent-color: var(--one-accent-color); } }");
+    expect(prepared.css).toContain("@media (prefers-color-scheme: dark) { :root { --one-accent-color: #8a2be2; --ds-accent-color: var(--one-accent-color); } }");
     expect(prepared.css).not.toContain("--ds-paper: var(--one-background)");
     expect(prepared.css).toContain("--ds-paper: #fafafa;");
   });
@@ -137,7 +137,7 @@ describe("preparing a library for publishing", () => {
   });
 
   it("prepares a legacy draft and a component library, both valid and stamped", () => {
-    for (const draft of [':root { --one-radius: 4px; --one-accent-color: #99ff73; }', `${read("DS1/1-root/component-metrics.css")}\n${read("DS1/1-root/component-tokens.css")}`.replace(/^@import[^;]+;\s*/gm, "")]) {
+    for (const draft of [':root { --one-radius: 4px; --one-accent-color: #99ff73; }', `${read("ds1/1-root/component-metrics.css")}\n${read("ds1/1-root/component-tokens.css")}`.replace(/^@import[^;]+;\s*/gm, "")]) {
       const { css } = prepareLibrary(draft);
       expect(validateCss(css).ok).toBe(true);
       expect(libraryRevision(css)).toBe(LIBRARY_REVISION);

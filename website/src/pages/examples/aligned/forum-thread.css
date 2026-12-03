@@ -1,0 +1,136 @@
+  html[data-study='forum-thread'] { background: #d4dde6; }
+  .forum {
+    --page: #d4dde6;
+    --panel: #ffffff;
+    --row: #e6eef5;
+    --row-alt: #d9e5ef;
+    --deep: #0f4a6e;
+    --link: #105289;
+    --text: #29323a;
+    --muted: #5e6b77;
+    --quote: #eeefe2;
+    --rule: #b9c9d8;
+    grid-template-rows: none !important;
+    grid-auto-rows: min-content;
+    height: auto !important;
+    min-height: var(--high);
+    padding-block: var(--u) calc(3 * var(--u));
+    box-sizing: border-box;
+    background: var(--page);
+    color: var(--text);
+    font-family: Verdana, Geneva, var(--ds-typeface-regular);
+    font-size: calc(12px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .forum p, .forum h1, .forum h2, .forum ul, .forum dl, .forum dd, .forum blockquote, .forum pre { margin: 0; }
+  .forum a { color: var(--link); text-decoration: none; }
+  .forum a:hover { text-decoration: underline; color: #d31141; }
+  .forum a:focus-visible, .forum button:focus-visible, .forum input:focus-visible, .forum textarea:focus-visible { outline: 2px solid #d31141; outline-offset: 1px; }
+  .pb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* The board: a white panel, three squares in from the window on a computer, every block a square apart. */
+  .pb-wrap { grid-column: 3 / -3; grid-row: 1; align-self: start; background: var(--panel); padding: var(--u); display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: min-content; row-gap: var(--u); align-content: start; box-shadow: 0 0 0 1px var(--rule); border-radius: calc(var(--u) / 2); }
+
+  /* The banner: the board's name standing in its own puddle. */
+  .pb-banner {
+    display: grid;
+    grid-template-columns: calc(18 * var(--u)) 1fr calc(12 * var(--u));
+    column-gap: var(--u);
+    height: calc(6 * var(--u));
+    padding-inline: var(--u);
+    align-items: center;
+    border-radius: calc(var(--u) / 2);
+    background: linear-gradient(to bottom, #1b6f9e, var(--deep) 60%, #0a3654);
+    color: #fff;
+  }
+  .forum .pb-logo { position: relative; display: block; height: calc(4 * var(--u)); color: #fff; text-decoration: none; }
+  .pb-word, .pb-reflection { position: absolute; left: 0; font: bold calc(34px * var(--ds-sf)) / calc(2 * var(--u)) 'Trebuchet MS', var(--ds-typeface-medium); letter-spacing: -0.02em; white-space: nowrap; }
+  .pb-word { top: 0; text-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
+  .pb-reflection {
+    top: calc(2 * var(--u));
+    transform: scaleY(-1);
+    color: #9fd3f0;
+    opacity: 0.75;
+    /* The puddle: an oval of water the reflection only shows inside, rippled every fifth of a square. */
+    -webkit-mask: radial-gradient(ellipse 50% 60% at 50% 45%, #000 55%, transparent 100%), repeating-linear-gradient(to bottom, #000 0 3px, rgb(0 0 0 / 0.3) 3px 5px);
+    mask: radial-gradient(ellipse 50% 60% at 50% 45%, #000 55%, transparent 100%), repeating-linear-gradient(to bottom, #000 0 3px, rgb(0 0 0 / 0.3) 3px 5px);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    filter: url(#pb-ripple);
+  }
+  /* The puddle itself, a flat oval of lighter water under the word. */
+  .forum .pb-logo::before { content: ''; position: absolute; left: -6%; right: 32%; top: calc(2 * var(--u) - 4px); height: calc(2 * var(--u)); border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, rgb(159 211 240 / 0.3), rgb(159 211 240 / 0.08) 60%, transparent 72%); }
+  .pb-tag { color: #d6ebf7; max-width: 34em; }
+  .pb-search { display: grid; grid-template-columns: 1fr calc(2 * var(--u)); height: var(--u); }
+  .pb-search input { all: unset; background: #fff; color: var(--text); padding-inline: calc(var(--u) / 4); font: inherit; height: var(--u); border-radius: 3px 0 0 3px; box-sizing: border-box; min-width: 0; }
+  .pb-search button { all: unset; background: #e8eef3; color: var(--deep); text-align: center; font: inherit; height: var(--u); border-radius: 0 3px 3px 0; cursor: pointer; }
+
+  .pb-bar { display: flex; justify-content: space-between; height: var(--u); padding-inline: var(--u); background: var(--row); border-radius: calc(var(--u) / 4); }
+  .pb-bar ul { display: flex; column-gap: var(--u); list-style: none; padding: 0; }
+  .pb-crumbs { font-weight: bold; }
+  .pb-crumbs span { color: var(--muted); font-weight: normal; }
+  .pb-title { font: bold calc(20px * var(--ds-sf)) / calc(2 * var(--u)) 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
+
+  .pb-tools { display: flex; align-items: center; column-gap: var(--u); height: var(--u); }
+  .forum .pb-button { display: block; height: var(--u); padding-inline: calc(var(--u) / 2); background: linear-gradient(#fff, #e3ebf1); box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; font-weight: bold; color: var(--deep); }
+  .pb-meta { margin-left: auto; color: var(--muted); }
+  .pb-pages { display: flex; column-gap: 2px; }
+  .pb-pages a, .pb-gap { display: block; min-width: var(--u); padding-inline: 3px; height: var(--u); text-align: center; box-sizing: border-box; }
+  .pb-pages a { box-shadow: inset 0 0 0 1px var(--rule); border-radius: 3px; }
+  .forum .pb-pages a[aria-current='page'] { background: var(--deep); color: #fff; box-shadow: none; }
+
+  /* A post: the poster's card in ten squares, the post beside it; rows alternate their blue. */
+  .pb-posts { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--u); }
+  .pb-post { display: grid; grid-template-columns: calc(10 * var(--u)) 1fr; column-gap: var(--u); padding: var(--u); background: var(--row); border-radius: calc(var(--u) / 2); }
+  .pb-alt { background: var(--row-alt); }
+  .pb-mod { background: #e3f0e1; box-shadow: inset 0 0 0 1px #9fc79a; }
+  .pb-card { box-shadow: inset -1px 0 0 #fff; padding-right: var(--u); }
+  .pb-user { font-weight: bold; font-size: calc(13px * var(--ds-sf)); display: flex; align-items: center; column-gap: calc(var(--u) / 4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pb-mod .pb-user a, .pb-modname { color: #2b7a1d !important; }
+  .pb-online { width: calc(var(--u) / 2.5); height: calc(var(--u) / 2.5); border-radius: 50%; background: #3fb63a; box-shadow: 0 0 0 2px #fff; flex: none; }
+  .pb-rank { color: var(--muted); font-style: italic; }
+  .pb-pips { display: flex; column-gap: 2px; height: var(--u); align-items: center; }
+  .pb-pips i { width: calc(var(--u) / 2.5); height: calc(var(--u) / 2.5); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: #c3d0dc; }
+  .pb-pips i.on { background: linear-gradient(135deg, #8ad3ff, #1b6f9e); }
+  .pb-mod .pb-pips i.on { background: linear-gradient(135deg, #b6e6a6, #2b7a1d); }
+  .pb-avatar { display: block; width: calc(4 * var(--u)); height: calc(4 * var(--u)); object-fit: cover; margin-block: var(--u); border-radius: 3px; box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--rule); }
+  .pb-none { background: radial-gradient(circle at 50% 38%, #aebdcb 22%, transparent 23%), radial-gradient(ellipse 60% 45% at 50% 100%, #aebdcb 70%, transparent 71%), #dfe7ee; }
+  .pb-card dl div { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr; }
+  .pb-card dt { font-weight: bold; }
+  .pb-card dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .pb-body header { display: grid; grid-template-columns: 1fr auto; padding-bottom: var(--u); margin-bottom: var(--u); box-shadow: inset 0 -1px 0 #fff; }
+  .pb-body h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) 'Trebuchet MS', var(--ds-typeface-medium); grid-column: 1; }
+  .pb-body header p { grid-column: 1; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
+  .pb-quote-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; height: var(--u); padding-inline: calc(var(--u) / 2); box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; background: #fff; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
+  .pb-content { max-width: 46em; font-size: calc(13px * var(--ds-sf)); }
+  .pb-content p + p, .pb-content blockquote + p, .pb-content pre + p, .pb-content p + pre { margin-top: var(--u); }
+  .pb-content blockquote { margin-bottom: var(--u); padding: var(--u); background: var(--quote); box-shadow: inset 0 0 0 1px #d8d8c4; border-radius: 3px; font-size: calc(12px * var(--ds-sf)); }
+  .pb-content blockquote blockquote { background: #f8f8ef; }
+  .pb-content cite { display: block; font-style: normal; font-weight: bold; }
+  .pb-content pre { padding: var(--u); background: #fafafa; box-shadow: inset 0 0 0 1px var(--rule); font: calc(12px * var(--ds-sf)) / var(--u) 'Courier New', monospace; overflow-x: auto; }
+  .pb-edited { margin-top: var(--u); color: var(--muted); font-size: calc(11px * var(--ds-sf)); font-style: italic; }
+  .pb-sig { margin-top: var(--u); padding-top: var(--u); box-shadow: inset 0 1px 0 var(--rule); width: calc(20 * var(--u)); max-width: 100%; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
+
+  .pb-reply { display: grid; row-gap: var(--u); padding: var(--u); background: var(--row); border-radius: calc(var(--u) / 2); }
+  .pb-reply h2, .pb-online-box h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
+  .pb-reply textarea { all: unset; height: calc(4 * var(--u)); background: #fff; box-shadow: inset 0 0 0 1px #9fb4c6; padding: 0 calc(var(--u) / 4); font: calc(12px * var(--ds-sf)) / var(--u) Verdana, Geneva, sans-serif; white-space: pre-wrap; box-sizing: border-box; }
+  .pb-reply button { all: unset; justify-self: start; height: var(--u); padding-inline: calc(var(--u) / 2); background: #e3ebf1; box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; color: var(--muted); }
+  .pb-online-box { color: var(--muted); }
+  .pb-foot { color: var(--muted); font-size: calc(11px * var(--ds-sf)); text-align: center; }
+
+  :root[data-narrow] .pb-wrap { grid-column: 1 / -1; border-radius: 0; padding-inline: calc(var(--u) / 2); }
+  :root[data-narrow] .pb-banner { grid-template-columns: minmax(0, 1fr); height: auto; padding-block: var(--u); row-gap: var(--u); }
+  :root[data-narrow] .pb-search { display: none; }
+  :root[data-narrow] .pb-bar { height: auto; flex-wrap: wrap; }
+  :root[data-narrow] .pb-bar ul { flex-wrap: wrap; }
+  :root[data-narrow] .pb-tools { flex-wrap: wrap; height: auto; row-gap: var(--u); }
+  :root[data-narrow] .pb-meta { margin-left: 0; }
+  :root[data-narrow] .pb-post { grid-template-columns: minmax(0, 1fr); padding: calc(var(--u) / 2); }
+  :root[data-narrow] .pb-card { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr; column-gap: calc(var(--u) / 2); box-shadow: inset 0 -1px 0 #fff; padding: 0 0 calc(var(--u) / 2); margin-bottom: calc(var(--u) / 2); }
+  :root[data-narrow] .pb-card > :not(.pb-avatar) { grid-column: 2; }
+  :root[data-narrow] .pb-avatar { grid-column: 1; grid-row: 1 / span 3; width: calc(3 * var(--u)); height: calc(3 * var(--u)); margin: 0; }
+  :root[data-narrow] .pb-card dl { display: none; }
+  :root[data-narrow] .pb-body header { grid-template-columns: 1fr; }
+  :root[data-narrow] .pb-quote-btn { display: none; }
+  :root[data-narrow] .pb-content pre { font-size: calc(9px * var(--ds-sf)); }

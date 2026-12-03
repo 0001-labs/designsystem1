@@ -1,0 +1,67 @@
+  html { background: #f3f3f0; }
+  .wada {
+    --paper: #f3f3f0;
+    --ink: #1b1a19;
+    --soft: #6a6862;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ds-typeface-canon), 'Hiragino Mincho ProN', Georgia, serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .wada button { all: unset; cursor: pointer; box-sizing: border-box; }
+  .wada button:focus-visible { outline: calc(2px * var(--ds-sf)) solid var(--ink); outline-offset: calc(2px * var(--ds-sf)); }
+
+  .title { grid-column: 3 / span 12; grid-row: 3 / span 12; }
+  .title h1 { margin: 0; font-family: 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: calc(56px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.06em; }
+  .title p { margin: 0; }
+  .title .en { font-size: calc(20px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); margin-top: var(--u); font-style: italic; }
+  .title .after { margin-top: var(--u); color: var(--soft); font-size: calc(13px * var(--ds-sf)); }
+
+  .volumes { grid-column: 3 / span 12; grid-row: 17 / span 9; display: grid; grid-auto-rows: calc(3 * var(--u)); }
+  .volumes button { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr auto; align-items: center; border-top: 1px solid #d6d4cd; }
+  .volumes button span { font-family: 'Hiragino Mincho ProN', serif; font-size: calc(18px * var(--ds-sf)); }
+  .volumes small { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+  .volumes button[aria-current='true'] { font-style: italic; }
+  .volumes button[aria-current='true'] span { color: #b5332a; }
+
+  .plates {
+    grid-column: 17 / -21;
+    grid-row: 3 / -4;
+    display: grid;
+    grid-template-columns: repeat(var(--plates-across, 6), calc(4 * var(--u)));
+    grid-auto-rows: calc(6 * var(--u));
+    column-gap: var(--u);
+    align-content: start;
+    outline: none;
+  }
+  .plate { display: grid; grid-template-rows: calc(4 * var(--u)) var(--u); }
+  .fields { display: grid; grid-template-columns: repeat(4, var(--u)); grid-template-rows: repeat(4, var(--u)); }
+  .fields i { display: block; }
+  .fields { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); }
+  .num { font-size: calc(12px * var(--ds-sf)); color: var(--soft); font-variant-numeric: tabular-nums; }
+  .plate.chosen .num { color: var(--ink); text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .plate.chosen .fields { outline: calc(2px * var(--ds-sf)) solid var(--ink); outline-offset: calc(3px * var(--ds-sf)); }
+  .plates:focus-visible .plate.chosen .fields { outline-style: dashed; }
+
+  .pager { grid-column: 17 / span 24; grid-row: -3; display: flex; gap: var(--u); font-size: calc(12px * var(--ds-sf)); color: var(--soft); }
+  .pager button { color: var(--ink); text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .pager button:disabled { color: #b8b6b0; text-decoration: none; cursor: default; }
+
+  .enlarged { grid-column: -19 / span 16; grid-row: 3 / -4; display: grid; grid-template-rows: calc(3 * var(--u)) 1fr; }
+  .big-num { margin: 0; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-variant-numeric: tabular-nums; }
+  .bands { display: grid; grid-template-rows: repeat(var(--k), 1fr); min-height: 0; }
+  .band { display: flex; flex-direction: column; justify-content: end; padding: var(--u); min-height: 0; overflow: hidden; }
+  .band b { font-weight: normal; font-size: calc(20px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); }
+  .band span { font-family: var(--ds-typeface-regular); font-size: calc(12px * var(--ds-sf)); letter-spacing: 0.04em; }
+
+  @media (max-width: 1360px) {
+    .wada .title h1 { font-size: calc(48px * var(--ds-sf)); }
+  }
+
+  :root[data-narrow] .wada { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .wada > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .title { margin-top: var(--u); }
+  :root[data-narrow] .volumes { margin-block: var(--u); }
+  :root[data-narrow] .enlarged { height: calc(16 * var(--u)); grid-row: auto; margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .pager { margin-top: var(--u); }

@@ -1,0 +1,35 @@
+  .paper-material {
+    --paper-unit: var(--material-unit, calc(var(--ds-1, 20px) * var(--ds-sf, 1)));
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .paper-material-layer {
+    position: absolute;
+    inset: 0;
+  }
+  .paper-material-fibre {
+    background-image: url("../../node_modules/.cache/paper/fibre.webp");
+    background-size: calc(var(--paper-unit) * 6) calc(var(--paper-unit) * 6);
+    mix-blend-mode: multiply;
+    opacity: 0.07;
+  }
+  .paper-material-grain {
+    background-image: url("../../node_modules/.cache/paper/grain.webp");
+    background-size: calc(var(--paper-unit) * 1.4) calc(var(--paper-unit) * 1.4);
+    mix-blend-mode: multiply;
+    opacity: 0.26;
+  }
+  .paper-material-ink {
+    background-image: url("../../node_modules/.cache/paper/ink.webp");
+    background-size: calc(var(--paper-unit) * 1.4) calc(var(--paper-unit) * 1.4);
+    mix-blend-mode: screen;
+    opacity: 0.3;
+  }
+  .paper-material-light {
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 62%),
+      radial-gradient(150% 110% at 50% 40%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0.16) 100%);
+    mix-blend-mode: soft-light;
+    opacity: 0.7;
+  }

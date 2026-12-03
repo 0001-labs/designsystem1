@@ -1,0 +1,126 @@
+  html { background: #e23b8a; }
+  .tape {
+    --ds-pink: #e23b8a;
+    --card: #fbfbf6;
+    --biro: #1d3fae;
+    --print: #8b8f9c;
+    color: var(--biro);
+    background:
+      radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.12) 0 1px, transparent 1.5px) 0 0 / calc(var(--u) * 0.7) calc(var(--u) * 0.9),
+      radial-gradient(circle at 70% 60%, rgb(120 0 60 / 0.18) 0 1px, transparent 1.5px) 0 0 / calc(var(--u) * 1.1) calc(var(--u) * 0.8),
+      var(--ds-pink);
+    font-family: 'Bradley Hand', 'Noteworthy', 'Segoe Print', cursive;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  /* Everything on the desk, sixty squares wide, in the middle of the window. */
+  .cc-desk { grid-column: var(--cc-col, 2) / span 60; grid-row: 1 / -1; display: grid; grid-template-columns: repeat(60, var(--u)); grid-template-rows: repeat(var(--down), var(--u)); }
+  :root[data-narrow] .cc-desk { display: contents; }
+
+  /* The J-card: front, spine and flap, folded flat along dashed lines. */
+  .cc-card {
+    grid-column: 2 / span 25; grid-row: 3 / span 23;
+    display: grid; grid-template-rows: calc(16 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u));
+    background: var(--card); box-shadow: 0 calc(6px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35);
+  }
+  .cc-front { padding: var(--u) var(--u) 0; display: grid; grid-template-rows: calc(2 * var(--u)) var(--u) 1fr; row-gap: var(--u); }
+  .cc-front h1 { margin: 0; font: calc(30px * var(--ds-sf)) / calc(2 * var(--u)) 'Marker Felt', 'Chalkboard SE', cursive; color: #10247a; letter-spacing: -0.01em; }
+  .cc-for { margin: 0; color: var(--biro); }
+  .cc-sides { display: grid; grid-template-columns: repeat(2, calc(11 * var(--u))); column-gap: var(--u); }
+  .cc-side { margin: 0; padding: 0; list-style: none; counter-reset: track; }
+  .cc-sidehead { font: calc(18px * var(--ds-sf)) / var(--u) 'Marker Felt', cursive; color: #e0443c; height: calc(2 * var(--u)); }
+  .cc-track { position: relative; counter-increment: track; display: grid; grid-template-columns: var(--u) 1fr; height: var(--u); white-space: nowrap; }
+  .cc-track::before { content: counter(track); grid-row: 1; color: #6e7fc2; }
+  .cc-track .cc-title { grid-column: 2; grid-row: 1; overflow: hidden; text-overflow: ellipsis; }
+  .cc-track .cc-artist, .cc-track s { display: none; }
+  .cc-track:has(s) .cc-title { padding-left: calc(4 * var(--u)); }
+  .cc-track:has(s) s { display: block; grid-column: 2; grid-row: 1; width: calc(3.5 * var(--u)); overflow: hidden; color: #6e7fc2; text-decoration-thickness: 2px; }
+  /* The pen's circle round the song that is playing. */
+  .cc-track.cc-on::after {
+    content: ''; position: absolute; left: calc(var(--u) / -4); top: calc(var(--u) / -8); width: calc(11 * var(--u)); height: calc(var(--u) * 1.25);
+    border: 1.5px solid var(--biro); border-radius: 48% 52% 46% 54% / 60% 50% 50% 40%; transform: rotate(-1deg); pointer-events: none;
+  }
+
+  .cc-spine { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--u); border-block: 1px dashed #b9bdc8; font: calc(20px * var(--ds-sf)) / calc(3 * var(--u)) 'Marker Felt', cursive; color: #10247a; }
+  .cc-spine p { margin: 0; }
+  .cc-spineend { color: #e0443c; }
+  .cc-flap { padding: calc(var(--u) / 2) var(--u); display: grid; align-content: center; }
+  .cc-flap p { margin: 0; height: var(--u); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-print { font: calc(11px * var(--ds-sf)) / var(--u) Futura, 'Avenir Next', sans-serif; color: var(--print); margin-right: calc(var(--u) / 4); }
+  .cc-pen { font-size: calc(14px * var(--ds-sf)); }
+  .cc-box { display: inline-block; width: calc(var(--u) / 2); height: calc(var(--u) / 2); border: 1px solid var(--print); vertical-align: -1px; margin-right: calc(var(--u) / 4); position: relative; }
+  .cc-ticked::after { content: '✓'; position: absolute; left: -2px; top: calc(var(--u) / -2); font: calc(18px * var(--ds-sf)) / 1 'Bradley Hand', cursive; color: var(--biro); }
+
+  /* The tape itself, a square of the drawing to a square of the page. */
+  .cc-cassette { grid-column: -27 / span 25; grid-row: 3 / span 16; margin: 0; filter: drop-shadow(0 calc(6px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35)); }
+  .cc-cassette svg { width: 100%; height: 100%; display: block; }
+  .cc-labelside { font: 1.6px 'Marker Felt', cursive; fill: #e0443c; }
+  .cc-labeltitle { font: 1.05px 'Bradley Hand', cursive; fill: var(--biro); }
+  .cc-playing .cc-reel { animation: cc-turn 2.4s linear infinite; }
+  @keyframes cc-turn { to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { .cc-playing .cc-reel { animation: none; } }
+
+  /* Piano keys of a deck: chunky, silver, sunk when held. */
+  .cc-deck { grid-column: -27 / span 25; grid-row: 20 / span 3; display: grid; grid-template-columns: repeat(4, calc(3 * var(--u))) calc(4 * var(--u)) 1fr; grid-template-rows: calc(2 * var(--u)) var(--u); column-gap: 0; align-items: center; font-family: 'Avenir Next', Futura, sans-serif; }
+  .cc-deck button {
+    all: unset; box-sizing: border-box; height: calc(2 * var(--u)); text-align: center; cursor: pointer;
+    font-size: calc(13px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: -0.12em; color: #2c2b33;
+    background: linear-gradient(#f2f2f4, #bfc0c6); box-shadow: inset 0 -3px 0 #8d8e96, inset 1px 0 0 #fff, inset -1px 0 0 #8d8e96;
+  }
+  .cc-deck button[aria-pressed='true'], .cc-deck button:active { box-shadow: inset 0 2px 0 #8d8e96; background: linear-gradient(#c9cad0, #e2e3e6); }
+  .cc-deck button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; z-index: 1; }
+  .cc-counter {
+    justify-self: center; width: calc(3 * var(--u)); height: var(--u); text-align: center; background: #1b1a1f; color: #f4f2ec;
+    font: calc(14px * var(--ds-sf)) / var(--u) 'Andale Mono', Menlo, monospace; letter-spacing: 0.15em; font-variant-numeric: tabular-nums;
+  }
+  .cc-now { grid-column: 1 / -1; grid-row: 2; margin: 0; color: #fff; font: calc(14px * var(--ds-sf)) / var(--u) 'Avenir Next', Futura, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* The photo-booth strip, tucked over the card's corner. */
+  .cc-strip {
+    grid-column: 29 / span 5; grid-row: 3 / span 20; z-index: 1; margin: 0; box-sizing: border-box;
+    padding: calc(var(--u) / 2) calc(var(--u) / 2) 0; background: #f6f6f2; display: grid; grid-template-rows: repeat(4, calc(4 * var(--u))) var(--u); row-gap: calc(var(--u) / 2);
+    box-shadow: 0 calc(6px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35);
+  }
+  .cc-strip img { width: calc(4 * var(--u)); height: calc(4 * var(--u)); object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.05); display: block; }
+  .cc-strip figcaption { font: calc(11px * var(--ds-sf)) / var(--u) Futura, 'Avenir Next', sans-serif; color: #77757f; text-align: center; white-space: nowrap; }
+  .cc-strip::before { content: ''; position: absolute; width: calc(3 * var(--u)); height: var(--u); margin: calc(var(--u) * -0.9) 0 0 var(--u); background: rgb(255 250 220 / 0.55); transform: rotate(-4deg); }
+  .cc-strip { position: relative; }
+
+  .cc-note {
+    grid-column: 2 / span 22; grid-row: -13 / span 5; margin: 0; padding: var(--u); box-sizing: border-box;
+    background: repeating-linear-gradient(to bottom, #fffdf0 0 calc(var(--u) - 1px), #b9cbe8 calc(var(--u) - 1px) var(--u)), #fffdf0;
+    color: #4a4f63; font-family: 'Noteworthy', 'Bradley Hand', cursive; font-size: calc(15px * var(--ds-sf));
+    box-shadow: 0 calc(6px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35);
+  }
+
+  /* A ticket stub, perforated down its left edge, and the biro that wrote it all. */
+  .cc-ticket {
+    grid-column: -27 / span 12; grid-row: 25 / span 6; margin: 0; box-sizing: border-box; padding: calc(var(--u) / 2) var(--u);
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: repeat(2, var(--u)) calc(2 * var(--u)) var(--u);
+    background: radial-gradient(circle at 0 50%, var(--ds-pink) 0 3px, transparent 3.5px) 0 0 / 8px calc(var(--u) / 2) repeat-y, #cfe7cf;
+    color: #c4302b; font-family: Futura, 'Avenir Next', sans-serif; font-size: calc(12px * var(--ds-sf));
+    box-shadow: 0 calc(6px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35);
+  }
+  .cc-tk-place { grid-column: 1 / -1; font-weight: 700; font-size: calc(14px * var(--ds-sf)); }
+  .cc-tk-what { grid-column: 1 / -1; }
+  .cc-tk-date { grid-column: 1; grid-row: 4; }
+  .cc-tk-no { grid-column: 2; grid-row: 4; font-family: 'Andale Mono', Menlo, monospace; color: #2c2b33; }
+  .cc-biro { grid-column: 2 / span 22; grid-row: -6 / span 2; width: 100%; height: 100%; filter: drop-shadow(0 calc(4px * var(--ds-sf)) 0 rgb(110 10 60 / 0.35)); }
+
+  /* Narrow: the tape, its keys, then the card, the strip and the note down the page. */
+  :root[data-narrow] .tape { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .cc-desk > * { grid-column: 2 / -2; grid-row: auto; margin-top: var(--u); }
+  :root[data-narrow] .cc-cassette { order: -2; aspect-ratio: 25 / 16; }
+  :root[data-narrow] .cc-deck { order: -1; grid-template-columns: repeat(4, calc(2 * var(--u))) 1fr; }
+  :root[data-narrow] .cc-counter { justify-self: end; }
+  :root[data-narrow] .cc-card { grid-template-rows: auto calc(3 * var(--u)) auto; grid-template-columns: minmax(0, 1fr); }
+  :root[data-narrow] .cc-sides { grid-template-columns: minmax(0, 1fr); row-gap: var(--u); }
+  :root[data-narrow] .cc-front { padding-bottom: var(--u); grid-template-rows: auto auto auto; }
+  :root[data-narrow] .cc-front h1 { font-size: calc(26px * var(--ds-sf)); }
+  :root[data-narrow] .cc-track.cc-on::after { width: calc(100% + var(--u) / 2); }
+  :root[data-narrow] .cc-spine { font-size: calc(14px * var(--ds-sf)); white-space: nowrap; gap: var(--u); }
+  :root[data-narrow] .cc-spine p:first-child { overflow: hidden; text-overflow: ellipsis; }
+  :root[data-narrow] .cc-flap p { white-space: normal; height: auto; }
+  :root[data-narrow] .cc-strip { grid-column: 2 / span 5; }
+  :root[data-narrow] .cc-biro { aspect-ratio: 11; height: auto; }

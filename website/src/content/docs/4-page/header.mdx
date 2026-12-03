@@ -3,7 +3,7 @@ title: Header
 description: A site header with its navigation, the page you are on and its actions, folding into a screen overlay on a narrow screen.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A site header is one row of one square with a square of room around it: the brand at the start, in at least twelve squares; the navigation in the middle, centred on the row whatever the brand and the actions hold; the actions at the end. Where the row is too narrow to centre the links clear of the brand, they stand two squares after it. Every link is one square high, a square apart, in the text's ink. The page you are on (`aria-current="page"`) stands on a hairline of the full ink, the others show a faint one under the pointer.
 
@@ -58,24 +58,24 @@ The links are the page's own `<a href>` elements, in the page, so they render wi
 
 ## The screen overlay
 
-`attachOverlay()` from `0-face/attach-overlay.ts` is the mechanism the header and [`ds-page drawer`](/4-page/layout/#a-drawer-on-a-narrow-page) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
+`attachOverlay()` from `1-root/attach-overlay.ts` is the mechanism the header and [`ds-page drawer`](/4-page/page/#a-drawer-on-a-narrow-page) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
 
 ```js
-import { attachOverlay } from "/ds1/0-face/attach-overlay.ts";
+import { attachOverlay } from "/ds1/1-root/attach-overlay.ts";
 const menu = attachOverlay({ toggle, content: [nav], closeLabel: "Close" });
 ```
 
 ## In React
 
-```tsx
-import { Header } from "./design/react/header";
+React uses the element directly. Import `4-page/ds-header` once in the browser entry.
 
-<Header brand="Name" literal>
+```tsx
+import "@0001-labs/design-system-1/ds1/4-page/ds-header";
+
+<ds-header brand="Name" literal>
   <a href="/">Home</a>
   <a slot="actions" className="ds-button ds-button--primary" href="/download">Download</a>
-</Header>
+</ds-header>
 ```
 
-The adapter does not register the element: import `4-page/ds-header` once in the browser entry. Sync 1 copies `react/header.ts` when a product names `header` in its `components`.
-
-[Footer](/4-page/footer/) · [Document](/4-page/document/) · [Layout](/4-page/layout/) · [Overlay](/4-page/overlay/)
+[Footer](/4-page/footer/) · [Page](/4-page/page/) · [Overlay](/4-page/overlay/)

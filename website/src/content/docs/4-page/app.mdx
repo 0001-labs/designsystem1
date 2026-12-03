@@ -3,18 +3,20 @@ title: App frame
 description: "The window an application stands in: a bar two squares high over its navigation, its work and an inspector, resizable in whole squares, on the Desktop aligned scale."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
-An application stands in one frame, edge to edge in the window. A bar two squares high runs along the top with the app's name, what the app puts after it (a breadcrumb, tabs, a search) and its actions at the end. Under it the navigation, the work and an inspector stand side by side, each scrolling on its own, with a hairline between them. The navigation and the inspector are resized by dragging the line between them and the work, in whole squares, and the widths are remembered for the app. Open the [full-window example](/examples/app-frame/) and resize the window to see it hold.
+An application stands in one frame, edge to edge in the window. A bar two squares high runs along the top with the app's name, what the app puts after it (a breadcrumb, tabs, a search) and its actions at the end. Under it the navigation, the work and an inspector stand side by side, each scrolling on its own, with a hairline between them. On desktop, the navigation starts directly below the bar. In the Docs example, its divider continues through the bar. The navigation and the inspector are resized by dragging the line between them and the work, in whole squares, and the widths are remembered for the app. Open the [full-window example](/examples/app-frame/) and resize the window to see it hold.
 
 ## Try it
+
+<ds-button control="host" literal aria-pressed="false" data-doc-grid-toggle>Grid</ds-button>
 
 <ComponentExample example="app" />
 
 ## Use it
 
 ```html
-<ds-app name="Notes" home="/" resize-key="notes">
+<ds-app name="Notes" home="/" resize-key="notes" grid-anchor="top">
   <nav slot="bar" aria-label="Breadcrumb">Workspace / Meeting notes</nav>
   <div slot="actions"><ds-button>Share</ds-button></div>
   <ds-sidebar slot="nav" label="Notebooks"></ds-sidebar>
@@ -26,13 +28,13 @@ An application stands in one frame, edge to edge in the window. A bar two square
 Start the scale first, in the page's first module, before anything else draws, so the first paint is already on whole squares. `ds-app` starts it too, but an app that starts it itself never draws a frame at another scale first:
 
 ```ts
-import { startAppScale } from "@0001-labs/design-system-1/DS1/4-page/app-scale";
-startAppScale();
+import { startAppScale } from "@0001-labs/design-system-1/ds1/4-page/app-scale";
+startAppScale({ anchor: "top" });
 ```
 
 ### From the package
 
-The package exports its source, `DS1/*`, as written: modules are imported without their `.ts` ending, so a Vite app resolves the folder itself and TypeScript finds it the same way, and the package stays out of Vite's prebundling so the frame's styles load as the components ask for them:
+The package exports its source, `ds1/*`, as written: modules are imported without their `.ts` ending, so a Vite app resolves the folder itself and TypeScript finds it the same way, and the package stays out of Vite's prebundling so the frame's styles load as the components ask for them:
 
 ```ts
 // vite.config.ts
@@ -45,7 +47,7 @@ export default {
 
 ```json
 // tsconfig.json, under compilerOptions
-"paths": { "@0001-labs/design-system-1/DS1/*": ["./node_modules/@0001-labs/design-system-1/DS1/*"] }
+"paths": { "@0001-labs/design-system-1/ds1/*": ["./node_modules/@0001-labs/design-system-1/ds1/*"] }
 ```
 
 ### Before it is ready
@@ -69,7 +71,7 @@ The frame is a [Page](/4-page/page/) in the `inspector` layout under a bar, so i
 
 ## On the scaled desktop
 
-The frame stands on [Desktop aligned](/1-root/scaling/#desktop-aligned): on a computer the scale moves slightly so the window is a whole number of squares wide, and what the height has left over goes to the top. The bar takes that leftover above its two squares, so every pane under it ends on the window's bottom edge, on a square. The shared components follow the same scale (`--ds-sf` takes `--sf`), so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across.
+The frame stands on [Desktop aligned](/1-root/scaling/#desktop-aligned): on a computer the scale moves slightly so the window is a whole number of squares wide, and the first row starts at the top edge. The bar takes two whole squares. Any partial row falls at the bottom. The shared components follow the same scale, so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across. Set `grid-anchor="bottom"` to put the partial row at the top instead. Set the same anchor in the early startup call when the page starts the scale before the frame connects.
 
 Two scales must not run at once. Remove a page's own `startScaling()` when it moves into the frame, and any pin such as `--ds-sf: 1` that holds the components at another scale. The root carries `data-ds-scaling-managed`, so the device module reads the frame's scale instead of putting its own. `fixed-scale` leaves the scale to the page altogether, for a frame drawn inside something that sets its own.
 
@@ -121,6 +123,7 @@ document.querySelector('ds-app').apps = [
 | `aside-width` | `12` | The inspector's width in whole squares, 4 to 24. |
 | `resize-key` | `ds-app:` and the name | Where the widths are remembered. |
 | `drawer-label` | `Menu` | The menu button's and drawer's name, a translation key. |
+| `grid-anchor` | `top` | The edge where the desktop grid starts. `bottom` moves the partial row above the frame. |
 | `fixed-scale` | false | Leaves the scale to the page: the frame starts no scale of its own. |
 | `flush` | false | The work runs to its pane's edges, for a wall of pictures or a canvas; the navigation and the inspector keep their room. |
 | `flow` | false | The page is the document: the window scrolls it under a bar that stays at the top. |
@@ -156,17 +159,16 @@ An area whose content is all `hidden` takes no room, so an inspector opens and c
 
 ## In React
 
-Import the typed adapter. It renders `<ds-app>` with `name`, `home`, `layout`, `navWidth`, `asideWidth`, `resizeKey`, `drawerLabel` and `fixedScale` typed:
+React uses the element directly. Import `4-page/ds-app` once in the browser entry; `ds-sidebar` and other components register through their own imports.
 
 ```tsx
-import { App } from "@0001-labs/design-system-1/DS1/react/app";
+import "@0001-labs/design-system-1/ds1/4-page/ds-app";
+import "@0001-labs/design-system-1/ds1/3-unit/ds-sidebar";
 
-<App name="Notes" resizeKey="notes">
-  <Sidebar slot="nav" label="Notebooks" items={notebooks} />
+<ds-app name="Notes" resize-key="notes">
+  <ds-sidebar slot="nav" label="Notebooks" items={notebooks} />
   <Editor />
-</App>
+</ds-app>
 ```
-
-The adapter does not register the element: import `4-page/ds-app` once in the browser entry.
 
 [Page](/4-page/page/) · [Scaling](/1-root/scaling/#desktop-aligned) · [Sidebar](/3-unit/sidebar/) · [Overlay](/4-page/overlay/#the-screen) · [Header](/4-page/header/)

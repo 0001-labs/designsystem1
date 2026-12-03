@@ -1,0 +1,99 @@
+  html[data-study='travel-guide'] { background: #b8141d; }
+  .tg {
+    --cover: #b8141d;
+    --paper: #fdfcf9;
+    --ink: #1d1a1a;
+    --red: #c3161f;
+    --blue: #dfeaf2;
+    color: var(--ink);
+    background: var(--cover);
+    background-image: repeating-linear-gradient(45deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 4px);
+    font-family: Charter, 'Iowan Old Style', Georgia, serif;
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .tg :is(h1, h2, h3, p, ul, dl, dd, figure) { margin: 0; padding: 0; }
+  .tg ul { list-style: none; }
+
+  .tg-page {
+    grid-row: 2 / -2;
+    display: grid;
+    grid-template-rows: var(--u) var(--u) 1fr var(--u);
+    padding: var(--u) calc(3 * var(--u)) var(--u) calc(2 * var(--u));
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .tg-left { background: linear-gradient(to left, rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.03) calc(1.5 * var(--u)), transparent calc(3 * var(--u))), var(--paper); }
+  .tg-right { padding: var(--u) calc(2 * var(--u)) var(--u) calc(3 * var(--u)); background: linear-gradient(to right, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.03) calc(1.5 * var(--u)), transparent calc(3 * var(--u))), var(--paper); }
+
+  .tg-runhead { display: flex; gap: var(--u); font-size: calc(12px * var(--ds-sf)); border-bottom: 1px solid var(--red); }
+  .tg-right .tg-runhead { justify-content: flex-end; }
+  .tg-folio { font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-weight: 600; color: var(--red); }
+  .tg-body { grid-row: 3; min-height: 0; overflow: hidden; }
+
+  .tg-spread { display: grid; grid-template-columns: calc(var(--tg-col) * var(--u)) calc(var(--tg-col) * var(--u)); column-gap: calc(2 * var(--u)); }
+  .tg-intro h1 { font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-weight: 600; font-size: calc(34px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--red); letter-spacing: -0.01em; margin-bottom: var(--u); }
+  .tg-lede { font-style: italic; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); margin-bottom: var(--u) !important; }
+  .tg-intro p + p { text-indent: 1.4em; }
+  .tg :is(.tg-intro, .tg-practical, .tg-when) h2 { font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-weight: 600; font-size: calc(15px * var(--ds-sf)); color: var(--red); margin-top: var(--u); }
+  .tg-legend { margin-top: var(--u); }
+  .tg-legend div { display: grid; grid-template-columns: calc(3 * var(--u)) auto; }
+  .tg-legend dt { color: var(--red); letter-spacing: 0.08em; }
+
+  .tg-map { display: grid; grid-template-rows: auto var(--u); }
+  .tg-map-art { display: block; width: calc(var(--tg-col) * var(--u)); height: calc(11 * var(--u)); }
+  .tg-map figcaption { font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-size: calc(12px * var(--ds-sf)); }
+  .tg-map figcaption b { color: var(--red); font-weight: 600; margin-right: 0.4em; }
+  .tg-map .sky { fill: var(--blue); }
+  .tg-map .contour { stroke: #9bb4c6; stroke-width: 0.03; stroke-dasharray: 0.15 0.15; }
+  .tg-map .floor { stroke: #6f8fa6; stroke-width: 0.05; }
+  .tg-map .alt { font: 0.42px 'Gill Sans', sans-serif; fill: #5b7a91; }
+  .tg-map .land { fill: #cfd8b8; stroke: #7d8a5e; stroke-width: 0.04; }
+  .tg-map .path { fill: none; stroke: var(--red); stroke-width: 0.08; stroke-dasharray: 0.2 0.14; }
+  .tg-map .station { fill: var(--ink); }
+  .tg-map .place { font: italic 0.45px Charter, Georgia, serif; fill: var(--ink); }
+  .tg-map .cl { fill: #fff; stroke: #8aa2b4; stroke-width: 0.05; transition: fill 0.15s; }
+  .tg-map .cl .dark { fill: #a9b4bd; }
+  .tg-map .cl .grey { fill: #e8ecef; }
+  .tg-map .cl.lit { fill: #ffe9e9; stroke: var(--red); }
+  .tg-map .pin { cursor: default; }
+  .tg-map .pin circle { fill: var(--red); }
+  .tg-map .pin text { font: 600 0.55px 'Gill Sans', sans-serif; fill: #fff; }
+  .tg-map .pin.lit circle { fill: var(--ink); }
+
+  .tg-practical { margin-top: var(--u); padding: var(--u); background: #f6e3df; }
+  .tg-practical h2 { margin-top: 0 !important; }
+  .tg-practical li, .tg-info li { display: grid; grid-template-columns: var(--u) 1fr; column-gap: calc(var(--u) / 2); }
+  .tg-practical li > span, .tg-info li > span { display: block; height: var(--u); }
+  .tg-icon { display: block; width: calc(13px * var(--ds-sf)); height: calc(13px * var(--ds-sf)); margin-top: calc(3px * var(--ds-sf)); color: var(--red); }
+
+  .tg-when { margin-top: var(--u); }
+  .tg-months { display: grid; grid-template-columns: repeat(12, var(--u)); grid-template-rows: calc(4 * var(--u)) var(--u); margin: 0; padding: 0; list-style: none; }
+  .tg-months li { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 2; }
+  .tg-bar { align-self: end; height: calc(var(--v) * var(--u)); margin-inline: 2px; background: repeating-linear-gradient(to top, var(--red) 0 calc(var(--u) - 2px), transparent calc(var(--u) - 2px) var(--u)); }
+  .tg-months li span:last-child { text-align: center; font-family: 'Gill Sans', sans-serif; font-size: calc(11px * var(--ds-sf)); }
+
+  .tg-entries { columns: 2 calc(var(--tg-col) * var(--u)); column-gap: calc(2 * var(--u)); column-fill: auto; height: 100%; }
+  .tg-entry { break-inside: avoid; padding-bottom: var(--u); outline: none; }
+  .tg-entry h3 { font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-weight: 600; font-size: calc(17px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--red); display: flex; align-items: center; gap: calc(var(--u) / 2); }
+  .tg-n { display: inline-grid; place-items: center; flex: none; width: var(--u); height: var(--u); border-radius: 50%; background: var(--red); color: #fff; font-size: calc(12px * var(--ds-sf)); line-height: 1; }
+  .tg-stars { margin-left: auto; letter-spacing: 0.08em; font-size: calc(13px * var(--ds-sf)); }
+  .tg-latin { font-size: calc(12px * var(--ds-sf)); color: #6a5f5c; }
+  .tg-info { margin-top: 0; font-size: calc(12px * var(--ds-sf)); }
+  .tg-entry.lit .tg-n, .tg-entry:focus-visible .tg-n { background: var(--ink); }
+  .tg-entry:focus-visible h3 { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+
+  .tg-tab { position: absolute; right: 0; top: calc(8 * var(--u)); width: var(--u); height: calc(4 * var(--u)); background: var(--red); color: #fff; display: grid; place-items: center; }
+  .tg-tab span { writing-mode: vertical-rl; font-family: 'Gill Sans', sans-serif; font-weight: 600; font-size: calc(11px * var(--ds-sf)); }
+
+  :root[data-narrow] .tg { padding-bottom: var(--u); }
+  :root[data-narrow] .tg-page { grid-column: 2 / -2; grid-row: auto; padding: var(--u); grid-template-rows: var(--u) var(--u) auto var(--u); }
+  :root[data-narrow] .tg-right { margin-top: var(--u); }
+  :root[data-narrow] .tg-left, :root[data-narrow] .tg-right { background: var(--paper); }
+  :root[data-narrow] .tg-body { overflow: visible; }
+  :root[data-narrow] .tg-spread { grid-template-columns: 1fr; row-gap: var(--u); }
+  :root[data-narrow] .tg-entries { columns: auto; height: auto; }
+  :root[data-narrow] .tg-map-art { width: 100%; height: calc(10 * var(--u)); }
+  :root[data-narrow] .tg-tab { display: none; }
+  :root[data-narrow] .tg-months { grid-template-columns: repeat(12, minmax(0, 1fr)); }

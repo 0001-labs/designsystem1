@@ -1,0 +1,33 @@
+{
+  "name": "@0001-labs/ds1-workspace",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "vp exec tsc --noEmit -p app/tsconfig.json && vp exec tsc --noEmit -p services/tsconfig.json",
+    "app:build": "cd app && vp run build",
+    "deploy": "node scripts/library-clean.mjs && vp run build && cd services && vp exec wrangler deploy --config ../wrangler.jsonc && node ../scripts/check-dash-files.mjs",
+    "services:dryrun": "cd services && vp run dryrun",
+    "reports:scan": "vp exec tsx \"../scripts/component-adoption.ts\"",
+    "reports:upload": "vp run reports:scan && cd services && vp exec wrangler r2 object put ds-one-libraries/reports/component-adoption.json --file ../.reports/component-adoption.json --remote --config ../wrangler.jsonc",
+    "architecture:upload": "cd services && vp exec wrangler r2 object put ds-one-libraries/reports/architecture.md --file ../.reports/architecture.md --content-type text/markdown --remote --config ../wrangler.jsonc",
+    "architecture:report": "cd services && vp exec wrangler r2 object put ds-one-libraries/reports/architecture-report.json --file ../.reports/architecture-report.json --content-type application/json --remote --config ../wrangler.jsonc",
+    "fonts:seed": "node scripts/seed-font-references.mjs",
+    "licensed:seed": "node scripts/seed-licensed-assets.mjs"
+  },
+  "dependencies": {
+    "@0001-labs/design-system-1": "0.6.17",
+    "@lit-labs/signals": "^0.1.3",
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

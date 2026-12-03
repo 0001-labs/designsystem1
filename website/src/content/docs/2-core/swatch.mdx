@@ -3,7 +3,7 @@ title: Swatch
 description: A small sample of a colour, beside a label or inside a button.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A swatch shows one colour in a square of its own, four fifths of a square wide and high (16px), so it stands on the sixteen beside words. A 1px line runs round the colour, so a pale colour still shows on the paper. It has square corners, and it draws nothing else.
 
@@ -44,6 +44,6 @@ A swatch has no role and no name, and a colour alone says nothing to someone who
 
 It has no slots, events or tokens of its own. The line is `--ds-border-color` and the outline `--ds-text-color`. Add `hidden` to hide it.
 
-Copy `swatch` through Sync 1. There is no React adapter: render `ds-swatch` itself after registering `DS1/2-core/ds-swatch`. On Apple platforms and Android it is `DS1Swatch`.
+Copy `swatch` through Sync 1. There is no React adapter: render `ds-swatch` itself after registering `ds1/2-core/ds-swatch`. On Apple platforms it is `DS1Swatch`.
 
 [Color](/2-core/color/) · [Select](/3-unit/select/) · [Colours](/colours/)

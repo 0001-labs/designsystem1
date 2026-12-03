@@ -19,6 +19,32 @@ export const isPlainRightClick = (event: Pick<MouseEvent, 'button' | 'altKey' | 
 /** A field being written: a right click there stays the browser's own, so pasting stays a click away. */
 export const EDITABLE = 'input, textarea, [contenteditable=""], [contenteditable="true"]';
 
+export const OWN_MENU = '[aria-haspopup="menu"]';
+
+export const keepsRightClick = (event: Event) =>
+  event.composedPath().some(node => typeof (node as Element).matches === 'function' && (node as Element).matches(`${EDITABLE}, ${OWN_MENU}`));
+
+export type ReportKeyboard = 'triple-r';
+
+export function reportKeyMatcher(keyboard?: ReportKeyboard): (event: KeyboardEvent) => boolean {
+  if (keyboard !== 'triple-r') return event => !event.repeat && isReportShortcut(event);
+  let presses = 0;
+  let last = 0;
+  return event => {
+    if (event.key !== 'r' || event.altKey || event.shiftKey || event.ctrlKey || event.metaKey || event.isComposing ||
+        event.defaultPrevented || event.composedPath().some(node => (node as Element).closest?.(EDITABLE))) {
+      presses = 0;
+      return false;
+    }
+    if (event.repeat) return false;
+    if (event.timeStamp - last > 500) presses = 0;
+    last = event.timeStamp;
+    if (++presses < 3) return false;
+    presses = 0;
+    return true;
+  };
+}
+
 /** What `load` gives back: the sheet (report-sheet.ts `startReport`), or anything that opens and stops like it. */
 export interface WokenSheet { open(about?: Element | null): void; stop(): void }
 
@@ -27,6 +53,7 @@ export interface ReportWakeOptions {
   load(): Promise<WokenSheet>;
   /** A plain right click wakes and opens it (the owner's way); without it, only the shortcut and the taps do. */
   rightClick?: boolean;
+  keyboard?: ReportKeyboard;
   /** The document to watch; the page's own by default. */
   doc?: Document;
 }
@@ -41,6 +68,10 @@ export function wakeReport(options: ReportWakeOptions): () => void {
   let loading: Promise<WokenSheet> | null = null;
   let sheet: WokenSheet | null = null;
   let stopped = false;
+  const isShortcut = reportKeyMatcher(options.keyboard);
+  let pointed: Element | null = null;
+  const move = (event: PointerEvent) => { if (event.pointerType === 'mouse') pointed = asElement(event.target); };
+  const leave = () => { pointed = null; };
   const load = (then?: (sheet: WokenSheet) => void) => {
     loading ??= options.load().then(loaded => {
       if (stopped) { loaded.stop(); return loaded; }
@@ -54,26 +85,33 @@ export function wakeReport(options: ReportWakeOptions): () => void {
   const context = (event: MouseEvent) => {
     if (!options.rightClick || sheet || !isPlainRightClick(event as MouseEvent & { pointerType?: string })) return;
     const at = asElement(event.target);
-    if (at?.closest(EDITABLE)) return;
+    if (keepsRightClick(event)) return;
     event.preventDefault(); event.stopPropagation();
     const under = event.button === 2 ? doc.elementFromPoint(event.clientX, event.clientY) : null;
     load(loaded => loaded.open(under ?? at));
   };
   const keydown = (event: KeyboardEvent) => {
-    if (sheet || !isReportShortcut(event) || event.repeat) return;
+    if (sheet || !isShortcut(event)) return;
     event.preventDefault(); event.stopPropagation();
     const focused = doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null;
-    load(loaded => loaded.open(focused));
+    const about = pointed?.isConnected ? pointed : focused;
+    load(loaded => loaded.open(about));
   };
   const touch = (event: PointerEvent) => { if (!sheet && event.pointerType !== 'mouse') load(); };
   const unwatch = () => {
     doc.removeEventListener('contextmenu', context, true);
     doc.removeEventListener('keydown', keydown, true);
     doc.removeEventListener('pointerdown', touch, true);
+    doc.removeEventListener('pointermove', move);
+    doc.documentElement.removeEventListener('pointerleave', leave);
   };
   doc.addEventListener('contextmenu', context, true);
   doc.addEventListener('keydown', keydown, true);
   doc.addEventListener('pointerdown', touch, { capture: true, passive: true });
+  if (options.keyboard === 'triple-r') {
+    doc.addEventListener('pointermove', move, { passive: true });
+    doc.documentElement.addEventListener('pointerleave', leave);
+  }
   return () => {
     stopped = true;
     unwatch();

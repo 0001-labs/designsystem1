@@ -1,0 +1,32 @@
+  .wall { --square: calc(20px * var(--ds-sf, 1)); display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(10 * var(--square)), 1fr)); gap: var(--square); margin-block: var(--square); }
+  .wall-item { position: relative; min-width: 0; transition: transform 200ms ease-out; }
+  .wall-item:hover, .wall-item:has(:focus-visible) { z-index: 10; transform: translateY(calc(var(--square) / -4)); }
+  .wall-item :global(ds-window) { display: block; width: 100%; --ds-window-height: auto; }
+  .wall-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ds-background); }
+  .wall-screen :global(iframe) { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 800px; border: 0; transform: scale(var(--fit, 0.25)); transform-origin: 0 0; pointer-events: none; }
+  .wall-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wall-caption::after { content: ''; position: absolute; inset: 0; }
+  .wall-caption:focus-visible { outline: none; }
+  .wall-item:has(.wall-caption:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  .wall-handset { width: 400px; transform: scale(var(--fit, 0.4)); transform-origin: 0 0; }
+  .wall-handset :global(ds-device-bezel) { display: block; width: 100%; }
+  .wall-phone :global(iframe) { border: 0; pointer-events: none; }
+
+  .stack { position: relative; display: block; aspect-ratio: 16 / 10; margin-block: calc(2 * var(--square)); }
+  .stack .wall-item { position: absolute; width: 46%; }
+  .stack .wall-item :global(ds-window) { box-shadow: 0 var(--square) calc(2 * var(--square)) color-mix(in srgb, var(--ds-text-color) 18%, transparent); }
+  .stack .wall-item:nth-child(1) { left: 0; top: 0; }
+  .stack .wall-item:nth-child(2) { left: 27%; top: 8%; }
+  .stack .wall-item:nth-child(3) { left: 54%; top: 2%; }
+  .stack .wall-item:nth-child(4) { left: 4%; top: 46%; }
+  .stack .wall-item:nth-child(5) { left: 30%; top: 50%; }
+  .stack .wall-item:nth-child(6) { left: 54%; top: 42%; }
+  .stack .wall-phone { left: 77%; top: 22%; width: 22%; }
+  .stack .wall-handset { filter: drop-shadow(0 var(--square) var(--square) color-mix(in srgb, var(--ds-text-color) 25%, transparent)); }
+
+  @media (prefers-reduced-motion: reduce) { .wall-item { transition: none; } }
+  @media (max-width: 760px) {
+    .stack { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
+    .stack .wall-item { position: relative; inset: auto; width: auto; }
+    .stack .wall-phone { display: none; }
+  }

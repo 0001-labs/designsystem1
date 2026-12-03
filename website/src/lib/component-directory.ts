@@ -6,7 +6,7 @@ export const LAYERS = COMPONENT_LAYERS.map(layer => layer.number !== 1 ? layer :
 });
 import { isSharedInterfaceIcon, sharedIconName } from './icons/icon-scope';
 
-const drawings = import.meta.glob<string>('../../../DS1/x-icon/*.svg', { query: '?raw', import: 'default', eager: true });
+const drawings = import.meta.glob<string>('../../../ds1/x-icon/*.svg', { query: '?raw', import: 'default', eager: true });
 export const ICONS = Object.entries(drawings)
   .map(([path, svg]) => ({ key: path.split('/').pop()!.replace('.svg', ''), svg }))
   .filter(icon => isSharedInterfaceIcon(icon.key))

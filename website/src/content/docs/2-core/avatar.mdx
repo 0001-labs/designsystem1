@@ -3,9 +3,9 @@ title: Avatar
 description: A person's or workspace's mark, one control high, round or square.
 ---
 
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ConstraintList from "../../../components/ConstraintList";
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 <ComponentExample example="avatar-borderless" />
 
@@ -13,13 +13,15 @@ import ComponentExample from "../../../components/ComponentExample.astro";
 
 `ds-avatar` draws a person or a workspace: a picture, an initial or an icon in a
 circle, or a square with `shape="square"`. It is one control high (16px times
-`--sf`), so it sits inside a one-square row with type in the small size.
+`--ds-sf`), so it sits inside a one-square row with type in the small size.
 `size="large"` is two squares. The product picks who a mark stands for, and
 handles selecting and acting on it. One- and two-digit numeric labels keep the
 same type size; letter pairs still fit within the mark.
 
 Use `initials="single"` for the first initial of the label or `initials="pair"`
 for the first and last. Set `initial` to supply the exact letters yourself.
+For a fixed pair that fits the avatar, set `--ds-avatar-pair-font-size`
+to `var(--ds-type-size-small)` to match a single compact initial.
 
 ```html
 <ds-avatar initials="pair" label="Ana Rivera"></ds-avatar>
@@ -46,8 +48,6 @@ are square, for example a workspace beside round people.
 <ds-avatar shape="square" initial="S" label="Studio"></ds-avatar>
 <ds-avatar shape="square" size="large" src="/workspaces/studio.png" initial="S" label="Studio"></ds-avatar>
 ```
-
-React takes the same `shape` on `Avatar`.
 
 ## Colour
 
@@ -79,15 +79,14 @@ A picture covers the circle; while it loads, or if it fails, the initial or icon
 stays. The person drawing (`icon="avatar"`) comes with the avatar itself, so it
 draws in the first frame; other icons come from the icon library as usual. `mask` with `fit="contain"` draws a monochrome mark in the text colour.
 
-A logo is not an avatar. The React `Logo` sets `logo`: a brand mark fitted into
+A logo is not an avatar. `logo` sets a brand mark fitted into
 its image area (`size="fill"`), unclipped and without the avatar's corners.
 Without a picture it shows its `initial`.
 
 ## Groups
 
 `ds-avatar-group` overlaps avatars by 3px. Copy `avatar` and
-`avatar-group` through Sync 1; React products import `Avatar`, `Logo` and
-`AvatarGroup` from `DS1/react/avatar` and `DS1/react/avatar-group`.
+`avatar-group` through Sync 1.
 
 ## Contrast
 

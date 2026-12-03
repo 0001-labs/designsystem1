@@ -1,8 +1,8 @@
 const sources = import.meta.glob<string>(
-  ['../../../DS1/2-core/**/*.ts', '../../../DS1/3-unit/**/*.ts', '../../../DS1/4-page/**/*.ts'],
+  ['../../../ds1/2-core/**/*.ts', '../../../ds1/3-unit/**/*.ts', '../../../ds1/4-page/**/*.ts', '../../../ds1/extensions/applike/{2-core,3-unit,4-page}/**/*.ts'],
   { query: '?raw', import: 'default', eager: true },
 );
-const docs = new Set(Object.keys(import.meta.glob('../content/docs/[234]-*/*.{md,mdx}')).map(path => path.replace(/^\.\.\/content\/docs\/|\.mdx?$/g, '')));
+const docs = new Set(Object.keys(import.meta.glob(['../content/docs/[234]-*/*.{md,mdx}', '../content/docs/extensions/applike/*.{md,mdx}'])).map(path => path.replace(/^\.\.\/content\/docs\/|\.mdx?$/g, '')));
 
 import { ALL_LAYERS } from '../../../shared/component-directory';
 
@@ -15,16 +15,16 @@ const nameOf = (tag: string) => NAMES.get(tag) ?? tag.slice(3).replace(/-/g, ' '
 
 export const TAG_LAYERS: Record<string, TagInfo> = {};
 for (const [path, source] of Object.entries(sources)) {
-  const folder = /\/DS1\/([234]-[a-z]+)\//.exec(path)![1];
+  const folder = /\/([234]-[a-z]+)\//.exec(path)![1];
+  const home = path.includes('/extensions/applike/') ? 'extensions/applike' : folder;
   const layer = Number(folder[0]) as Layer;
   for (const match of source.matchAll(/\b(?:define|customElement)\(\s*["'](ds-[a-z0-9-]+)["']/g)) {
     const tag = match[1];
     if (TAG_LAYERS[tag]) continue;
-    const page = path.includes('/2-core/chart/') || path.endsWith('/ds-chart.ts') ? '2-core/chart' : `${folder}/${tag.slice(3)}`;
+    const page = path.includes('/2-core/chart/') || path.endsWith('/ds-chart.ts') ? '2-core/chart' : `${home}/${tag.slice(3)}`;
     TAG_LAYERS[tag] = { layer, name: nameOf(tag), href: docs.has(page) ? `/${page}/` : undefined };
   }
 }
-TAG_LAYERS['ds-page'].href = '/4-page/layout/';
 
 export function layersIn(html: string): { layer: Layer; name: string; tags: { tag: string; name: string; href?: string }[] }[] {
   const tags = [...new Set([...html.matchAll(/<(ds-[a-z0-9-]+)/g)].map(match => match[1]))].filter(tag => TAG_LAYERS[tag]);

@@ -9,55 +9,38 @@ export interface ComponentExample {
   fit?: "content";
 }
 
+export function mountCmsSidebarExample(page: HTMLElementTagNameMap["ds-page"]) {
+  const sidebar = page.querySelector("ds-sidebar")!;
+  const narrow = matchMedia("(max-width: 599px)");
+  let collapsed = false;
+  const sync = () => {
+    const compact = collapsed && !narrow.matches;
+    sidebar.toggleAttribute("collapsed", compact);
+    page.toggleAttribute("sidebar-collapsed", compact);
+    if (!narrow.matches) page.closeDrawer();
+  };
+  narrow.addEventListener("change", sync);
+  sidebar.addEventListener("sidebar-collapse", event => {
+    collapsed = (event as CustomEvent<{ collapsed: boolean }>).detail.collapsed;
+    sync();
+  });
+  sidebar.addEventListener("click", event => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    sidebar.querySelector('[aria-current="page"]')?.removeAttribute("aria-current");
+    link.setAttribute("aria-current", "page");
+    page.querySelector("h2")!.textContent = link.querySelector("[data-sidebar-label]")!.textContent;
+    page.closeDrawer();
+  });
+}
+
 export const TABLE_DATA = [
   { product: "Atlas", users: 120, retention: "92%", status: "Active" },
   { product: "Harbor", users: 80, retention: "88%", status: "Active" },
   { product: "Meadow", users: 64, retention: "79%", status: "Paused" },
 ];
 export const TABLE_FOOTER = { product: "Total", users: 264 };
-
-export const MATRIX_DATA = {
-  groups: [
-    { id: 'stack', label: 'Stack', color: 'var(--ds-orange)' },
-    { id: 'parts', label: 'Parts', color: 'var(--ds-pink)' },
-    { id: 'platforms', label: 'Platforms', color: 'var(--ds-zenith-blue)' },
-  ],
-  columns: [
-    { id: 'typescript', label: 'TypeScript', group: 'stack' },
-    { id: 'database', label: 'Database', group: 'stack' },
-    { id: 'hosting', label: 'Hosting', group: 'stack' },
-    { id: 'sign-in', label: 'Sign-in', group: 'parts' },
-    { id: 'billing', label: 'Billing', group: 'parts' },
-    { id: 'languages', label: 'Languages', group: 'parts' },
-    { id: 'search', label: 'Search', group: 'parts' },
-    { id: 'web', label: 'Web', group: 'platforms' },
-    { id: 'iphone', label: 'iPhone', group: 'platforms' },
-    { id: 'mac', label: 'Mac', group: 'platforms' },
-  ],
-  rows: [
-    { id: 'atlas', label: 'Atlas' },
-    { id: 'harbor', label: 'Harbor' },
-    { id: 'meadow', label: 'Meadow' },
-    { id: 'summit', label: 'Summit' },
-  ],
-  cells: [
-    ...['typescript', 'database', 'hosting', 'web', 'iphone'].map(column => ({ row: 'atlas', column, mark: 'fill' })),
-    { row: 'atlas', column: 'sign-in', mark: 'triangle' }, { row: 'atlas', column: 'billing', mark: 'triangle' }, { row: 'atlas', column: 'languages', mark: 'outline' },
-    ...['typescript', 'hosting', 'web'].map(column => ({ row: 'harbor', column, mark: 'fill' })),
-    { row: 'harbor', column: 'sign-in', mark: 'outline' }, { row: 'harbor', column: 'search', mark: 'stripes' }, { row: 'harbor', column: 'billing', mark: 'dash' },
-    ...['typescript', 'database', 'web', 'mac'].map(column => ({ row: 'meadow', column, mark: 'fill' })),
-    { row: 'meadow', column: 'sign-in', mark: 'triangle' }, { row: 'meadow', column: 'languages', mark: 'stripes' }, { row: 'meadow', column: 'search', mark: 'dot' },
-    { row: 'summit', column: 'typescript', mark: 'fill' }, { row: 'summit', column: 'web', mark: 'fill' }, { row: 'summit', column: 'database', mark: 'dot' }, { row: 'summit', column: 'billing', mark: 'outline' },
-  ],
-  marks: [
-    { mark: 'fill', label: 'Uses' },
-    { mark: 'triangle', label: 'Shares one copy' },
-    { mark: 'outline', label: 'Copied in' },
-    { mark: 'stripes', label: 'Planned' },
-    { mark: 'dot', label: 'Not yet checked' },
-    { mark: 'dash', label: 'Not applicable' },
-  ],
-};
 
 export const HEAT_COUNTS = [0, 2, 5, 1, 0, 0, 3, 8, 4, 0, 1, 6, 12, 2, 0, 0, 7, 3, 9, 1, 0, 0, 2, 10, 5, 4, 0, 0, 1, 3, 6];
 
@@ -111,7 +94,7 @@ export const EXAMPLES: Record<string, ComponentExample> = {
     title: 'Persistent and timed toast messages',
     hint: 'Persistent stays until dismissed. Timed closes after four seconds; hover to pause its timer. Close either with its close button or a swipe.',
     height: 260,
-    html: `<ds-message form="toast" position="bottom-right" close-button></ds-message>
+    html: `<ds-message medium="toast" position="bottom-right" close-button></ds-message>
 <ds-row>
   <ds-button secondary data-toast="persistent">Persistent</ds-button>
   <ds-button secondary data-toast="timed">Timed</ds-button>
@@ -134,14 +117,14 @@ message.promise(save(), { loading: "Saving", success: "Saved", error: "Could not
     hint: 'The cycle moves through the seven chart types by itself; click it to choose one. Sample values only; move over a series to inspect a point. No live data is loaded.',
     height: 340,
     html: `<style>
-  .chart-stage { --ds-grid-color: color-mix(in srgb, var(--text-color) 12%, transparent); position: relative; isolation: isolate; box-sizing: border-box; width: 100%; width: round(down, 100%, 20px); padding: 20px; box-shadow: inset -1px -1px 0 var(--ds-grid-color); }
+  .chart-stage { --ds-grid-color: color-mix(in srgb, var(--ds-text-color) 12%, transparent); position: relative; isolation: isolate; box-sizing: border-box; width: 100%; width: round(down, 100%, 20px); padding: 20px; box-shadow: inset -1px -1px 0 var(--ds-grid-color); }
   .chart-stage > :not(ds-grid) { position: relative; }
   .chart-head { display: flex; justify-content: space-between; align-items: center; height: 20px; }
   .chart-views { height: 160px; margin-block: 20px; }
   .chart-views > [hidden] { display: none; }
   .chart-views > :not([hidden]) { animation: chart-in 240ms cubic-bezier(.2, 0, 0, 1); }
   .chart-views .compact { width: min(100%, 240px); margin-top: 60px; }
-  .chart-stage output { display: block; height: 20px; font-size: 10px; color: var(--text-color); }
+  .chart-stage output { display: block; height: 20px; font-size: 10px; color: var(--ds-text-color); }
   @keyframes chart-in { from { opacity: 0; transform: translateY(4px); } }
   @media (prefers-reduced-motion: reduce) { .chart-views > :not([hidden]) { animation: none; } }
 </style>
@@ -185,6 +168,27 @@ function render() {
 sidebar.addEventListener('sidebar-toggle', event => { expanded = event.detail.expanded; render(); });
 sidebar.addEventListener('sidebar-activate', event => { selected = event.detail.id; render(); });
 render();`,
+  },
+  'cms-sidebar': {
+    title: 'CMS sidebar', hint: 'Open the sidebar from the rail. The account stays in view while the links scroll.', height: 400,
+    html: `<ds-page layout="inspector" sidebar-rail drawer fill style="height: calc(16 * var(--ds-unit))">
+  <ds-sidebar variant="cms" slot="nav" label="Studio">
+    <a slot="header" data-sidebar-row href="#studio"><ds-icon type="people" aria-hidden="true"></ds-icon><span data-sidebar-label>Studio</span></a>
+    <a data-sidebar-row href="#products" aria-current="page"><ds-icon type="box" aria-hidden="true"></ds-icon><span data-sidebar-label>Products</span></a>
+    <a data-sidebar-row href="#orders"><ds-icon type="page" aria-hidden="true"></ds-icon><span data-sidebar-label>Orders</span></a>
+    <details><summary>Content <ds-icon type="right" aria-hidden="true"></ds-icon></summary>
+      <a data-sidebar-row href="#pages"><ds-icon type="page" aria-hidden="true"></ds-icon><span data-sidebar-label>Pages</span></a>
+    </details>
+    <details slot="footer"><summary>Sites <ds-icon type="right" aria-hidden="true"></ds-icon></summary>
+      <a data-sidebar-row href="#shop"><ds-icon type="globe" aria-hidden="true"></ds-icon><span data-sidebar-label>Studio shop</span></a>
+    </details>
+    <a slot="account" data-sidebar-row href="#profile">
+      <span data-sidebar-avatar aria-hidden="true">A</span><span data-sidebar-label>ada@example.com</span>
+    </a>
+  </ds-sidebar>
+  <section style="padding: var(--ds-unit)"><h2>Products</h2></section>
+</ds-page>`,
+    script: `(${mountCmsSidebarExample.toString()})(document.querySelector('ds-page[sidebar-rail]'));`,
   },
   'split': {
     title: 'Choices and repeated actions', hint: 'Choose a view or step through the date.',
@@ -255,15 +259,15 @@ render();`,
   },
   'banner': {
     title: 'A notice across the top', hint: 'With banner, the notice is a strip at the top of this isolated preview, its action at the end of the line.',
-    html: '<ds-message form="banner" tone="success" text="Your changes are saved" literal><a slot="actions" class="ds-link" href="/icons/">Browse icons</a></ds-message>',
+    html: '<ds-message medium="banner" tone="success" text="Your changes are saved" literal><a slot="actions" class="ds-link" href="/icons/">Browse icons</a></ds-message>',
   },
   'message-app': {
-    title: 'Leading to the app', hint: 'form="app" at the top of the page: drawn in iOS browsers other than Safari, which shows Apple\'s own banner. preview draws it here on any device.',
-    html: '<ds-message form="app" heading="Field notes" text="Notes for the day, kept on your phone" literal src="/favicon.svg" app-id="1234567890" open="https://example.com/notes" preview></ds-message>',
+    title: 'Leading to the app', hint: 'medium="app" at the top of the page: drawn in iOS browsers other than Safari, which shows Apple\'s own banner. preview draws it here on any device.',
+    html: '<ds-message medium="app" heading="Field notes" text="Notes for the day, kept on your phone" literal src="/favicon.svg" app-id="1234567890" open="https://example.com/notes" preview></ds-message>',
   },
   'banner-dismiss': {
     title: 'An action and a dismiss', hint: 'The close button fires ds-message-dismiss and hides the banner.',
-    html: '<ds-message form="banner" text="A new version is ready" literal dismissible><ds-button slot="actions" secondary>Reload</ds-button></ds-message>',
+    html: '<ds-message medium="banner" text="A new version is ready" literal dismissible><ds-button slot="actions" secondary>Reload</ds-button></ds-message>',
   },
   'empty': {
     title: 'Nothing here yet', hint: 'Without a heading, the title is the shared words in the current language.',
@@ -300,29 +304,11 @@ render();`,
   policies='[{"label":"Privacy policy","href":"#privacy"}]'>
 </ds-footer>`,
   },
-  'document': {
-    title: 'A legal notice', hint: 'The contents are built from the headings; the section in view is marked as you scroll.',
-    height: 420,
-    html: `<ds-document style="flex-basis:100%">
-  <h1>Terms</h1>
-  <p>These terms apply when you use the service.</p>
-  <h2>Using the service</h2>
-  <p>Keep your account to yourself, and tell us if someone else uses it.</p>
-  <h2>特定商取引法に基づく表記</h2>
-  <dl class="ds-definitions" lang="ja">
-    <dt>販売業者</dt><dd>Studio</dd>
-    <dt>販売価格</dt><dd>各商品ページに表示します。</dd>
-    <dt>お問い合わせ</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
-  </dl>
-  <h2>Changes</h2>
-  <p>When these terms change, the new ones apply from the date at the top.</p>
-</ds-document>`,
-  },
   'message-assistant': {
     title: 'An assistant message', hint: 'The same Message face, with an identity and actions supplied by the app.',
-    html: '<ds-message form="assistant" heading="Assistant" text="Your draft is ready to review." literal><ds-button slot="actions" secondary>Review draft</ds-button></ds-message>',
+    html: '<ds-message medium="assistant" heading="Assistant" text="Your draft is ready to review." literal><ds-button slot="actions" secondary>Review draft</ds-button></ds-message>',
   },
-  'notice': {
+  'message': {
     title: 'Four tones', hint: 'Danger is an alert, the others a status. The close button fires ds-message-dismiss and hides the notice.',
     html: `<ds-message text="Changes from an earlier session are stored on this device." literal></ds-message>
 <ds-message tone="success" text="Your changes are saved." literal></ds-message>
@@ -405,31 +391,6 @@ calendar.events = [
     height: 100,
     fit: 'content',
   },
-  'matrix': {
-    title: 'Products against their parts', hint: 'Hover or move with the arrow keys: the row and the column light up. Pressing a square fires cell-press.',
-    html: `<ds-matrix label="Products and parts" literal totals totals-label="Products"></ds-matrix>`,
-    script: `const matrix = document.querySelector('ds-matrix');
-matrix.groups = [
-  { id: 'stack', label: 'Stack', color: 'var(--ds-orange)' },
-  { id: 'parts', label: 'Parts', color: 'var(--ds-pink)' },
-];
-matrix.columns = [
-  { id: 'typescript', label: 'TypeScript', group: 'stack' },
-  { id: 'sign-in', label: 'Sign-in', group: 'parts' },
-];
-matrix.rows = [{ id: 'atlas', label: 'Atlas' }, { id: 'harbor', label: 'Harbor' }];
-matrix.cells = [
-  { row: 'atlas', column: 'typescript', mark: 'fill' },
-  { row: 'atlas', column: 'sign-in', mark: 'triangle' },
-  { row: 'harbor', column: 'sign-in', mark: 'outline' },
-];
-matrix.marks = [
-  { mark: 'fill', label: 'Uses' },
-  { mark: 'triangle', label: 'Shares one copy' },
-  { mark: 'outline', label: 'Copied in' },
-];`,
-    height: 360,
-  },
   'carousel': {
     title: "A gallery of photographs",
     hint: "Real photographs in twelve-square frames. Swipe, scroll, or use the arrows and dots.",
@@ -460,7 +421,7 @@ matrix.marks = [
     <span slot="title">Everyday chair</span>
     <ds-image slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" ratio="1" fit="contain"></ds-image>
   </ds-card>
-  <ds-card tone="apple-green" width="16" height="16" media="center">
+  <ds-card tone="apple" width="16" height="16" media="center">
     <span slot="label">Made for slow mornings</span>
     <span slot="title">A little room to breathe</span>
     <ds-image slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" ratio="4 / 3"></ds-image>
@@ -487,7 +448,7 @@ matrix.marks = [
     <span slot="title">Everyday chair</span>
     <ds-image slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" ratio="1" fit="contain"></ds-image>
   </ds-card>
-  <ds-card tone="apple-green" width="16" height="16" media="center">
+  <ds-card tone="apple" width="16" height="16" media="center">
     <span slot="label">Made for slow mornings</span>
     <span slot="title">A little room to breathe</span>
     <ds-image slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" ratio="4 / 3"></ds-image>
@@ -534,7 +495,7 @@ matrix.marks = [
   },
   'card': {
     title: 'A thing shown on its own fill', hint: 'Its name, a title and a picture that runs off the foot. With href the whole card is one link.',
-    html: `<ds-card href="#lists" tone="sharp-blue" width="14" height="18" media="center">
+    html: `<ds-card href="#lists" tone="sharp" width="14" height="18" media="center">
   <span slot="label">Lists</span>
   <span slot="title">Everything on one grid</span>
   <span slot="media" style="display:block;width:calc(var(--ds-unit) * 10);height:calc(var(--ds-unit) * 10);border-radius:var(--ds-radius);background:var(--ds-zenith-blue)"></span>
@@ -598,67 +559,41 @@ document.addEventListener('ds-row-press', event => {
   rows.forEach(row => { row.current = row === event.target ? 'page' : null; });
 });`,
   },
-  'tree': {
-    title: 'Folders and files', hint: 'Open a folder, choose a file, or move with the arrow keys. Enter or a double click opens a file.', height: 220,
-    html: '<ds-sidebar tree label="Files"></ds-sidebar>',
-    script: `const tree = document.querySelector('ds-sidebar[tree]');
-const files = [
-  { id: 'projects', label: 'Projects', icon: 'folder', children: [
-    { id: 'atlas', label: 'Atlas', icon: 'folder', children: [{ id: 'intro', label: 'intro.mp4', icon: 'video', meta: '12 MB' }, { id: 'notes', label: 'notes.md', icon: 'page', meta: '2 KB' }] },
-    { id: 'harbor', label: 'Harbor', icon: 'folder', children: [{ id: 'plan', label: 'plan.pdf', icon: 'pdf', meta: '340 KB' }] },
-  ] },
-  { id: 'trash', label: 'Trash', icon: 'delete', children: [] },
-];
-const open = new Set(['projects', 'atlas']);
-let selected = 'notes';
-function rows(nodes, depth = 0) {
-  return nodes.flatMap(node => [
-    { id: node.id, label: node.label, icon: node.icon, meta: node.meta, depth, selected: node.id === selected,
-      expanded: node.children ? open.has(node.id) : undefined },
-    ...(node.children && open.has(node.id) ? rows(node.children, depth + 1) : []),
-  ]);
-}
-function render() { tree.items = rows(files); }
-tree.addEventListener('sidebar-toggle', event => { event.detail.expanded ? open.add(event.detail.id) : open.delete(event.detail.id); render(); });
-tree.addEventListener('sidebar-select', event => { selected = event.detail.id; render(); });
-tree.addEventListener('sidebar-activate', event => { document.querySelector('#event-output').textContent = 'Opened ' + event.detail.id; });
-render();`,
-  },
   "list": {
     "title": "Receipts and totals",
     "hint": "Names, reference codes and tabular amounts share one baseline. The currency column stays aligned as values change.",
     "height": 200,
-    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Bookbinding</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1042</ds-text><ds-text literal class=\"number\" >48.00</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Studio paper</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1043</ds-text><ds-text literal class=\"number\" >126.50</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Courier</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1044</ds-text><ds-text literal class=\"number\" >9.80</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Print proofs</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1045</ds-text><ds-text literal class=\"number\" >72.00</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"name\" strong>Total</ds-text><ds-text literal class=\"number\" strong>256.30</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Bookbinding</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1042</ds-text><ds-text literal class=\"number\" >48.00</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Studio paper</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1043</ds-text><ds-text literal class=\"number\" >126.50</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Courier</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1044</ds-text><ds-text literal class=\"number\" >9.80</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Print proofs</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1045</ds-text><ds-text literal class=\"number\" >72.00</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"name\" strong>Total</ds-text><ds-text literal class=\"number\" strong>256.30</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   "list-reading": {
     "title": "Reading queue",
     "hint": "A check, a title and a small reading time sit on the same row. The current destination is highlighted; muted text marks what is finished.",
     "height": 200,
-    "html": "<ds-list class=\"showcase\">\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"check\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" tone=\"muted\">The shape of a city</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">12 min</ds-text></ds-row>\n  <ds-row interactive nav current><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Walking after rain</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">8 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Notes from the coast</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">16 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"star\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A small observatory</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">6 min</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"check\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" tone=\"muted\">The shape of a city</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">12 min</ds-text></ds-row>\n  <ds-row interactive nav current><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Walking after rain</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">8 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Notes from the coast</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">16 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"star\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A small observatory</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">6 min</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   "list-files": {
     "title": "A working folder",
     "hint": "Different file icons occupy the same square. Filenames use a monospace face; the names, formats and sizes keep their columns.",
     "height": 200,
-    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"folder\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >Reference</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Folder</ds-text><ds-text literal class=\"number\" >6 files</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"pdf\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >field-guide.pdf</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Document</ds-text><ds-text literal class=\"number\" >2.4 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"image\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >north-window.jpg</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Image</ds-text><ds-text literal class=\"number\" >840 KB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"music\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >room-tone.wav</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Audio</ds-text><ds-text literal class=\"number\" >18 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >notes.txt</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Text</ds-text><ds-text literal class=\"number\" >4 KB</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"folder\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >Reference</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Folder</ds-text><ds-text literal class=\"number\" >6 files</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"pdf\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >field-guide.pdf</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Document</ds-text><ds-text literal class=\"number\" >2.4 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"image\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >north-window.jpg</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Image</ds-text><ds-text literal class=\"number\" >840 KB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"music\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >room-tone.wav</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Audio</ds-text><ds-text literal class=\"number\" >18 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >notes.txt</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Text</ds-text><ds-text literal class=\"number\" >4 KB</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   "list-schedule": {
     "title": "An afternoon programme",
     "hint": "Times use a fixed-width face, session names use regular text, and room labels use the small size. Every session is one square high.",
     "height": 200,
-    "html": "<ds-list class=\"showcase\">\n  <ds-row ><ds-text literal class=\"time\" >13:00</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Doors open</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >13:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Drawing with light</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 2</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:15</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A short interval</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Garden</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Listening to spaces</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 1</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >15:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Questions and tea</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n  <ds-row ><ds-text literal class=\"time\" >13:00</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Doors open</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >13:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Drawing with light</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 2</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:15</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A short interval</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Garden</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Listening to spaces</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 1</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >15:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Questions and tea</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   "list-people": {
     "title": "A small team",
     "hint": "Initials, names, roles and availability align without pictures. The avatar and label share the lower sixteen of each row.",
     "height": 200,
-    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Mina Ito\" initial=\"M\"></ds-avatar></span><ds-text literal class=\"name\" >Mina Ito</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Editor</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Alex Reed\" initial=\"A\"></ds-avatar></span><ds-text literal class=\"name\" >Alex Reed</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Photographer</ds-text><ds-text literal class=\"meta\" size=\"small\">Away</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Noor Patel\" initial=\"N\"></ds-avatar></span><ds-text literal class=\"name\" >Noor Patel</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Researcher</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Sam Rivera\" initial=\"S\"></ds-avatar></span><ds-text literal class=\"name\" >Sam Rivera</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Producer</ds-text><ds-text literal class=\"meta\" size=\"small\">In a meeting</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Mina Ito\" initial=\"M\"></ds-avatar></span><ds-text literal class=\"name\" >Mina Ito</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Editor</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Alex Reed\" initial=\"A\"></ds-avatar></span><ds-text literal class=\"name\" >Alex Reed</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Photographer</ds-text><ds-text literal class=\"meta\" size=\"small\">Away</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Noor Patel\" initial=\"N\"></ds-avatar></span><ds-text literal class=\"name\" >Noor Patel</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Researcher</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Sam Rivera\" initial=\"S\"></ds-avatar></span><ds-text literal class=\"name\" >Sam Rivera</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Producer</ds-text><ds-text literal class=\"meta\" size=\"small\">In a meeting</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   "list-details": {
     "title": "Titles with a second line",
     "hint": "Each entry uses two aligned rows: a stronger title above, with a quiet description and reference below. The icon column stays open on the second line.",
     "height": 240,
-    "html": "<ds-list class=\"showcase\">\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Field recordings</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">FR-028</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Coastal paths, early morning</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Material studies</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">MS-013</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Paper, cloth and translucent surfaces</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Exhibition notes</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">EN-006</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Measurements and installation references</ds-text></ds-row></div>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
+    "html": "<ds-list class=\"showcase\">\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Field recordings</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">FR-028</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Coastal paths, early morning</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Material studies</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">MS-013</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Paper, cloth and translucent surfaces</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Exhibition notes</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">EN-006</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Measurements and installation references</ds-text></ds-row></div>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
   'accordion': {
     title: 'Open the details', hint: 'Click the summary or focus it and press Enter.',
@@ -673,7 +608,7 @@ render();`,
   },
   'table': {
     title: 'A table with data', hint: 'Rows and the totals are assigned in JavaScript; the headers come from the keys.',
-    html: '<ds-table label="Products"></ds-table>',
+    html: '<ds-table frame label="Products"></ds-table>',
     script: `const table = document.querySelector("ds-table");\ntable.data = ${JSON.stringify(TABLE_DATA, null, 2)};\ntable.footer = ${JSON.stringify(TABLE_FOOTER)};`,
     height: 240,
   },
@@ -689,7 +624,7 @@ render();`,
   <label>Spacing <ds-select><select data-grid-option="size"><option value="10">10px</option><option value="20" selected>20px</option><option value="40">40px</option></select></ds-select></label>
   <label>Rows <ds-select><select data-grid-option="row-size"><option value="">Square</option><option value="30">30px</option><option value="40">40px</option></select></ds-select></label>
   <label>Ink <ds-select><select data-grid-option="color"><option value="">Neutral</option><option value="var(--ds-sharp-blue)">Blue</option><option value="var(--ds-apple-green)">Green</option><option value="var(--ds-pink)">Pink</option></select></ds-select></label>
-  <label>Paper <ds-select><select data-grid-option="paper"><option value="">Clear</option><option value="color-mix(in srgb, var(--ds-sharp-blue) 12%, var(--background))">Blue</option><option value="color-mix(in srgb, var(--ds-apple-green) 12%, var(--background))">Green</option><option value="color-mix(in srgb, var(--ds-pink) 12%, var(--background))">Pink</option></select></ds-select></label>
+  <label>Paper <ds-select><select data-grid-option="paper"><option value="">Clear</option><option value="color-mix(in srgb, var(--ds-sharp-blue) 12%, var(--ds-background))">Blue</option><option value="color-mix(in srgb, var(--ds-apple-green) 12%, var(--ds-background))">Green</option><option value="color-mix(in srgb, var(--ds-pink) 12%, var(--ds-background))">Pink</option></select></ds-select></label>
 </div>
 <div style="position: relative; isolation: isolate; width: 100%; min-height: calc(160px * var(--ds-sf, 1));">
   <ds-grid contained></ds-grid>
@@ -742,7 +677,7 @@ document.querySelectorAll('[data-grid-option]').forEach(control => {
   },
   'app': {
     title: 'An application in its frame', hint: 'The bar, the navigation, the work and an inspector. Drag a line beside a pane, or focus it and use the arrow keys: the pane moves in whole squares.',
-    html: '<ds-app name="Field notes" home="#" resize-key="example-app" nav-width="8" aside-width="8" fixed-scale>\n  <span slot="bar">Workspace / Spring survey</span>\n  <div slot="actions"><ds-button secondary>Share</ds-button></div>\n  <ds-sidebar slot="nav" label="Notebooks"></ds-sidebar>\n  <ds-row slot="header" fill><ds-text literal strong>Spring survey</ds-text><ds-button primary>New note</ds-button></ds-row>\n  <ds-list>\n    <ds-row fill><ds-text literal>Heron by the north pond</ds-text><ds-text literal tone="muted">Today</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Willows coming into leaf</ds-text><ds-text literal tone="muted">Monday</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Frogspawn in the ditch</ds-text><ds-text literal tone="muted">Sunday</ds-text></ds-row>\n  </ds-list>\n  <ds-list slot="aside" aria-label="Properties">\n    <ds-row fill><ds-text literal tone="muted">Notes</ds-text><ds-text literal>3</ds-text></ds-row>\n    <ds-row fill><ds-text literal tone="muted">Started</ds-text><ds-text literal>12 April</ds-text></ds-row>\n  </ds-list>\n</ds-app>',
+    html: '<ds-app name="Docs" home="#" resize-key="example-app" grid-anchor="bottom" nav-width="8" aside-width="8" fixed-scale>\n  <span slot="bar">Workspace / Spring survey</span>\n  <div slot="actions"><ds-button secondary>Share</ds-button></div>\n  <ds-sidebar slot="nav" label="Notebooks"></ds-sidebar>\n  <ds-row slot="header" fill><ds-text literal strong>Spring survey</ds-text><ds-button primary>New note</ds-button></ds-row>\n  <ds-list>\n    <ds-row fill><ds-text literal>Heron by the north pond</ds-text><ds-text literal tone="muted">Today</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Willows coming into leaf</ds-text><ds-text literal tone="muted">Monday</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Frogspawn in the ditch</ds-text><ds-text literal tone="muted">Sunday</ds-text></ds-row>\n  </ds-list>\n  <ds-list slot="aside" aria-label="Properties">\n    <ds-row fill><ds-text literal tone="muted">Notes</ds-text><ds-text literal>3</ds-text></ds-row>\n    <ds-row fill><ds-text literal tone="muted">Started</ds-text><ds-text literal>12 April</ds-text></ds-row>\n  </ds-list>\n</ds-app>',
     height: 400,
   },
   'page': {
@@ -754,7 +689,7 @@ document.querySelectorAll('[data-grid-option]').forEach(control => {
 
 export const PAGE_EXAMPLES: Record<string, string[]> = {
   '2-core/switch': ['toggle'],
-  '2-core/message': ['notice', 'banner', 'message-app', 'toast', 'message-assistant'],
+  '2-core/message': ['message', 'banner', 'message-app', 'toast', 'message-assistant'],
   '2-core/chart': ['chart'],
   '2-core/avatar': ['avatar-borderless', 'avatar'],
   '2-core/button': ['button', 'button-icon', 'split'],
@@ -767,16 +702,16 @@ export const PAGE_EXAMPLES: Record<string, string[]> = {
   '2-core/empty': ['empty', 'empty-search'],
   '2-core/stat': ['stat'], '2-core/progress': ['meter', 'steps', 'pagedots'],
   '2-core/cycle': ['cycle', 'language'],
-  '2-core/gap': ['gap'],
-  '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'tree'],
-  '3-unit/accordion': ['accordion'], '3-unit/form': ['form'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
-  '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-range', 'calendar-picker', 'calendar-swimlane', 'calendar-activity'], '3-unit/matrix': ['matrix'],
+  'extensions/applike/gap': ['gap'],
+  '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'cms-sidebar'],
+  '3-unit/accordion': ['accordion'], 'extensions/applike/form': ['form'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
+  '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-range', 'calendar-picker', 'calendar-swimlane', 'calendar-activity'],
   '3-unit/table': ['table'],
-  '4-page/container': ['container'], '4-page/grid': ['grid'],
+  'extensions/applike/container': ['container'], 'extensions/applike/grid': ['grid'],
   '4-page/page': ['page'], '4-page/app': ['app'],
-  '2-core/swatch': ['swatch'], '2-core/token': ['token'], '2-core/activity': ['activity'], '2-core/radio': ['radio-choice'],
+  '2-core/swatch': ['swatch'], 'extensions/applike/token': ['token'], '2-core/activity': ['activity'], '2-core/radio': ['radio-choice'],
   '3-unit/menu': ['menu', 'menu-floating'], '3-unit/avatar-group': ['avatar-group'],
-  '4-page/header': ['header'], '4-page/footer': ['footer', 'footer-contact'], '4-page/document': ['document'],
+  '4-page/header': ['header'], '4-page/footer': ['footer', 'footer-contact'],
 };
 
 for (const [page, examples] of Object.entries(SHOWCASE_PAGES)) {

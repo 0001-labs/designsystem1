@@ -11,7 +11,13 @@ export function iconMap(source: string): Map<string, string> {
   return map;
 }
 export function readIconMap(path: string): Map<string, string> | null {
-  return existsSync(path) ? iconMap(readFileSync(path, "utf8")) : null;
+  if (!existsSync(path)) return null;
+  const map = iconMap(readFileSync(path, "utf8"));
+  for (const half of ["icons-immediate.ts", "icons-extra.ts"]) {
+    const sibling = join(dirname(path), half);
+    if (existsSync(sibling)) for (const [name, svg] of iconMap(readFileSync(sibling, "utf8"))) map.set(name, svg);
+  }
+  return map;
 }
 const compact = (svg: string) => svg.replace(/\s+/g, "");
 const NAME = /^[a-z0-9][a-z0-9-]*$/i;
@@ -729,7 +735,7 @@ const WELL_KNOWN: Record<string, string> = {
   download: "download", upload: "upload", play: "play-alt", pause: "pause", stop: "stop", undo: "undo", redo: "redo",
   refresh: "refresh", "refresh-cw": "refresh", "rotate-cw": "refresh", "arrow-clockwise": "refresh", history: "history",
   "log-in": "sign-in", "sign-in": "sign-in", "log-out": "sign-out", "sign-out": "sign-out", image: "icon", photo: "icon", folder: "folder", file: "page", "file-text": "page",
-  bell: "notifications", info: "info", "help-circle": "help", "circle-help": "help", question: "help", "alert-triangle": "warning", "triangle-alert": "warning", warning: "warning",
+  bell: "bell", info: "info", "help-circle": "help", "circle-help": "help", question: "help", "alert-triangle": "warning", "triangle-alert": "warning", warning: "warning",
   sun: "sun", moon: "moon", monitor: "system", paperclip: "attach", mic: "mic", "mic-off": "unmic", camera: "camera", code: "code",
   bold: "bold", italic: "italic", underline: "underline", strikethrough: "strike", sparkles: "sparkle", sparkle: "sparkle",
   grip: "handle", "grip-vertical": "handle", "dots-six-vertical": "handle", maximize: "expand", expand: "expand", minimize: "minimize",

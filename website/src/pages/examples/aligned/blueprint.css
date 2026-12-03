@@ -1,0 +1,80 @@
+  html { background: #173a7a; }
+  .blueprint {
+    --blue: #173a7a;
+    --line: #f2f6ff;
+    --faint: rgba(230, 240, 255, 0.1);
+    --mid: rgba(230, 240, 255, 0.2);
+    color: var(--line);
+    background-color: var(--blue);
+    background-image:
+      linear-gradient(var(--mid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mid) 1px, transparent 1px),
+      linear-gradient(var(--faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+    background-size: calc(5 * var(--u)) calc(5 * var(--u)), calc(5 * var(--u)) calc(5 * var(--u)), var(--u) var(--u), var(--u) var(--u);
+    background-position: calc(2 * var(--u) - 0.5px) calc(2 * var(--u) - 0.5px);
+    font-family: 'Architects Daughter', 'Bradley Hand', 'Marker Felt', cursive;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  .plan { grid-column: 2 / span 44; grid-row: 2 / span 37; width: 100%; height: 100%; overflow: visible; }
+  .plan .sheet-hit { fill: transparent; }
+  .plan .room { fill: transparent; stroke: var(--line); stroke-width: 0.3; transition: fill 160ms ease; cursor: crosshair; }
+  .plan .room.lit { fill: rgba(255, 255, 255, 0.16); }
+  .plan .outer { fill: none; stroke: var(--line); stroke-width: 0.6; }
+  .plan .terrace { fill: none; stroke: var(--line); stroke-width: 0.08; stroke-dasharray: 0.4 0.3; }
+  .plan .cut { fill: var(--blue); }
+  .plan .glass { stroke: var(--line); stroke-width: 0.06; }
+  .plan .leaf { stroke: var(--line); stroke-width: 0.12; }
+  .plan .swing { fill: none; stroke: var(--line); stroke-width: 0.05; stroke-dasharray: 0.25 0.15; }
+  .plan .furn { fill: none; stroke: rgba(242, 246, 255, 0.6); stroke-width: 0.06; pointer-events: none; }
+  .plan .dim { stroke: var(--line); stroke-width: 0.05; fill: none; }
+  .plan .tick { stroke: var(--line); stroke-width: 0.12; }
+  .plan .dimtext { fill: var(--line); font-size: 0.75px; text-anchor: middle; font-family: 'Architects Daughter', 'Bradley Hand', cursive; }
+  .plan .label { fill: var(--line); font-size: 0.85px; text-anchor: middle; font-family: 'Architects Daughter', 'Bradley Hand', cursive; pointer-events: none; }
+  .plan .label.small { font-size: 0.65px; }
+  .plan .label.area { opacity: 0.7; }
+  .plan .label.lit { font-weight: bold; }
+  .plan .label.area.lit { opacity: 1; font-size: 0.9px; }
+
+  .schedule { grid-column: -18 / -2; grid-row: 3 / span 16; }
+  .schedule h2 { margin: 0; font: calc(20px * var(--ds-sf)) / calc(2 * var(--u)) 'Architects Daughter', cursive; border-bottom: 1px solid var(--line); }
+  .schedule table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .schedule td { height: var(--u); padding: 0; white-space: nowrap; }
+  .schedule .size { opacity: 0.65; font-size: calc(12px * var(--ds-sf)); }
+  .schedule .m2 { text-align: right; }
+  .schedule tbody tr { cursor: crosshair; }
+  .schedule tbody tr.lit { background: rgba(255, 255, 255, 0.16); }
+  .schedule tbody tr:focus-visible { outline: 1px dashed var(--line); outline-offset: -1px; }
+  .schedule tfoot td { border-top: 1px solid var(--line); }
+  .readout { margin: var(--u) 0 0; min-height: calc(2 * var(--u)); opacity: 0.9; }
+
+  .north { grid-column: -7 / span 4; grid-row: 20 / span 4; width: 100%; height: 100%; }
+  .north .ring { fill: none; stroke: var(--line); stroke-width: 0.08; }
+  .north .arrow { fill: var(--line); }
+  .north .n { fill: var(--blue); font-size: 0.9px; text-anchor: middle; font-family: 'Architects Daughter', cursive; dominant-baseline: middle; }
+
+  .titleblock { grid-column: -18 / -2; grid-row: -14 / -2; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: calc(2 * var(--u)); border: 2px solid var(--line); box-sizing: border-box; }
+  .titleblock > div { display: grid; grid-template-rows: calc(var(--u) * 0.7) calc(var(--u) * 1.3); padding: 0 calc(var(--u) / 4); box-shadow: inset -1px -1px 0 var(--line); overflow: hidden; }
+  .titleblock span { font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) * 0.8); opacity: 0.75; }
+  .titleblock b { font-weight: normal; line-height: calc(var(--u) * 1.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .titleblock .project, .titleblock .drawing, .titleblock .office, .titleblock .scalebar { grid-column: 1 / -1; }
+  .titleblock .project b { font-size: calc(17px * var(--ds-sf)); }
+  .titleblock .scalebar { position: relative; display: grid; grid-template-columns: repeat(10, var(--u)); grid-template-rows: var(--u); align-content: center; }
+  .scalebar i { height: calc(var(--u) / 2); border: 1px solid var(--line); box-sizing: border-box; align-self: center; }
+  .scalebar i.on { background: var(--line); }
+  .scalebar .s0, .scalebar .s5 { position: absolute; bottom: 0; font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) * 0.6); opacity: 1; }
+  .scalebar .s0 { left: calc(var(--u) / 4); }
+  .scalebar .s5 { left: calc(10.25 * var(--u)); }
+  .titleblock .office { grid-template-rows: var(--u) var(--u); align-content: center; }
+  .titleblock .office b { font-size: calc(15px * var(--ds-sf)); line-height: var(--u); }
+  .titleblock .office span { line-height: var(--u); }
+
+  :root[data-narrow] .blueprint { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .blueprint > * { grid-column: 1 / -1; grid-row: auto; }
+  :root[data-narrow] .plan { grid-row: 2 / span 12; height: auto; aspect-ratio: 44 / 37; }
+  :root[data-narrow] .schedule, :root[data-narrow] .titleblock { grid-column: 2 / -2; margin-top: var(--u); }
+  :root[data-narrow] .schedule { grid-row-start: 15; }
+  :root[data-narrow] .north { grid-column: 2 / span 3; grid-row-start: 16; margin-top: var(--u); height: calc(3 * var(--u)); }
+  :root[data-narrow] .titleblock { grid-row-start: 17; }

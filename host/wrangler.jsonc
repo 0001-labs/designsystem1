@@ -1,0 +1,36 @@
+{
+  "name": "designsystem1",
+  "account_id": "ce6189d5ac975158991e207a3c4e1cd5",
+  "main": "./services/src/index.ts",
+  "compatibility_date": "2026-07-24",
+  "workers_dev": false,
+  "services": [{"binding":"OWNER_IDENTITY","service":"0001-system","entrypoint":"ConsistencyIdentity"}, {"binding":"FEEDBACK","service":"0001-system","entrypoint":"DesignSystemFeedback"}],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "LIBRARIES",
+      "bucket_name": "ds-one-libraries"
+    }
+  ],
+  "routes": [
+    { "pattern": "icon.designsystem1.com", "custom_domain": true },
+    { "pattern": "dash.designsystem1.com", "custom_domain": true },
+    { "pattern": "play.designsystem1.com", "custom_domain": true },
+    {
+      "pattern": "designsystem1.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.designsystem1.com",
+      "custom_domain": true
+    }
+  ]
+}

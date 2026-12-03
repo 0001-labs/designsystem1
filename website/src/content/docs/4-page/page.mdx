@@ -3,8 +3,8 @@ title: Page
 description: "A standard page: where units stand on the grid, in six layouts with the same five areas."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ComponentExample from "../../../components/ComponentExample";
+import ConstraintList from "../../../components/ConstraintList";
 
 A page places units on the grid: navigation, content and optional supporting areas, in one of six layouts. See all six as full pages in [Page layouts](/start-here/examples/layouts/).
 
@@ -106,20 +106,18 @@ Centring a column in the width it has can leave it on a half square, off the gri
 
 ## In React
 
-Import the typed adapter. It renders `<ds-page>` with `layout`, `divided`, `measure`, `fill`, `view`, `drawer` and `drawerLabel` typed, so the product declares nothing of its own:
+React uses the element directly. Import `4-page/ds-page` once in the browser entry, as for the other components. React does not know custom elements, so a TypeScript product declares a `ds-page` entry in its own `JSX.IntrinsicElements`.
 
 ```tsx
-import { Page } from "./design/react/page";
+import "@0001-labs/design-system-1/ds1/4-page/ds-page";
 
-<Page layout="column" measure={28} divided>
+<ds-page layout="column" measure="28" divided>
   <h1 slot="header">Settings</h1>
   …
-</Page>
+</ds-page>
 ```
 
-The adapter does not register the element: import `4-page/ds-page` once in the browser entry, as for the other components. A product that writes `<ds-page>` directly instead needs a `JSX.IntrinsicElements` entry for it in its own declarations, because React does not know custom elements; the adapter replaces that entry. Sync 1 copies `react/page.ts` with the component when a product names `page` in its `components`.
-
-[Grid](/4-page/grid/) · [Container](/4-page/container/) · [Sidebar](/3-unit/sidebar/) · [List](/3-unit/list/) · [Row](/3-unit/row/)
+[Grid](/extensions/applike/grid/) · [Container](/extensions/applike/container/) · [Sidebar](/3-unit/sidebar/) · [List](/3-unit/list/) · [Row](/3-unit/row/)
 
 Sidebar pages also accept `resizable`. Their navigation and content resize continuously during the drag, then snap on release. Set `nav-width` to a width in squares (4–24); `ds-page-resize` reports `detail.navWidth`. Arrow keys move one square, Shift five, and Enter or a double press goes back to the given width. The divider stays hidden in the phone drawer.
 

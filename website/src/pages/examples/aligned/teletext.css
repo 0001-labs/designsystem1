@@ -1,0 +1,54 @@
+  html { background: #000; }
+  .tt { background: #000; color: #fff; font-family: var(--ds-typeface-regular); }
+  .tt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .tt-page { display: block; width: 100%; height: 100%; z-index: 1; }
+  .tt-set { background: #17181b; border-radius: var(--u); box-shadow: inset 0 0 0 1px #2a2b30; }
+  :root[data-narrow] .tt-set { display: none; }
+  .tt-page .tt-type { font-family: Monaco, Menlo, 'Andale Mono', monospace; font-size: 1px; font-weight: 700; text-anchor: middle; }
+  .tt-page .tt-conceal { visibility: hidden; }
+  .tt-page[data-revealed] .tt-conceal { visibility: visible; }
+  .tt-page .tt-key { cursor: pointer; outline: none; }
+  .tt-page .tt-key:hover .tt-ring, .tt-page .tt-key:focus-visible .tt-ring { stroke: #fff; stroke-width: 0.08; }
+  .tt-page .tt-flash { animation: tt-flash 1s steps(1, end) 8; }
+  @keyframes tt-flash { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tt-page .tt-flash { animation: none; } }
+
+  .tt-remote {
+    display: grid;
+    grid-template-columns: var(--u) repeat(8, var(--u)) var(--u);
+    grid-template-rows: var(--u) var(--u) calc(2 * var(--u)) var(--u) calc(11 * var(--u)) var(--u) calc(2 * var(--u)) var(--u) calc(2 * var(--u)) var(--u);
+    background: #2a2b2f;
+    border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) calc(var(--u) * 0.5) calc(var(--u) * 0.5);
+    color: #c9cbd1;
+    font-size: calc(12px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .tt-remote > * { grid-column: 2 / span 8; }
+  .tt-brand { grid-row: 2; margin: 0; text-align: center; font-family: Futura, 'Avenir Next', sans-serif; font-style: italic; letter-spacing: 0.08em; color: #8d9098; }
+  .tt-led { grid-row: 3; display: block; background: #120606; color: #ff3826; font: calc(26px * var(--ds-sf)) / calc(2 * var(--u)) 'Andale Mono', Menlo, monospace; text-align: center; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(255, 56, 38, 0.6); }
+  .tt-digits { grid-row: 5; display: grid; grid-template-columns: repeat(3, calc(2 * var(--u))); grid-auto-rows: calc(2 * var(--u)); gap: var(--u); }
+  .tt-remote button {
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    background: #44464d padding-box;
+    border: 2px solid transparent;
+    border-radius: calc(var(--u) / 2);
+    color: #f1f2f4;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: calc(2 * var(--u) - 4px);
+  }
+  .tt-remote button:hover { background-color: #565961; }
+  .tt-remote button:active { background-color: #34363b; }
+  .tt-remote button:focus-visible { outline: 2px solid #ff0; outline-offset: 1px; }
+  .tt-fast { grid-row: 7; display: grid; grid-template-columns: repeat(4, calc(2 * var(--u))); }
+  .tt-fast button { height: calc(2 * var(--u)); border-width: 3px; }
+  .tt-fast .red { background-color: #e0281e; } .tt-fast .green { background-color: #20b23a; } .tt-fast .yellow { background-color: #f2d21b; } .tt-fast .cyan { background-color: #20b9d8; }
+  .tt-keys { grid-row: 9; display: grid; grid-template-columns: repeat(2, calc(4 * var(--u))); }
+  .tt-keys button { font-size: calc(12px * var(--ds-sf)); }
+  .tt-keys button[aria-pressed='true'] { background-color: #6b4fa0; }
+
+  :root[data-narrow] .tt { padding-bottom: calc(3 * var(--u)); }

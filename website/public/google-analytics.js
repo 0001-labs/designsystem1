@@ -13,7 +13,6 @@
     "icons",
     "start-here",
     "getting-started",
-    "0-face",
     "1-root",
     "2-core",
     "3-unit",

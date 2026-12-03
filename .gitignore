@@ -93,7 +93,7 @@ dist
 # Gatsby files
 .cache/
 # Anchored to the repo root on purpose: a bare `public` also swallowed
-# website/public and app/public, where Vite/Astro static assets live.
+# website/public and app/public, where Vite static assets live.
 /public
 
 # Storybook build outputs
@@ -127,6 +127,6 @@ CLAUDE.md
 .system-dist/
 
 # Built from the canonical documentation examples.
-/packages/consistency/generated/
 
 /.npm-package/
+

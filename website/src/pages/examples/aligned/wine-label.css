@@ -1,0 +1,104 @@
+  html { background: #2a0811; }
+  .wl {
+    --gold: #cfae66;
+    --gold-pale: #e9d6a6;
+    --paper: #f3eee2;
+    --ink: #2a1216;
+    --wl-notes: 16;
+    --wl-label-at: 22;
+    --wl-label: 22;
+    --wl-top: 9;
+    --wl-high: 28;
+    color: var(--gold-pale);
+    font-family: Didot, 'Bodoni 72', var(--ds-typeface-canon), serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+    background:
+      radial-gradient(ellipse 60% 90% at 52% 55%, #6b1426 0%, #4a0c1a 45%, #2a0610 85%),
+      #2a0811;
+  }
+  .wl-glass {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 14%, rgba(255, 220, 225, 0.05) 16%, rgba(255, 235, 238, 0.22) 18.5%, rgba(255, 220, 225, 0.04) 21%, transparent 23%),
+      linear-gradient(90deg, transparent 88%, rgba(255, 210, 215, 0.08) 91%, transparent 93%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.45), transparent 9%, transparent 91%, rgba(0, 0, 0, 0.5));
+  }
+
+  .wl-label {
+    grid-column: var(--wl-label-at) / span var(--wl-label);
+    grid-row: var(--wl-top) / span var(--wl-high);
+    z-index: 1;
+    position: relative;
+    display: grid;
+    grid-template-rows: calc(2 * var(--u)) calc(11 * var(--u)) calc(3 * var(--u)) var(--u) var(--u) calc(3 * var(--u)) calc(2 * var(--u)) var(--u);
+    align-content: center;
+    justify-items: center;
+    padding: var(--u);
+    box-sizing: border-box;
+    background:
+      linear-gradient(90deg, rgba(60, 20, 20, 0.22), transparent 14%, transparent 70%, rgba(60, 20, 20, 0.28)),
+      var(--paper);
+    color: var(--ink);
+    outline: 2px solid var(--gold);
+    outline-offset: calc(-0.5 * var(--u));
+    box-shadow: inset 0 0 0 calc(0.5 * var(--u) + 5px) var(--paper), inset 0 0 0 calc(0.5 * var(--u) + 6px) var(--gold);
+    overflow: hidden;
+  }
+  .wl-grand { margin: 0; align-self: center; font-family: 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(26px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #8a6a2a; }
+  .wl-engraving { width: calc(20 * var(--u)); height: calc(11 * var(--u)); max-width: 100%; overflow: visible; }
+  .wl-label h1 { margin: 0; font-family: Copperplate, 'Copperplate Gothic Light', serif; font-weight: normal; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.04em; white-space: nowrap; }
+  .wl-aoc { margin: 0; font-family: Copperplate, serif; font-size: calc(12px * var(--ds-sf)); letter-spacing: 0.08em; color: #8a6a2a; }
+  .wl-cru { margin: 0; font-style: italic; font-size: calc(14px * var(--ds-sf)); }
+  .wl-year { margin: 0; font-family: Didot, 'Bodoni 72', serif; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: #7a1424; }
+  .wl-bottled { margin: 0; text-align: center; font-size: calc(11px * var(--ds-sf)); line-height: var(--u); font-style: italic; }
+  .wl-measure { display: flex; justify-content: space-between; width: 100%; margin: 0; padding-inline: var(--u); box-sizing: border-box; font-family: Copperplate, serif; font-size: calc(12px * var(--ds-sf)); }
+
+  .wl-notes, .wl-chart { z-index: 1; }
+  .wl :is(.wl-notes, .wl-chart) h2 { margin: 0 0 var(--u); font-family: Copperplate, serif; font-weight: normal; font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: 0.06em; color: var(--gold); }
+  .wl-notes { grid-column: 3 / span var(--wl-notes); grid-row: var(--wl-top) / span var(--wl-high); align-self: center; }
+  .wl-notes dl { margin: 0; }
+  .wl-notes div { margin-bottom: var(--u); }
+  .wl-notes dt { font-family: 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(20px * var(--ds-sf)); color: var(--gold); }
+  .wl-notes dd { margin: 0; font-size: calc(14px * var(--ds-sf)); color: var(--gold-pale); }
+
+  .wl-chart { grid-column: -26 / -2; grid-row: var(--wl-top) / span var(--wl-high); align-self: center; }
+  .wl-key { margin: calc(-1 * var(--u)) 0 var(--u); font-style: italic; font-size: calc(12px * var(--ds-sf)); color: var(--gold); opacity: 0.85; }
+  .wl-years { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(207, 174, 102, 0.4); }
+  .wl-years button {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: calc(3 * var(--u)) calc(10 * var(--u)) calc(4 * var(--u)) calc(5 * var(--u));
+    gap: 0 var(--u);
+    width: 100%;
+    height: var(--u);
+    cursor: pointer;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: calc(14px * var(--ds-sf));
+  }
+  .wl-bar { height: var(--u); width: calc(var(--rain) * var(--u)); background: repeating-linear-gradient(90deg, var(--gold) 0 calc(var(--u) - 2px), transparent 0 var(--u)); background-clip: content-box; padding-block: 3px; box-sizing: border-box; opacity: 0.55; transition: opacity 0.2s ease; }
+  .wl-mm { text-align: right; color: var(--gold); font-size: calc(12px * var(--ds-sf)); }
+  .wl-stars { color: var(--gold); font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.2em; }
+  .wl-stars i { font-style: normal; opacity: 0.25; }
+  .wl-years button[aria-pressed='true'] { color: #fff; }
+  .wl-years button[aria-pressed='true'] .wl-bar, .wl-years button:hover .wl-bar { opacity: 1; }
+  .wl-years button:focus-visible { outline: 1px solid var(--gold-pale); outline-offset: -1px; }
+  .wl-note { margin: var(--u) 0 0; min-height: calc(3 * var(--u)); font-size: calc(14px * var(--ds-sf)); border-top: 1px solid rgba(207, 174, 102, 0.4); padding-top: calc(var(--u) - 1px); }
+  .wl-note b { font-weight: normal; color: var(--gold); margin-right: 0.4em; }
+
+  .wl-small { grid-column: 3 / -14; grid-row: -2; z-index: 1; margin: 0; font-style: italic; font-size: calc(12px * var(--ds-sf)); color: var(--gold); opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  :root[data-narrow] .wl { padding-bottom: calc(3 * var(--u)); background: radial-gradient(ellipse 80% 60% at 50% 30%, #6b1426, #3a0915 80%), #2a0811; }
+  :root[data-narrow] .wl-glass { display: none; }
+  :root[data-narrow] .wl > section { grid-column: 2 / -2; grid-row: auto; margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .wl-label { grid-template-rows: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) var(--u) var(--u) calc(3 * var(--u)) calc(3 * var(--u)) var(--u); padding: var(--u) calc(var(--u) / 2); }
+  :root[data-narrow] .wl-engraving { width: calc(11 * var(--u)); height: calc(6 * var(--u)); }
+  :root[data-narrow] .wl-label h1 { font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .wl-grand { font-size: calc(20px * var(--ds-sf)); }
+  :root[data-narrow] .wl-aoc { font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.02em; }
+  :root[data-narrow] .wl-years button { grid-template-columns: calc(2 * var(--u)) calc(10 * var(--u)); gap: 0; font-size: calc(12px * var(--ds-sf)); }
+  :root[data-narrow] .wl-mm, :root[data-narrow] .wl-stars { display: none; }
+  :root[data-narrow] .wl-small { grid-column: 2 / -2; grid-row: auto; margin-top: calc(2 * var(--u)); white-space: normal; }

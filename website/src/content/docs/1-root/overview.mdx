@@ -6,7 +6,7 @@ next:
   link: /1-root/constraints/
 ---
 
-import LayerShowcase from "../../../components/LayerShowcase.astro";
+import LayerShowcase from "../../../components/LayerShowcase";
 
 <LayerShowcase number={1} />
 
@@ -29,12 +29,12 @@ Root establishes the common ground for the system: the square, colours, type, sc
 | [Material](/1-root/material/) | Solid, paper, glass and wash: four opt-in surface finishes. |
 | [Shape](/1-root/shape/) | Square, rounded or circular corners, the reader's choice. |
 | [Device](/1-root/device/) | Device detection and responsive scale. |
-| [Scaling](/1-root/scaling/) | The phone and tablet scale, `--sf`, put on the page. |
+| [Scaling](/1-root/scaling/) | The phone and tablet scale, `--ds-sf`, put on the page. |
 | [Preferences](/1-root/preferences/) | Remembering supported user choices. |
 
 </div>
 
-All built-ins are grouped here alongside the visual foundations: Languages, Formatting, Theming, Shape, Device and Preferences. Formatting writes values, prices too; they do not implement billing or payments. These topics support interface controls rather than being controls themselves. The language module belongs here; the visible language choice, a [Cycle](/2-core/cycle/), belongs in Core. The docs group runtime foundations here even when their implementation lives in `DS1/0-face/`; this does not move their source or change import paths.
+All built-ins are grouped here alongside the visual foundations: Languages, Formatting, Theming, Shape, Device and Preferences. Formatting writes values, prices too; they do not implement billing or payments. These topics support interface controls rather than being controls themselves. The language module belongs here; the visible language choice, a [Cycle](/2-core/cycle/), belongs in Core. The docs group runtime foundations here even when their implementation lives in `ds1/1-root/`; this does not move their source or change import paths.
 
 ## How the layers fit
 
@@ -42,6 +42,6 @@ All built-ins are grouped here alongside the visual foundations: Languages, Form
 
 ## Use the foundations
 
-Load the component library as shown in [Use with HTML](/start-here/quick-start/). Its stylesheet supplies fonts, tokens and shared measures; its JavaScript registers the Lit elements.
+Load the component library as shown in [Let's begin](/). Its stylesheet supplies fonts, tokens and shared measures; its JavaScript registers the Lit elements.
 
-Customize public `--ds-*` tokens on the root or a scoped surface. [My libraries](/libraries/) saves and publishes those choices. Keep content, application data and routing in your page.
+Customize public `--ds-*` tokens on the root or a scoped surface. A [library](/libraries/) is the stylesheet that holds those choices. Keep content, application data and routing in your page.

@@ -12,12 +12,13 @@ Object.defineProperty(window, 'localStorage', {
   } satisfies Storage,
 });
 window.DS_ONE_I18N = { autoLoad: false, persist: false };
-await import('../../../DS1/index');
-const { startScaling } = await import('../../../DS1/0-face/scaling');
-const { setScalingConfig } = await import('../../../DS1/0-face/device');
+await import('../../../ds1/index');
+await import('../../../ds1/extensions/applike/index');
+const { startScaling } = await import('../../../ds1/1-root/scaling');
+const { setScalingConfig } = await import('../../../ds1/1-root/device');
 setScalingConfig({ desktop: 'aligned' });
-document.documentElement.style.setProperty('--ds-sf', 'var(--sf)');
-const { configureI18n, setLanguage } = await import('../../../DS1/0-face/i18n');
+document.documentElement.style.setProperty('--ds-sf', 'var(--ds-sf)');
+const { configureI18n, setLanguage } = await import('../../../ds1/1-root/i18n');
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true, ...(document.documentElement.lang === 'en' ? {} : { langTarget: false as const }) });
 setLanguage('en');
 
@@ -106,7 +107,7 @@ window.addEventListener('message', event => {
     stopScaling = undefined;
     setScalingConfig({ desktop: event.data.phone ? undefined : 'aligned' });
     if (event.data.phone) stopScaling = startScaling({ surface: sample, mode: 'fluid' });
-    else for (const property of ['--sf', '--ds-sf']) sample.style.removeProperty(property);
+    else for (const property of ['--ds-sf', '--ds-sf']) sample.style.removeProperty(property);
     showing = Boolean(event.data.on);
     page?.toggleAttribute('view', showing);
     redraw();

@@ -1,5 +1,5 @@
-import { configureI18n, getBrowserLanguage, loadTranslations, setLanguage } from '../../../DS1/0-face/i18n';
-import { followSystemTheme } from '../../../DS1/0-face/theme';
+import { configureI18n, getBrowserLanguage, loadTranslations, setLanguage } from '../../../ds1/1-root/i18n';
+import { followSystemTheme } from '../../../ds1/1-root/theme';
 import translations from '../data/translations.json';
 followSystemTheme();
 configureI18n(window.DS_ONE_I18N ?? { persist: false, autoLoad: false });

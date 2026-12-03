@@ -1,0 +1,104 @@
+  html { background: #3d5241; }
+  .fg {
+    --paper: #fbfbf7;
+    --ink: #22251f;
+    --soft: #6c6f63;
+    color: var(--ink);
+    background: #3d5241;
+    font-family: Charter, 'Iowan Old Style', Georgia, serif;
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .fg-page { grid-row: 2 / -2; background: var(--paper); }
+  .fg-verso { grid-column: 2 / span 32; background: linear-gradient(to left, rgb(0 0 0 / 0.1), transparent calc(2 * var(--u))) var(--paper); box-shadow: calc(-4px * var(--ds-sf)) calc(4px * var(--ds-sf)) 0 #2b3b2e; }
+  .fg-recto { grid-column: 34 / -2; background: linear-gradient(to right, rgb(0 0 0 / 0.13), transparent calc(2 * var(--u))) var(--paper); box-shadow: calc(4px * var(--ds-sf)) calc(4px * var(--ds-sf)) 0 #2b3b2e; }
+  .fg :is(h1, h2, h3, p, ul, dl, dd, figure) { margin: 0; }
+  .fg-sans, .fg h1, .fg h2, .fg h3, .fg figcaption, .fg-marks, .fg-folio, .fg-legend, .fg dt { font-family: 'Gill Sans', 'Gill Sans MT', Optima, sans-serif; }
+
+  .fg-plate-head { grid-column: 4 / span 28; grid-row: 3 / span 2; display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; align-items: end; }
+  .fg-plate-no { font: 300 calc(15px * var(--ds-sf)) / var(--u) 'Gill Sans', Optima, sans-serif; color: var(--soft); }
+  .fg h1 { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 400; letter-spacing: -0.01em; }
+
+  /* A bird: the photo eight squares a side, its field marks on the five squares to its right. */
+  .fg-bird { display: grid; grid-template-columns: repeat(14, var(--u)); grid-template-rows: repeat(8, var(--u)) var(--u); position: relative; outline: none; }
+  .fg-bird-1 { grid-column: 4 / span 14; grid-row: 6 / span 9; }
+  .fg-bird-2 { grid-column: 19 / span 14; grid-row: 6 / span 9; }
+  .fg-bird-3 { grid-column: 4 / span 14; grid-row: 17 / span 9; }
+  .fg-bird-4 { grid-column: 19 / span 14; grid-row: 17 / span 9; }
+  .fg-bird img { grid-column: 1 / span 8; grid-row: 1 / span 8; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fg-leaders { grid-column: 1 / -1; grid-row: 1 / span 8; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .fg-leaders path { fill: none; stroke: var(--ink); stroke-width: 0.045; vector-effect: non-scaling-stroke; stroke-width: 1px; }
+  .fg-leaders circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .fg-marks { grid-column: 10 / span 5; grid-row: 1 / span 8; display: grid; grid-template-rows: repeat(8, var(--u)); padding: 0; list-style: none; font-size: calc(11.5px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); }
+  .fg-marks li { align-self: center; padding-left: calc(3px * var(--ds-sf)); }
+  .fg-bird figcaption { grid-column: 1 / -1; grid-row: 9; font-size: calc(14px * var(--ds-sf)); }
+  .fg-bird figcaption b, .fg h3 b { display: inline-block; width: var(--u); font-weight: 600; }
+  .fg-bird figcaption i { color: var(--soft); font-family: Charter, Georgia, serif; font-size: calc(12px * var(--ds-sf)); }
+  .fg-bird:focus-visible { outline: 2px solid #4f8f4a; outline-offset: calc(4px * var(--ds-sf)); }
+
+  /* The two that are mistaken for each other, head to head. */
+  .fg-confuse { grid-column: 4 / span 29; grid-row: 28 / span 9; display: grid; grid-template-columns: repeat(5, var(--u)) var(--u) repeat(5, var(--u)) var(--u) 1fr; grid-template-rows: var(--u) var(--u) repeat(5, var(--u)); border-top: 1px solid var(--ink); }
+  .fg-confuse h2 { grid-column: 1 / -1; font-size: calc(14px * var(--ds-sf)); font-weight: 600; }
+  .fg-head { grid-row: 3 / span 5; background-size: 260%; border-radius: 50%; }
+  .fg-head-blue { grid-column: 1 / span 5; background-image: url(/examples/images/birdie-blue-tit.jpg); background-position: 15% 3%; }
+  .fg-head-great { grid-column: 7 / span 5; background-image: url(/examples/images/birdie-great-tit.jpg); background-position: 21% 3%; }
+  .fg-confuse dl { grid-column: 13 / -1; grid-row: 3 / span 5; font-size: calc(12px * var(--ds-sf)); }
+  .fg-confuse dl div { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr 1fr; gap: 0 calc(var(--u) / 2); }
+  .fg-confuse dt { color: var(--soft); }
+  .fg-cols dd { font-family: 'Gill Sans', Optima, sans-serif; font-weight: 600; }
+  .fg-confuse dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-confuse dl::before { content: '1 Blue tit    2 Great tit'; display: none; }
+
+  .fg-folio { grid-row: -4; font-size: calc(12px * var(--ds-sf)); color: var(--soft); }
+  .fg-folio-l { grid-column: 4 / span 2; }
+  .fg-folio-r { grid-column: -6 / span 2; text-align: right; }
+
+  /* The accounts: a range map of six squares, the words beside it. */
+  .fg-accounts { grid-column: 36 / -4; grid-row: 4 / span 32; display: grid; grid-template-rows: repeat(4, calc(8 * var(--u))); }
+  .fg-account { display: grid; grid-template-columns: calc(6 * var(--u)) var(--u) 1fr; grid-template-rows: repeat(7, var(--u)); grid-auto-rows: var(--u); align-content: start; transition: background-color 160ms; }
+  .fg-map { grid-column: 1; grid-row: 1 / span 6; width: 100%; height: 100%; background: #e8eef0; }
+  .fg-account > :not(svg) { grid-column: 3; }
+  .fg-account h3 { font-size: calc(15px * var(--ds-sf)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-account h3 i { font-family: Charter, Georgia, serif; font-weight: 400; font-size: calc(13px * var(--ds-sf)); }
+  .fg-size { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+  .fg-text { grid-row: span 4; max-height: calc(4 * var(--u)); overflow: hidden; }
+  .fg-voice { font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-voice span { font-style: normal; font-family: 'Gill Sans', Optima, sans-serif; font-weight: 600; margin-right: calc(4px * var(--ds-sf)); }
+  .fg:has(#bird-blue:is(:hover, :focus-visible)) #acc-blue,
+  .fg:has(#bird-great:is(:hover, :focus-visible)) #acc-great,
+  .fg:has(#bird-longtail:is(:hover, :focus-visible)) #acc-longtail,
+  .fg:has(#bird-wren:is(:hover, :focus-visible)) #acc-wren { background: #eef3e4; box-shadow: 0 0 0 calc(var(--u) / 2) #eef3e4; }
+
+  .fg-legend { grid-column: 36 / -4; grid-row: -6 / span 1; display: flex; gap: var(--u); padding: 0; list-style: none; font-size: calc(12px * var(--ds-sf)); flex-wrap: wrap; overflow: hidden; height: var(--u); }
+  .fg-legend li { display: flex; align-items: center; gap: calc(6px * var(--ds-sf)); white-space: nowrap; }
+  .fg-legend i { display: block; width: calc(10px * var(--ds-sf)); height: calc(10px * var(--ds-sf)); }
+  .fg-scarce { background: radial-gradient(circle, #4f8f4a 0 30%, #d9d9cf 32%); }
+  @media (prefers-reduced-motion: reduce) { .fg-account { transition: none; } }
+
+  /* Narrow: one page, the birds one under another, their marks listed beneath. */
+  :root[data-narrow] .fg { padding-block: var(--u) calc(2 * var(--u)); background: var(--paper); }
+  :root[data-narrow] { background: #fbfbf7; }
+  :root[data-narrow] .fg-page, :root[data-narrow] .fg-leaders, :root[data-narrow] .fg-defs { display: none; }
+  :root[data-narrow] .fg > :not(.fg-page) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .fg-plate-head { grid-template-columns: 1fr; margin-bottom: var(--u); }
+  :root[data-narrow] .fg-bird { grid-template-columns: repeat(12, var(--u)); grid-template-rows: repeat(12, var(--u)) auto auto; margin-bottom: var(--u); }
+  :root[data-narrow] .fg-bird img { grid-column: 1 / -1; grid-row: 1 / span 12; }
+  :root[data-narrow] .fg-bird figcaption { grid-row: 13; }
+  :root[data-narrow] .fg-marks { grid-column: 1 / -1; grid-row: 14; display: block; padding-left: var(--u); }
+  :root[data-narrow] .fg-marks li { list-style: disc; padding: 0; line-height: var(--u); }
+  :root[data-narrow] .fg-confuse { grid-template-columns: repeat(5, var(--u)) 1fr repeat(5, var(--u)); grid-template-rows: var(--u) var(--u) repeat(5, var(--u)) auto; margin-bottom: var(--u); }
+  :root[data-narrow] .fg-head-great { grid-column: 7 / span 5; }
+  :root[data-narrow] .fg-confuse dl { grid-column: 1 / -1; grid-row: 8; margin-top: var(--u); }
+  :root[data-narrow] .fg-confuse dl div { grid-template-columns: calc(3 * var(--u)) 1fr 1fr; }
+  :root[data-narrow] .fg-confuse dd { white-space: normal; }
+  :root[data-narrow] .fg-folio { display: none; }
+  :root[data-narrow] .fg-accounts { grid-template-rows: none; gap: var(--u); margin-top: var(--u); }
+  :root[data-narrow] .fg-account { grid-template-columns: calc(5 * var(--u)) var(--u) 1fr; grid-template-rows: repeat(5, var(--u)) auto auto; }
+  :root[data-narrow] .fg-map { grid-row: 1 / span 5; }
+  :root[data-narrow] .fg-account h3 { grid-row: 1 / span 3; white-space: normal; line-height: var(--u); }
+  :root[data-narrow] .fg-account h3 i { display: block; }
+  :root[data-narrow] .fg-size { grid-row: 4; }
+  :root[data-narrow] .fg-account > :is(.fg-text, .fg-voice) { grid-column: 1 / -1; }
+  :root[data-narrow] .fg-text { grid-row: 6; max-height: none; margin-top: var(--u); }
+  :root[data-narrow] .fg-voice { grid-row: 7; white-space: normal; }
+  :root[data-narrow] .fg-legend { height: auto; margin-top: var(--u); }

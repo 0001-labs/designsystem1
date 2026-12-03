@@ -1,0 +1,2 @@
+  .social-example { display:flex; flex-wrap:wrap; justify-content:center; gap:calc(20px * var(--ds-sf,1)); padding:calc(20px * var(--ds-sf,1)); background:var(--ds-fill); margin-block:calc(20px * var(--ds-sf,1)); }
+  ds-device-bezel { --ds-device-width:360px; }

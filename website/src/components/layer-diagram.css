@@ -1,0 +1,105 @@
+  .layer-diagram-frame { container-type: inline-size; }
+  .layer-diagram {
+    --diagram-unit: var(--landing-unit, var(--site-unit, var(--ds-unit)));
+    --diagram-box: max(calc(4 * var(--diagram-unit)), round(down, calc((100cqw - 6 * var(--diagram-unit)) / 4), var(--diagram-unit)));
+    --diagram-ink: var(--ds1-docs-header-text, var(--ds-text-color));
+    display: grid;
+    grid-template-columns: repeat(4, var(--diagram-box));
+    column-gap: calc(2 * var(--diagram-unit));
+    row-gap: calc(2 * var(--diagram-unit));
+    align-items: start;
+    color: var(--diagram-ink);
+    font-family: var(--ds-typeface-regular);
+    font-size: var(--landing-type, var(--ds-type-size-default, 14px));
+    line-height: var(--diagram-unit);
+  }
+  .layer-group { position: relative; --summary-rows: 3; --box-radius: calc(0.2 * var(--diagram-unit)); --box-fill: light-dark(#e6e6e6, #fff); }
+  .layer-group[data-color='light-green'] { --box-fill: #99ff73; }
+  .layer-group[data-color='light-blue'] { --box-fill: #ccccff; }
+  .layer-group[data-color='pink'] { --box-fill: #f5aad1; }
+  .layer-group[data-color='yellow'] { --box-fill: #eaff00; }
+  .layer-group[data-color='grey'] { --box-fill: light-dark(#e6e6e6, #bdbdbd); }
+
+  .layer-name { margin: 0; font-family: var(--ds-typeface-medium); }
+  .layer-name .ds-link { color: inherit; text-decoration: none; }
+  .layer-name .ds-link:visited { color: var(--ds1-docs-header-text-secondary, var(--ds-text-color-muted)); }
+  .layer-name .ds-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+  .layer-group ul { margin: 0; padding: 0; list-style: none; }
+  .layer-group li { margin: 0; }
+  .layer-group li a {
+    display: block;
+    height: var(--diagram-unit);
+    padding: 0 calc(0.2 * var(--diagram-unit));
+    background: var(--box-fill);
+    color: #2a2a2a;
+    line-height: var(--diagram-unit);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .layer-group li:first-child a { border-start-start-radius: var(--box-radius); border-start-end-radius: var(--box-radius); }
+  .layer-group li:last-child a { border-end-start-radius: var(--box-radius); border-end-end-radius: var(--box-radius); }
+
+  @supports (corner-shape: squircle) {
+    .layer-group li a { corner-shape: squircle; }
+  }
+  .layer-text {
+    display: block;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.6 * var(--diagram-unit)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 0.6 * var(--diagram-unit)), transparent);
+  }
+  .layer-tag { display: none; }
+  .layer-group li { position: relative; }
+  .layer-group li a:is(:hover, :focus-visible) {
+    position: relative;
+    z-index: 2;
+    width: max-content;
+    min-width: 100%;
+    background: var(--diagram-ink);
+    color: var(--ds1-docs-content-bg, var(--ds-paper));
+    text-decoration: none;
+  }
+  .layer-group li a:is(:hover, :focus-visible) .layer-text { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+  .layer-group li a:is(:hover, :focus-visible) .layer-word:not(:only-child) { display: none; }
+  .layer-group li a:is(:hover, :focus-visible) .layer-tag { display: inline; }
+
+  .layer-name { display: flex; align-items: center; width: calc(var(--diagram-box) + 2 * var(--diagram-unit)); }
+  .layer-group:last-child :is(.layer-name, .layer-summary) { width: var(--diagram-box); }
+  .layer-arrow {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    margin-inline: calc(0.25 * var(--diagram-unit)) calc(0.2 * var(--diagram-unit));
+    background: currentColor;
+  }
+  .layer-arrow-head {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: calc(0.17 * var(--diagram-unit));
+    height: calc(0.24 * var(--diagram-unit));
+    translate: 0 -50%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .layer-arrow-head polyline { vector-effect: non-scaling-stroke; }
+  .layer-summary {
+    width: calc(var(--diagram-box) + 1.5 * var(--diagram-unit));
+    min-height: calc(var(--summary-rows) * var(--diagram-unit));
+    margin: 0 0 var(--diagram-unit);
+    color: var(--ds1-docs-header-text-secondary, var(--ds-text-color-muted));
+  }
+
+  @media (max-width: 680px) {
+    .layer-diagram { --diagram-box: max(calc(4 * var(--diagram-unit)), round(down, calc((100cqw - 2 * var(--diagram-unit)) / 2), var(--diagram-unit))); grid-template-columns: repeat(2, var(--diagram-box)); row-gap: calc(2 * var(--diagram-unit)); }
+    .layer-group:nth-child(2n) .layer-arrow { display: none; }
+    .layer-group:nth-child(2n) :is(.layer-name, .layer-summary) { width: var(--diagram-box); }
+  }
+  :is(html.mobile, html[data-mobile]) .layer-diagram { --diagram-box: max(calc(4 * var(--diagram-unit)), round(down, calc((100cqw - 2 * var(--diagram-unit)) / 2), var(--diagram-unit))); grid-template-columns: repeat(2, var(--diagram-box)); row-gap: calc(2 * var(--diagram-unit)); }
+  :is(html.mobile, html[data-mobile]) .layer-group:nth-child(2n) .layer-arrow { display: none; }
+  :is(html.mobile, html[data-mobile]) .layer-group:nth-child(2n) :is(.layer-name, .layer-summary) { width: var(--diagram-box); }

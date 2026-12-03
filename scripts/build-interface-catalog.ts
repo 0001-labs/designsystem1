@@ -3,7 +3,7 @@ import figma from '../website/src/lib/icons/figma-interface.json';
 import additions from '../website/src/lib/icons/figma-additions.json';
 import { isSharedInterfaceIcon, sharedIconName } from '../website/src/lib/icons/icon-scope';
 const root = new URL('../', import.meta.url);
-const sourceDir = new URL('DS1/x-icon/', root);
+const sourceDir = new URL('ds1/x-icon/', root);
 const publicDir = new URL('website/public/icons/', root);
 await mkdir(new URL('library/', publicDir), { recursive: true });
 const catalog: { key: string; name: string; source: string; node?: string; svg: string; url: string; shapes: number }[] = [];

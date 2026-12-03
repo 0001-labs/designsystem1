@@ -3,7 +3,7 @@ title: Button
 description: An action or navigation control, with primary, secondary and text treatments.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 An action or navigation control, with primary, secondary and text treatments.
 
@@ -58,7 +58,7 @@ The native click crosses the shadow boundary once. A disabled button does not tr
 
 With `href="/icons/"` the face is a real link drawn as the button: the browser navigates, so middle-click,
 ⌘- or Ctrl-click, Copy link and Enter work as on any link, and nothing navigates from a click handler. A
-disabled link has no `href`. React uses `ButtonLink`; see
+disabled link has no `href`. See
 [Links](/2-core/link/). For forms, use `control="slotted"`. A native light-DOM button supplies submission,
 reset, focus, validation and disabled-fieldset behavior; DS1 owns its visual
 appearance. Keep button attributes on the native control and visual options on
@@ -76,14 +76,7 @@ keep their browser behavior. The light-DOM control remains the actual submitter.
 The shared face is protected from document button resets; configure it through
 public `--ds-button-*` tokens and put layout on the host.
 
-React products select `button` in their snapshot and import the shared binding:
-
-```tsx
-import { Button } from './design/react/button';
-<Button type="submit" primary disabled={saving}>Save</Button>
-```
-
-Every face, including React and native slotted controls, is one control high and stands at the foot of its line, so its words take the lower sixteen of the square; a menu entry is a row high with its words on the same sixteen. Buttons hug their label by default, including React and native slotted controls. `fit` remains an explicit alias. Optional `--ds-button-min-width` and `--ds-button-align` tokens control a minimum width and label alignment without reaching into the shadow root.
+Every face, including native slotted controls, is one control high and stands at the foot of its line, so its words take the lower sixteen of the square; a menu entry is a row high with its words on the same sixteen. Buttons hug their label by default, including native slotted controls. `fit` remains an explicit alias. Optional `--ds-button-min-width` and `--ds-button-align` tokens control a minimum width and label alignment without reaching into the shadow root.
 
 ## Words and an icon
 
@@ -93,19 +86,15 @@ Words and an icon on one face hug them. A 16 × 16 icon carries about 4px of its
 <ds-button secondary><ds-text text="Show more"></ds-text><ds-icon name="chevron-down"></ds-icon></ds-button>
 ```
 
-Menu entries keep their gap, so their words line up down the menu. Swift's `DS1ButtonLabel("Show more", icon: .chevronDown)` and Kotlin's `DS1Button("Show more", onClick, trailingIcon = DS1IconName.chevronDown)` hug the same way.
+Menu entries keep their gap, so their words line up down the menu. Swift's `DS1ButtonLabel("Show more", icon: .chevronDown)` hugs the same way.
 
 Slotted buttons are one row high. Use `fixed` for four squares, `wide` for eight squares, `icon` for one square, or `--ds-button-width` for a layout-sized control. Menu items retain their full-row width.
 
 Button labels stay fully visible: no fade, gradient mask or truncation. The button rounds its required width up to whole grid squares, including when a fixed width would otherwise cut off the label.
 
-The adapter's default type is `button`; set `submit` or `reset` deliberately.
-Refs and event targets are the real native button. `className` and `style` apply
-to the host for layout; ARIA, IDs, native attributes and handlers reach the
-native control. Registration happens in the browser before hydration, as for
-shared inputs. The adapter does not import browser globals during SSR.
+In React, write `<ds-button>` as in HTML and register it in the browser before hydration. A slotted native button keeps its refs, event targets, ARIA, IDs and handlers.
 
-[Form](/3-unit/form/) · [Icon](/2-core/icon/) · [Tooltip](/2-core/tooltip/)
+[Form](/extensions/applike/form/) · [Icon](/2-core/icon/) · [Tooltip](/2-core/tooltip/)
 
 Use `danger` for destructive actions: the words are in the danger colour (`--ds-danger-color`) on every face, the default one included, as `.ds-button--danger` draws them on a native button. It can be combined with `secondary`.
 
@@ -151,25 +140,17 @@ enabled segment in action mode.
 
 Selected split segments and split tabs keep text and icons at **4.5:1 contrast or more** against the actual fill, including after an accent or theme change. A readable library ink is preserved; an unreadable one switches to black or white. Plain splits keep their ordinary text face.
 
-Split is a Button mode, selected with `split`; it is grouped under Button in the catalogue and library editor. In a library, choose Single or Split in Button mode. Each mode keeps its own saved box-model rules; split segments retain square interior joins. In React, use the same Button entry:
-
-```tsx
-import { Button } from './design/react/button';
-<Button split label="Frame" value={frame} onPress={setFrame}
-  segments={[{ value: "browser", label: "Browser" }, { value: "phone", label: "Phone" }]} />
-<Button split label="History" onPress={handleHistory}
-  segments={[{ value: "undo", label: "Undo", icon: "undo" }, { value: "redo", label: "Redo", icon: "redo", disabled: !canRedo }]} />
-```
+Split is a Button mode, selected with `split`; it is grouped under Button in the catalogue and library editor. In a library, choose Single or Split in Button mode. Each mode keeps its own saved box-model rules; split segments retain square interior joins.
 
 Supplying `value` keeps the choice controlled; omitting it selects repeated actions. `plain` draws the segments' words and icons alone, on no ground in any state, in the muted ink that the pointer and the chosen segment ink, as text tabs do: a calendar's step back, Today and step on. `compact` keeps a single-character label square and gives longer numeric labels the compressed face. Outside corners follow the shared shape; interior joins stay square. The native segments retain Tab, Enter, Space and disabled-fieldset behavior. This mode groups choices or actions; it does not create a dropdown menu.
 
-There is no separate split element: select `button` in Sync 1 and write `<ds-button split>` or `<Button split>`.
+There is no separate split element: select `button` in Sync 1 and write `<ds-button split>`.
 
 
 ## Its own tokens
 
 `--ds-button-size` (the face's height), `--ds-button-padding-size` (its side padding on a filled face), `--ds-button-corner-size`, `--ds-button-text-size`, `--ds-button-inline-size` (unset hugs the label, `100%` fills, a length is fixed), `--ds-button-primary-fill`, `--ds-button-primary-text` and `--ds-button-secondary-fill`. They are unset by default: each face reads its token first and falls back to its own measure, so a page that sets none draws exactly as before. Lengths are unscaled pixels, multiplied by the surface scale (`--ds-sf`) where the component is drawn. Design system 1's component editor sets them live for every page that links the base sheet; a page can also set them itself. Icon and square buttons, menu entries, tabs and split runs keep their own measures and follow only the colours; `fixed` and `wide` keep their widths, and a context that sets `--ds-button-height` or `--ds-button-width` keeps its own.
 
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ConstraintList from "../../../components/ConstraintList";
 
 <ConstraintList component="ds-button" />

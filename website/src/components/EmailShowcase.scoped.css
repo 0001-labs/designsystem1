@@ -1,0 +1,7 @@
+  .email-controls { display:flex;flex-wrap:wrap;gap:20px;margin:20px 0;font-size:14px;line-height:20px; }
+  label { display:flex;gap:10px;align-items:center; }
+  .email-preview { max-width:100%; }
+  iframe { display:block;width:800px;height:1000px;border:0;margin:0 auto; }
+  details { margin-top:20px; }
+  summary { cursor:pointer; }
+  pre { white-space:pre-wrap;overflow-wrap:anywhere; }

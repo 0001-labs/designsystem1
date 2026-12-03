@@ -5,21 +5,16 @@ allowBuilds:
   node-pty: true
   unrs-resolver: true
 packages:
-  - "app"
   - "packages/*"
-  - "services"
   - "website"
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@1.3.0
   vite-plus: 1.3.0
 overrides:
   vite-plus>playwright: "-"
-  astro>vite: "^6.4.1"
   vite@*: "catalog:"
 peerDependencyRules:
   allowAny:
     - vite
   allowedVersions:
     vite: "*"
-patchedDependencies:
-  "@astrojs/starlight@0.36.3": patches/@astrojs__starlight@0.36.3.patch

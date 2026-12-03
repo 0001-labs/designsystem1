@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const studio = resolve(root, '..');
 const check = process.argv.includes('--check');
-const svg = readFileSync(resolve(root, 'DS1/x-icon/globe.svg'), 'utf8').trim();
+const svg = readFileSync(resolve(root, 'ds1/x-icon/globe.svg'), 'utf8').trim();
 const paths = [...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)];
 if (paths.length !== 1 || !svg.includes('viewBox="0 0 16 16"')) throw new Error('Expected the canonical 16-unit globe path');
 const d = paths[0][1];
@@ -33,7 +33,7 @@ for (const file of [
 put('Ezo/android/shared/src/main/resources/screen-icons/Screen-globe.svg', svg.replace('currentColor', '#1E1E1E') + '\n');
 
 for (const base of ['Design system 1/DS1']) {
-  for (const part of ['ds-icon-map', 'icons-extra']) {
+  for (const part of ['icons-extra']) {
     put(`${base}/2-core/generated/${part}.ts`, source => {
       const pattern = /(^\s*"globe":\s*)("(?:[^"\\]|\\.)*")/m;
       if (!pattern.test(source)) throw new Error(`Missing globe in ${base}/${part}`);
@@ -43,16 +43,7 @@ for (const base of ['Design system 1/DS1']) {
 }
 put('tau99/src/vendor/design-system.js', source => replace(source, /globe:`<svg[\s\S]*?<\/svg>`/, `globe:\`${svg}\``));
 
-for (const [file, defaults, propsType] of [
-  ['Consistency/src/icons/Globe.tsx', 'size = 24', 'IconProps'],
-  ['Link/client/components/Globe.tsx', 'size = 24', 'Omit<SVGProps<SVGSVGElement>, "stroke"> & { size?: string | number; stroke?: string | number }'],
-]) {
-  const isConsistency = file.startsWith('Consistency');
-  const imports = isConsistency
-    ? 'import { forwardRef } from "react";\nimport type { IconProps } from "./createIcon";'
-    : 'import { forwardRef, type SVGProps } from "react";';
-  put(file, `// Generated from Design system 1/DS1/x-icon/globe.svg by icons:sync-globe.\n${imports}\n\nexport const Globe = forwardRef<SVGSVGElement, ${propsType}>(\n  ({ ${defaults}, color = "currentColor", className, ${isConsistency ? 'absoluteStrokeWidth: _absoluteStrokeWidth, ' : 'stroke: _stroke, '}strokeWidth: _strokeWidth, ...props }, ref) => (\n    <svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={size} height={size} className={${isConsistency ? '["consistency-icon", className].filter(Boolean).join(" ")' : 'className'}} aria-hidden="true" {...props} viewBox="0 0 16 16" fill={color} stroke="none">\n      <path d=${JSON.stringify(d)} />\n    </svg>\n  ),\n);\nGlobe.displayName = "Globe";\n`);
-}
+put('Link/client/components/Globe.tsx', `// Generated from Design system 1/ds1/x-icon/globe.svg by icons:sync-globe.\nimport { forwardRef, type SVGProps } from "react";\n\nexport const Globe = forwardRef<SVGSVGElement, Omit<SVGProps<SVGSVGElement>, "stroke"> & { size?: string | number; stroke?: string | number }>(\n  ({ size = 24, color = "currentColor", className, stroke: _stroke, strokeWidth: _strokeWidth, ...props }, ref) => (\n    <svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={size} height={size} className={className} aria-hidden="true" {...props} viewBox="0 0 16 16" fill={color} stroke="none">\n      <path d=${JSON.stringify(d)} />\n    </svg>\n  ),\n);\nGlobe.displayName = "Globe";\n`);
 
 const commands = [...d.matchAll(/([MCHVZ])([^MCHVZ]*)/g)];
 if (commands.map(m => m[0]).join('') !== d) throw new Error('Unsupported globe path command');
@@ -67,7 +58,7 @@ const statements = commands.map(([, command, args]) => {
   throw new Error(`Unsupported globe command ${command} ${args}`);
 });
 const marker = '// BEGIN generated DS1 globe';
-const native = `${marker}\n// Source: Design system 1/DS1/x-icon/globe.svg; run icons:sync-globe to update.\nprivate func ds1GlobePath() -> Path {\n    var path = Path()\n${statements.map(line => '    ' + line).join('\n')}\n    return path\n}\n// END generated DS1 globe\n`;
+const native = `${marker}\n// Source: Design system 1/ds1/x-icon/globe.svg; run icons:sync-globe to update.\nprivate func ds1GlobePath() -> Path {\n    var path = Path()\n${statements.map(line => '    ' + line).join('\n')}\n    return path\n}\n// END generated DS1 globe\n`;
 for (const file of ['Ezo/ios/Ezo/Views/ScreenPills.swift', 'Link/ios/Link/Views/DirectoryView.swift']) {
   put(file, source => source.includes(marker)
     ? replace(source, /\/\/ BEGIN generated DS1 globe[\s\S]*?\/\/ END generated DS1 globe\n/, native)

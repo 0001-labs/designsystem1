@@ -1,0 +1,92 @@
+  html { background: #1c2044; }
+  .gt {
+    --night: #1c2044;
+    --line: #6f7398;
+    --paper: #e9e3cf;
+    --dim: #a9a8c0;
+    --glow: #ffe9a8;
+    color: var(--paper);
+    background: var(--night);
+    font-family: 'Avenir Next', Avenir, 'Helvetica Neue', sans-serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .gt p, .gt h1, .gt ol { margin: 0; padding: 0; }
+  .gt-sky { grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; fill: var(--paper); pointer-events: none; overflow: hidden; }
+
+  .gt-head { grid-column: 3 / -3; grid-row: 2 / span 5; position: relative; }
+  .gt-head h1 { font: italic calc(56px * var(--ds-sf)) / calc(3 * var(--u)) Didot, 'Bodoni 72', 'Times New Roman', serif; letter-spacing: -0.01em; }
+  .gt-head p { color: var(--dim); margin-top: var(--u); }
+
+  .gt-tab { grid-column: 3 / span var(--tab-w); grid-row: var(--tab-row, 8) / span var(--tab-h); margin: 0; position: relative; }
+  .gt-tab svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .gt-string { stroke: var(--line); stroke-width: 0.05; }
+  .gt-bar { stroke: var(--line); stroke-width: 0.07; }
+  .gt-bar.is-end { stroke-width: 0.2; stroke: var(--paper); }
+  .gt-clef { font: 700 0.62px var(--ds-typeface-medium); fill: var(--dim); text-anchor: middle; dominant-baseline: central; }
+  .gt-chord { font: 0.72px var(--ds-typeface-medium); fill: var(--glow); dominant-baseline: central; text-anchor: middle; }
+  .gt-note rect { fill: var(--night); transition: fill 200ms; }
+  .gt-note text { font: 0.74px var(--ds-typeface-mono); fill: var(--paper); text-anchor: middle; dominant-baseline: central; transition: fill 200ms; }
+  .gt-note.is-on rect { fill: var(--glow); }
+  .gt-note.is-on text { fill: var(--night); }
+  .gt-note.is-on { filter: drop-shadow(0 0 0.3px var(--glow)) drop-shadow(0 0 0.6px rgba(255, 233, 168, 0.6)); }
+  .gt-hold { stroke: var(--dim); stroke-width: 0.06; stroke-dasharray: 0.12 0.18; }
+  .gt-word { font: 0.56px 'Avenir Next', Avenir, sans-serif; fill: var(--dim); dominant-baseline: central; }
+  .gt-line { font: italic 0.6px Didot, 'Bodoni 72', serif; fill: var(--dim); dominant-baseline: central; }
+
+  .gt-side { grid-column: var(--side-from, 42) / -3; grid-row: 8 / -3; display: grid; grid-template-rows: auto auto auto 1fr; row-gap: calc(2 * var(--u)); align-content: start; }
+  .gt-tuning { display: grid; grid-template-columns: calc(5 * var(--u)) 1fr; }
+  .gt-key { color: var(--dim); }
+  .gt-tuning ol { list-style: none; display: grid; grid-template-columns: repeat(6, calc(2 * var(--u))); font: calc(28px * var(--ds-sf)) / calc(2 * var(--u)) Didot, 'Bodoni 72', serif; margin-bottom: var(--u) !important; }
+  .gt-tuning > .gt-key:first-child { line-height: calc(2 * var(--u)); }
+  .gt-val { max-width: calc(15 * var(--u)); }
+  .gt-chords svg { display: block; width: calc(var(--chords-w, 21) * var(--u)); height: calc(8 * var(--u)); margin-left: calc(-1 * var(--u)); overflow: visible; }
+  .gt-cname { font: 0.8px var(--ds-typeface-medium); fill: var(--glow); text-anchor: middle; dominant-baseline: central; }
+  .gt-nut { fill: var(--paper); }
+  .gt-fret { stroke: var(--line); stroke-width: 0.06; }
+  .gt-dot { fill: var(--paper); }
+  .gt-open { fill: none; stroke: var(--paper); stroke-width: 0.07; }
+  .gt-xo { font: 0.7px var(--ds-typeface-regular); fill: var(--dim); text-anchor: middle; dominant-baseline: central; }
+  .gt-cnote { font: italic 0.55px Didot, 'Bodoni 72', serif; fill: var(--dim); text-anchor: middle; dominant-baseline: central; }
+  .gt-strum svg { display: block; width: calc(16 * var(--u)); height: calc(4 * var(--u)); margin-top: var(--u); }
+  .gt-arrow { fill: none; stroke: var(--paper); stroke-width: 0.12; stroke-linecap: round; stroke-linejoin: round; }
+  .gt-arrow.is-up { stroke: var(--glow); }
+  .gt-rest { fill: var(--dim); }
+  .gt-count { font: 0.6px var(--ds-typeface-regular); fill: var(--dim); text-anchor: middle; dominant-baseline: central; }
+  .gt-play { align-self: end; display: grid; row-gap: var(--u); }
+  .gt-play button {
+    all: unset;
+    justify-self: start;
+    height: calc(2 * var(--u));
+    padding: 0 var(--u);
+    line-height: calc(2 * var(--u));
+    border-radius: var(--u);
+    background: var(--glow);
+    color: var(--night);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gt-play button[aria-pressed='true'] { background: transparent; color: var(--glow); box-shadow: inset 0 0 0 1px var(--glow); }
+  .gt-play button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  .gt-play p { color: var(--dim); min-height: calc(2 * var(--u)); max-width: calc(20 * var(--u)); }
+
+  .gt:not([data-roomy]) .gt-side { grid-column: 3 / -3; grid-row: 6 / span 3; display: block; }
+  .gt:not([data-roomy]) .gt-side > :not(.gt-play) { display: none; }
+  .gt:not([data-roomy]) .gt-play { display: flex; gap: var(--u); align-items: center; }
+
+  :root[data-narrow] .gt { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .gt > :not(.gt-sky) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .gt-sky { position: absolute; inset: 0; grid-row: auto; }
+  :root[data-narrow] .gt-head { margin-top: var(--u); }
+  :root[data-narrow] .gt-head h1 { font-size: calc(36px * var(--ds-sf)); line-height: calc(2 * var(--u)); margin-bottom: var(--u); }
+  :root[data-narrow] .gt .gt-side { display: grid; grid-column: 2 / -2; margin-block: calc(2 * var(--u)); row-gap: calc(2 * var(--u)); }
+  :root[data-narrow] .gt .gt-side > * { display: block; }
+  :root[data-narrow] .gt .gt-play { display: grid; order: -1; }
+  :root[data-narrow] .gt-tab { width: calc(var(--tab-w) * var(--u)); height: calc(var(--tab-h) * var(--u)); margin-top: var(--u); }
+  :root[data-narrow] .gt-chords svg { width: 100%; height: auto; aspect-ratio: var(--chords-w) / 8; margin-left: 0; }
+  :root[data-narrow] .gt-side { order: 1; }
+  :root[data-narrow] .gt-tab { order: 2; }
+  :root[data-narrow] .gt-tuning ol { font-size: calc(24px * var(--ds-sf)); }
+  :root[data-narrow] .gt-tuning { grid-template-columns: 1fr; }
+  :root[data-narrow] .gt-strum svg { width: calc(12 * var(--u)); height: calc(3 * var(--u)); }
+  :root[data-narrow] .gt .gt-side { grid-template-columns: minmax(0, 1fr); }

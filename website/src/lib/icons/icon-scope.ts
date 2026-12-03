@@ -13,7 +13,7 @@ export const interfaceIconAliases: Record<string, string> = {
 };
 
 export function isSharedInterfaceIcon(key: string): boolean {
-  return key !== 'status-alt' && key !== 'image' && key !== 'warning' && !Object.hasOwn(interfaceIconAliases, key) && !/^(badge-|block-|pattern-|arrange-|navigation-)/.test(key);
+  return key !== 'status-alt' && key !== 'image' && key !== 'warning' && !Object.hasOwn(interfaceIconAliases, key) && !/^(app-|flag-|badge-|block-|pattern-|arrange-|navigation-)/.test(key);
 }
 
 export function sharedIconName(key: string): string {

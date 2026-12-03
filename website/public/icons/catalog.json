@@ -94,6 +94,13 @@
     "shapes": 3
   },
   {
+    "key": "bell",
+    "name": "Bell",
+    "source": "Library",
+    "url": "/icons/library/bell.svg",
+    "shapes": 1
+  },
+  {
     "key": "blank",
     "name": "Blank",
     "source": "Figma",
@@ -536,6 +543,13 @@
     "source": "Library",
     "url": "/icons/library/download.svg",
     "shapes": 2
+  },
+  {
+    "key": "draft",
+    "name": "Draft",
+    "source": "Library",
+    "url": "/icons/library/draft.svg",
+    "shapes": 1
   },
   {
     "key": "drive",
@@ -1291,13 +1305,6 @@
     "shapes": 4
   },
   {
-    "key": "notifications",
-    "name": "Notifications",
-    "source": "Library",
-    "url": "/icons/library/notifications.svg",
-    "shapes": 1
-  },
-  {
     "key": "notion",
     "name": "Notion",
     "source": "Library",
@@ -1740,13 +1747,6 @@
     "node": "116:507",
     "url": "/icons/interface/1x.svg",
     "shapes": 2
-  },
-  {
-    "key": "slack",
-    "name": "Slack",
-    "source": "Library",
-    "url": "/icons/library/slack.svg",
-    "shapes": 4
   },
   {
     "key": "slash",

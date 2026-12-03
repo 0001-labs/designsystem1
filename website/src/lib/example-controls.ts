@@ -1,4 +1,4 @@
-import { copyText } from '../../../DS1/0-face/feedback';
+import { copyText } from '../../../ds1/1-root/feedback';
 
 export function onChoice(host: Element | null, choose: (value: string) => void): void {
   host?.addEventListener('change', event => {
@@ -19,7 +19,7 @@ export function followPageTheme(frame: HTMLIFrameElement): void {
   const send = () => {
     const selected = root.getAttribute('data-theme');
     const dark = selected === 'dark' || (selected !== 'light' && (root.classList.contains('dark-theme') || (!root.classList.contains('light-theme') && system.matches)));
-    frame.contentWindow?.postMessage({ type: 'ds1-example-theme', theme: dark ? 'dark' : 'light', scale: parseFloat(getComputedStyle(root).getPropertyValue('--sf')) || 1 }, location.origin);
+    frame.contentWindow?.postMessage({ type: 'ds1-example-theme', theme: dark ? 'dark' : 'light', scale: parseFloat(getComputedStyle(root).getPropertyValue('--ds-sf')) || 1 }, location.origin);
   };
   frame.addEventListener('load', send);
   window.addEventListener('message', event => {
@@ -37,7 +37,7 @@ export function fitFrame(frame: HTMLIFrameElement): void {
   const fit = () => {
     const doc = frame.contentDocument;
     if (!doc?.documentElement) return;
-    const unit = 20 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sf")) || 1);
+    const unit = 20 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ds-sf")) || 1);
     const height = frame.dataset.fit === "content" ? (doc.body?.scrollHeight ?? 0) : Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
     if (height) frame.style.height = `${Math.ceil(height / unit) * unit}px`;
   };

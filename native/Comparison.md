@@ -1,6 +1,6 @@
 # Native comparison charts
 
-`DS1ComparisonBars` draws two periods in one square: current above previous. Both Swift and Kotlin packages provide the same component and `DS1ComparisonValues` model.
+`DS1ComparisonBars` draws two periods in one square: current above previous. The Swift package provides the component and `DS1ComparisonValues` model.
 
 The default colours are Sharp blue and the muted ink, over Fill tracks. Colours follow the theme and can be supplied from the design's palette. An unknown value draws neither track nor bar; a measured zero keeps its track. Two unknown periods take no height. A caller supplies the complete accessible description, including values, unknown periods and scale.
 
@@ -11,4 +11,4 @@ DS1ComparisonBars(current: 0.2, previous: nil, maximum: 1,
     label: "Current: 20%. Previous: not recorded. Scale: 0 to 100%.")
 ```
 
-Apps take this source through Sync 1's `swift` or `kotlin` export. Native package checks are `vp run native:test` and `vp run native:test:android` from the repository root. Swift rendering checks cover both themes, the one-square height, unknown/zero tracks and a fixed domain.
+Apps take this source through Sync 1's `swift` export. The native package check is `vp run native:test` from the repository root. Swift rendering checks cover both themes, the one-square height, unknown/zero tracks and a fixed domain.

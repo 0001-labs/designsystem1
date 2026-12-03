@@ -3,8 +3,8 @@ title: Overlay
 description: "Everything that stands over the page, one component with a type: a modal, a sheet, a drawer, a popover or the whole screen."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ComponentExample from "../../../components/ComponentExample";
+import ConstraintList from "../../../components/ConstraintList";
 
 An overlay is anything that stands over the page. Design system 1 draws them all
 with one component, `ds-overlay`, and a `type` that says which it is:
@@ -34,7 +34,7 @@ and the inert page behind. A popover, and any type with `non-modal`, opens with
 ```
 
 For a single question, use `confirm()`, `prompt()` and
-`alert()` from the [feedback module](/1-root/feedback/): they answer with a
+`alert()` from the `1-root/feedback`: they answer with a
 promise and are drawn as modals on the same native frame. Never the browser's own.
 
 Set the host's `open` property to open or close it. `closeOnEscape` and
@@ -47,32 +47,19 @@ styles and scroll position, including when an underlying overlay closes first.
 
 ## React
 
-Select `overlay` in the source snapshot to include the optional React adapter:
+React uses the element directly, with the dialog in the light DOM. Register `ds-overlay` in the browser before mounting it. A product keeps the overlay open by preventing `ds-close-request`, whose `detail.reason` tells Escape from a close button while DS1 remains responsible for the keyboard. A sheet and a drawer stay on the page while they slide out, then leave.
 
 ```tsx
-import { Overlay, OverlayContent, OverlayHeader, OverlayTitle, OverlayDescription }
-  from "./design/react/overlay";
+import "@0001-labs/design-system-1/ds1/4-page/ds-overlay";
 
-<Overlay open={open} onOpenChange={setOpen}>
-  <OverlayContent type="sheet" closeLabel="Close">
-    <OverlayHeader>
-      <OverlayTitle>Example</OverlayTitle>
-      <OverlayDescription>Content and actions belong to the app.</OverlayDescription>
-    </OverlayHeader>
-  </OverlayContent>
-</Overlay>
+<ds-overlay type="sheet" open={open} onds-close-request={() => setOpen(false)}>
+  <dialog aria-labelledby="example-title">
+    <h2 id="example-title" data-ds-overlay="title">Example</h2>
+    <p>Content and actions belong to the app.</p>
+    <button type="button" data-ds-overlay-dismiss>Close</button>
+  </dialog>
+</ds-overlay>
 ```
-
-The adapter links the title and description, portals the content into the body,
-and provides the shared close button. It does not import Lit during server
-rendering; register the selected components in the browser before mounting it.
-Use `OverlayFooter` for actions. `showClose={false}` leaves the close out when
-the content has its own way back (a sheet's swipe, its own buttons); the header
-then gives the title its whole row. A controlled root stays open when its
-`onOpenChange` handler declines a request. The optional second argument is
-the close reason, so products can tell Escape from a close button while DS1
-remains responsible for the keyboard. A sheet and a drawer stay on the page
-while they slide out, then leave.
 
 ## The frame
 
@@ -171,12 +158,10 @@ the native dialog. A menu that opens from a button is a
 
 Set `non-modal` on `ds-overlay` to use native `show()` without a top layer or
 inert background. Use `data-ds-overlay-inline` on its native dialog for a panel
-in the document flow. In React, use `OverlayContent nonModal`; `portal={false}`
-keeps the panel inside its product layout or containing modal. `closeOnOutside`,
-`blockOutside` and `holdScroll` configure the same behaviour. A native `ref`
-points to the light-DOM dialog. If the product removes its launcher while open,
-set `returnFocus={() => launcherRef.current}` to resolve the replacement after
-the closed state renders. DS1 still decides whether focus should return; a
+in the document flow. `close-on-outside`, `block-outside` and `hold-scroll` configure the
+same behaviour. If the product removes its launcher while open, set the
+`returnFocus` property to `() => launcherRef.current` to resolve the replacement
+after the closed state renders. DS1 still decides whether focus should return; a
 modeless overlay does not steal it from an outside control. Set the mode before
 opening. The shared stylesheet also installs into a containing shadow root, so
 Lit products use the same frame without copying its CSS.

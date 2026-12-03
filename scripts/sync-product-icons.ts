@@ -5,7 +5,7 @@ import { resolve, relative } from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const studio = process.env.DS1_PRODUCT_STUDIO ?? resolve(root, '..');
-const destination = resolve(root, 'DS1/x-icon');
+const destination = resolve(root, 'ds1/x-icon');
 const checkOnly = process.argv.includes('--check');
 const manifestFile = resolve(root, 'scripts/product-icon-sources.json');
 const previous = JSON.parse(await readFile(manifestFile, 'utf8').catch(() => '[]')) as Source[];

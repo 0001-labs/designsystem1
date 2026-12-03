@@ -1,0 +1,130 @@
+  html[data-study='report-card'] { background: #24463a; }
+  .report {
+    --blotter: #24463a;
+    --card: #dde7ec;
+    --print: #22336b;
+    --type: #2b2b2e;
+    --red: #c8102e;
+    --ink: #2639c4;
+    --serif: Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif;
+    --typewriter: 'American Typewriter', 'Courier New', monospace;
+    --hand: 'Bradley Hand', 'Segoe Print', 'Noteworthy', cursive;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%),
+      repeating-linear-gradient(115deg, rgb(0 0 0 / 0.04) 0 2px, transparent 2px 7px),
+      var(--blotter);
+    font-family: var(--serif);
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+    color: var(--print);
+  }
+  .report h1, .report h2, .report p, .report dl, .report dd { margin: 0; }
+
+  /* The card: two pages, a fold between them, laid on the blotter three squares from top and foot. */
+  .rc-card {
+    grid-column: 6 / -6;
+    grid-row: 3 / -3;
+    display: grid;
+    filter: drop-shadow(0 calc(var(--u) / 4) calc(var(--u) / 4) rgb(0 0 0 / 0.35)) drop-shadow(0 calc(var(--u) * 0.8) calc(var(--u) * 0.8) rgb(0 0 0 / 0.2));
+  }
+  /* The sheet, with the bottom right corner eaten on the way home: three bites, intersected. */
+  .rc-sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--card);
+    position: relative;
+    min-height: 0;
+    mask:
+      radial-gradient(circle at calc(100% - 0.5 * var(--u)) calc(100% - 1.9 * var(--u)), transparent calc(0.85 * var(--u)), #000 calc(0.85 * var(--u) + 0.5px)),
+      radial-gradient(circle at calc(100% - 1.7 * var(--u)) calc(100% - 0.6 * var(--u)), transparent calc(0.95 * var(--u)), #000 calc(0.95 * var(--u) + 0.5px)),
+      radial-gradient(circle at 100% 100%, transparent calc(1.3 * var(--u)), #000 calc(1.3 * var(--u) + 0.5px)),
+      radial-gradient(circle at calc(100% - 3 * var(--u)) calc(100% + 0.1 * var(--u)), transparent calc(0.5 * var(--u)), #000 calc(0.5 * var(--u) + 0.5px));
+    mask-composite: intersect;
+  }
+  .rc-sheet::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - var(--u));
+    width: calc(2 * var(--u));
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, rgb(34 51 107 / 0.06) 40%, rgb(0 0 0 / 0.16) 50%, rgb(255 255 255 / 0.35) 52%, transparent);
+  }
+  .rc-page { padding: var(--u) calc(2 * var(--u)); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  /* A printed rule a square in from the edge, as the stationer ruled it. */
+  .rc-page { background: linear-gradient(var(--print), var(--print)) top var(--u) left calc(var(--u)) / calc(100% - 2 * var(--u)) 1px no-repeat; }
+
+  .rc-school { display: grid; grid-template-columns: calc(4 * var(--u)) 1fr; column-gap: var(--u); height: calc(4 * var(--u)); margin-top: var(--u); align-items: center; }
+  .rc-crest { width: calc(4 * var(--u)); height: calc(4 * var(--u)); }
+  .rc-school h1 { font: calc(20px * var(--ds-sf)) / calc(2 * var(--u)) var(--serif); letter-spacing: 0.01em; }
+  .rc-motto { font-size: calc(13px * var(--ds-sf)); }
+  .rc-kind { font-size: calc(15px * var(--ds-sf)); margin-block: var(--u); font-style: italic; }
+  .report h2 { font: 600 calc(13px * var(--ds-sf)) / var(--u) var(--serif); font-variant: small-caps; letter-spacing: 0.04em; margin-top: var(--u); border-bottom: 1px solid var(--print); height: var(--u); box-sizing: border-box; }
+
+  /* Fields typed on a dotted line. */
+  .rc-fields div, .rc-attend div { display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; height: var(--u); }
+  .rc-attend div { grid-template-columns: calc(9 * var(--u)) 1fr; }
+  .rc-fields dd, .rc-attend dd { background: radial-gradient(circle, var(--print) 0.6px, transparent 0.8px) bottom left / 4px 3px repeat-x; padding-left: calc(var(--u) / 4); white-space: nowrap; overflow: hidden; }
+  .rc-typed { font-family: var(--typewriter); font-size: calc(13px * var(--ds-sf)); color: var(--type); }
+  .rc-typed span { color: #6a6a70; }
+
+  .rc-scale { display: grid; grid-template-columns: calc(6 * var(--u)) repeat(4, calc(4 * var(--u))); font-size: calc(12px * var(--ds-sf)); }
+  .rc-scale [role='row'] { display: contents; }
+  .rc-scale span { height: var(--u); border-bottom: 1px solid rgb(34 51 107 / 0.25); text-align: center; }
+  .rc-scale [role='rowheader'] { text-align: left; }
+  .rc-scale b { font: calc(18px * var(--ds-sf)) / var(--u) var(--hand); color: var(--red); }
+
+  .rc-signed { margin-top: auto; display: grid; grid-template-columns: calc(7 * var(--u)) calc(3 * var(--u)); align-items: end; height: calc(3 * var(--u)); }
+  .rc-signed p { border-bottom: 1px solid var(--print); font-size: calc(12px * var(--ds-sf)); }
+  .rc-paw { width: calc(3 * var(--u)); height: calc(3 * var(--u)); mix-blend-mode: multiply; opacity: 0.8; transform: rotate(-14deg); }
+
+  .rc-subjects { display: grid; grid-template-columns: calc(7 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) 1fr; font-size: calc(13px * var(--ds-sf)); }
+  .rc-subjects [role='row'] { display: contents; }
+  .rc-subjects span { height: var(--u); border-bottom: 1px solid rgb(34 51 107 / 0.22); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rc-head span { font-size: calc(11px * var(--ds-sf)); font-style: italic; }
+  .rc-pen { font: calc(17px * var(--ds-sf)) / var(--u) var(--hand); color: var(--red); text-align: center; }
+  .rc-comment { font-family: var(--typewriter); font-size: calc(11px * var(--ds-sf)); color: var(--type); }
+  .rc-key { font-size: calc(11px * var(--ds-sf)); font-style: italic; }
+
+  /* The remarks in fountain pen on ruled lines, the star pressed on beside the signature. */
+  .rc-remarks > p:first-child { padding-right: calc(3 * var(--u)); }
+  .rc-remarks { position: relative; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--u) - 1px), rgb(34 51 107 / 0.25) calc(var(--u) - 1px) var(--u)); }
+  .rc-ink { font: calc(17px * var(--ds-sf)) / var(--u) var(--hand); color: var(--ink); }
+  .rc-sig { text-align: right; padding-right: calc(5 * var(--u)); font-size: calc(20px * var(--ds-sf)); }
+  .rc-star { position: absolute; right: 0; bottom: calc(-1 * var(--u)); width: calc(4 * var(--u)); height: calc(4 * var(--u)); filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3)); transform: rotate(-8deg); animation: rc-press 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 600ms both; }
+  .rc-star svg { width: 100%; height: 100%; display: block; }
+  @keyframes rc-press { from { transform: translate(calc(var(--u) * 0.6), calc(var(--u) * -1.2)) rotate(-30deg) scale(1.7); opacity: 0; filter: drop-shadow(0 calc(var(--u) * 0.8) calc(var(--u) * 0.6) rgb(0 0 0 / 0.3)); } 70% { opacity: 1; } to { transform: rotate(-8deg); } }
+  @media (prefers-reduced-motion: reduce) { .rc-star { animation: none; } }
+
+  .rc-head-teacher { margin-top: auto; padding-top: var(--u); }
+  .rc-print { font-size: calc(12px * var(--ds-sf)); font-style: italic; color: var(--print); }
+  .rc-head-teacher .rc-ink { font-size: calc(16px * var(--ds-sf)); }
+  .rc-next { border-top: 1px solid var(--print); }
+  .rc-clubs { list-style: none; margin: 0; padding: 0; }
+  .rc-clubs li { display: grid; grid-template-columns: calc(6 * var(--u)) 1fr; height: var(--u); white-space: nowrap; overflow: hidden; }
+  .rc-slip { margin-top: var(--u); padding-top: var(--u); border-top: 1px dashed var(--print); position: relative; }
+  .rc-slip::before { content: '✂'; position: absolute; top: calc(var(--u) / -2 - 1px); left: calc(var(--u) * -1.5); line-height: var(--u); font-size: calc(14px * var(--ds-sf)); background: var(--card); padding-inline: 2px; }
+  .rc-parent { padding-right: calc(2 * var(--u)); font: calc(15px * var(--ds-sf)) / var(--u) 'Snell Roundhand', 'Apple Chancery', var(--hand); color: #1d1d1f; }
+
+  :root[data-narrow] .report { padding-block: var(--u) calc(2 * var(--u)); }
+  :root[data-narrow] .rc-card { grid-column: 1 / -1; grid-row: auto; }
+  :root[data-narrow] .rc-sheet { grid-template-columns: 1fr; }
+  :root[data-narrow] .rc-sheet::after { display: none; }
+  :root[data-narrow] .rc-clubs li { grid-template-columns: 1fr; height: auto; white-space: normal; margin-bottom: var(--u); }
+  :root[data-narrow] .rc-slip::before { left: calc(var(--u) * -0.75); }
+  :root[data-narrow] .rc-page { padding-inline: var(--u); }
+  :root[data-narrow] .rc-right { border-top: 1px dashed rgb(34 51 107 / 0.4); padding-top: calc(2 * var(--u)); }
+  :root[data-narrow] .rc-school { grid-template-columns: calc(3 * var(--u)) 1fr; height: auto; }
+  :root[data-narrow] .rc-crest { width: calc(3 * var(--u)); height: calc(3 * var(--u)); }
+  :root[data-narrow] .rc-school h1 { font-size: calc(16px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .rc-fields div { grid-template-columns: calc(5 * var(--u)) 1fr; }
+  :root[data-narrow] .rc-attend div { grid-template-columns: calc(7 * var(--u)) 1fr; }
+  :root[data-narrow] .rc-attend span { display: none; }
+  :root[data-narrow] .rc-scale { grid-template-columns: calc(4 * var(--u)) repeat(4, 1fr); font-size: calc(10px * var(--ds-sf)); }
+  :root[data-narrow] .rc-subjects { grid-template-columns: 1fr calc(2 * var(--u)) calc(2 * var(--u)); }
+  :root[data-narrow] .rc-comment { grid-column: 1 / -1; padding-left: var(--u); }
+  :root[data-narrow] .rc-head span:last-child { display: none; }
+  :root[data-narrow] .rc-signed { margin-top: var(--u); }
+  :root[data-narrow] .rc-sig { padding-right: calc(5 * var(--u)); }
+  :root[data-narrow] .rc-remarks { margin-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .rc-star { bottom: calc(-3 * var(--u)); }

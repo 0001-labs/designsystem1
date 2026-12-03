@@ -3,18 +3,18 @@ title: Constraints
 description: The rules every piece keeps, seen up close - everything on the squares, nothing on top of anything else, words on the lower sixteen, and a face you add adjusted onto the same line.
 ---
 
-import Constraints from "../../../components/Constraints.astro";
-import ConstraintList from "../../../components/ConstraintList.astro";
+import Constraints from "../../../components/Constraints";
+import ConstraintList from "../../../components/ConstraintList";
 
 Constraints are the rules every piece of Design system 1 keeps, so a page never has to be corrected by eye. They are measured in pixels and squares, not judged. Each picture below is drawn with the system's own pieces and magnified under a glass, its pixels ruled in and the rule drawn in blue. Move the pointer over a picture and the glass follows it.
 
 ## On the squares
 
-Everything is counted in squares of 20 pixels, multiplied by `--sf` on phones and tablets (see [Scaling](/1-root/scaling/)). Widths are whole squares, heights are whole squares, and gaps are whole squares or half a square at most. Nothing takes a size of its own.
+Everything is counted in squares of 20 pixels, multiplied by `--ds-sf` on phones and tablets (see [Scaling](/1-root/scaling/)). Widths are whole squares, heights are whole squares, and gaps are whole squares or half a square at most. Nothing takes a size of its own.
 
 <Constraints example="grid" />
 
-A piece that fills its squares is drawn one pixel short at its end and foot (`--margin-correction`), so two pieces side by side or one above the other meet on the grid line with a pixel of paper between them. Lines are one pixel. To see the squares behind a page while you build it, lay a [Grid](/4-page/grid/) under it.
+To see the squares behind a page while you build it, lay a [Grid](/extensions/applike/grid/) under it.
 
 ## Fault lines
 
@@ -102,7 +102,7 @@ To put an added face on the same line, give its `@font-face` the same difference
 
 ### Correcting a face with the system
 
-`DS1/0-face/face-correction.ts` does the arithmetic, so no product works it out by hand. Take it with Sync 1, `"modules": ["face-correction"]` in the `root` export; it comes with `google-face-metrics.json`, the measured metrics of the Google faces 0001's products offer.
+`ds1/1-root/face-correction.ts` does the arithmetic, so no product works it out by hand. Take it with Sync 1, `"modules": ["face-correction"]` in the `root` export; it comes with `google-face-metrics.json`, the measured metrics of the Google faces 0001's products offer.
 
 - `correctFaces(css, metrics)` returns a stylesheet of `@font-face` rules, Google's css2 answer for one, with every face corrected in its own rule. Run it where the page is built and write the result into the head, so the first paint is already on the sixteen. A face without metrics stops it rather than stand off the line.
 - `correctedGoogleFonts(href, metrics)` reads a css2 address and corrects it, for a page that chooses its faces while it runs.
@@ -121,23 +121,16 @@ Every small rule is also a check that measures a page as it is drawn. On a page 
 
 **Site** checks the whole site the same way, at every phone width. Each page in the site's sitemap opens once, out of sight, in a frame that is then made 320, 375, 393 and 430px wide in turn, the page drawn at each phone's scale; three pages are checked at a time. Every rule is measured, and each one a page breaks is listed with its width, what is wrong, the element and a link to the page. When it ends, **Rules** counts what each rule measured over every page view, and **Pages** lists every page it checked, kept at every width or broken at which ones. `?constraints=site` opens the panel on that check. The frames' addresses carry `ph=out`, so analytics that honour it count no visits, and anything the pages store in the browser is put back afterwards.
 
-The panel comes with the grid shortcut (`0-face/grid`, Sync 1's root `"modules": ["grid"]`), or alone as `"constraints"` (`0-face/constraint-panel`) for a site that shows no grid, and starts itself when the page loads it. Unlike the grid, five presses of C answer the owner alone; for anyone else they do nothing. The address opens the panel for anyone, since it only measures:
+The panel comes with the grid shortcut (`1-root/grid`, Sync 1's root `"modules": ["grid"]`), or alone as `"constraints"` (`1-root/constraints/constraint-shortcut`) for a site that shows no grid, and starts itself when the page loads it. Only the shortcut loads with the page: the panel and the layout inspector load the first time they are asked for. Unlike the grid, five presses of C answer the owner alone; for anyone else they do nothing. The address opens the panel for anyone, since it only measures:
 
 - **A site with sign-in** sets `data-ds-owner` on `<html>` once its server has said the person signed in owns it, and takes it off when they sign out.
-- **A site without sign-in** has no owner to ask, so the owner switches on each browser they check it in, once: open any page of the site with `?ds-owner=on` added to its address, and the browser remembers it for that site. `?ds-owner=off` forgets it. The panel measures the page and shows nothing else, so a browser switched on shows no one anything private. A product whose `package.json` lists its `sideEffects` must name the copied `0-face/grid.ts` and `0-face/constraint-panel.ts` there, or a bundler drops a script imported for what it does and the panel never reaches the page. `inspectConstraints()` returns the same list to a script or a test.
+- **A site without sign-in** has no owner to ask, so the owner switches on each browser they check it in, once: open any page of the site with `?ds-owner=on` added to its address, and the browser remembers it for that site. `?ds-owner=off` forgets it. The panel measures the page and shows nothing else, so a browser switched on shows no one anything private. A product whose `package.json` lists its `sideEffects` must name the copied `1-root/grid.ts` and `1-root/constraints/constraint-shortcut.ts` there, or a bundler drops a script imported for what it does and the panel never reaches the page. `inspectConstraints()` returns the same list to a script or a test.
 
 ### On every phone
 
-A page has to keep the rules at every phone width, not only on the phone in your hand. When anything on a page is wider than the window, a phone widens the whole page and zooms it out, so its words shrink and it slides sideways. A piece that fits at 393px can break at 320px. The phone check opens every page of a site, as its sitemap lists them, in WebKit as an iPhone 320, 375, 393 and 430px wide. It scrolls each page through, then runs every rule on it and lists what each page breaks at which width:
+A page has to keep the rules at every phone width, not only on the phone in your hand. When anything on a page is wider than the window, a phone widens the whole page and zooms it out, so its words shrink and it slides sideways. A piece that fits at 393px can break at 320px. The scale (`1-root/scaling`) keeps a page that a phone has zoomed out from getting worse: it never takes the page's width as wider than the screen's, so the scale cannot grow and widen the page further.
 
-```sh
-vp run constraints:phone https://example.com
-vp run constraints:phone https://example.com --widths 320,393 --pages /,/about/
-```
-
-It only reads the site, without cookies, so it is safe to run against production. It fails while anything is broken, so run it before releasing a site built on a library. The scale (`0-face/scaling`) keeps a page that a phone has zoomed out from getting worse: it never takes the page's width as wider than the screen's, so the scale cannot grow and widen the page further.
-
-A new small rule goes into `DS1/0-face/constraints.ts` with its `inspect`, which measures it on a page, and a source test that measures the component; the component keeps it in its own CSS, and `vp run constraints:write` copies the list into the design-system-1 skill.
+A new small rule goes into `ds1/1-root/constraints/constraints.ts` with its `inspect`, which measures it on a page, and a source test that measures the component; the component keeps it in its own CSS.
 
 ## Checking it
 

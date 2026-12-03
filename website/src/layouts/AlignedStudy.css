@@ -1,0 +1,54 @@
+  :root {
+    --ds-sf: 1;
+    --u: var(--ds-grid-unit);
+    --across: 72;
+    --down: 40;
+    --wide: calc(var(--across) * var(--u));
+    --high: calc(var(--down) * var(--u));
+  }
+  html, body { margin: 0; }
+  body { min-height: 100vh; }
+  :root:not([data-narrow]):not([data-scroll]) body { overflow: hidden; height: 100vh; box-sizing: border-box; }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--across), var(--u));
+    grid-template-rows: repeat(var(--down), var(--u));
+    width: var(--wide);
+    height: var(--high);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .stage > * { min-width: 0; min-height: 0; }
+  :root[data-narrow] .stage { grid-template-rows: none; grid-auto-rows: minmax(var(--u), auto); height: auto; min-height: var(--high); overflow: visible; }
+
+  .study-chip {
+    position: fixed;
+    right: var(--u);
+    bottom: 0;
+    z-index: 2147483000;
+    display: grid;
+    grid-template-columns: calc(2 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+    height: var(--u);
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(12px * var(--ds-sf));
+    line-height: var(--u);
+    color: #fff;
+    mix-blend-mode: difference;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-chip a, .study-chip button {
+    all: unset;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    color: inherit;
+    white-space: nowrap;
+  }
+  .study-chip a:hover, .study-chip button:hover, .study-chip button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .study-chip a:focus-visible, .study-chip button:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; }
+  :root[data-narrow] .study-chip { right: 0; left: 0; justify-content: end; padding-inline-end: var(--u); background: #000; mix-blend-mode: normal; }
+  :root[data-narrow] body { padding-bottom: var(--u); }
+  :root[data-embedded] .study-chip { display: none; }
+  @media print { .study-chip { display: none; } }

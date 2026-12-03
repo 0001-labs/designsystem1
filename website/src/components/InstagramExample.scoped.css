@@ -1,0 +1,5 @@
+  .instagram-example { display:flex; justify-content:center; padding:calc(20px * var(--ds-sf,1)); background:var(--ds-fill); margin-block:calc(20px * var(--ds-sf,1)); }
+  ds-device-bezel { --ds-device-width:400px; }
+  ds-app-chrome { height:100%; }
+  .reel-art { display:grid !important; place-items:center; background:#5241a5; color:white; }
+  .reel-art span { font:700 64px/1 -apple-system,BlinkMacSystemFont,sans-serif; letter-spacing:-3px; }

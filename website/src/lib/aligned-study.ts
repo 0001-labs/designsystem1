@@ -1,4 +1,4 @@
-import { startScaling } from '../../../DS1/0-face/scaling';
+import { startScaling } from '../../../ds1/1-root/scaling';
 
 export interface Squares {
   unit: number;
@@ -14,7 +14,7 @@ let last: Squares | null = null;
 export function measure(): Squares {
   const root = document.documentElement;
   const style = getComputedStyle(root);
-  const unit = SQUARE * (Number(style.getPropertyValue('--sf')) || 1);
+  const unit = SQUARE * (Number(style.getPropertyValue('--ds-sf')) || 1);
   const across = Number(style.getPropertyValue('--ds-grid-columns')) || Math.max(1, Math.floor(root.clientWidth / unit + 0.02));
   const down = Number(style.getPropertyValue('--ds-grid-rows')) || Math.max(1, Math.floor(root.clientHeight / unit + 0.02));
   const narrow = across < 40;

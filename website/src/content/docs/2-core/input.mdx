@@ -3,7 +3,7 @@ title: Input
 description: A labelled field with validation messages and value-change events.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A labelled field with validation messages and value-change events.
 
@@ -43,7 +43,7 @@ Give a field a visible label. A placeholder is a hint, not a label. Put the reas
 | `inputmode` | string | Empty | Native mobile keyboard hint, such as `numeric`. |
 | `enterkeyhint` | string | Empty | Label of the touch keyboard's return key: `enter`, `done`, `go`, `next`, `previous`, `search` or `send`. Text areas take it too. |
 | `list` | string | Empty | The id of a `<datalist>` beside the field. Its options are mirrored inside the field, which a shadow root would otherwise keep from reaching them, and follow its changes. |
-| `suggestions` | property | `[]` | Suggestions offered while typing, as strings or `{ value, label }`; wins over `list`. The React `Input` takes it as a prop. |
+| `suggestions` | property | `[]` | Suggestions offered while typing, as strings or `{ value, label }`; wins over `list`. |
 | `aria-label` / `aria-labelledby` | string | Empty | Name the native field, including labels in the parent shadow root. |
 | `aria-invalid` | string | Empty | Forward an application validation state to the native field. |
 | `aria-describedby` | string | Empty | Copy the referenced description into the field's shadow root. |
@@ -65,7 +65,7 @@ field.addEventListener('input-change', (event) => {
 
 The component participates in native forms through `ElementInternals`: a named field contributes to `FormData`, constraints and `error` affect form validity, reset restores its initial value and a disabled fieldset disables its control. `checkValidity()` and `reportValidity()` expose native validation.
 
-Import `DS1/1-root/component-tokens.css` and set `--ds-sf` to the surface scale. The row treatment, password visibility, quiet focus and field colours are shared capabilities; configure them with attributes and `--ds-input-*` tokens rather than injecting styles or buttons into the shadow root.
+Import `ds1/1-root/component-tokens.css` and set `--ds-sf` to the surface scale. The row treatment, password visibility, quiet focus and field colours are shared capabilities; configure them with attributes and `--ds-input-*` tokens rather than injecting styles or buttons into the shadow root.
 
 ### Surface scale
 
@@ -89,22 +89,20 @@ Colours and typefaces inherit as usual. Resolved dimensions such as `--ds-row-he
 
 ## React
 
-Selecting `input` in a product's component copy also copies the shared `react/input.ts` adapter. Register the copied components through the product's browser entry, then import the adapter. It contains no visuals; `ds-input` owns the control. Registration must be browser-only in an application that renders on the server.
+React uses the element directly. Register it through the product's browser entry; in an application that renders on the server, registration is browser-only.
 
 ```tsx
-import { Input, type InputElement } from './design/react/input';
+import "@0001-labs/design-system-1/ds1/2-core/ds-input";
 
-<Input name="name" label="Name" value={name} onChange={event => setName(event.target.value)}
-  required />
+<ds-input name="name" label="Name" value={name} required
+  onInput={event => setName(event.currentTarget.value)} />
 ```
 
-The adapter types the element's words as props: `label` (as written) and `labelText` (a translation key) draw the label row, `placeholderKey` and `errorText` are the translated hint and error beside `placeholder` and `error`. The keys reach the element as `label-text`, `placeholder-key` and `error-text`. `Textarea` takes the same.
-
-The React adapter defaults to `variant="field"`. It supports controlled `value`, uncontrolled `defaultValue`, native hints such as `autoComplete`, keyboard and focus handlers, and refs typed as `InputElement`. Event `target` and `currentTarget` refer to the shared element. Controlled values are restored when an application rejects an edit or a form resets. React remains an optional peer dependency.
+`ds-input` owns the control, so `value` and the events are the element's own. Set `variant="field"` for a form control.
 
 Use the input for text, email, password, number, date and time fields. File, colour, checkbox and radio inputs and composite comboboxes need their own shared controls. A combobox's listbox and active-option relationships cannot be passed through as plain text-field attributes.
 
-[Form](/3-unit/form/) · [Languages](/1-root/languages/)
+[Form](/extensions/applike/form/) · [Languages](/1-root/languages/)
 
 ### Shape preferences
 
@@ -133,7 +131,7 @@ light-DOM frame. Preference changes do not animate corners or padding.
 <ds-input multiline id="description" name="description" rows="3" required></ds-input>
 ```
 
-`rows` sets the starting height in 20px rows, scaled by `--ds-sf`. `auto-grow` grows and shrinks with the content up to `max-rows` (default 10), then scrolls; it follows width, surface scale and loaded-font changes, so a product keeps no height measurements or resize handlers of its own. Without it, the field can be resized vertically. `wrap` accepts `soft`, `hard` or `off`. Enter inserts a newline and does not activate the surrounding form; a product's keyboard handler may implement a deliberate send action and cancel the event. The default `field` variant uses the standard control treatment; `variant="plain"` removes the field background and border for an inline editor. `--ds-textarea-height` and `--ds-textarea-padding` configure the field through public tokens, and automatic growth takes ownership of height. In React, `<Input multiline rows={3} autoGrow maxRows={8} />`.
+`rows` sets the starting height in 20px rows, scaled by `--ds-sf`. `auto-grow` grows and shrinks with the content up to `max-rows` (default 10), then scrolls; it follows width, surface scale and loaded-font changes, so a product keeps no height measurements or resize handlers of its own. Without it, the field can be resized vertically. `wrap` accepts `soft`, `hard` or `off`. Enter inserts a newline and does not activate the surrounding form; a product's keyboard handler may implement a deliberate send action and cancel the event. The default `field` variant uses the standard control treatment; `variant="plain"` removes the field background and border for an inline editor. `--ds-textarea-height` and `--ds-textarea-padding` configure the field through public tokens, and automatic growth takes ownership of height. In React, `<ds-input multiline rows={3} auto-grow max-rows={8} />`.
 
 ## Its own tokens
 

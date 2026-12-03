@@ -1,0 +1,145 @@
+  html { background: #ffd31a; --maze-w: 40; --maze-h: 34; }
+  .cereal {
+    --ds-yellow: #ffd31a;
+    --magenta: #e6007e;
+    --cobalt: #1f3fbf;
+    --red: #ee2a24;
+    --green: #00a651;
+    --ds-orange: #f6a623;
+    background:
+      repeating-conic-gradient(from 0deg at 18% 52%, #ffdd47 0deg 6deg, var(--ds-yellow) 6deg 12deg);
+    color: var(--cobalt);
+    font-family: 'Avenir Next', 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .cereal h1, .cereal h2, .cereal p { margin: 0; }
+  .cereal :is(h1, h2) { font-family: 'Lilita One', 'Phosphate', Impact, sans-serif; font-weight: normal; }
+
+  .cereal-head { grid-column: 2 / span var(--maze-w); grid-row: 2 / span 5; }
+  .cereal-head h1 {
+    font-size: calc(46px * var(--ds-sf));
+    line-height: calc(3 * var(--u));
+    color: var(--magenta);
+    --o: calc(2px * var(--ds-sf));
+    text-shadow: var(--o) 0 0 #fff, calc(var(--o) * -1) 0 0 #fff, 0 var(--o) 0 #fff, 0 calc(var(--o) * -1) 0 #fff, var(--o) var(--o) 0 #fff, calc(var(--o) * -1) var(--o) 0 #fff, var(--o) calc(var(--o) * -1) 0 #fff, calc(var(--o) * -1) calc(var(--o) * -1) 0 #fff, calc(var(--o) * 2.5) calc(var(--o) * 2.5) 0 var(--cobalt);
+    white-space: nowrap;
+    letter-spacing: 0.005em;
+  }
+  .cereal-head p { font-size: calc(15px * var(--ds-sf)); line-height: var(--u); }
+  .cereal-how { display: block; }
+  :root[data-narrow] .cereal-how { display: none; }
+
+  .cereal-maze-box { grid-column: 2 / span var(--maze-w); grid-row: 7 / span var(--maze-h); position: relative; display: grid; }
+  .cereal-maze { grid-area: 1 / 1; width: 100%; height: 100%; border-radius: calc(var(--u) * 0.3); outline: none; cursor: pointer; filter: drop-shadow(calc(var(--u) * 0.4) calc(var(--u) * 0.4) 0 var(--magenta)); }
+  .cereal-how { color: var(--magenta); }
+  .cereal-maze svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cereal-maze:focus-visible { outline: calc(var(--u) * 0.15) dashed var(--cobalt); outline-offset: calc(var(--u) * 0.3); }
+  .cereal-walls { fill: none; stroke: var(--cobalt); stroke-width: 0.3; stroke-linecap: round; stroke-linejoin: round; }
+  .cereal-trail { fill: none; stroke: var(--magenta); stroke-width: 0.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.01 0.5; }
+  .cereal-celebrate .cereal-won { animation: cereal-hop 0.5s cubic-bezier(0.3, 0, 0.4, 1) 3; }
+  @keyframes cereal-hop { 50% { translate: 0 -0.8px; } }
+  .cereal-maze-help, .cereal-maze-status { position: absolute; left: 0; top: calc(100% + 0px); font-size: calc(12px * var(--ds-sf)); }
+  .cereal-maze-help { display: none; }
+  .cereal-maze-status { top: calc(100% + var(--u)); line-height: var(--u); background: var(--green); color: #fff; padding: 0 calc(var(--u) / 2); border-radius: calc(var(--u) / 2); }
+  .cereal-maze-status:empty { display: none; }
+  .cereal-pad { display: none; }
+
+  .cereal-mascot { grid-column: -28 / -2; grid-row: 2 / span 11; display: grid; grid-template-columns: 1fr calc(10 * var(--u)); gap: var(--u); align-items: start; }
+  .cereal-captain { width: calc(10 * var(--u)); height: calc(11 * var(--u)); overflow: visible; }
+  .cereal-cape { fill: var(--red); stroke: var(--cobalt); stroke-width: 0.12; stroke-linejoin: round; }
+  .cereal-limb { fill: none; stroke: var(--cobalt); stroke-width: 0.35; stroke-linecap: round; }
+  .cereal-glove { fill: #fff; stroke: var(--cobalt); stroke-width: 0.12; }
+  .cereal-shoe { fill: var(--green); stroke: var(--cobalt); stroke-width: 0.12; }
+  .cereal-flake { fill: var(--ds-orange); stroke: var(--cobalt); stroke-width: 0.16; }
+  .cereal-toast circle { fill: #c66f12; }
+  .cereal-eye { fill: #fff; stroke: var(--cobalt); stroke-width: 0.12; }
+  .cereal-pupil { fill: var(--cobalt); }
+  .cereal-grin { fill: var(--red); stroke: var(--cobalt); stroke-width: 0.12; stroke-linejoin: round; }
+  .cereal-mask { fill: var(--cobalt); }
+  .cereal-bubble {
+    position: relative;
+    margin-top: calc(2 * var(--u)) !important;
+    padding: var(--u);
+    background: #fff;
+    border: calc(2px * var(--ds-sf)) solid var(--cobalt);
+    border-radius: var(--u);
+    font-size: calc(17px * var(--ds-sf));
+    line-height: var(--u);
+    color: var(--cobalt);
+  }
+  .cereal-bubble::after { content: ''; position: absolute; right: calc(var(--u) * -1); top: calc(2 * var(--u)); width: var(--u); height: var(--u); background: #fff; border: inherit; border-width: calc(2px * var(--ds-sf)) calc(2px * var(--ds-sf)) 0 0; clip-path: polygon(0 0, 100% 0, 0 100%); transform: translateX(calc(-1px * var(--ds-sf))); }
+
+  .cereal-puzzle {
+    grid-column: -28 / -2;
+    grid-row: 13 / span 11;
+    display: grid;
+    grid-template-columns: calc(7 * var(--u)) var(--u) 1fr;
+    grid-template-rows: calc(2 * var(--u)) 1fr calc(3 * var(--u));
+    padding: var(--u);
+    box-sizing: border-box;
+    background: var(--cobalt);
+    color: #fff;
+    border-radius: calc(var(--u) * 0.6);
+    transform: rotate(-1.5deg);
+  }
+  .cereal-puzzle h2 { grid-column: 1 / -1; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--ds-yellow); }
+  .cereal-grid { grid-column: 1; grid-row: 2 / -1; width: calc(7 * var(--u)); height: calc(7 * var(--u)); align-self: end; }
+  .cereal-grid rect, .cereal-grid path { fill: none; stroke: #fff; stroke-width: 0.25; }
+  .cereal-grid rect { fill: var(--magenta); }
+  .cereal-ask { grid-column: 3; grid-row: 2; font-size: calc(15px * var(--ds-sf)); }
+  .cereal-ask b { display: block; color: var(--ds-yellow); font-weight: 700; }
+  .cereal-answer { grid-column: 3; grid-row: 3; transform: rotate(180deg); font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) * 0.75); opacity: 0.8; align-self: end; }
+
+  .cereal-coupon {
+    grid-column: -28 / -2;
+    grid-row: 25 / -2;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr calc(4 * var(--u));
+    grid-template-rows: calc(2 * var(--u)) auto auto auto auto;
+    align-content: start;
+    column-gap: var(--u);
+    padding: var(--u);
+    box-sizing: border-box;
+    background: #fff;
+    outline: calc(2px * var(--ds-sf)) dashed var(--cobalt);
+    outline-offset: calc(var(--u) * -0.25);
+    color: var(--cobalt);
+    font-size: calc(12px * var(--ds-sf));
+    overflow: hidden;
+  }
+  .cereal-scissors { position: absolute; top: calc(var(--u) * -0.35); left: calc(var(--u) * 1.5); font-size: calc(18px * var(--ds-sf)); line-height: 1; background: var(--ds-yellow); color: var(--cobalt); padding: 0 2px; }
+  .cereal-coupon h2 { grid-column: 1 / -1; font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--red); white-space: nowrap; }
+  .cereal-offer { grid-column: 1; }
+  .cereal-lines { grid-column: 1; display: grid; grid-auto-rows: calc(var(--u) * 1.5); margin-top: calc(var(--u) / 2); }
+  .cereal-lines span { border-bottom: 1px solid var(--cobalt); font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) * 1.5); }
+  .cereal-to { grid-column: 1 / -1; margin-top: var(--u) !important; font-weight: 700; }
+  .cereal-small { grid-column: 1 / -1; font-size: calc(9px * var(--ds-sf)); line-height: calc(var(--u) * 0.75); font-weight: 500; }
+  .cereal-token { grid-column: 2; grid-row: 2 / span 3; align-self: start; display: grid; place-items: center; width: calc(4 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; background: var(--magenta); color: #fff; font-size: calc(11px * var(--ds-sf)); line-height: var(--u); text-align: center; transform: rotate(12deg); }
+  .cereal-proof { position: absolute; left: var(--u); bottom: var(--u); display: none; grid-template-columns: calc(6 * var(--u)) auto; column-gap: var(--u); align-items: end; font-size: calc(10px * var(--ds-sf)); line-height: var(--u); }
+  .cereal-proof svg { width: calc(6 * var(--u)); height: calc(3 * var(--u)); fill: var(--cobalt); }
+  :root[data-tall] .cereal-proof { display: grid; }
+  :root[data-narrow] .cereal-proof { display: none; }
+  .cereal-token b { font-family: 'Lilita One', Impact, sans-serif; font-weight: normal; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); display: block; }
+
+  :root[data-narrow] .cereal { padding-bottom: calc(3 * var(--u)); background: var(--ds-yellow); }
+  :root[data-narrow] .cereal > * { grid-column: 2 / -2 !important; grid-row: auto !important; }
+  :root[data-narrow] .cereal-head { margin-top: var(--u); }
+  :root[data-narrow] .cereal-head h1 { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); white-space: normal; }
+  :root[data-narrow] .cereal-maze-box { margin-top: var(--u); grid-template-rows: calc(var(--maze-h) * var(--u)) auto; }
+  :root[data-narrow] .cereal-maze-help { display: none; }
+  :root[data-narrow] .cereal-maze-status { position: static; margin-top: var(--u); justify-self: start; }
+  :root[data-narrow] .cereal-pad { display: grid; grid-template-columns: repeat(4, calc(2 * var(--u))); gap: var(--u); justify-content: center; margin-top: var(--u); }
+  :root[data-narrow] .cereal-pad button { width: calc(2 * var(--u)); height: calc(2 * var(--u)); border: 0; border-radius: 50%; background: var(--magenta); color: #fff; font-size: calc(12px * var(--ds-sf)); }
+  :root[data-narrow] .cereal-pad button:focus-visible { outline: calc(2px * var(--ds-sf)) solid var(--cobalt); outline-offset: 2px; }
+  :root[data-narrow] .cereal-mascot { margin-top: var(--u); grid-template-columns: 1fr; justify-items: center; }
+  :root[data-narrow] .cereal-bubble { margin-top: 0 !important; }
+  :root[data-narrow] .cereal-bubble::after { display: none; }
+  :root[data-narrow] .cereal-puzzle { margin-top: var(--u); grid-template-columns: calc(5 * var(--u)) var(--u) 1fr; transform: none; }
+  :root[data-narrow] .cereal-grid { width: calc(5 * var(--u)); height: calc(5 * var(--u)); align-self: start; }
+  :root[data-narrow] .cereal-answer { grid-column: 1 / -1; margin-top: var(--u) !important; }
+  :root[data-narrow] .cereal-coupon { margin-top: calc(2 * var(--u)); grid-template-rows: auto; }
+  :root[data-narrow] .cereal-coupon h2 { margin-bottom: var(--u); }
+  :root[data-narrow] .cereal-coupon h2 { white-space: normal; font-size: calc(19px * var(--ds-sf)); }

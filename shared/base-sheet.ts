@@ -1,4 +1,4 @@
-import { foundationTokenIssue } from '../DS1/1-root/foundation';
+import { foundationTokenIssue } from '../ds1/1-root/foundation';
 
 export const TOKENS_START = '/* ds1:tokens:start */';
 export const TOKENS_END = '/* ds1:tokens:end */';

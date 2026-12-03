@@ -3,11 +3,11 @@ title: Message
 description: A message in the flow of the page, in a tone, with actions and an optional dismiss.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A notice stands where its words apply: the failure beside the form that failed, the warning above the list it is about. It is not positioned and takes no box or shadow. A square mark, one control high and filled in the tone's colour, carries the tone; the words sit on the paper beside it, each line one square, with the actions on the row below.
 
-Message shows information on an app or page. Set `form="inline"`, `form="banner"`, `form="toast"`, `form="assistant"` or `form="app"`. The form describes where the message appears; tone describes what it means.
+Message shows information on an app or page. Set `medium="inline"`, `medium="banner"`, `medium="toast"`, `medium="assistant"` or `medium="app"`. The medium describes how the message reaches a person: inline beside its words, as a banner across the top, as a toast, as an assistant message or as the app row. Tone describes what it means.
 
 
 ## Design examples
@@ -16,7 +16,7 @@ Message shows information on an app or page. Set `form="inline"`, `form="banner"
 
 ## Try it
 
-<ComponentExample example="notice" />
+<ComponentExample example="message" />
 
 ## Use it
 
@@ -57,7 +57,7 @@ notice.addEventListener("ds-message-dismiss", event => {
 <ComponentExample example="banner-dismiss" compact />
 
 ```html
-<ds-message form="banner" tone="success" text="Your changes are saved" literal>
+<ds-message medium="banner" tone="success" text="Your changes are saved" literal>
   <a slot="actions" class="ds-link" href="/icons/">Browse icons</a>
 </ds-message>
 ```
@@ -66,12 +66,12 @@ An action is a real link or button in the `actions` slot.
 
 ## Leading to the app
 
-`form="app"` is the row at the top of a site that leads to its iPhone app: the app's picture, its name (`heading`) with one line about it (`text`) in the muted ink under it, Open and the close. It stands in the flow above the site's own header, on the paper, with a hairline at its foot.
+`medium="app"` is the row at the top of a site that leads to its iPhone app: the app's picture, its name (`heading`) with one line about it (`text`) in the muted ink under it, Open and the close. It stands in the flow above the site's own header, on the paper, with a hairline at its foot.
 
 <ComponentExample example="message-app" />
 
 ```html
-<ds-message form="app" heading="Field notes" text="Notes for the day, kept on your phone" literal
+<ds-message medium="app" heading="Field notes" text="Notes for the day, kept on your phone" literal
   src="/app-icon.png" app-id="1234567890" open="https://example.com/notes"></ds-message>
 ```
 
@@ -111,7 +111,7 @@ It is three squares high: half a square above and below two squares of content. 
 | `icon` | string | The tone's | Another icon for the mark. |
 | `dismissible` | boolean | `false` | Show the close button. |
 | `banner` | boolean | `false` | A strip across the top of its positioning context. |
-| `form` | `inline`, `banner`, `toast`, `assistant`, `app` | `inline` | Where the message appears; `app` is the row leading to the site's app (see above). |
+| `medium` | `inline`, `banner`, `toast`, `assistant`, `app` | `inline` | How the message reaches a person; `app` is the row leading to the site's app (see above). |
 
 | Slot | What it holds |
 | --- | --- |
@@ -126,18 +126,20 @@ The mark is one control high (16px) in a one-square cell, so the words start one
 
 ## React
 
-```tsx
-import { Message } from "@0001-labs/design-system-1/DS1/react/message";
+React uses the element directly. The words and actions are light DOM and the role is in the markup, so the server's HTML is already a live region. `dismissible` shows the close button and leaves removing the message to the product. Register `ds-message` in the browser before hydration.
 
-<Message tone="warning" heading="Edited somewhere else" onDismiss={() => setShown(false)}
-  actions={<><Button secondary onClick={keepMine}>Keep mine</Button><Button secondary onClick={loadTheirs}>Load theirs</Button></>}>
+```tsx
+import "@0001-labs/design-system-1/ds1/2-core/ds-message";
+
+<ds-message tone="warning" heading="Edited somewhere else" dismissible
+  onds-message-dismiss={() => setShown(false)}>
   Your changes are safe on this device.
-</Message>
+  <ds-button slot="actions" secondary onClick={keepMine}>Keep mine</ds-button>
+  <ds-button slot="actions" secondary onClick={loadTheirs}>Load theirs</ds-button>
+</ds-message>
 ```
 
-`Message` renders `ds-message` with its words and actions in the light DOM and its role in the markup, so the server's HTML is already a live region. `onDismiss` shows the close button and leaves removing the notice to the product. Register `ds-message` in the browser before hydration.
-
-The app banner takes the same props: `<Message form="app" heading="Field notes" text="Notes for the day, kept on your phone" src="/app-icon.png" appId="1234567890" open={deepLink} />`.
+The app banner takes the same attributes: `<ds-message medium="app" heading="Field notes" text="Notes for the day, kept on your phone" src="/app-icon.png" app-id="1234567890" open={deepLink} />`.
 
 ## Assistant
 
@@ -150,7 +152,7 @@ An assistant message stays in the page. Supply its identity through `heading` or
 Toast messages can be persistent or timed. Persistent messages stay until dismissed (`duration: Infinity`, the default); timed messages close automatically after their duration in milliseconds, such as `duration: 4000`. Both have a close button by default. The same choice applies to success and error messages after a promise finishes. The toast form uses the existing Sonner-based queue, gestures and announcements. Put one host in the app; `message()` sends messages to it.
 
 ```html
-<ds-message form="toast" position="bottom-right" close-button></ds-message>
+<ds-message medium="toast" position="bottom-right" close-button></ds-message>
 ```
 
 ```ts
@@ -164,7 +166,7 @@ message.dismiss();
 
 <ComponentExample example="toast" />
 
-`message()` supports the existing `toast()` options, including descriptions, actions, IDs, duration and promise updates. In React, import `Message` and `message` from `DS1/react/message`; register `ds-message` in the browser before hydration.
+`message()` supports the existing `toast()` options, including descriptions, actions, IDs, duration and promise updates.
 
 | Attribute | Default | What it does (as in Sonner) |
 | --- | --- | --- |
@@ -217,7 +219,7 @@ Set `--ds-toast-width`, `--ds-toast-background` and `--ds-toast-color` on
 
 ## Compatibility
 
-`ds-notice`, `Notice`, `ds-toast`, `Toaster` and `toast()` remain supported for existing apps. They are compatibility entry points for Message. The native CSS classes remain `ds-notice` and `ds-notice__*`.
+`ds-toast`, `Toaster` and `toast()` remain supported for existing apps as compatibility entry points for Message. `ds-notice` and `Notice` are gone: use `ds-message` and `Message`, and listen for `ds-message-dismiss`. The native CSS classes remain `ds-notice` and `ds-notice__*`.
 
 
 ## Reporting a failure
@@ -232,13 +234,17 @@ message.error("Could not save your changes", {
 ```
 
 Inline, banner and assistant messages take the same `failure` object as a property
-(`.failure` in Lit, `failure` in React). It reports once when the diagnostic changes;
+(`.failure`). It reports once when the diagnostic changes;
 ordinary redraws do not report it again. For a custom error surface, call
 `reportFailure({ code: "document.load", message: "Document load failed" })`
-from `0-face/feedback`.
+from `1-root/feedback`.
 
 The browser emits `ds-failure` with `{ code, message }` for the application's
 reporter to receive. No network destination is built into the component. Use stable,
 authored codes and summaries; never pass filenames, document titles, input values,
 emails or raw server responses. The visible message, description and slots are
 never copied into the diagnostic. Validation and warning messages omit `failure`.
+
+import ConstraintList from "../../../components/ConstraintList";
+
+<ConstraintList component="ds-message" />

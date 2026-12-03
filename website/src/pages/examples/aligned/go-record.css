@@ -1,0 +1,136 @@
+  html { background: #1f2c48; }
+  .gorec {
+    --ground: #1f2c48;
+    --kaya: #dcae5f;
+    --paper: #efe7d6;
+    --quiet: #9fa9bf;
+    --gold: #e9bf6b;
+    color: var(--paper);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
+      var(--ground);
+    font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  .gr-board {
+    grid-column: 2 / span var(--gr-span, 38);
+    grid-row: var(--gr-top, 2) / span var(--gr-span, 38);
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 30% 20%, rgba(255,236,190,.35), transparent 60%),
+      repeating-linear-gradient(91deg, rgba(120,70,10,0) 0 7px, rgba(120,70,10,.07) 7px 8px, rgba(120,70,10,0) 8px 19px, rgba(120,70,10,.05) 19px 21px),
+      repeating-linear-gradient(89.4deg, rgba(255,240,200,.0) 0 31px, rgba(255,240,200,.12) 31px 34px, rgba(255,240,200,0) 34px 57px),
+      var(--kaya);
+    box-shadow: 0 var(--u) 0 #8f5f22, 0 calc(var(--u) + 1px) 0 rgba(0,0,0,.35);
+    outline: none;
+  }
+  .gr-board:focus-visible { box-shadow: 0 var(--u) 0 #8f5f22, 0 0 0 2px var(--gold); }
+  .gr-board svg { display: block; width: 100%; height: 100%; }
+  .gr-board text, .gr-diagram text {
+    font-family: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-coords text { fill: #6b4718; font-weight: 500; }
+
+  .gorec > :is(.gr-head, .gr-players, .gr-controls, .gr-comments, .gr-diagram) { grid-column: var(--gr-col, 42) / -2; }
+  .gr-head { grid-row: 2 / span 6; }
+  .gr-cup { margin: 0; font-family: "Hiragino Mincho ProN", serif; font-size: calc(14px * var(--ds-sf)); letter-spacing: .1em; color: var(--gold); }
+  .gr-cup-en { margin: 0; color: var(--quiet); }
+  .gr-head h1 {
+    margin: var(--u) 0 0;
+    font-family: "Hiragino Mincho ProN", "Iowan Old Style", serif;
+    font-weight: 600;
+    font-size: calc(46px * var(--ds-sf));
+    line-height: calc(3 * var(--u));
+    letter-spacing: -.01em;
+  }
+
+  .gr-players { grid-row: 9 / span 5; margin: 0; }
+  .gr-players div { display: grid; grid-template-columns: calc(5 * var(--u)) 1fr; }
+  .gr-players dt { color: var(--quiet); display: flex; align-items: center; gap: calc(var(--u) / 4); }
+  .gr-players dd { margin: 0; }
+  .gr-dot { width: calc(.7 * var(--u)); height: calc(.7 * var(--u)); border-radius: 50%; display: inline-block; }
+  .gr-dot.b { background: radial-gradient(circle at 35% 30%, #777, #050505 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  .gr-dot.w { background: radial-gradient(circle at 35% 30%, #fff, #cfc8b9 80%); }
+
+  .gr-controls {
+    grid-row: 15 / span 2;
+    display: grid;
+    grid-template-columns: repeat(2, calc(2 * var(--u))) 1fr repeat(2, calc(2 * var(--u)));
+    align-items: stretch;
+    border-block: 1px solid rgba(239,231,214,.25);
+  }
+  .gr-controls button {
+    all: unset;
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(12px * var(--ds-sf));
+    color: var(--gold);
+  }
+  .gr-controls button:hover { background: rgba(233,191,107,.12); }
+  .gr-controls button:focus-visible, .gr-jump:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .gr-controls output { display: block; text-align: center; line-height: calc(2 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; color: var(--paper); }
+  .gr-controls output b { font-weight: 600; color: var(--gold); }
+
+  .gr-comments {
+    grid-row: 18 / -13;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 2 * var(--u)), transparent);
+            mask-image: linear-gradient(#000 calc(100% - 2 * var(--u)), transparent);
+  }
+  .gr-comments li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; column-gap: var(--u); padding-bottom: var(--u); color: var(--quiet); }
+  .gr-comments li[data-current] { color: var(--paper); font-size: calc(18px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); }
+  .gr-comments li[data-current] p { line-height: calc(1.5 * var(--u)); }
+  .gr-comments p { margin: 0; max-width: 34em; }
+  .gr-jump {
+    all: unset;
+    cursor: pointer;
+    width: calc(1.5 * var(--u));
+    height: calc(1.5 * var(--u));
+    margin: calc(var(--u) / 4);
+    margin-top: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: "Avenir Next Condensed", "Avenir Next", sans-serif;
+    font-weight: 600;
+    font-size: calc(11px * var(--ds-sf));
+    line-height: 1;
+  }
+  .gr-comments li[data-move] .gr-jump { background: radial-gradient(circle at 35% 30%, #fff, #cfc8b9 80%); color: #1d1a17; }
+  .gr-comments li:is([data-move="1"], [data-move="5"], [data-move="7"], [data-move="13"], [data-move="29"], [data-move="35"], [data-move="41"]) .gr-jump { background: radial-gradient(circle at 35% 30%, #777, #050505 70%); color: #f4efe4; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+
+  .gr-diagram { grid-row: -12 / -2; margin: 0; display: grid; grid-template-rows: calc(7 * var(--u)) calc(3 * var(--u)); width: calc(9 * var(--u)); }
+  .gr-diagram svg { outline: 2px solid transparent; outline-offset: 0; transition: outline-color .3s; }
+  .gr-diagram[data-lit] svg { outline-color: var(--gold); }
+  .gr-diagram { justify-self: start; }
+  .gr-diagram.d2 { margin-left: calc(10 * var(--u)); }
+  .gr-diagram svg { width: 100%; height: 100%; background: var(--kaya); }
+  .gr-diagram figcaption { font-size: calc(12px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); padding-top: calc(2px * var(--ds-sf)); color: var(--quiet); width: calc(9 * var(--u)); }
+  .gr-diagram figcaption b { color: var(--paper); font-weight: 600; }
+
+  :root[data-narrow] .gorec { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .gr-board { grid-column: 2 / span 12; grid-row: auto; aspect-ratio: 1; margin-top: var(--u); margin-bottom: var(--u); }
+  :root[data-narrow] .gorec > :is(.gr-head, .gr-players, .gr-controls, .gr-comments, .gr-diagram) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .gr-head { order: -1; margin-top: var(--u); }
+  :root[data-narrow] .gr-head h1 { font-size: calc(34px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .gr-players div { grid-template-columns: calc(4 * var(--u)) 1fr; }
+  :root[data-narrow] .gr-players { margin-bottom: var(--u); }
+  :root[data-narrow] .gr-controls { margin-bottom: var(--u); }
+  :root[data-narrow] .gr-comments { mask-image: none; -webkit-mask-image: none; }
+  :root[data-narrow] .gr-comments li[data-current], :root[data-narrow] .gr-comments li[data-current] p { font-size: calc(16px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .gr-controls output { font-size: calc(13px * var(--ds-sf)); }
+  :root[data-narrow] .gr-long { display: none; }
+  :root[data-narrow] .gr-diagram, :root[data-narrow] .gr-diagram.d2 { margin: 0 0 var(--u); grid-column: 2 / span 9; grid-template-rows: calc(7 * var(--u)) auto; }

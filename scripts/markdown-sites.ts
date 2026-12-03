@@ -1,15 +1,26 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join, posix } from "node:path";
+import { dirname, join, posix } from "node:path";
 
 type Site = { tag: string; line: number; prose?: boolean };
 export type ReadMarkup<S extends Site> = (file: string, source: string) => S[];
 
 const astroConfigs = ["astro.config.mjs", "astro.config.js", "astro.config.ts", "astro.config.mts", "astro.config.cjs"];
+const docsKitConfig = "docs.config.ts";
 function astroProject(root: string, file: string): string | undefined {
   const match = /^(?:(.*?)\/)?src\/(?:pages|content)\//.exec(file);
   if (!match) return undefined;
   const dir = match[1] ?? "";
-  return astroConfigs.some(name => existsSync(join(root, dir, name))) ? dir : undefined;
+  return [...astroConfigs, docsKitConfig].some(name => existsSync(join(root, dir, name))) ? dir : undefined;
+}
+const stripComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+function docsKitMarkdownContent(root: string, dir: string): string | undefined {
+  const config = join(root, dir, docsKitConfig);
+  if (!existsSync(config)) return undefined;
+  const page = /\bdocPage\s*:\s*["'](\.{1,2}\/[^"']+)["']/.exec(stripComments(readFileSync(config, "utf8")))?.[1];
+  const pagePath = page ? join(root, dir, page) : undefined;
+  if (!pagePath || !existsSync(pagePath)) return undefined;
+  const imported = /\bimport\s+MarkdownContent\s+from\s+["'](\.{1,2}\/[^"']+)["']/.exec(readFileSync(pagePath, "utf8"))?.[1];
+  return imported ? join(dirname(pagePath), /\.tsx$/.test(imported) ? imported : `${imported}.tsx`) : undefined;
 }
 
 const blank = (text: string) => text.replace(/[^\n]/g, " ");
@@ -38,7 +49,7 @@ export function proseAt(text: string, offsets: number[], initial: boolean): bool
 }
 
 export function slotInProse(component: string): boolean {
-  const slot = markupOnly(component).search(/<slot(?=[\s/>])/);
+  const slot = markupOnly(component).search(/<(?:slot|ctx\.Slot)(?=[\s/>])/);
   return slot >= 0 && proseAt(component, [slot], false)[0] === true;
 }
 
@@ -138,9 +149,9 @@ export function markdownScope(root: string) {
   const proseDocs = (dir: string) => {
     if (docs.has(dir)) return docs.get(dir);
     const config = astroConfigs.map(name => join(root, dir, name)).find(path => existsSync(path));
-    const body = config ? readFileSync(config, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "") : "";
+    const body = config ? stripComments(readFileSync(config, "utf8")) : "";
     const component = /@astrojs\/starlight/.test(body) ? /\bMarkdownContent\s*:\s*["'](\.{1,2}\/[^"']+\.astro)["']/.exec(body)?.[1] : undefined;
-    const path = component ? join(root, dir, component) : undefined;
+    const path = component ? join(root, dir, component) : docsKitMarkdownContent(root, dir);
     const folder = path && existsSync(path) && slotInProse(readFileSync(path, "utf8")) ? posix.join(dir, "src/content/docs") + "/" : undefined;
     docs.set(dir, folder);
     return folder;
@@ -157,5 +168,5 @@ export function markdownScope(root: string) {
 }
 
 export const markdownMethod = [
-  "Markdown and MDX: .mdx files and .md files in an Astro project's src/pages or src/content are read; other Markdown (READMEs, or text an app reads as data for its own renderer, whose templates already count once) is not. Paragraphs and headings count as text, each list and table once, at the line its block starts. They count as DS1 styles through a verified prose.css only where DS1's prose sheet draws them: a Starlight site whose MarkdownContent component wraps its slot in data-ds-prose, for src/content/docs. Otherwise they are local text. Markup and component uses in MDX and HTML in Markdown are read like markup; code blocks, inline code, frontmatter and MDX imports are not sites.",
+  "Markdown and MDX: .mdx files and .md files in an Astro or docs-kit project's src/pages or src/content are read; other Markdown (READMEs, or text an app reads as data for its own renderer, whose templates already count once) is not. Paragraphs and headings count as text, each list and table once, at the line its block starts. They count as DS1 styles through a verified prose.css only where DS1's prose sheet draws them: a Starlight or docs-kit site whose MarkdownContent component wraps its slot in data-ds-prose, for src/content/docs. Otherwise they are local text. Markup and component uses in MDX and HTML in Markdown are read like markup; code blocks, inline code, frontmatter and MDX imports are not sites.",
 ];

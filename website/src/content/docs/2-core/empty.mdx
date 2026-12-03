@@ -3,7 +3,7 @@ title: Empty state
 description: A place with nothing in it yet, said quietly, with the action that fills it.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 An empty state takes the place of a list, a table or a panel that has nothing to show. It says so in a title, explains in a line of text, and offers the action that fills the place. The words sit on the paper with no box, no picture and no colour; every line is one square.
 
@@ -69,12 +69,12 @@ The block is at most sixteen squares wide (`--ds-empty-measure`), with no room a
 
 ## React
 
+React uses the element directly. The heading, text and actions are light DOM, so the words are in the server's HTML and in the product's tests. Register `ds-empty` in the browser before hydration.
+
 ```tsx
-import { Empty } from "@0001-labs/design-system-1/DS1/react/empty";
+import "@0001-labs/design-system-1/ds1/2-core/ds-empty";
 
-<Empty icon="search" heading="No results" actions={<Button secondary onClick={clear}>Clear the search</Button>}>
-  Try another word.
-</Empty>
+<ds-empty icon="search" heading="No results" text="Try another word.">
+  <ds-button slot="actions" secondary onClick={clear}>Clear the search</ds-button>
+</ds-empty>
 ```
-
-`Empty` renders `ds-empty` with its heading, text and actions in the light DOM, so the words are in the server's HTML and in the product's tests. Register `ds-empty` in the browser before hydration.

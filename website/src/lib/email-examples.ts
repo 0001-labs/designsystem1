@@ -1,4 +1,4 @@
-import { emailMessage } from '../../../DS1/4-page/email';
+import { emailMessage } from '../../../ds1/extensions/mailkit/index';
 
 export const emailExamples = ['Notes', 'Projects', 'Site builder'].flatMap(product => {
   const homeUrl = { Notes: 'https://example.com', Projects: 'https://example.org', 'Site builder': 'https://example.net' }[product]!;

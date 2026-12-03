@@ -7,7 +7,7 @@
     "declaration": true,
     "declarationMap": true,
     "outDir": "./dist",
-    "rootDir": "./DS1",
+    "rootDir": "./ds1",
     "strict": false,
     "strictNullChecks": true,
     "esModuleInterop": true,
@@ -19,6 +19,6 @@
     "allowJs": true,
     "allowSyntheticDefaultImports": true
   },
-  "include": ["DS1/**/*"],
-  "exclude": ["node_modules", "dist", "examples", "move out"]
+  "include": ["ds1/**/*"],
+  "exclude": ["node_modules", "dist", "examples"]
 }

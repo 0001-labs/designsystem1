@@ -3,11 +3,11 @@ title: Stat
 description: A figure with its label and a line for its change or caption, written in the reader's language.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A stat shows one figure: what it is on a line above it, the figure itself on two squares, and under it a line for how it has changed or what it is measured against. The figure is written by [Formatting](/1-root/formatting/) in the current language, as a number, a short number, a percentage or money, in tabular numerals so figures in a row line up. Stats stand on the paper with no box; a group of them stands on whole squares.
 
-For a value against a target, put a [Meter](/2-core/meter/) between the figure and the caption. For many figures in rows and columns, use a [Table](/3-unit/table/).
+For a value against a target, put a [Progress](/2-core/progress/#a-value-against-its-range) between the figure and the caption. For many figures in rows and columns, use a [Table](/3-unit/table/).
 
 
 ## Design examples
@@ -86,12 +86,13 @@ The label is one square, the figure two (20px in the medium face, as a display t
 
 ## React
 
+React uses the element directly, with the meter in the default slot. Register `ds-stat` in the browser before hydration.
+
 ```tsx
-import { Stat } from "@0001-labs/design-system-1/DS1/react/stat";
+import "@0001-labs/design-system-1/ds1/2-core/ds-stat";
+import "@0001-labs/design-system-1/ds1/2-core/ds-progress";
 
-<Stat label="Received" value={120000} format="money" currency="JPY" caption="Of ¥300,000 planned">
-  <Meter label="Received" value={120000} max={300000} format="money" currency="JPY" />
-</Stat>
+<ds-stat label="Received" value={120000} format="money" currency="JPY" caption="Of ¥300,000 planned">
+  <ds-progress label="Received" value={120000} max={300000} format="money" currency="JPY" />
+</ds-stat>
 ```
-
-`Stat` writes the label, the figure (already formatted, in `language` when a server names the request's) and the caption in the light DOM, so the server's HTML shows the figure. Register `ds-stat` in the browser before hydration.

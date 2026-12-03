@@ -1,0 +1,25 @@
+  .constraint-list dl {
+    margin: 0;
+  }
+  .constraint {
+    display: grid;
+    grid-template-columns: calc(10 * var(--ds-unit)) minmax(0, 1fr);
+    column-gap: var(--ds-unit);
+    padding-block: calc(var(--ds-unit) / 2);
+  }
+  .constraint + .constraint {
+    border-top: 1px solid var(--ds-border-color);
+  }
+  .constraint dt,
+  .constraint dd {
+    margin: 0;
+    line-height: var(--ds-unit);
+  }
+  .constraint dt code {
+    color: var(--ds-text-color-muted);
+  }
+  @media (max-width: 600px) {
+    .constraint {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }

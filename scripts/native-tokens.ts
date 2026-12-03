@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { palette } from '../DS1/1-root/palette';
-import { measures } from '../DS1/1-root/measures';
-import { LANGUAGES, LANGUAGE_METADATA, fallbackLanguages } from '../DS1/0-face/languages';
+import { dark, dim, palette, pastel, renamed, steps } from '../ds1/1-root/palette';
+import { measures } from '../ds1/1-root/measures';
+import { LANGUAGES, LANGUAGE_METADATA, fallbackLanguages } from '../ds1/1-root/i18n';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string) => readFileSync(root + path, 'utf8');
@@ -79,19 +79,40 @@ function swiftColour(light: Css, dark: Css) {
   return `DS1Color(light: ${hex(light.hex)}, dark: ${hex(dark.hex)}${alpha})`;
 }
 
+
+type NativeColour = { name: string; light: string; dark: string; doc: string; renamed?: string; use?: string };
+
+function nativePalette(): NativeColour[] {
+  const colours = palette();
+  const current = colours.flatMap(c => [
+    { name: swiftName(c.name), light: c.hex, dark: c.dark, doc: `${c.name}: ${c.hex}, ${c.dark} in dark mode.` },
+    { name: swiftName(c.pastelName), light: c.pastel, dark: c.dim, doc: `${c.pastelName}: ${c.pastel}, dimmed to ${c.dim} in dark mode.` },
+    ...(c.scale ? steps.map(step => ({ name: `${swiftName(c.name)}${step}`, light: c.scale![step], dark: c.scale![step], doc: `${c.name} ${step}: ${c.scale![step]} in both modes.` })) : []),
+  ]);
+  const legacy = Object.entries(renamed).flatMap(([old, [family, step]]): NativeColour[] => {
+    const target = colours.find(c => c.name === family)!;
+    const name = swiftName(old); const to = swiftName(family);
+    if (step === 'pastel') return [{ name, light: target.pastel, dark: target.dim, doc: '', renamed: `${to}Pastel` }];
+    if (step === undefined) return [{ name, light: target.hex, dark: target.dark, doc: '', renamed: to }, { name: `${name}Pastel`, light: target.pastel, dark: target.dim, doc: '', renamed: `${to}Pastel` }];
+    const hex = target.scale![step];
+    return [{ name, light: hex, dark: dark(hex), doc: '', use: `${to}${step}` }, { name: `${name}Pastel`, light: pastel(hex), dark: dim(hex), doc: '', use: `${to}Pastel` }];
+  });
+  return [...current, ...legacy];
+}
+
 export function paletteSwift() {
-  const lines = [header('DS1/1-root/palette.ts and the surfaces of DS1/1-root/component-tokens.css'), 'extension DS1Color {'];
+  const lines = [header('ds1/1-root/palette.ts and the surfaces of ds1/1-root/component-tokens.css'), 'extension DS1Color {'];
   const entries: string[] = [];
-  for (const c of palette()) {
-    const name = swiftName(c.name);
-    const pastel = swiftName(c.pastelName);
-    lines.push(`    /// ${c.name}: ${c.hex}, ${c.dark} in dark mode.`);
-    lines.push(`    public static let ${identifier(name)} = ${swiftColour(colour(c.hex), colour(c.dark))}`);
-    lines.push(`    /// ${c.pastelName}: ${c.pastel}, dimmed to ${c.dim} in dark mode.`);
-    lines.push(`    public static let ${identifier(pastel)} = ${swiftColour(colour(c.pastel), colour(c.dim))}`);
-    entries.push(`        DS1PaletteEntry(name: ${JSON.stringify(c.name)}, colour: .${identifier(name)}, pastelName: ${JSON.stringify(c.pastelName)}, pastel: .${identifier(pastel)}, ink: ${c.ink}),`);
+  for (const c of nativePalette()) {
+    if (c.renamed) lines.push(`    @available(*, deprecated, renamed: "${c.renamed}")`, `    public static var ${identifier(c.name)}: DS1Color { ${identifier(c.renamed)} }`);
+    else if (c.use) lines.push(`    @available(*, deprecated, message: "Use ${c.use}.")`, `    public static let ${identifier(c.name)} = ${swiftColour(colour(c.light), colour(c.dark))}`);
+    else lines.push(`    /// ${c.doc}`, `    public static let ${identifier(c.name)} = ${swiftColour(colour(c.light), colour(c.dark))}`);
   }
-  const properties = rootProperties(read('DS1/1-root/component-tokens.css'));
+  for (const c of palette()) {
+    const pastel = swiftName(c.pastelName);
+    entries.push(`        DS1PaletteEntry(name: ${JSON.stringify(c.name)}, colour: .${identifier(swiftName(c.name))}, pastelName: ${JSON.stringify(c.pastelName)}, pastel: .${identifier(pastel)}, ink: ${c.ink}),`);
+  }
+  const properties = rootProperties(read('ds1/1-root/component-tokens.css'));
   lines.push('');
   for (const [name, token, doc] of surfaces) {
     const [light, dark] = lightDark(properties, token);
@@ -103,7 +124,7 @@ export function paletteSwift() {
 }
 
 export function metricsSwift() {
-  const lines = [header('DS1/1-root/measures.ts'), 'import CoreGraphics', '', '/// Design system 1’s measures at a scale of 1, in points. Multiply a length by `DS1Scale`.', 'public enum DS1Metrics {'];
+  const lines = [header('ds1/1-root/measures.ts'), 'import CoreGraphics', '', '/// Design system 1’s measures at a scale of 1, in points. Multiply a length by `DS1Scale`.', 'public enum DS1Metrics {'];
   const walk = (value: Record<string, unknown>, path: string[]) => {
     for (const [key, v] of Object.entries(value)) {
       const name = swiftName([...path, key].join(' '));
@@ -118,11 +139,11 @@ export function metricsSwift() {
 }
 
 export function iconNames() {
-  return readdirSync(root + 'DS1/x-icon').filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4)).sort();
+  return readdirSync(root + 'ds1/x-icon').filter(f => f.endsWith('.svg') && !f.startsWith('flag-') && !f.startsWith('app-')).map(f => f.slice(0, -4)).sort();
 }
 
 export function iconsSwift() {
-  const lines = [header('the files in DS1/x-icon'), '/// Every icon in Design system 1’s library, by its file name.', 'public enum DS1IconName: String, CaseIterable, Sendable {'];
+  const lines = [header('the files in ds1/x-icon'), '/// Every icon in Design system 1’s library, by its file name.', 'public enum DS1IconName: String, CaseIterable, Sendable {'];
   for (const name of iconNames()) {
     const swift = swiftName(name);
     lines.push(swift === name ? `    case ${identifier(swift)}` : `    case ${identifier(swift)} = ${JSON.stringify(name)}`);
@@ -141,77 +162,10 @@ export function appleTokenFiles(): Record<string, string> {
   };
 }
 
-export const androidGenerated = 'native/android/ds1/src/main/kotlin/com/designsystem1/ds1/generated';
-const kotlinKeywords = new Set(['as', 'break', 'class', 'continue', 'do', 'else', 'false', 'for', 'fun', 'if', 'in', 'interface', 'is', 'null', 'object', 'package', 'return', 'super', 'this', 'throw', 'true', 'try', 'typealias', 'typeof', 'val', 'var', 'when', 'while',
-  'abstract', 'actual', 'annotation', 'companion', 'const', 'crossinline', 'data', 'enum', 'expect', 'external', 'final', 'infix', 'inline', 'inner', 'internal', 'lateinit', 'noinline', 'open', 'operator', 'out', 'override', 'private', 'protected', 'public', 'reified', 'sealed', 'suspend', 'tailrec', 'value', 'vararg']);
-const kotlinIdentifier = (name: string) => (kotlinKeywords.has(name) ? `\`${name}\`` : name);
-const enumMembers = new Set(['name', 'ordinal', 'values', 'valueOf', 'entries']);
-const kotlinHeader = (source: string) =>
-  `// Generated by scripts/write-native-tokens.ts from ${source}.\n// Do not edit: change the source and run \`vp run native:tokens\`.\n`;
-const kotlinHex = (value: string) => `0x${value.slice(1).toLowerCase()}`;
-
-function kotlinColour(light: Css, dark: Css) {
-  const alpha = light.alpha !== 1 || dark.alpha !== 1 ? `, lightAlpha = ${light.alpha}f, darkAlpha = ${dark.alpha}f` : '';
-  return `DS1Color(light = ${kotlinHex(light.hex)}, dark = ${kotlinHex(dark.hex)}${alpha})`;
-}
-
-export function paletteKotlin() {
-  const lines = [kotlinHeader('DS1/1-root/palette.ts and the surfaces of DS1/1-root/component-tokens.css'), 'package com.designsystem1.ds1', '', '/** Design system 1’s colours: the palette and its pastels, then the surfaces of the component tokens. */', 'object DS1Colors {'];
-  const entries: string[] = [];
-  for (const c of palette()) {
-    const name = kotlinIdentifier(swiftName(c.name));
-    const pastel = kotlinIdentifier(swiftName(c.pastelName));
-    lines.push(`    /** ${c.name}: ${c.hex}, ${c.dark} in dark mode. */`);
-    lines.push(`    val ${name} = ${kotlinColour(colour(c.hex), colour(c.dark))}`);
-    lines.push(`    /** ${c.pastelName}: ${c.pastel}, dimmed to ${c.dim} in dark mode. */`);
-    lines.push(`    val ${pastel} = ${kotlinColour(colour(c.pastel), colour(c.dim))}`);
-    entries.push(`        DS1PaletteEntry(${JSON.stringify(c.name)}, ${name}, ${JSON.stringify(c.pastelName)}, ${pastel}, ink = ${c.ink}),`);
-  }
-  const properties = rootProperties(read('DS1/1-root/component-tokens.css'));
-  lines.push('');
-  for (const [name, token, doc] of surfaces) {
-    const [light, dark] = lightDark(properties, token);
-    lines.push(`    /** ${doc} \`${token}\`. */`);
-    lines.push(`    val ${kotlinIdentifier(name)} = ${kotlinColour(light, dark)}`);
-  }
-  lines.push('', '    /** The palette in its order around the wheel, then the inks, lightest first. */', '    val palette: List<DS1PaletteEntry> = listOf(', ...entries, '    )', '}', '');
-  return lines.join('\n');
-}
-
-export function metricsKotlin() {
-  const lines = [kotlinHeader('DS1/1-root/measures.ts'), 'package com.designsystem1.ds1', '', '/** Design system 1’s measures at a scale of 1, in dp. Multiply a length by `DS1Scale`. */', 'object DS1Metrics {'];
-  const walk = (value: Record<string, unknown>, path: string[]) => {
-    for (const [key, v] of Object.entries(value)) {
-      const name = kotlinIdentifier(swiftName([...path, key].join(' ')));
-      if (typeof v === 'object' && v) walk(v as Record<string, unknown>, [...path, key]);
-      else if (key === 'decimals') lines.push(`    const val ${name}: Int = ${v}`);
-      else lines.push(`    const val ${name}: Float = ${v}f`);
-    }
-  };
-  walk(measures as unknown as Record<string, unknown>, []);
-  lines.push('}', '');
-  return lines.join('\n');
-}
-
-export function kotlinIconName(name: string) {
-  const swift = swiftName(name);
-  return enumMembers.has(swift) ? `icon${swift[0].toUpperCase()}${swift.slice(1)}` : kotlinIdentifier(swift);
-}
-
-export function iconsKotlin() {
-  const lines = [kotlinHeader('the files in DS1/x-icon'), 'package com.designsystem1.ds1', '', 'import androidx.annotation.DrawableRes', '', '/** Every icon in Design system 1’s library, by its file name, with its vector drawable. */', 'enum class DS1IconName(val fileName: String, @DrawableRes val drawable: Int) {'];
-  for (const name of iconNames()) {
-    const resource = `ds1_icon_${name.replace(/[^A-Za-z0-9]+/g, '_').toLowerCase()}`;
-    lines.push(`    ${kotlinIconName(name)}(${JSON.stringify(name)}, R.drawable.${resource}),`);
-  }
-  lines.push('    ;', '', '    companion object {', '        /** The icon with this file name, or null. */', '        fun of(fileName: String): DS1IconName? = entries.firstOrNull { it.fileName == fileName }', '    }', '}', '');
-  return lines.join('\n');
-}
-
 export function sharedWordTables(): Record<string, Record<string, string>> {
   const tables: Record<string, Record<string, string>> = {};
-  for (const file of readdirSync(root + 'DS1/0-face/translations').filter(f => f.endsWith('.json')).sort()) {
-    const json = JSON.parse(read(`DS1/0-face/translations/${file}`)) as Record<string, Record<string, string>>;
+  for (const file of readdirSync(root + 'ds1/1-root/translations').filter(f => f.endsWith('.json')).sort()) {
+    const json = JSON.parse(read(`ds1/1-root/translations/${file}`)) as Record<string, Record<string, string>>;
     for (const [language, words] of Object.entries(json)) tables[language] = words;
   }
   return tables;
@@ -221,45 +175,10 @@ export function languageOrder(code: string) {
   return fallbackLanguages(code).filter(c => c !== 'en' && c !== code);
 }
 
-const kotlinString = (s: string) => JSON.stringify(s).replace(/\$/g, '\\$');
-
-export function languagesKotlin() {
-  const lines = [kotlinHeader('DS1/0-face/languages.ts'), 'package com.designsystem1.ds1', '', '/** Every language Design system 1 knows, in the order pickers show them. */', 'enum class DS1Language(', '    /** The code, as the web writes it (`pt-BR`). */', '    val code: String,', '    /** The name in English. */', '    val label: String,', '    /** The name in the language itself, as a picker shows it. */', '    val nativeLabel: String,', '    /** Other tags that mean this language, lower case. */', '    val aliases: List<String>,', '    /** The languages a missing word is looked up in, nearest first, before English. */', '    val related: List<String>,', ') {'];
-  for (const code of LANGUAGES) {
-    const m = LANGUAGE_METADATA[code];
-    const name = code === 'pt-BR' ? 'PtBR' : code[0].toUpperCase() + code.slice(1);
-    lines.push(`    ${name}(${kotlinString(code)}, ${kotlinString(m.label)}, ${kotlinString(m.nativeLabel)}, listOf(${m.aliases.map(kotlinString).join(', ')}), listOf(${languageOrder(code).map(kotlinString).join(', ')})),`);
-  }
-  lines.push('    ;', '}', '');
-  return lines.join('\n');
-}
-
-export function wordsKotlin() {
-  const tables = sharedWordTables();
-  const lines = [kotlinHeader('DS1/0-face/translations'), 'package com.designsystem1.ds1', '', '/** The words every product shares, by language, keyed by the English words. */', 'internal object DS1SharedWords {', '    val tables: Map<String, Map<String, String>> by lazy {', '        mapOf(', ...Object.keys(tables).map(l => `            ${kotlinString(l)} to ${swiftName(l)}Words(),`), '        )', '    }', ''];
-  for (const [language, words] of Object.entries(tables)) {
-    lines.push(`    private fun ${swiftName(language)}Words() = mapOf(`);
-    for (const [key, value] of Object.entries(words)) lines.push(`        ${kotlinString(key)} to ${kotlinString(value)},`);
-    lines.push('    )', '');
-  }
-  lines.push('}', '');
-  return lines.join('\n');
-}
-
-export function androidTokenFiles(): Record<string, string> {
-  return {
-    [`${androidGenerated}/Palette.kt`]: paletteKotlin(),
-    [`${androidGenerated}/Metrics.kt`]: metricsKotlin(),
-    [`${androidGenerated}/Icons.kt`]: iconsKotlin(),
-    [`${androidGenerated}/Languages.kt`]: languagesKotlin(),
-    [`${androidGenerated}/Words.kt`]: wordsKotlin(),
-  };
-}
-
 const swiftString = (s: string) => JSON.stringify(s).replace(/\\u([0-9a-f]{4})/gi, (_, h) => `\\u{${h}}`);
 
 export function languagesSwift() {
-  const lines = [header('DS1/0-face/languages.ts'), '/// Every language Design system 1 knows, in the order pickers show them.', 'public enum DS1Language: String, CaseIterable, Sendable {'];
+  const lines = [header('ds1/1-root/i18n.ts'), '/// Every language Design system 1 knows, in the order pickers show them.', 'public enum DS1Language: String, CaseIterable, Sendable {'];
   const cases: string[] = [];
   for (const code of LANGUAGES) {
     const name = code === 'pt-BR' ? 'ptBR' : code;
@@ -282,7 +201,7 @@ export function languagesSwift() {
 
 export function wordsSwift() {
   const tables = sharedWordTables();
-  const lines = [header('DS1/0-face/translations'), '/// The words every product shares, by language, keyed by the English words.', 'enum DS1SharedWords {', '    static let tables: [String: [String: String]] = ['];
+  const lines = [header('ds1/1-root/translations'), '/// The words every product shares, by language, keyed by the English words.', 'enum DS1SharedWords {', '    static let tables: [String: [String: String]] = ['];
   for (const language of Object.keys(tables)) lines.push(`        ${swiftString(language)}: ${swiftName(language)}Words,`);
   lines.push('    ]', '');
   for (const [language, words] of Object.entries(tables)) {

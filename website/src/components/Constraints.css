@@ -1,0 +1,7 @@
+  @font-face {
+    font-family: 'GT Canon on the sixteen';
+    src: url('../../../ds1/1-root/fonts/GT-Canon-M-Standard-Medium-Trial.woff2') format('woff2');
+    font-display: swap;
+    ascent-override: 100%;
+    descent-override: 25.8%;
+  }

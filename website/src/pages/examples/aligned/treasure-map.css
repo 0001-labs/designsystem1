@@ -1,0 +1,90 @@
+  html { background: #2a1c12; }
+  .tm {
+    --parch: #e6cf9c;
+    --ink: #4a2e17;
+    --sea: #9dbaa8;
+    --red: #a8301e;
+    color: var(--ink);
+    font-family: 'IM Fell English', 'Hoefler Text', Georgia, serif;
+    font-size: calc(16px * var(--ds-sf));
+    line-height: var(--u);
+    background:
+      repeating-linear-gradient(92deg, rgb(255 255 255 / 0.025) 0 calc(3px * var(--ds-sf)), transparent calc(3px * var(--ds-sf)) calc(11px * var(--ds-sf))),
+      linear-gradient(180deg, #3a271a, #22160e);
+  }
+
+  .tm-sheet { grid-column: 2 / -2; grid-row: 2 / -2; filter: drop-shadow(0 calc(6px * var(--ds-sf)) calc(10px * var(--ds-sf)) rgb(0 0 0 / 0.5)); }
+  .tm-paper {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 0% 100%, #5b3a1b 0, rgb(120 72 30 / 0.7) calc(3 * var(--u)), transparent calc(7 * var(--u))),
+      radial-gradient(circle at 78% 22%, rgb(150 100 40 / 0.18) 0, transparent calc(5 * var(--u))),
+      radial-gradient(circle at 18% 30%, rgb(150 100 40 / 0.14) calc(2 * var(--u)), transparent calc(2.2 * var(--u))),
+      radial-gradient(ellipse at 50% 50%, #efdcae 30%, #d9b97a 100%);
+  }
+
+  .tm-map { position: relative; z-index: 1; grid-column: 4 / span 40; grid-row: var(--tmy, 4) / span 28; width: 100%; height: 100%; overflow: visible; font-family: 'IM Fell English', Georgia, serif; }
+  .tm-water { fill: var(--sea); opacity: 0.55; }
+  .tm-wave path { fill: none; stroke: var(--ink); stroke-width: 0.04; opacity: 0.35; }
+  .tm-wave { opacity: 0.6; }
+  #tm-waves path { fill: none; stroke: #4a2e17; stroke-width: 0.045; opacity: 0.45; }
+  .tm-rhumb { fill: none; stroke: var(--ink); stroke-width: 0.03; opacity: 0.35; }
+  .tm-shore { fill: none; stroke: var(--sea); stroke-width: 1.4; opacity: 0.7; }
+  .tm-land { fill: #ead39f; stroke: var(--ink); stroke-width: 0.09; }
+  .tm-squares { fill: none; stroke: var(--ink); stroke-width: 0.02; opacity: 0.2; }
+  .tm-on-land { opacity: 0.16; }
+  .tm-frame { fill: none; stroke: var(--ink); stroke-width: 0.1; }
+  .tm-hills path, .tm-ink path, .tm-ink circle { fill: none; stroke: var(--ink); stroke-width: 0.07; stroke-linecap: round; stroke-linejoin: round; }
+  .tm-bees circle { fill: var(--ink); stroke: none; }
+
+  .tm-path circle { fill: var(--ink); }
+  .tm-path .tm-start { fill: none; stroke: var(--ink); stroke-width: 0.08; }
+  .tm-counts text { font-family: 'Bradley Hand', 'Noteworthy', cursive; font-size: 0.8px; font-weight: 700; fill: var(--red); text-anchor: middle; }
+  .tm-x path { fill: none; stroke: var(--red); stroke-width: 0.28; stroke-linecap: round; }
+  .tm-map[data-picking] .tm-path circle[data-leg]:not(.on) { opacity: 0.25; }
+  .tm-map[data-picking] .tm-counts text:not(.on) { opacity: 0.25; }
+  .tm-path circle.on { fill: var(--red); r: 0.2px; }
+
+  .tm-names text { font-size: 0.75px; font-style: italic; fill: var(--ink); }
+  .tm-names .tm-small, .tm-small { font-size: 0.6px; font-style: italic; fill: var(--ink); }
+  .tm-names .tm-island { font-size: 1.6px; font-style: normal; letter-spacing: 0.12em; }
+  .tm-names .tm-sea { font-size: 0.9px; letter-spacing: 0.08em; }
+  .tm-serpent .tm-body { fill: none; stroke: #3c5a50; stroke-width: 0.38; stroke-linecap: round; }
+  .tm-serpent .tm-tongue { fill: none; stroke: var(--red); stroke-width: 0.07; }
+  .tm-serpent .tm-eye { fill: var(--parch); }
+  .tm-serpent .tm-ripple { fill: none; stroke: var(--ink); stroke-width: 0.04; stroke-dasharray: 0.5 0.3; opacity: 0.6; }
+  .tm-rose .tm-ring { fill: none; stroke: var(--ink); stroke-width: 0.05; }
+  .tm-rose .tm-dark { fill: var(--ink); }
+  .tm-rose .tm-light { fill: var(--parch); stroke: var(--ink); stroke-width: 0.04; }
+  .tm-rose .tm-minor .tm-dark { fill: #7a5530; }
+  .tm-rose .tm-n { font-size: 1px; text-anchor: middle; fill: var(--red); }
+  .tm-scale rect { stroke: var(--ink); stroke-width: 0.05; }
+  .tm-scale .tm-fill { fill: var(--ink); }
+  .tm-scale .tm-open { fill: var(--parch); }
+
+  .tm-walk .tm-path circle[data-leg] { animation: tm-pace 0.01s both; animation-delay: calc(var(--i) * 55ms + 300ms); }
+  .tm-walk .tm-x { animation: tm-strike 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; animation-delay: 2.5s; transform-box: fill-box; transform-origin: center; }
+  .tm-walk .tm-counts text { animation: tm-pace 0.3s both 2.4s; }
+  @keyframes tm-pace { from { opacity: 0; } }
+  @keyframes tm-strike { from { opacity: 0; scale: 2.2; } }
+
+  .tm-notes { position: relative; z-index: 1; grid-column: 46 / span var(--tmn, 16); grid-row: var(--tmy, 4) / span 28; }
+  .tm-notes h1 { margin: 0; font-weight: 400; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.02em; }
+  .tm-sub { margin: 0 0 var(--u); font-style: italic; font-size: calc(15px * var(--ds-sf)); }
+  .tm-hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); color: #3b2412; }
+  .tm-lead { margin: var(--u) 0 0; }
+  .tm-legs { margin: var(--u) 0; padding: 0; list-style: none; counter-reset: leg; }
+  .tm-legs li { counter-increment: leg; display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; }
+  .tm-legs li::before { content: counter(leg) '.'; font-family: 'Bradley Hand', cursive; line-height: var(--u); color: var(--red); }
+  .tm-legs button { all: unset; cursor: pointer; display: block; padding-bottom: var(--u); font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); color: #3b2412; }
+  .tm-legs button b { color: var(--red); }
+  .tm-legs button.on, .tm-legs button:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: calc(3px * var(--ds-sf)); }
+  .tm-legs button:focus-visible { outline: 1px dashed var(--red); outline-offset: calc(2px * var(--ds-sf)); }
+  .tm-sum { margin: 0 0 var(--u); }
+  .tm-key { margin: 0; font-style: italic; font-size: calc(13px * var(--ds-sf)); }
+
+  :root[data-narrow] .tm-sheet { position: absolute; grid-area: auto; inset: calc(var(--u) / 2) calc(var(--u) / 2) var(--u); }
+  :root[data-narrow] .tm-map { grid-column: 2 / -2; grid-row: 2 / span 9; height: auto; aspect-ratio: 40 / 28; overflow: hidden; }
+  :root[data-narrow] .tm-notes { grid-column: 2 / -2; grid-row: 12 / span 40; padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .tm-notes h1 { font-size: calc(40px * var(--ds-sf)); }

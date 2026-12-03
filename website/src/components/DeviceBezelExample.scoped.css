@@ -1,0 +1,6 @@
+  .bezel-example { margin-block: calc(20px * var(--ds-sf, 1)); }
+  .bezel-stage { display: flex; justify-content: center; padding: calc(20px * var(--ds-sf, 1)); background: var(--ds-fill); }
+  label { display:flex; flex-wrap:wrap; align-items:center; gap:calc(20px * var(--ds-sf,1)); margin-bottom:calc(20px * var(--ds-sf,1)); }
+  ds-select { width:calc(120px * var(--ds-sf,1)); }
+  .bezel-status[hidden] { display: none; }
+  .bezel-stage :global(ds-device-bezel) { --ds-device-width: 400px; }

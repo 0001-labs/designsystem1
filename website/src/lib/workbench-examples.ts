@@ -7,7 +7,7 @@ const tracks = [
   { id: 'pad', name: 'Pad', kind: 'audio', tone: 'var(--ds-pink)', vol: -12, pan: 20 },
   { id: 'vocal', name: 'Vocal', kind: 'audio', tone: 'var(--ds-yellow)', vol: -4, pan: 0, arm: true },
   { id: 'perc', name: 'Percussion', kind: 'midi', tone: 'var(--ds-tuned-red)', vol: -10, pan: 30 },
-  { id: 'fx', name: 'Effects', kind: 'audio', tone: 'var(--one-purple)', vol: -14, pan: 0 },
+  { id: 'fx', name: 'Effects', kind: 'audio', tone: 'var(--ds-palette-pink-500)', vol: -14, pan: 0 },
 ];
 
 const library = [
@@ -57,8 +57,6 @@ export const MULTITRACK_EXAMPLE: LayoutExample = {
 .wb :focus-visible { outline:2px solid var(--ds-focus-ring); outline-offset:-2px; }
 .wb-mono { font-family:var(--ds-typeface-mono); font-variant-numeric:tabular-nums; }
 
-/* The bar and the transport: two squares high, their controls on the middle line. The bar also
-   takes the height's leftover above its squares, so the workbench meets the window's top edge. */
 .wb-bar, .wb-transport { display:flex; align-items:center; gap:var(--u); min-width:0; padding-inline:var(--u); }
 .wb-bar { padding-top:var(--top); border-bottom:var(--hair); }
 .wb-brand { display:flex; align-items:center; gap:calc(var(--u) / 2); }

@@ -1,0 +1,132 @@
+  html { background: #fff; }
+  .portal {
+    --link: #0000ee;
+    --seen: #551a8b;
+    --navy: #000080;
+    --face: #c0c0c0;
+    --rust: #b5541d;
+    background: #fff;
+    color: #000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: calc(16px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .portal a { color: var(--link); text-decoration: underline; }
+  .portal a.visited { color: var(--seen); }
+  .portal a:focus-visible, .portal button:focus-visible, .portal input:focus-visible, .portal select:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
+  .portal h2, .portal p, .portal ul, .portal table { margin: 0; padding: 0; }
+  .portal ul { list-style: none; }
+  .portal table { border-collapse: collapse; width: 100%; }
+  .portal td { height: var(--u); padding: 0 calc(var(--u) / 4); }
+
+  /* Bevels drawn inside each box, so they take nothing from its whole squares. */
+  .portal :is(.panel, .bar, button, .ad-button) { box-shadow: inset 1px 1px #fff, inset -1px -1px #000, inset 2px 2px #dfdfdf, inset -2px -2px #808080; }
+  .portal :is(input, select, .digits, .panel table, .signs) { box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf; }
+
+  .logo { grid-column: 2 / span 18; grid-row: 2 / span 3; display: flex; gap: calc(var(--u) / 2); align-items: center; text-decoration: none !important; color: #000 !important; }
+  .logo svg { width: calc(4.5 * var(--u)); height: calc(3 * var(--u)); fill: var(--rust); }
+  .logo span { font: italic bold calc(56px * var(--ds-sf)) / calc(3 * var(--u)) "Times New Roman", serif; letter-spacing: -0.02em; text-shadow: 3px 3px 0 #c0c0c0; }
+  .tagline { grid-column: 7 / span 16; grid-row: 5; font-family: Verdana, sans-serif; font-size: calc(11px * var(--ds-sf)); font-style: italic; color: #333; }
+
+  .search { grid-column: -36 / -2; grid-row: 2 / span 3; display: grid; grid-template-columns: calc(4 * var(--u)) 1fr calc(8 * var(--u)) calc(5 * var(--u)); grid-template-rows: var(--u) calc(1.5 * var(--u)) var(--u); column-gap: calc(var(--u) / 2); align-items: center; font-family: Verdana, sans-serif; font-size: calc(12px * var(--ds-sf)); }
+  .search label { grid-row: 2; font-weight: bold; }
+  .search input, .search select, .search button { grid-row: 2; height: var(--u); border: 0; box-sizing: border-box; font: calc(12px * var(--ds-sf)) Verdana, sans-serif; padding: 0 calc(var(--u) / 5); background: #fff; color: #000; border-radius: 0; }
+  .search select { appearance: none; background: #fff linear-gradient(var(--face), var(--face)) right / var(--u) 100% no-repeat; }
+  .search button { background: var(--face); cursor: pointer; }
+  .search button:active { box-shadow: inset 1px 1px #000, inset -1px -1px #fff; }
+  .search-links { grid-column: 2 / -1; grid-row: 3; font-size: calc(11px * var(--ds-sf)); }
+
+  .bar { grid-column: 2 / -2; grid-row: 6; display: flex; justify-content: space-between; padding: 0 var(--u); background: var(--face); font-family: Verdana, sans-serif; font-size: calc(11px * var(--ds-sf)); font-weight: bold; white-space: nowrap; overflow: hidden; gap: var(--u); }
+
+  .ad { grid-column: 2 / span 16; grid-row: 8 / span 3; display: grid; grid-template-columns: 1fr calc(6 * var(--u)); grid-template-rows: calc(2 * var(--u)) var(--u); padding-left: calc(var(--u) / 2); border: 1px solid #000; box-sizing: border-box; background: linear-gradient(90deg, #ffff66, #ffcc00 60%, #ff9900); color: #800000 !important; text-decoration: none !important; }
+  .ad-big { font: bold italic calc(24px * var(--ds-sf)) / calc(2 * var(--u)) "Times New Roman", serif; color: #c00; text-shadow: 2px 2px 0 #fff; }
+  .ad-small { white-space: nowrap; font: calc(10px * var(--ds-sf)) / var(--u) Verdana, sans-serif; }
+  .ad-button { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-right: calc(var(--u) / 2); height: calc(2 * var(--u)); display: grid; place-items: center; background: var(--face); color: #000; font: bold calc(12px * var(--ds-sf)) Verdana, sans-serif; }
+
+  /* Panels: a navy title bar a square high, then cells a square each. */
+  .panel { display: block; overflow: hidden; background: var(--face); padding: 0 calc(var(--u) / 4) 0; font-size: calc(14px * var(--ds-sf)); }
+  .panel h2 { height: var(--u); margin: 0 calc(var(--u) / -4); padding: 0 calc(var(--u) / 2); background: linear-gradient(90deg, var(--navy), #1084d0); color: #fff; font: bold calc(12px * var(--ds-sf)) / var(--u) Verdana, sans-serif; display: flex; justify-content: space-between; white-space: nowrap; overflow: hidden; }
+  .panel h2 span { font-weight: normal; }
+  .panel table { background: #fff; margin-top: calc(var(--u) / 2); }
+  .panel table tr:first-child td { padding-top: 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .lo { color: #555; }
+  .up { color: #008000; } .down { color: #c00000; }
+  .more { font: calc(11px * var(--ds-sf)) / var(--u) Verdana, sans-serif; padding: calc(var(--u) / 2) calc(var(--u) / 4) 0; }
+
+  .weather { grid-column: 2 / span 16; grid-row: 12 / span 7; }
+  .stocks { grid-column: 2 / span 16; grid-row: 20 / span 9; }
+  .stars { grid-column: 2 / span 16; grid-row: 30 / -3; }
+  .signs { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: var(--u); background: #fff; margin-top: calc(var(--u) / 2); padding: 0 calc(var(--u) / 4); font-size: calc(12px * var(--ds-sf)); }
+  .today { padding: calc(var(--u) / 2) calc(var(--u) / 4) 0; font-size: calc(13px * var(--ds-sf)); }
+
+  .dir { grid-column: 19 / -24; grid-row: 8 / span 21; background: #fff; }
+  .dir ul { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: calc(2 * var(--u)); column-gap: var(--u); padding: calc(var(--u) / 2) calc(var(--u) / 2) 0; }
+  .dir li { display: grid; overflow: hidden; }
+  .dir .cat { font-weight: bold; font-size: calc(16px * var(--ds-sf)); }
+  .dir li span { font-size: calc(12px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .new { margin-left: calc(var(--u) / 4); color: #f00; font: bold calc(11px * var(--ds-sf)) Verdana, sans-serif; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { color: #ff0; background: #f00; } }
+  @media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+
+  .news { grid-column: 19 / -24; grid-row: 30 / -3; background: #fff; }
+  .news ul { padding: calc(var(--u) / 2) calc(var(--u) / 2) 0; }
+  .news li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .news li::before { content: ''; display: inline-block; width: calc(var(--u) / 4); height: calc(var(--u) / 4); background: #c00; margin-right: calc(var(--u) / 3); vertical-align: 2px; }
+
+  .mail { grid-column: -23 / -2; grid-row: 8 / span 8; }
+  .mail p { padding: calc(var(--u) / 2) calc(var(--u) / 4) 0; font-size: calc(13px * var(--ds-sf)); }
+  .mail-row { display: flex; align-items: center; margin-top: calc(var(--u) / 2); gap: calc(var(--u) / 4); font: calc(12px * var(--ds-sf)) Verdana, sans-serif; padding-left: calc(var(--u) / 4); }
+  .mail input { width: calc(8 * var(--u)); height: var(--u); border: 0; box-sizing: border-box; padding: 0 calc(var(--u) / 5); font: calc(12px * var(--ds-sf)) Verdana, sans-serif; border-radius: 0; background: #fff; color: #000; }
+  .mail button { display: block; margin: calc(var(--u) / 2) 0 0 calc(var(--u) / 4); height: var(--u); padding: 0 calc(var(--u) / 2); border: 0; background: var(--face); font: bold calc(12px * var(--ds-sf)) Verdana, sans-serif; cursor: pointer; color: #000; border-radius: 0; }
+
+  .ring { grid-column: -23 / -2; grid-row: 17 / span 3; background: #fff; text-align: center; padding-top: calc(var(--u) / 2); }
+  .ring-name { font: bold italic calc(16px * var(--ds-sf)) / var(--u) "Times New Roman", serif; }
+  .ring-links { display: flex; justify-content: center; gap: calc(var(--u) / 2); font-size: calc(13px * var(--ds-sf)); }
+
+  .construction { grid-column: -23 / -2; grid-row: 21 / span 3; display: grid; place-items: center; background: repeating-linear-gradient(-45deg, #ffcc00 0 calc(var(--u) / 2), #000 calc(var(--u) / 2) var(--u)); }
+  .construction span { background: #ffcc00; padding: 0 calc(var(--u) / 2); font: bold calc(11px * var(--ds-sf)) / var(--u) Verdana, sans-serif; }
+
+  .poll { grid-column: -23 / -2; grid-row: 25 / span 7; }
+  .poll fieldset { border: 0; margin: calc(var(--u) / 2) 0 0; padding: 0 calc(var(--u) / 4); display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: var(--u); font-size: calc(14px * var(--ds-sf)); }
+  .poll legend { grid-column: 1 / -1; padding: 0; height: var(--u); font-weight: bold; float: left; width: 100%; }
+  .poll label { display: flex; align-items: center; gap: calc(var(--u) / 4); white-space: nowrap; }
+  .poll input { margin: 0; accent-color: #000; }
+  .poll-row { display: flex; align-items: center; gap: var(--u); padding: calc(var(--u) / 2) calc(var(--u) / 4) 0; font-size: calc(13px * var(--ds-sf)); }
+  .poll button { height: var(--u); padding: 0 var(--u); border: 0; background: var(--face); font: bold calc(12px * var(--ds-sf)) Verdana, sans-serif; color: #000; border-radius: 0; cursor: pointer; }
+  .counter { grid-column: -23 / -2; grid-row: span 6 / -3; display: grid; grid-template-rows: var(--u) calc(2 * var(--u)) var(--u); align-content: end; justify-items: center; row-gap: calc(var(--u) / 2); font-size: calc(14px * var(--ds-sf)); }
+  .counter .small { font: calc(11px * var(--ds-sf)) / var(--u) Verdana, sans-serif; }
+  .digits { display: grid; grid-auto-flow: column; grid-auto-columns: calc(1.5 * var(--u)); height: calc(2 * var(--u)); padding: 2px; box-sizing: border-box; background: #000; gap: 2px; }
+  .digits span { display: grid; place-items: center; background: linear-gradient(#000, #3a3a3a 45%, #111 50%, #3a3a3a 55%, #000); color: #f2f2f2; font: bold calc(22px * var(--ds-sf)) / 1 "Courier New", monospace; position: relative; }
+  .digits span::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; }
+  .digits span:last-child { color: #ff4040; }
+
+  .foot { grid-column: 2 / span 46; grid-row: -2; font: calc(10px * var(--ds-sf)) / var(--u) Verdana, sans-serif; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* A narrow window: one column, the page a 1997 phone never had. */
+  :root[data-narrow] .portal { padding-bottom: calc(3 * var(--u)); row-gap: var(--u); }
+  :root[data-narrow] .portal > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .logo span { font-size: calc(44px * var(--ds-sf)); }
+  :root[data-narrow] .tagline { margin-top: calc(-1 * var(--u)); }
+  :root[data-narrow] .search { grid-template-columns: 1fr calc(5 * var(--u)); grid-template-rows: var(--u) var(--u) var(--u) var(--u); row-gap: calc(var(--u) / 2); }
+  :root[data-narrow] .search label { grid-row: 1; }
+  :root[data-narrow] .search input { grid-row: 2; grid-column: 1 / -1; }
+  :root[data-narrow] .search select { grid-row: 3; grid-column: 1; }
+  :root[data-narrow] .search button { grid-row: 3; grid-column: 2; }
+  :root[data-narrow] .search-links { grid-row: 4; grid-column: 1 / -1; }
+  :root[data-narrow] .bar { flex-wrap: wrap; height: auto; white-space: normal; gap: 0 var(--u); }
+  :root[data-narrow] .ad { grid-template-columns: 1fr; grid-template-rows: calc(2 * var(--u)) auto calc(2 * var(--u)); padding: 0 var(--u) var(--u); }
+  :root[data-narrow] .ad-button { grid-column: 1; grid-row: 3; justify-self: start; padding: 0 var(--u); margin-top: calc(var(--u) / 2); }
+  :root[data-narrow] .ad-big { font-size: calc(24px * var(--ds-sf)); }
+  :root[data-narrow] .dir ul { grid-template-columns: 1fr; }
+  :root[data-narrow] .panel { padding-bottom: calc(var(--u) / 2); }
+  :root[data-narrow] .today { grid-row: span 6; }
+  :root[data-narrow] .mail p { grid-row: span 3; }
+  :root[data-narrow] .news li { white-space: normal; }
+  :root[data-narrow] .news ul { display: grid; grid-auto-rows: auto; row-gap: calc(var(--u) / 2); }
+  :root[data-narrow] .ring-links { flex-wrap: wrap; }
+  :root[data-narrow] .foot { white-space: normal; }
+  :root[data-narrow] .panel h2 span { display: none; }
+  :root[data-narrow] .mail-row { flex-wrap: wrap; }
+  :root[data-narrow] .mail-row input { width: 100%; }
+  :root[data-narrow] .construction { height: calc(3 * var(--u)); }

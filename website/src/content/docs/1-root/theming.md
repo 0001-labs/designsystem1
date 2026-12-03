@@ -11,11 +11,11 @@ Theming belongs to Root: CSS custom properties define the appearance that compon
 <span id="change-accent-color"></span>
 ### Accent color
 
-The document stylesheet uses `--accent-color`; shared components use the scoped `--ds-accent-color`. Set the token for the surface you are styling, after loading the foundation styles:
+The page and the shared components share `--ds-accent-color`. Set the token for the surface you are styling, after loading the foundation styles:
 
 ```css
 :root {
-  --accent-color: var(--apple-green);
+  --ds-accent-color: var(--ds-apple-green);
   --ds-accent-color: light-dark(var(--ds-apple-green), #529d36);
 }
 ```
@@ -45,8 +45,8 @@ Use role tokens for surfaces and text rather than fixed white or black. Document
 
 ```css
 .article {
-  background: var(--background);
-  color: var(--text-color);
+  background: var(--ds-background);
+  color: var(--ds-text-color);
 }
 
 .component-surface {
@@ -57,28 +57,28 @@ Use role tokens for surfaces and text rather than fixed white or black. Document
 
 ### Typography
 
-Document type uses `--typeface-regular`, `--typeface-mono`, `--type-size-default` and `--type-size-small`. Components use scoped tokens such as `--ds-typeface-regular`. Keep “Inter Arrows” first in a custom font stack so arrows remain consistent. Code uses Iosevka Extended.
+Document type uses `--ds-typeface-regular`, `--ds-typeface-mono`, `--ds-type-size-default` and `--ds-type-size-small`. The page and the components read the same names. Keep “Inter Arrows” first in a custom font stack so arrows remain consistent. Code uses Iosevka Extended.
 
 ### Spacing
 
-Use the shared grid: `--1` is one 20px square scaled by `--sf`; `--half` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/1-root/overview/#configure-the-stylesheet) for document setup and scaling.
+Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/1-root/overview/#configure-the-stylesheet) for document setup and scaling.
 
 <span id="dark-mode-support"></span>
 ## Dark mode
 
 ### Before the first paint
 
-`DS1/0-face/theme-bootstrap.js` is a classic script with no imports. Inline it in the `<head>`, before the stylesheets, so the first paint is already in the chosen theme. Set any options on `window.DS_ONE_PREFERENCES` before it:
+`ds1/1-root/theme-bootstrap.js` is a classic script with no imports. Inline it in the `<head>`, before the stylesheets, so the first paint is already in the chosen theme. Set any options on `window.DS_ONE_PREFERENCES` before it:
 
 ```html
 <head>
   <script>window.DS_ONE_PREFERENCES = { themeStorageKey: 'product:theme' };</script>
-  <script>/* the text of 0-face/theme-bootstrap.js */</script>
+  <script>/* the text of 1-root/theme-bootstrap.js */</script>
   <link rel="stylesheet" href="/ds1/one.css" />
 </head>
 ```
 
-A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/0-face/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. Sync 1's `root` export copies it with `"modules": ["theme-bootstrap"]`.
+A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/1-root/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. Sync 1's `root` export copies it with `"modules": ["theme-bootstrap"]`.
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -105,10 +105,10 @@ After the first paint it keeps the page right: in System mode it follows `prefer
 
 ### Changing the theme
 
-The theme module (`DS1/0-face/theme.ts`) runs the same script, so a page that did not inline it still gets it, and mirrors it in signals:
+The theme module (`ds1/1-root/theme.ts`) runs the same script, so a page that did not inline it still gets it, and mirrors it in signals:
 
 ```js
-import { setThemeMode, getThemeMode, currentTheme, currentThemeMode } from './ds1/0-face/theme';
+import { setThemeMode, getThemeMode, currentTheme, currentThemeMode } from './ds1/1-root/theme';
 
 setThemeMode('system'); // or 'light', 'dark'
 ```
@@ -121,7 +121,7 @@ setThemeMode('system'); // or 'light', 'dark'
 
 <span id="copying-it"></span>
 
-A page without the components copies the module with Sync 1's `root` export, `"modules": ["theme"]`: `0-face/theme.ts`, the head script it runs and `preference-options.ts`, the type of `window.DS_ONE_PREFERENCES`. It needs `@lit-labs/signals`. `"modules": ["theme-bootstrap"]` copies the head script alone, for a page that uses `window.DS_ONE_THEME`.
+A page without the components copies the module with Sync 1's `root` export, `"modules": ["theme"]`: `1-root/theme.ts`, the head script it runs and `preference-options.ts`, the type of `window.DS_ONE_PREFERENCES`. It needs `@lit-labs/signals`. `"modules": ["theme-bootstrap"]` copies the head script alone, for a page that uses `window.DS_ONE_THEME`.
 
 [Cycle](/2-core/cycle/) with `type="theme"` steps through Light, Dark and System. Keeping the choice on an account, the favicon and redrawing canvases belong to the application. See [Preferences](/1-root/preferences/) for the related storage topic.
 
@@ -177,7 +177,6 @@ Load the font before assigning it, then keep the arrow face at the start of both
 
 ```css
 :root {
-  --typeface-regular: "Inter Arrows", "My Font", system-ui, sans-serif;
   --ds-typeface-regular: "Inter Arrows", "My Font", system-ui, sans-serif;
 }
 ```

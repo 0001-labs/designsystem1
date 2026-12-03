@@ -1,10 +1,11 @@
-import type { ConsistencyDocsEditor } from '../../../packages/consistency/src/docs-site';
+import type { DocsEditor } from './docs-editor';
 import type { DocHeading } from '../../../shared/doc-pages';
+import { OWNER_EVENT, isOwner } from './owner';
 
 export function connectDocumentationEditor() {
-  const body = document.querySelector<HTMLElement>('.sl-markdown-content');
+  const body = document.querySelector<HTMLElement>('.markdown-content');
   if (!body) return;
-  let editor: ConsistencyDocsEditor | undefined;
+  let editor: DocsEditor | undefined;
   let opening = false;
   let owner = false;
   const toc = document.querySelector('ds-table-of-contents');
@@ -18,17 +19,15 @@ export function connectDocumentationEditor() {
     else editor.before(body);
     toc?.replaceChildren(...(owner ? currentContents : originalContents).map(node => node.cloneNode(true)));
   };
-  const auth = async (event: Event) => {
-    const detail = (event as CustomEvent).detail;
-    if (detail.loading) return;
-    owner = detail.authenticated === true && detail.owner === true;
+  const follow = async (next: boolean) => {
+    owner = next;
     if (editor) { show(); return; }
     if (!owner || opening) return;
     opening = true;
     try {
-      const { ConsistencyDocsEditor } = await import('../../../packages/consistency/src/docs-site');
-      const candidate = new ConsistencyDocsEditor();
-      candidate.site = { code: '01Docs', name: 'Design system 1', url: location.origin, domain: location.hostname, docs: true };
+      const { DocsEditor } = await import('./docs-editor');
+      const candidate = new DocsEditor();
+      candidate.site = { api: '/api/docs', url: location.origin };
       candidate.embedded = true;
       candidate.path = location.pathname;
       candidate.hidden = true;
@@ -53,11 +52,8 @@ export function connectDocumentationEditor() {
       console.error('The documentation editor could not be opened.', error);
     } finally { opening = false; }
   };
-  window.addEventListener('ds1-navigation-auth', event => void auth(event));
-  window.addEventListener('ds1:access-invalidated', () => { owner = false; show(); });
-  if (document.documentElement.hasAttribute('data-ds-owner')) {
-    void auth(new CustomEvent('auth', { detail: { authenticated: true, owner: true } }));
-  }
+  window.addEventListener(OWNER_EVENT, event => void follow((event as CustomEvent<{ owner: boolean }>).detail.owner));
+  if (isOwner()) void follow(true);
   window.addEventListener('beforeunload', event => {
     if (editor?.unsaved) { event.preventDefault(); event.returnValue = ''; }
   });

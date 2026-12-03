@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.3.3",
+  "version": "0.6.28",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -14,76 +14,115 @@
   ],
   "homepage": "https://designsystem1.com",
   "bugs": {
-    "url": "https://github.com/0001-labs/Design-system-1/issues"
+    "url": "https://github.com/0001-labs/designsystem1/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0001-labs/Design-system-1.git"
+    "url": "git+https://github.com/0001-labs/designsystem1.git"
   },
   "files": [
+    "ds1.js",
+    "ds1.css",
     "dist/",
-    "DS1/",
+    "ds1/",
+    "!ds1/**/*.swift",
+    "ds1/1-root/focus-vision.swift",
+    "!ds1/workspace/sync.exports.mjs",
     "README.md",
     "LICENSE"
   ],
   "type": "module",
   "sideEffects": [
-    "DS1/**/*.ts",
+    "./ds1.js",
+    "./ds1.css",
+    "ds1/**/*.ts",
+    "ds1/**/*.js",
+    "ds1/**/*.css",
     "dist/**/*.js"
   ],
-  "main": "dist/design-system-1.bundle.js",
-  "module": "dist/design-system-1.bundle.js",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/design-system-1.bundle.js",
-      "default": "./dist/design-system-1.bundle.js"
+      "default": "./dist/index.js"
     },
-    "./DS1/*": "./DS1/*",
-    "./app/*": "./packages/app/src/*",
-    "./styles": "./DS1/1-root/one.css",
-    "./dist/*": "./dist/*"
+    "./ds1.js": {
+      "types": "./dist/cdn.d.ts",
+      "default": "./ds1.js"
+    },
+    "./ds1.css": "./ds1.css",
+    "./styles": "./ds1/1-root/one.css",
+    "./dist/*": "./dist/*",
+    "./ds1/*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./ds1/*.ts": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./ds1/*.js": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./ds1/*.css": "./ds1/*.css",
+    "./ds1/*.json": "./ds1/*.json",
+    "./ds1/*.svg": "./ds1/*.svg",
+    "./ds1/*.woff2": "./ds1/*.woff2",
+    "./extensions/*": {
+      "types": "./dist/extensions/*.d.ts",
+      "default": "./dist/extensions/*.js"
+    },
+    "./extensions/applike": {
+      "types": "./dist/extensions/applike/index.d.ts",
+      "default": "./dist/extensions/applike/index.js"
+    },
+    "./extensions/viskit": {
+      "types": "./dist/extensions/viskit/index.d.ts",
+      "default": "./dist/extensions/viskit/index.js"
+    },
+    "./extensions/mailkit": {
+      "types": "./dist/extensions/mailkit/index.d.ts",
+      "default": "./dist/extensions/mailkit/index.js"
+    },
+    "./extensions/flair": {
+      "types": "./dist/extensions/flair/index.d.ts",
+      "default": "./dist/extensions/flair/index.js"
+    },
+    "./extensions/*.ts": {
+      "types": "./dist/extensions/*.d.ts",
+      "default": "./dist/extensions/*.js"
+    },
+    "./extensions/*.js": {
+      "types": "./dist/extensions/*.d.ts",
+      "default": "./dist/extensions/*.js"
+    },
+    "./extensions/*.css": "./ds1/extensions/*.css"
   },
   "scripts": {
-    "fonts:seed": "node scripts/seed-font-references.mjs",
     "reports:scan": "vp exec tsx scripts/component-adoption.ts",
-    "reports:configure": "node scripts/configure-report-access.mjs",
-    "reports:upload:local": "cd services && vp exec wrangler r2 object put ds-one-libraries-preview/reports/component-adoption.json --file ../.reports/component-adoption.json --local --config ../wrangler.jsonc",
-    "reports:upload": "vp run reports:scan && cd services && vp exec wrangler r2 object put ds-one-libraries/reports/component-adoption.json --file ../.reports/component-adoption.json --remote --config ../wrangler.jsonc",
-    "architecture:upload": "cd services && vp exec wrangler r2 object put ds-one-libraries/reports/architecture.md --file ../.reports/architecture.md --content-type 'text/markdown; charset=utf-8' --remote --config ../wrangler.jsonc",
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
-    "check": "sync1 check && vp check",
+    "check": "sync1 check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
-    "generate:toast-assets": "node scripts/toast-assets.mjs",
+    "generate:inner-controls": "node scripts/inner-controls.mjs",
     "native:tokens": "vp exec tsx scripts/write-native-tokens.ts",
-    "constraints:phone": "vp exec tsx scripts/constraints-phone.ts",
-    "constraints:site": "vp exec tsx scripts/constraints-phone.ts --dist website/dist",
-    "constraints:write": "vp exec tsx scripts/write-constraints.ts",
-    "c9y-constraints": "vp exec tsx scripts/c9y-constraints.ts",
     "native:test": "vp run native:tokens && cd native/apple && swift test",
-    "native:test:android": "vp run native:tokens && sh scripts/gradle.sh :ds1:testReleaseUnitTest :ds1:lintRelease :ds1:assembleRelease",
-    "native:fonts": "python3 scripts/fonts/build-android-fonts.py",
-    "build:bundle": "node scripts/clean-public-dist.mjs && vp run generate:icons && vp run generate:toast-assets && vp exec tsc && vp run build:vite && vp run build:vite:min && vp run build:vite:feedback && node scripts/check-public-package.mjs",
+    "build:bundle": "node scripts/clean-public-dist.mjs && vp run generate:icons && vp run generate:inner-controls && vp exec tsc --emitDeclarationOnly && vp run build:vite:modules && vp run build:vite && vp run build:vite:feedback && node scripts/check-public-package.mjs",
+    "build:vite:modules": "MODULES=true vp build --config vite.config.lib.ts",
     "build:vite": "vp build --config vite.config.lib.ts",
-    "build:vite:min": "MINIFY=true vp build --config vite.config.lib.ts",
-    "build:vite:feedback": "FEEDBACK=true MINIFY=true vp build --config vite.config.lib.ts",
+    "build:vite:feedback": "FEEDBACK=true vp build --config vite.config.lib.ts",
     "build:types": "vp exec tsc --noEmit",
-    "e2e:app-frame": "node e2e/app-frame.mjs",
-    "build:components": "vp run build:core && vp run build:units",
-    "build:core": "vp run build:component -- DS1/2-core",
-    "build:units": "vp run build:component -- DS1/3-unit",
-    "build:component": "vp exec tsx scripts/build-component.ts",
     "prepack": "node scripts/stage-public-package.mjs",
     "prepublishOnly": "vp run check:versions",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
     "format": "vp fmt",
     "test": "vp test --passWithNoTests",
-    "e2e:blackbox": "test-run ds1 'Design system 1 black box' 'node scripts/e2e-blackbox.mjs'",
-    "clean": "rm -rf node_modules web/node_modules dist",
+    "clean": "rm -rf node_modules dist",
     "docs:dev": "cd website && vp run dev",
     "icons:build": "vp exec tsx scripts/build-icon-assets.ts",
     "docs:build": "vp run build:bundle && vp run icons:build && vp run docs:pages && vp run docs:audit",
@@ -91,77 +130,40 @@
     "docs:audit": "vp exec tsx scripts/docs-audit.ts",
     "docs:pull": "node scripts/docs-pull.mjs",
     "docs:preview": "cd website && vp run preview",
-    "docs:deploy": "vp run site:deploy",
-    "app:dev": "cd app && vp run dev",
-    "app:build": "cd app && vp run build",
-    "app:deploy": "vp run site:deploy",
-    "test:unit": "vp test && vp exec --filter @ds-one/css-validate --fail-if-no-match -- vp test && vp exec --filter ds-one-app --fail-if-no-match -- vp test && vp exec --filter @ds-one/services --fail-if-no-match -- vp test",
-    "typecheck:all": "cd packages/css-validate && vp exec tsc --noEmit && cd ../../app && vp exec tsc --noEmit && cd ../services && vp exec tsc --noEmit",
-    "services:dryrun": "cd services && vp run dryrun",
-    "system:package": "vp run app:build && node scripts/system-site-assets.mjs",
-    "system:deploy": "sync1 guard && vp run system:package && vp test --run services/test/system-site.test.ts && cd services && vp exec wrangler deploy --config ../wrangler.system.jsonc",
-    "system:examples": "vp exec tsx scripts/system-examples.ts",
-    "site:build": "vp run docs:build && vp run app:build && vp run app-controls:build && vp run consistency:build && vp run c9y-system:build && vp run visual-kit:build && vp run system:examples",
-    "site:deploy": "sync1 guard && vp run site:build && cd services && vp exec wrangler deploy --config ../wrangler.jsonc",
-    "deploy": "vp run site:deploy",
+    "test:unit": "vp test && vp exec --filter @ds-one/css-validate --fail-if-no-match -- vp test",
+    "typecheck:all": "vp run build:types && vp exec --filter @ds-one/css-validate --fail-if-no-match -- tsc --noEmit",
+    "site:build": "vp run docs:build && vp run app-controls:build && vp run visual-kit:build",
     "check:versions": "node scripts/versions.mjs",
+    "publish:source": "node scripts/publish-source.mjs",
     "release": "node scripts/release.mjs",
     "release:check": "vp run build:types",
     "release:sync": "node scripts/versions.mjs --write",
-    "sync-sign-in": "node ../0001/system/parts/sign-in/scripts/sync-into.mjs --convex convex/signIn --client app/src/signIn",
     "icons:sync-products": "vp exec tsx scripts/sync-product-icons.ts",
     "icons:check-products": "vp exec tsx scripts/sync-product-icons.ts --check",
     "icons:sync-globe": "node scripts/sync-globe.mjs",
     "icons:check-globe": "node scripts/sync-globe.mjs --check",
-    "cli": "node packages/library-tools/cli.mjs",
-    "mcp": "node packages/library-tools/mcp.mjs",
     "sync": "sync1",
     "sync:check": "sync1 check",
     "app-controls:build": "vp build --config packages/app/vite.config.ts && node scripts/copy-app-docs.mjs",
     "package:check": "node scripts/check-public-package.mjs",
-    "consistency:build": "vp exec tsx scripts/consistency-templates.ts && vp build --config packages/consistency/vite.config.ts",
-    "c9y-system:build": "vp build --config packages/consistency/system/vite.config.ts",
     "visual-kit:build": "node packages/visual-kit/build.mjs"
   },
   "dependencies": {
-    "@auth/core": "0.41.3",
     "@lit-labs/signals": "^0.1.3",
-    "jose": "5.10.0",
     "lit": "^3.0.0"
   },
   "devDependencies": {
-    "puppeteer-core": "24.43.1",
-    "@convex-dev/auth": "^0.0.96",
-    "@convex-dev/rate-limiter": "^0.3.2",
     "@ds-one/css-validate": "file:./packages/css-validate",
-    "@edge-runtime/vm": "^5.0.0",
-    "@hono/node-server": "^2.1.0",
     "@types/node": "^20.0.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "convex": "^1.42.3",
-    "convex-test": "^0.0.54",
     "esbuild": "^0.27.0",
     "happy-dom": "^21.0.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
     "tsx": "^4.21.0",
     "typescript": "^5.0.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "convex": "^1.17.0",
-    "lit": "^3.0.0",
-    "react": "^19.0.0"
-  },
-  "peerDependenciesMeta": {
-    "convex": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    }
+    "lit": "^3.0.0"
   },
   "devEngines": {
     "packageManager": {

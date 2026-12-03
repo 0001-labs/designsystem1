@@ -1,0 +1,111 @@
+  html[data-study='airport-pictos'] { background: #ffc800; }
+  .apt {
+    --ds-yellow: #ffc800;
+    --ink: #000;
+    color: var(--ink);
+    background: var(--ds-yellow);
+    font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .apt :is(h1, h2, p, ul, ol, figure) { margin: 0; padding: 0; }
+  .apt ul, .apt ol { list-style: none; }
+  .apt .picto { display: block; width: 100%; height: 100%; }
+
+  .apt-sign {
+    grid-column: 2 / -2;
+    grid-row: 2 / span 6;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--u);
+    grid-template-rows: repeat(6, var(--u));
+    background: var(--ink);
+    color: var(--ds-yellow);
+  }
+  .apt-seg { grid-row: 1 / -1; display: grid; grid-template-columns: var(--u) calc(3 * var(--u)) var(--u) calc(4 * var(--u)) var(--u) 1fr; grid-template-rows: var(--u) calc(4 * var(--u)) var(--u); }
+  .apt-seg + .apt-seg { box-shadow: inset 1px 0 0 rgb(255 200 0 / 0.35); }
+  .apt-arrow { grid-column: 2; grid-row: 2; align-self: center; width: calc(3 * var(--u)); height: calc(3 * var(--u)); fill: currentColor; rotate: var(--turn); }
+  .apt-sign-tile { grid-column: 4; grid-row: 2; --picto-ground: var(--ds-yellow); background: var(--ds-yellow); color: var(--ink); padding: calc(var(--u) / 2); box-sizing: border-box; transition: outline-color 0.2s; outline: calc(var(--u) / 4) solid transparent; outline-offset: calc(var(--u) / 4); }
+  .apt-seg.lit .apt-sign-tile { outline-color: var(--ds-yellow); }
+  .apt-seg-words { grid-column: 6; grid-row: 2; display: grid; grid-template-rows: calc(2 * var(--u)) var(--u) var(--u); min-width: 0; }
+  .apt-seg-words b { font-family: 'Avenir Next Condensed', 'Avenir Next', sans-serif; font-weight: 600; font-size: calc(31px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .apt-seg-words span { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif; font-weight: 600; font-size: calc(16px * var(--ds-sf)); }
+  .apt-seg-words small { font-size: calc(13px * var(--ds-sf)); opacity: 0.75; white-space: nowrap; overflow: hidden; }
+
+  .apt-head { margin-bottom: calc(2 * var(--u)); }
+  .apt-head h1 { font-weight: 700; font-size: calc(40px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: -0.02em; }
+  .apt-head p { margin-top: var(--u); font-size: calc(15px * var(--ds-sf)); }
+
+  .apt-big { grid-column: 20 / span 20; grid-row: 10 / span 20; position: relative; background: var(--ink); color: var(--ds-yellow); --picto-ground: var(--ink); }
+  .apt-construction { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+  .apt-fine path { stroke: rgb(255 200 0 / 0.16); stroke-width: 0.03; }
+  .apt-squares path { stroke: rgb(255 200 0 / 0.45); stroke-width: 0.05; stroke-dasharray: 0.25 0.15; }
+  .apt-circle { stroke: rgb(255 200 0 / 0.3); stroke-width: 0.04; }
+  .apt-big-picto { position: absolute; inset: 0; }
+
+  .apt-caption { grid-column: 20 / span 12; grid-row: 10 / -3; display: flex; flex-direction: column; }
+  .apt-caption h2 { font-weight: 700; font-size: calc(28px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  .apt-ja { font-family: 'Hiragino Sans', sans-serif; font-weight: 600; font-size: calc(18px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  .apt-where { margin-top: var(--u) !important; }
+  .apt-measure { margin-top: auto !important; font-size: calc(13px * var(--ds-sf)); }
+
+  .apt-tiles { grid-column: -32 / -2; grid-row: 10 / span 13; display: grid; grid-template-columns: repeat(6, calc(4 * var(--u))); grid-auto-rows: calc(6 * var(--u)); column-gap: var(--u); row-gap: var(--u); }
+  .apt-tile { all: unset; display: grid; grid-template-rows: calc(4 * var(--u)) var(--u) var(--u); cursor: pointer; }
+  .apt-tile-face { background: var(--ink); color: var(--ds-yellow); --picto-ground: var(--ink); padding: calc(var(--u) / 2); box-sizing: border-box; }
+  .apt-tile-name { font-size: calc(12px * var(--ds-sf)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .apt-tile-ja { font-family: 'Hiragino Sans', sans-serif; font-size: calc(11px * var(--ds-sf)); }
+  .apt-tile[aria-pressed='true'] .apt-tile-face { background: var(--ds-yellow); color: var(--ink); --picto-ground: var(--ds-yellow); box-shadow: inset 0 0 0 calc(var(--u) / 5) var(--ink); }
+  .apt-tile:hover .apt-tile-name { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .apt-tile:focus-visible .apt-tile-face { outline: calc(var(--u) / 5) solid var(--ink); outline-offset: calc(var(--u) / 5); }
+
+  .apt-rule { grid-column: -32 / span 24; grid-row: 24 / span 3; }
+
+  .apt-dos { grid-column: -32 / -2; grid-row: 28 / span 3; display: grid; grid-template-columns: calc(14 * var(--u)) calc(15 * var(--u)); column-gap: var(--u); }
+  .apt-do { display: grid; grid-template-rows: calc(2 * var(--u)) var(--u); }
+  .apt-mini { display: flex; align-items: center; gap: calc(var(--u) / 2); padding-inline: calc(var(--u) / 2); width: max-content; background: var(--ink); color: var(--ds-yellow); }
+  .apt-mini .apt-arrow { width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); }
+  .apt-mini-tile { width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); background: var(--ds-yellow); color: var(--ink); --picto-ground: var(--ds-yellow); padding: 2px; box-sizing: border-box; }
+  .apt-mini b { font-family: 'Avenir Next Condensed', 'Avenir Next', sans-serif; font-weight: 600; font-size: calc(22px * var(--ds-sf)); padding-inline-end: calc(var(--u) / 2); }
+  .apt-do figcaption { font-size: calc(12px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .apt-do.wrong .apt-mini { position: relative; }
+  .apt-do.wrong .apt-mini::after { content: ''; position: absolute; inset: calc(var(--u) / 2) -4px; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #e0001b calc(50% - 1.5px), #e0001b calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+
+  .apt-gates { grid-column: -32 / -2; grid-row: -10 / span 6; display: grid; grid-auto-rows: calc(2 * var(--u)); background: var(--ink); color: var(--ds-yellow); }
+  .apt-gate { display: grid; grid-template-columns: var(--u) calc(2 * var(--u)) var(--u) calc(5 * var(--u)) calc(8 * var(--u)) 1fr; align-items: center; }
+  .apt-gate + .apt-gate { box-shadow: inset 0 1px 0 rgb(255 200 0 / 0.35); }
+  .apt-gate .apt-arrow { grid-column: 2; grid-row: 1; width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); justify-self: center; }
+  .apt-gate b { grid-column: 4; font-family: 'Avenir Next Condensed', 'Avenir Next', sans-serif; font-size: calc(28px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 600; }
+  .apt-gate span { grid-column: 5; font-weight: 600; }
+  .apt-gate small { grid-column: 6; font-size: calc(12px * var(--ds-sf)); opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--u); }
+  .apt-gate.closed { color: #8a8a8a; }
+  .apt-gate.closed b { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+  .apt-foot { grid-column: 3 / span 40; grid-row: -2 / span 1; font-size: calc(12px * var(--ds-sf)); }
+
+  :root[data-narrow] .apt { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .apt > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .apt-sign { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: calc(10 * var(--u)); grid-template-columns: 1fr; }
+  :root[data-narrow] .apt-seg { grid-column: 1 !important; grid-row: auto; grid-template-columns: var(--u) calc(3 * var(--u)) var(--u) calc(3 * var(--u)) 1fr; grid-template-rows: var(--u) calc(3 * var(--u)) var(--u) calc(4 * var(--u)) var(--u); }
+  :root[data-narrow] .apt-seg + .apt-seg { box-shadow: inset 0 1px 0 rgb(255 200 0 / 0.35); }
+  :root[data-narrow] .apt-seg .apt-arrow { grid-column: 2; grid-row: 2; width: calc(3 * var(--u)); height: calc(3 * var(--u)); }
+  :root[data-narrow] .apt-sign-tile { grid-column: 4; grid-row: 2; padding: calc(var(--u) / 4); }
+  :root[data-narrow] .apt-seg-words { grid-column: 2 / -1; grid-row: 4; }
+  :root[data-narrow] .apt-head { margin-block: var(--u); }
+  :root[data-narrow] .apt-caption { order: -1; }
+  :root[data-narrow] .apt-sign { order: -2; }
+  :root[data-narrow] .apt-big { aspect-ratio: 1; margin-top: var(--u); }
+  :root[data-narrow] .apt-measure { margin-top: var(--u) !important; }
+  :root[data-narrow] .apt-tiles { grid-template-columns: repeat(2, calc(6 * var(--u))); grid-auto-rows: calc(3 * var(--u)); justify-content: space-between; margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .apt-tile { grid-template-columns: calc(3 * var(--u)) minmax(0, calc(3 * var(--u))); grid-template-rows: var(--u) var(--u) var(--u); }
+  :root[data-narrow] .apt-tile-face { grid-row: 1 / -1; padding: calc(var(--u) / 4); }
+  :root[data-narrow] .apt-tile-name { grid-column: 2; grid-row: 2; padding-left: calc(var(--u) / 4); font-size: calc(11px * var(--ds-sf)); text-overflow: clip; }
+  :root[data-narrow] .apt-tile-ja { grid-column: 2; grid-row: 3; padding-left: calc(var(--u) / 4); white-space: nowrap; overflow: hidden; font-size: calc(10px * var(--ds-sf)); }
+  :root[data-narrow] .apt-dos { grid-template-columns: 1fr; row-gap: var(--u); margin-top: var(--u); }
+  :root[data-narrow] .apt-do figcaption { white-space: normal; }
+  :root[data-narrow] .apt-do { grid-template-rows: calc(2 * var(--u)) auto; }
+  :root[data-narrow] .apt-rule { margin-block: var(--u); }
+  :root[data-narrow] .apt-gate { grid-template-columns: var(--u) calc(2 * var(--u)) var(--u) calc(3 * var(--u)) minmax(0, 1fr); }
+  :root[data-narrow] .apt-gate b { font-size: calc(22px * var(--ds-sf)); }
+  :root[data-narrow] .apt-gate span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :root[data-narrow] .apt-gate small { display: none; }
+  :root[data-narrow] .apt-foot { margin-top: var(--u); }

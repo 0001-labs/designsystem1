@@ -3,7 +3,7 @@ title: Radio
 description: Native exclusive choices with one shared face.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 `ds-radio` wraps a native `input type="radio"`. The browser owns grouping,
 Arrow and Space keys, labels, required validation, form values, reset and
@@ -30,17 +30,14 @@ an accessible name; the decorative face is hidden from assistive technology.
 </ds-radio>
 ```
 
-React products import `Radio` from `DS1/react/choice`. Standard native props
-and the native input ref pass through. `label` supplies the visible choice
-label and the native accessible name unless `aria-label` is supplied.
-`preview` accepts decorative React content. The adapter renders on the server;
-register `ds-radio` in the browser before hydrating. Use React `useId()` for
-independent groups that can mount more than once.
+In React, put the native input inside `ds-radio`; its props and ref belong to the input. Put decorative React content in the `preview` slot. Register `ds-radio` in the browser before hydrating, and use React `useId()` for independent groups that can mount more than once.
 
 ```tsx
-<Radio choice name={groupName} value="grid" label="Grid"
-  checked={pattern === "grid"} onChange={() => setPattern("grid")}
-  preview={<PatternPreview pattern="grid" />} />
+<ds-radio choice label="Grid">
+  <input type="radio" name={groupName} value="grid" aria-label="Grid"
+    checked={pattern === "grid"} onChange={() => setPattern("grid")} />
+  <span slot="preview"><PatternPreview pattern="grid" /></span>
+</ds-radio>
 ```
 
 Products keep choice data, preview artwork, selection decisions and persistence.
@@ -76,4 +73,4 @@ The native input does everything assistive technology meets: its name, its group
 | Default | One native `input type="radio"`. |
 | `preview` | The artwork above the label. |
 
-It has no events or tokens of its own: listen to the input's `change`, and set `name`, `value`, `checked`, `required` and `disabled` on the input. Add `hidden` to hide it. Copy `radio` through Sync 1. On Apple platforms and Android it is `DS1Radio`, or `DS1Choice` for a labelled choice.
+It has no events or tokens of its own: listen to the input's `change`, and set `name`, `value`, `checked`, `required` and `disabled` on the input. Add `hidden` to hide it. Copy `radio` through Sync 1. On Apple platforms it is `DS1Radio`, or `DS1Choice` for a labelled choice.

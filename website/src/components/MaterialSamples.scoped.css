@@ -1,0 +1,7 @@
+  .materials { --u: var(--site-unit, 20px); display: flex; flex-wrap: wrap; gap: var(--u); margin-block: var(--u); }
+  figure { width: calc(14 * var(--u)); max-width: 100%; min-width: 0; margin: 0; }
+  .backdrop { box-sizing: border-box; padding: var(--u); background: linear-gradient(90deg, var(--ds-zenith-blue) 0% 33.333%, var(--ds-pink) 33.333% 66.666%, var(--ds-apple-green) 66.666%); }
+  .surface { box-sizing: border-box; min-height: calc(10 * var(--u)); }
+  ds-text { display: block; }
+  figcaption { display: flex; flex-direction: column; gap: var(--u); margin-block-start: var(--u); line-height: var(--u); }
+  code { font-family: var(--ds-typeface-mono); font-size: calc(13px * var(--ds-sf, 1)); }

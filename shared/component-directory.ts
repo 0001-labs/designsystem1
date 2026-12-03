@@ -1,4 +1,4 @@
-import { isPublicComponent } from "../DS1/0-face/component-visibility";
+import { isPublicComponent } from "../ds1/1-root/component-visibility";
 export type DirectoryEntry = { name: string; href: string; tag?: string };
 export type DirectoryLayer = {
   number: number;
@@ -43,12 +43,11 @@ export const ALL_LAYERS: DirectoryLayer[] = [
       { name: 'Checkbox', href: '/2-core/checkbox/', tag: 'ds-checkbox' },
       { name: 'Cycle', href: '/2-core/cycle/', tag: 'ds-cycle' },
       { name: 'Empty state', href: '/2-core/empty/', tag: 'ds-empty' },
-      { name: 'Gap', href: '/2-core/gap/', tag: 'ds-gap' },
+      { name: 'Gap', href: '/extensions/applike/gap/', tag: 'ds-gap' },
       { name: 'Icon', href: '/2-core/icon/', tag: 'ds-icon' },
-      { name: 'Image', href: '/2-core/image/', tag: 'ds-image' },
+      { name: 'Image', href: '/extensions/applike/image/', tag: 'ds-image' },
       { name: 'Input', href: '/2-core/input/', tag: 'ds-input' },
       { name: 'Number', href: '/2-core/number/', tag: 'ds-number' },
-      { name: 'Keyboard shortcut', href: '/2-core/kbd/', tag: 'ds-kbd' },
       { name: 'Link', href: '/2-core/link/' },
       { name: 'Message', href: '/2-core/message/', tag: 'ds-message' },
       { name: 'Progress', href: '/2-core/progress/', tag: 'ds-progress' },
@@ -70,11 +69,10 @@ export const ALL_LAYERS: DirectoryLayer[] = [
       { name: 'Bento', href: '/3-unit/bento/', tag: 'ds-bento' },
       { name: 'Carousel', href: '/3-unit/carousel/', tag: 'ds-carousel' },
       { name: 'Context', href: '/3-unit/context/', tag: 'ds-context' },
-      { name: 'Form', href: '/3-unit/form/', tag: 'ds-form' },
+      { name: 'Form', href: '/extensions/applike/form/', tag: 'ds-form' },
       { name: 'Footer', href: '/4-page/footer/', tag: 'ds-footer' },
       { name: 'Header', href: '/4-page/header/', tag: 'ds-header' },
       { name: 'List', href: '/3-unit/list/', tag: 'ds-list' },
-      { name: 'Matrix', href: '/3-unit/matrix/', tag: 'ds-matrix' },
       { name: 'Row', href: '/3-unit/row/', tag: 'ds-row' },
       { name: 'Select', href: '/3-unit/select/', tag: 'ds-select' },
       { name: 'Sidebar', href: '/3-unit/sidebar/', tag: 'ds-sidebar' },
@@ -90,12 +88,11 @@ export const ALL_LAYERS: DirectoryLayer[] = [
     summary: 'Where units stand on the grid.',
     entries: [
       { name: 'App frame', href: '/4-page/app/', tag: 'ds-app' },
-      { name: 'Container', href: '/4-page/container/', tag: 'ds-container' },
-      { name: 'Document', href: '/4-page/document/', tag: 'ds-document' },
-      { name: 'Grid', href: '/4-page/grid/', tag: 'ds-grid' },
+      { name: 'Container', href: '/extensions/applike/container/', tag: 'ds-container' },
+      { name: 'Grid', href: '/extensions/applike/grid/', tag: 'ds-grid' },
       { name: 'Overlay', href: '/4-page/overlay/', tag: 'ds-overlay' },
       { name: 'Page', href: '/4-page/page/', tag: 'ds-page' },
-      { name: 'Panel', href: '/4-page/panel/', tag: 'ds-panel' },
+      { name: 'Panel', href: '/extensions/applike/panel/', tag: 'ds-panel' },
     ],
   },
 ];

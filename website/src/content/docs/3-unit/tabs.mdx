@@ -3,7 +3,7 @@ title: Tabs
 description: "A run of choices of which one is current, in four faces: buttons, text, joined as a split button, or a notebook's paper tabs."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A run of choices of which one is current: a panel's tabs, a subtab bar, a segmented option group. The choices are `ds-button`s with `role="tab"`, the current one `active`. The tabs stand 4px apart, always, and the arrow keys, Home and End move between them.
 
@@ -47,6 +47,6 @@ Each tab is a `ds-button` with `control="host"`, `role="tab"`, `aria-selected` a
 </ds-tabs>
 ```
 
-On Apple platforms and Android it is `DS1Tabs` with `face: .button`, `.text` or `.split` (Kotlin `DS1TabsFace`); the paper face is on the web only so far.
+On Apple platforms it is `DS1Tabs` with `face: .button`, `.text` or `.split`; the paper face is on the web only so far.
 
 [Button](/2-core/button/) · [Select](/3-unit/select/)

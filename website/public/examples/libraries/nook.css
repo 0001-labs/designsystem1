@@ -1,4 +1,4 @@
-/* DS1 — version 0.3.2+sha256:8a0b55ce3acd */
+/* DS1 — version 0.3.2+sha256:2cbf0109a513 */
 /* Design system 1 component library */
 /* Resolve dimensions where a component is drawn. Inherited calc() values have
  * already used their ancestor's scale. Base tokens stay unscaled and inherit;
@@ -186,15 +186,11 @@
   --ds-button-primary-text: #ffffff;
   --ds-button-text-color-on-accent: #ffffff;
   --ds-text-tracking: -0.2px;
-  --background: var(--ds-paper);
-  --dialog-background: var(--ds-paper);
-  --text-color: var(--ds-text-color);
+  --ds-background: var(--ds-paper);
   --ds-tag-accent: var(--ds-accent-color);
   --ds-progress-color: var(--ds-accent-color);
-  --accent-color: var(--ds-accent-color);
-  --button-background-color-primary: var(--ds-accent-color);
-  --button-text-color-on-light: var(--ds-button-text-color-on-accent);
-  --button-background-color-secondary: var(--ds-fill);
+  --ds-button-background-color-primary: var(--ds-accent-color);
+  --ds-button-background-color-secondary: var(--ds-fill);
   --brand-band: light-dark(#0b0b0b, #0b0b0b);
   --brand-band-ink: light-dark(#ffffff, #ffffff);
   --brand-highlight: light-dark(#d8f56a, #d8f56a);
@@ -229,7 +225,7 @@
 
 /* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */
 html {
-  background-color: var(--background) !important;
+  background-color: var(--ds-background) !important;
   color-scheme: light !important;
 }
 
@@ -299,9 +295,8 @@ ds-calendar {
 /* A band: a stretch of the page in a colour of its own. Black carries white words and a white button. */
 [data-band="dark"] {
   --ds-paper: #0b0b0b;
-  --background: #0b0b0b;
+  --ds-background: #0b0b0b;
   --ds-text-color: #ffffff;
-  --text-color: #ffffff;
   --ds-text-color-muted: #a6a6a6;
   --ds-title-color: #a6a6a6;
   --ds-border-color: #2c2c2c;

@@ -9,16 +9,23 @@
  */
 import type { FeedbackEvent } from './events';
 
+/** What the client names any control inside its `privateSelector` (client.ts, `describeControl`). */
+const PRIVATE_CONTROL = 'private';
 /** How far back from a leave its reason is looked for. */
 export const SUDDEN_LEAVE_WINDOW = 15_000;
 /** A signed-in person gone this soon after arriving bounced. */
 export const BOUNCE_MS = 5_000;
+/** A page that opens this soon after a leave means the person submitted and navigated, not abandoned a field. */
+export const SUBMITTED_NAVIGATION_MS = 5_000;
+const LINK_PRESS_MS = 2_000;
 
 /** Browser notifications that do not signal a failed product operation. Exact matches only. */
 export const BROWSER_NOTIFICATIONS = [
   'ResizeObserver loop completed with undelivered notifications.',
   'ResizeObserver loop limit exceeded',
   'Skipping view transition because skipTransition() was called.',
+  'Skipping view transition because viewport size changed.',
+  'Transition was aborted because of invalid state. Page already revealed',
   'Transition was skipped',
 ] as const;
 
@@ -62,8 +69,34 @@ const latest = <T>(items: readonly T[], test: (item: T) => boolean): T | undefin
 };
 /** Design system 1's contrast watch reports what it measured as a failure (`contrast.<theme>.<component>`): a finding about the page, not something the person met, so a leave after one is no sudden leave. */
 const isDesignFinding = (event: FeedbackEvent) => typeof event.props?.failureCode === 'string' && event.props.failureCode.startsWith('contrast.');
+const TOGGLES = ['input:checkbox', 'input:radio', 'checkbox', 'radio', 'switch', 'menuitemcheckbox', 'menuitemradio'];
+const SLIDERS = ['input:range', 'slider'];
+const APPLIED_AS_CHOSEN = [...TOGGLES, ...SLIDERS];
+const answersEveryPress = (event: FeedbackEvent) => Boolean(event.props?.toggle) || event.props?.role === 'summary' || TOGGLES.includes(String(event.props?.role));
 /** A page or a step the product named: the person got somewhere. The recorder's own "Recording started" step is not one. */
 const moved = (event: FeedbackEvent) => event.kind === 'page' || (event.kind === 'step' && event.props?.source !== 'rage-click');
+/** Press names that dismiss without submitting work, still unsaved when they follow a change. */
+const DISMISS_PRESS = /^(?:close|cancel|dismiss|back|×|✕)$/i;
+/** A press after a change that submits a form or follows a link, not a dismiss control. */
+const submittedPress = (event: FeedbackEvent) => {
+  if (event.kind !== 'press') return false;
+  const role = String(event.props?.role ?? '');
+  if (role === 'link' || role === 'input:submit') return true;
+  return role === 'button' && !DISMISS_PRESS.test(event.name.trim());
+};
+const openedSoon = (event: FeedbackEvent, leaveAt: number) =>
+  event.kind === 'page' && event.at > leaveAt && event.at - leaveAt <= SUBMITTED_NAVIGATION_MS;
+const followedLink = (recent: readonly FeedbackEvent[], leaveAt: number, after: readonly FeedbackEvent[] = []) => {
+  const press = latest(recent, event => event.kind === 'press');
+  if (press?.props?.role !== 'link') return false;
+  if (press !== recent[recent.length - 1] && leaveAt - press.at > LINK_PRESS_MS) return false;
+  return after.some(event => openedSoon(event, leaveAt) && event.props?.navigation !== 'reload');
+};
+/** Whether a change was followed by submit/navigation rather than abandoned. */
+const submittedChange = (recent: readonly FeedbackEvent[], changedIndex: number, leaveAt: number, after?: readonly FeedbackEvent[]) => {
+  if (after?.some(event => openedSoon(event, leaveAt))) return true;
+  return recent.slice(changedIndex + 1).some(submittedPress);
+};
 
 /**
  * Why a leave was sudden, or null. `before` is the session's events in the
@@ -75,7 +108,7 @@ const moved = (event: FeedbackEvent) => event.kind === 'page' || (event.kind ===
 export function suddenLeaveReason(
   before: readonly FeedbackEvent[],
   leave: FeedbackEvent,
-  session: { account: string | null; firstPage?: number | null },
+  session: { account: string | null; firstPage?: number | null; after?: readonly FeedbackEvent[] },
 ): { reason: SuddenLeaveReason; about: string } | null {
   const within = before.filter(event => event.at >= leave.at - SUDDEN_LEAVE_WINDOW && event.at <= leave.at);
   // A new page (including a reload of the same path) starts a new visit.
@@ -91,8 +124,9 @@ export function suddenLeaveReason(
   if (error) return { reason: 'after-error', about: normalizeMessage(error.name) };
 
   // The same control pressed three times or more, and nothing came of it: no page or step after the first press.
+  // "private" names every control inside a private region, so it never shows one control was pressed again.
   const presses = new Map<string, number[]>();
-  recent.forEach((event, index) => { if (event.kind === 'press') presses.set(event.name, [...(presses.get(event.name) ?? []), index]); });
+  recent.forEach((event, index) => { if (event.kind === 'press' && event.name !== PRIVATE_CONTROL && !answersEveryPress(event)) presses.set(event.name, [...(presses.get(event.name) ?? []), index]); });
   let stuck: { name: string; count: number; last: number } | null = null;
   for (const [name, indexes] of presses) {
     if (indexes.length < 3 || recent.slice(indexes[0] + 1).some(moved)) continue;
@@ -101,8 +135,12 @@ export function suddenLeaveReason(
   }
   if (stuck) return { reason: 'stuck', about: stuck.name };
 
-  const changed = recent.map((event, index) => ({ event, index })).filter(({ event }) => event.kind === 'change').pop();
-  if (changed && !recent.slice(changed.index + 1).some(moved)) return { reason: 'unsaved', about: changed.event.name };
+  // A checkbox or radio is a choice, often a CSS disclosure ("Read more" on IROCO's product pages), not work that is lost on leaving.
+  const changed = recent.map((event, index) => ({ event, index })).filter(({ event }) => event.kind === 'change' && !APPLIED_AS_CHOSEN.includes(String(event.props?.role))).pop();
+  if (changed && !recent.slice(changed.index + 1).some(moved) && !submittedChange(recent, changed.index, leave.at, session.after))
+    return { reason: 'unsaved', about: changed.event.name };
+
+  if (followedLink(recent, leave.at, session.after)) return null;
 
   const path = leavePath(leave.path);
   if (leave.props?.loading) return { reason: 'while-loading', about: path };

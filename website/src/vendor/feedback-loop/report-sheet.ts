@@ -23,7 +23,7 @@
  * (report-wake.ts `wakeReport`), loading it and Aa's editor only then.
  */
 import type { ReportDraft, ReportElement, ReportTone } from './report';
-import { EDITABLE, isPlainRightClick, isReportShortcut } from './report-wake';
+import { keepsRightClick, isPlainRightClick, reportKeyMatcher, type ReportKeyboard } from './report-wake';
 
 /** Aa's plain editor as the sheet uses it (`createPlainEditor` from the product's copy of Aa, 71a482b on; `speak` from da6c13e). */
 export type PlainEditorFactory = (host: HTMLElement, options: { value?: string; placeholder?: string; speak?: boolean; onChange?: (value: string) => void }) => { readonly value: string; focus(): void; destroy(): void };
@@ -41,6 +41,7 @@ export interface ReportSheetOptions {
   version?: string;
   /** A plain right click opens the sheet about the element under the pointer (the owner's way). */
   rightClick?: boolean;
+  keyboard?: ReportKeyboard;
   /** The sheet asks whether it is something to fix, keep or remove (`tone` on the draft). */
   tones?: boolean;
 }
@@ -335,13 +336,14 @@ export function startReport(options: ReportSheetOptions): ReportSheet {
     let pointed: Element | null = null;
     let swallow = 0;
     const taps = tapCounter();
+    const isShortcut = reportKeyMatcher(options.keyboard);
     const inside = (node: EventTarget | null) => node instanceof Element && !!node.closest(`.${SHEET}`);
     const keydown = (event: KeyboardEvent) => {
-      if (!isReportShortcut(event) || event.repeat) return;
+      if (!isShortcut(event)) return;
       event.preventDefault();
       if (dialog) return;
       const focused = target.activeElement && target.activeElement !== target.body ? target.activeElement : null;
-      open(pointed ?? focused);
+      open(pointed?.isConnected ? pointed : focused);
     };
     const move = (event: PointerEvent) => { if (event.pointerType === 'mouse' && !inside(event.target)) pointed = event.target as Element; };
     const leave = () => { pointed = null; };
@@ -366,7 +368,7 @@ export function startReport(options: ReportSheetOptions): ReportSheet {
     const context = (event: MouseEvent) => {
       if (!options.rightClick || dialog || inside(event.target) || !isPlainRightClick(event as MouseEvent & { pointerType?: string })) return;
       const at = event.target instanceof Element ? event.target : null;
-      if (at?.closest(EDITABLE)) return;
+      if (keepsRightClick(event)) return;
       event.preventDefault(); event.stopPropagation();
       const under = event.button === 2 ? target.elementFromPoint(event.clientX, event.clientY) : null;
       open(under ?? at ?? pointed);

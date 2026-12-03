@@ -1,0 +1,68 @@
+  html { background: #0f5a43; }
+  .way {
+    --wall: #0f5a43;
+    --ds-white: #f7f8f4;
+    --pale: #a9cbbd;
+    --sign: 6;
+    color: var(--ds-white);
+    background: var(--wall);
+    font-family: "Avenir Next", Avenir, var(--ds-typeface-regular);
+    font-size: calc(16px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .way p, .way h2, .way ol, .way ul { margin: 0; padding: 0; list-style: none; }
+
+  .where { grid-column: 2 / -32; grid-row: 2 / span 3; display: flex; justify-content: space-between; align-items: start; border-top: 4px solid var(--ds-white); padding-top: calc(var(--u) - 4px); }
+  .museum { font-weight: 600; font-size: calc(18px * var(--ds-sf)); }
+  .level { display: flex; gap: calc(var(--u) / 2); align-items: center; font-weight: 500; }
+  .level b { display: grid; place-items: center; width: calc(2 * var(--u)); height: calc(2 * var(--u)); border-radius: 50%; background: var(--ds-white); color: var(--wall); font-size: calc(22px * var(--ds-sf)); font-weight: 700; }
+
+  /* The signs: an arrow field, the numbers beside it, the words beneath, pictograms at the end. */
+  .signs { grid-column: 2 / -32; grid-row: 6 / -7; display: grid; grid-template-rows: repeat(4, calc(var(--sign) * var(--u))); row-gap: var(--u); }
+  .sign { display: grid; grid-template-columns: calc(var(--sign) * var(--u)) var(--u) 1fr auto; grid-template-rows: 1fr var(--u) var(--u); }
+  .arrow { grid-row: 1 / -1; width: 100%; height: 100%; fill: var(--ds-white); transform: rotate(var(--turn)); }
+  .rooms { grid-column: 3; grid-row: 1; align-self: end; font-weight: 700; font-size: calc((var(--sign) - 2) * var(--u) * 0.98); line-height: calc((var(--sign) - 2) * var(--u)); letter-spacing: -0.03em; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .words { grid-column: 3 / -1; grid-row: 2; font-weight: 500; font-size: calc(18px * var(--ds-sf)); white-space: nowrap; }
+  .sign::after { content: ''; grid-column: 3 / -1; grid-row: 3; align-self: end; height: 2px; background: var(--ds-white); opacity: 0.35; }
+  .sign:last-child::after { display: none; }
+  .icons { grid-column: 4; grid-row: 1; align-self: end; display: flex; gap: calc(var(--u) / 2); }
+  .icons .picto { width: calc(2 * var(--u)); height: calc(2 * var(--u)); background: var(--ds-white); color: var(--wall); }
+
+  /* The tiles: three squares each, the name on the square beneath. */
+  .tiles { grid-column: 2 / -32; grid-row: span 4 / -2; display: flex; }
+  .tiles li { display: grid; grid-template-rows: calc(3 * var(--u)) var(--u); justify-items: start; width: calc(4 * var(--u)); flex: none; }
+  .tile { display: block; width: calc(3 * var(--u)); height: calc(3 * var(--u)); background: var(--ds-white); color: var(--wall); border-radius: calc(var(--u) / 4); }
+  .tile .picto { width: 100%; height: 100%; }
+  .tile-name { font-size: calc(11px * var(--ds-sf)); color: var(--pale); white-space: nowrap; }
+
+  /* The room you are in: its number as tall as a door's lintel. */
+  .room { grid-column: -30 / -2; grid-row: 2 / span 16; display: grid; grid-template-rows: var(--u) 1fr calc(2 * var(--u)); border-top: 4px solid var(--ds-white); padding-top: calc(var(--u) - 4px); }
+  .room-label { font-weight: 600; font-size: calc(18px * var(--ds-sf)); }
+  .room-number { font-weight: 700; font-size: calc(13 * var(--u) * 0.98); line-height: calc(12 * var(--u)); letter-spacing: -0.06em; margin-left: calc(var(--u) * -0.6); align-self: end; }
+  .room-title { align-self: end; font-size: calc(18px * var(--ds-sf)); font-weight: 500; color: var(--pale); }
+
+  /* Wall labels: white card, small sober type, the title in italic. */
+  .label { grid-row: span 14 / -3; background: var(--ds-white); color: #1b1d1b; padding: var(--u); font-size: calc(13px * var(--ds-sf)); line-height: var(--u); display: flex; flex-direction: column; box-shadow: 0 calc(var(--u) / 2) 0 rgb(0 0 0 / 0.18); }
+  .label.one { grid-column: -30 / span 13; grid-row: span 12 / -3; }
+  .label.two { grid-column: -16 / -2; grid-row: span 15 / -3; }
+  .label h2 { font-size: calc(14px * var(--ds-sf)); font-weight: 700; }
+  .label .who { color: #5b605b; }
+  .label .title { margin-top: var(--u); }
+  .label .note { margin-top: var(--u); color: #2c302c; }
+  .label .credit { margin-top: auto; color: #5b605b; font-size: calc(11px * var(--ds-sf)); }
+
+  /* A narrow window: the number first, then the signs and the labels down the wall. */
+  :root[data-narrow] .way { padding-bottom: calc(3 * var(--u)); row-gap: var(--u); }
+  :root[data-narrow] .way > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .room { order: -1; grid-template-rows: var(--u) calc(9 * var(--u)) calc(2 * var(--u)); }
+  :root[data-narrow] .where { order: -2; }
+  :root[data-narrow] .room-number { font-size: calc(10 * var(--u)); line-height: calc(9 * var(--u)); }
+  :root[data-narrow] .signs { grid-template-rows: none; grid-auto-rows: auto; }
+  :root[data-narrow] .sign { grid-template-columns: calc(var(--sign) * var(--u)) var(--u) minmax(0, 1fr); grid-template-rows: calc(var(--sign) * var(--u)) auto var(--u); }
+  :root[data-narrow] .arrow { grid-row: 1; }
+  :root[data-narrow] .rooms { font-size: calc(2 * var(--u)); line-height: calc(3 * var(--u)); }
+  :root[data-narrow] .words { grid-column: 1 / -1; white-space: normal; margin-top: calc(var(--u) / 2); }
+  :root[data-narrow] .icons { grid-column: 1 / -1; grid-row: 4; margin-top: calc(var(--u) / 2); }
+  :root[data-narrow] .sign::after { grid-column: 1 / -1; grid-row: 5; }
+  :root[data-narrow] .tiles { flex-wrap: wrap; }
+  :root[data-narrow] .label { grid-row: auto; }

@@ -3,7 +3,7 @@ title: Menu
 description: The engine under Select and Context, which draws entries on squares and handles their keys, placing and closing.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 `ds-menu` is the engine that [Select](/3-unit/select/) and [Context](/3-unit/context/) are built on. It draws a column of entries, one square each, moves through them with the keyboard, places itself by an anchor and closes when it should. Use Select for a menu from a button or a field, and Context for a menu where the pointer is. Reach for `ds-menu` itself for a list of choices under a field, or when a product decides for itself what a choice does.
 
@@ -86,7 +86,7 @@ Keys typed into a field inside the menu stay with the field. In a grid, Arrow Do
 
 ## Suggestions under a field
 
-Set `controller` to a field and focus stays there. The arrows send `ds-menu-active` with the next entry's `id`, and unless that is cancelled the menu makes it current in `active-id`. Enter presses the active entry, and Home, End and modified keys stay with the field. A press on an entry does not take focus from the field. [Token field](/3-unit/token-field/) is built this way.
+Set `controller` to a field and focus stays there. The arrows send `ds-menu-active` with the next entry's `id`, and unless that is cancelled the menu makes it current in `active-id`. Enter presses the active entry, and Home, End and modified keys stay with the field. A press on an entry does not take focus from the field. [Token field](/extensions/applike/token-field/) is built this way.
 
 ## Accessibility
 
@@ -134,6 +134,6 @@ All four bubble and cross shadow roots.
 
 The element sets `--ds-menu-anchor-width`, `--ds-menu-available-height` and `--ds-menu-columns` itself.
 
-Copy `menu` through Sync 1. Select and Context bring it with them. In React, `MenuHost` from `DS1/react/menu-engine` holds its state and events for Select, Context and token fields, and is not a component of its own: use `Select` or `Context`. On Apple platforms and Android it is `DS1Menu` with `DS1MenuItem`; on Apple platforms a floating menu is the system's own.
+Copy `menu` through Sync 1. Select and Context bring it with them. On Apple platforms it is `DS1Menu` with `DS1MenuItem`, and a floating menu is the system's own.
 
-[Select](/3-unit/select/) · [Context](/3-unit/context/) · [Token field](/3-unit/token-field/)
+[Select](/3-unit/select/) · [Context](/3-unit/context/) · [Token field](/extensions/applike/token-field/)

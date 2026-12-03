@@ -1,0 +1,2 @@
+  .example-view-toggle { display:flex; flex:none; gap:calc(4px * var(--ds-sf,1)); margin-inline-start:auto; }
+  [data-example-view] [data-example-preview][hidden], [data-example-view] [data-example-source][hidden] { display:none; }

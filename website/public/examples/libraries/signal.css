@@ -1,4 +1,4 @@
-/* DS1 — version 0.3.3+sha256:8a0b55ce3acd */
+/* DS1 — version 0.6.28+sha256:2cbf0109a513 */
 /* Design system 1 component library */
 :root,
 :host,
@@ -123,17 +123,13 @@
   --ds-button-primary-fill: var(--ds-accent-color);
   --ds-button-primary-text: light-dark(#1e1e1e, #1e1e1e);
   --ds-text-tracking: 0px;
-  --background: var(--ds-paper);
-  --dialog-background: var(--ds-paper);
-  --text-color: var(--ds-text-color);
+  --ds-background: var(--ds-paper);
   --ds-tag-accent: var(--ds-accent-color);
   --ds-progress-color: var(--ds-accent-color);
-  --accent-color: var(--ds-accent-color);
-  --button-background-color-primary: var(--ds-accent-color);
-  --button-text-color-on-light: var(--ds-button-text-color-on-accent);
-  --button-background-color-secondary: var(--ds-fill);
-  --typeface-regular: "Inter Arrows", "Iosevka", "Iosevka Extended", ui-monospace, "SF Mono", Menlo, monospace;
-  --typeface-medium: "Inter Arrows", "Iosevka", "Iosevka Extended", ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-button-background-color-primary: var(--ds-accent-color);
+  --ds-button-background-color-secondary: var(--ds-fill);
+  --ds-typeface-regular: "Inter Arrows", "Iosevka", "Iosevka Extended", ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-typeface-medium: "Inter Arrows", "Iosevka", "Iosevka Extended", ui-monospace, "SF Mono", Menlo, monospace;
   /* The section tones of Consistency's native pages: a surface and the ink that reads on it. */
   --c9y-tone-paper: light-dark(#f9f6ef, #1e1e1e);
   --c9y-tone-paper-ink: light-dark(#1e1e1e, #f9f6ef);
@@ -163,7 +159,7 @@
 
 /* The canvas behind the page is the library's paper too, over the paper the theme's head script paints. */
 html {
-  background-color: var(--background) !important;
+  background-color: var(--ds-background) !important;
 }
 
 /* Charts and the heat of a month take the library's colour; they set these on themselves, so the library names them. */

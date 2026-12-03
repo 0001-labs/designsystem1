@@ -1,0 +1,34 @@
+  html { background: #ffd400; }
+  .kinetic {
+    --ground: #ffd400;
+    --ink: #000;
+    --run: #e5161d;
+    background: var(--ground);
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .kinetic .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .cells { grid-column: 1 / -1; grid-row: 1 / -1; position: relative; }
+  .traces { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .cells i { position: absolute; left: 0; top: 0; width: var(--u); height: var(--u); background: var(--ink); will-change: transform; }
+  .cells i.moving { background: var(--run); }
+  .source { position: absolute; left: calc(var(--sx, 2) * var(--u)); top: calc(var(--sy, 40) * var(--u)); width: var(--u); height: var(--u); box-sizing: border-box; border: calc(3px * var(--ds-sf)) solid var(--run); }
+
+  .caption {
+    grid-column: 3 / span 22;
+    grid-row: 2 / span 4;
+    margin: 0;
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+    max-width: calc(22 * var(--u));
+    z-index: 1;
+  }
+  .caption b { display: block; font-family: var(--ds-typeface-medium); font-weight: normal; }
+  .card-count { grid-column: -24 / span 10; grid-row: -2; margin: 0; font-family: var(--ds-typeface-compressed); font-size: calc(16px * var(--ds-sf)); line-height: var(--u); text-transform: none; }
+
+  :root[data-narrow] .kinetic { grid-template-rows: repeat(var(--rows, 40), var(--u)); }
+  :root[data-narrow] .cells { grid-row: 1 / -1; }
+  :root[data-narrow] .caption { grid-column: 2 / -2; grid-row: -9 / span 5; max-width: none; background: var(--ground); }
+  :root[data-narrow] .card-count { grid-column: 2 / span 8; grid-row: -4; }

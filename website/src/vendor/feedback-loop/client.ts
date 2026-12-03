@@ -36,7 +36,7 @@ import { hashEmail, LIMITS, PERF_KIND, PERF_NETS, TESTER, type FeedbackBatch, ty
 import { isStaleImportError } from './stale-reload';
 import { leaveContext } from './sudden-leave';
 import { errorOutbox } from './error-outbox';
-import { whenVisitorActs } from './replay-start';
+import { pageScrolled, watchEngagement, whenVisitorActs } from './replay-start';
 import { eventCodeCandidate } from './idv1/advanced';
 
 export interface FeedbackLoopOptions {
@@ -70,6 +70,8 @@ export interface FeedbackLoopOptions {
   replayStart?: 'engaged';
   /** Measure what each page load cost and how fast it was (default true); sent once, on the page's first hide or a minute after it settled. */
   performance?: boolean;
+  /** When true, automatic error recording skips this failure. A product uses it when it already filed an authored diagnostic for the same object. */
+  skipError?: (error: unknown) => boolean;
 }
 
 export interface FeedbackLoop {
@@ -161,11 +163,15 @@ function testerOf(): string | null {
   }
 }
 
+const TOGGLE_STATES = ['aria-pressed', 'aria-checked', 'aria-expanded'];
+const togglesState = (control: Element) => control.tagName === 'SUMMARY' || TOGGLE_STATES.some(state => control.hasAttribute(state));
+const controlProps = (control: { role: string; toggle: boolean }): Record<string, string | number> => (control.toggle ? { role: control.role, toggle: 1 } : { role: control.role });
+
 /** A control's accessible name, cut short, with no input values and nothing from a private element. */
-export function describeControl(target: Element, privateSelector?: string): { name: string; role: string } | null {
+export function describeControl(target: Element, privateSelector?: string): { name: string; role: string; toggle: boolean } | null {
   const control = target.closest('a, button, [role="button"], [role="menuitem"], [role="tab"], [role="switch"], [role="checkbox"], [role="option"], input, select, textarea, summary, label, [data-feedback]');
   if (!control) return null;
-  if (privateSelector && control.closest(privateSelector)) return { name: 'private', role: control.tagName.toLowerCase() };
+  if (privateSelector && control.closest(privateSelector)) return { name: 'private', role: control.tagName.toLowerCase(), toggle: false };
   const tag = control.tagName.toLowerCase();
   const role = control.getAttribute('role') || (tag === 'a' ? 'link' : tag === 'input' ? `input:${(control as HTMLInputElement).type || 'text'}` : tag);
   const own = control.getAttribute('data-feedback') || control.getAttribute('aria-label') || control.getAttribute('title') || control.getAttribute('name') || control.id;
@@ -178,7 +184,7 @@ export function describeControl(target: Element, privateSelector?: string): { na
     name = (label?.textContent || '').replace(/\s+/g, ' ').trim();
   }
   if (!name) name = control.querySelector('svg use')?.getAttribute('href')?.replace(/^.*#/, '') || `${tag}${control.className ? '.' + String(control.className).split(/\s+/)[0] : ''}`;
-  return { name: name.slice(0, 80), role };
+  return { name: name.slice(0, 80), role, toggle: togglesState(control) };
 }
 
 export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
@@ -257,6 +263,9 @@ export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
 
   let replay: { stop(): void } | null = null;
   let cancelReplayStart: (() => void) | undefined;
+  let deferReplayArm: ReturnType<typeof setTimeout> | undefined;
+  let cancelEngagementWatch: (() => void) | undefined;
+  let engagedBeforeReplay = false;
   /** Whether this session is recorded, decided once per session so every page of it agrees. */
   const sampled = () => {
     const share = options.replay === true ? 1 : typeof options.replay === 'number' ? options.replay : 0;
@@ -292,16 +301,17 @@ export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
     const target = event.target as Element | null;
     if (!target || !(target instanceof Element)) return;
     const control = describeControl(target, options.privateSelector);
-    if (control) record('press', control.name, { role: control.role });
+    if (control) record('press', control.name, controlProps(control));
   };
   const onChange = (event: Event) => {
     const target = event.target as Element | null;
     if (!target || !(target instanceof Element)) return;
     const control = describeControl(target, options.privateSelector);
-    if (control) record('change', control.name, { role: control.role });
+    if (control) record('change', control.name, controlProps(control));
   };
   const onError = (event: ErrorEvent | PromiseRejectionEvent) => {
     const error = 'reason' in event ? event.reason : (event.error ?? event.message);
+    if (options.skipError?.(error)) return;
     const source = !('reason' in event) && !event.error && event.filename
       ? { stack: `at ${event.filename}:${event.lineno || 0}:${event.colno || 0}` } : undefined;
     // A part of the app that failed to load may only be gone because the site was published again:
@@ -373,6 +383,7 @@ export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
     step: (name, props) => record('step', name, props),
     page: (to) => { lastPath = to ?? path(); record('page', lastPath); },
     error: (error, props) => {
+      if (options.skipError?.(error)) return;
       const message = options.errorsOnly && props?.source !== 'ds1' ? 'An application operation failed' : error instanceof Error ? error.message : typeof error === 'string' ? error : (() => { try { return JSON.stringify(error); } catch { return String(error); } })();
       // Safari/Firefox start directly with a frame; V8 starts with the message.
       // Keep frames only, including stacks supplied by another realm or the DS1 handoff.
@@ -392,6 +403,8 @@ export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
       if (retryTimer) clearInterval(retryTimer);
       window.removeEventListener('online', retryErrors);
       measure?.stop();
+      if (deferReplayArm !== undefined) clearTimeout(deferReplayArm);
+      cancelEngagementWatch?.();
       cancelReplayStart?.();
       replay?.stop();
       replay = null;
@@ -438,8 +451,17 @@ export function startFeedbackLoop(options: FeedbackLoopOptions): FeedbackLoop {
     } as History['pushState'];
   }
   if (!options.errorsOnly && sampled()) {
-    if (options.replayStart === 'engaged') cancelReplayStart = whenVisitorActs(startReplay);
-    else startReplay();
+    if (options.replayStart === 'engaged') {
+      // The visit's first batch is scheduled on the flush interval; keep the recorder out until then.
+      cancelEngagementWatch = watchEngagement(() => { engagedBeforeReplay = true; });
+      deferReplayArm = setTimeout(() => {
+        deferReplayArm = undefined;
+        cancelEngagementWatch?.();
+        cancelEngagementWatch = undefined;
+        const engaged = engagedBeforeReplay || pageScrolled();
+        cancelReplayStart = whenVisitorActs(startReplay, engaged ? { engaged: true } : undefined);
+      }, options.interval ?? 5000);
+    } else startReplay();
   }
   if (measure) settled(() => { const wait = setTimeout(sendMeasure, 60_000); measure.onStop(() => clearTimeout(wait)); });
   return loop;

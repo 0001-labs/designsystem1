@@ -14,26 +14,26 @@ export const composition = `<style>
 .site-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(2 * var(--ds-unit)); align-items:start; }
 .site-three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
 .site-rule { border-top:1px solid var(--ds-border-color); padding-top:calc(2 * var(--ds-unit)); }
-.site-giant { --ds-sf:calc(2.5 * var(--sf, 1)); --ds-display-text-size:32px; }
-.site-big { --ds-sf:calc(1.5 * var(--sf, 1)); --ds-display-text-size:32px; }
-.site-lead { --ds-sf:calc(2 * var(--sf, 1)); }
+.site-giant { --ds-sf:calc(2.5 * var(--ds-sf, 1)); --ds-display-text-size:32px; }
+.site-big { --ds-sf:calc(1.5 * var(--ds-sf, 1)); --ds-display-text-size:32px; }
+.site-lead { --ds-sf:calc(2 * var(--ds-sf, 1)); }
 .site-copy { max-width:calc(28 * var(--ds-unit)); }
 .site-slide { display:grid; gap:calc(var(--ds-unit) / 2); margin:0; }
 .site-quote { display:grid; gap:var(--ds-unit); margin:0; min-height:calc(6 * var(--ds-unit)); align-content:start; }
 .site-swatch { display:inline-flex; align-items:flex-end; gap:calc(4px * var(--ds-sf)); }
 .site-price { display:grid; gap:var(--ds-unit); align-content:start; }
 .site-list { display:grid; gap:0; }
-.site-list > * { display:flex; align-items:flex-end; gap:calc(4px * var(--ds-sf)); min-height:var(--ds-unit); line-height:calc(16px * var(--sf, 1)); }
+.site-list > * { display:flex; align-items:flex-end; gap:calc(4px * var(--ds-sf)); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
 .site-status:empty { display:none; }
 .site [hidden] { display:none!important; }
 .site ds-card ds-image[slot="media"] { display:block; width:100%; }
 .site pre { margin:0; }
-@media(max-width:900px) { .site-giant { --ds-sf:calc(2 * var(--sf, 1)); } .site-lead { --ds-sf:calc(1.5 * var(--sf, 1)); } }
+@media(max-width:900px) { .site-giant { --ds-sf:calc(2 * var(--ds-sf, 1)); } .site-lead { --ds-sf:calc(1.5 * var(--ds-sf, 1)); } }
 @media(max-width:600px) {
  .site { gap:calc(3 * var(--ds-unit)); }
- .site-giant { --ds-sf:calc(1.5 * var(--sf, 1)); }
- .site-big { --ds-sf:var(--sf, 1); --ds-display-text-size:30px; }
- .site-lead { --ds-sf:var(--sf, 1); }
+ .site-giant { --ds-sf:calc(1.5 * var(--ds-sf, 1)); }
+ .site-big { --ds-display-text-size:30px; }
+ .site-lead { }
  .site-two, .site-three { grid-template-columns:1fr; gap:var(--ds-unit); }
 }
 </style>`;
@@ -64,8 +64,8 @@ export const LIBRARY_SITES: Record<string, LayoutExample> = {
     <div class="site-between">${big('Get the highlights.')}${text('Swipe or use the arrows', 'size="small" tone="muted"')}</div>
     <ds-carousel label="Highlights" literal slide-width="auto" no-dots buttons bleed="end">
       ${card('tone="ink" width="14" height="22" media="bleed"', { label: 'Battery', title: 'Twelve hours, then some.', media: media('halo-outdoors.jpg', 'Halo on a picnic blanket in the grass', '1') })}
-      ${card('tone="sharp-blue" width="20" height="22" media="bleed"', { label: 'Sound', title: 'Fills a room from the bookshelf.', media: media('halo-shelf.jpg', 'Halo on a bookshelf in a sunlit living room', '3 / 2') })}
-      ${card('tone="hysteric-blue" width="14" height="22" media="center"', { label: 'Outdoors', title: 'Rain, sand and the odd splash.', media: media('halo-fabric.jpg', 'Water drops on the woven fabric of Halo', '1') })}
+      ${card('tone="sharp" width="20" height="22" media="bleed"', { label: 'Sound', title: 'Fills a room from the bookshelf.', media: media('halo-shelf.jpg', 'Halo on a bookshelf in a sunlit living room', '3 / 2') })}
+      ${card('tone="hysteric" width="14" height="22" media="center"', { label: 'Outdoors', title: 'Rain, sand and the odd splash.', media: media('halo-fabric.jpg', 'Water drops on the woven fabric of Halo', '1') })}
       ${card('tone="pink" width="14" height="22" media="center"', { label: 'Pairs', title: 'Two make stereo.', media: media('halo-colours.jpg', 'Halo speakers in four colours', '4 / 3') })}
     </ds-carousel>
   </section>
@@ -74,7 +74,7 @@ export const LIBRARY_SITES: Record<string, LayoutExample> = {
     <ds-bento>
       ${card('tone="ink" data-span="2" data-rows="2" media="bleed"', { label: 'All around', title: '360° sound from a speaker the size of a grapefruit.', media: media('halo-fabric.jpg', 'The woven fabric and the control ring on top of Halo', '16 / 9') })}
       ${card('', { label: 'Battery', body: '<ds-stat figure="12 h" label="of music on one charge" caption="Fast charge: 2 h in 10 min" literal></ds-stat>' })}
-      ${card('tone="hysteric-blue"', { label: 'Tough', title: 'IP67.', body: text('Half an hour under a metre of water, and still playing.', 'wrap') })}
+      ${card('tone="hysteric"', { label: 'Tough', title: 'IP67.', body: text('Half an hour under a metre of water, and still playing.', 'wrap') })}
       ${card('tone="pink" data-span="3" media="bleed"', { label: 'Pairs in a tap', title: 'Hold two together. Now they are left and right.', media: media('halo-shelf.jpg', 'Two Halo speakers on a shelf', '3 / 1') })}
     </ds-bento>
   </section>
@@ -128,7 +128,7 @@ table.data = [
   bike: {
     name: 'Bike maker', use: 'An electric bike site in the Grove library: Comfortable green paper, Metal green and square corners.', height: 900,
     library: library('grove'),
-    html: `${composition}<ds-message form="banner" text="Free test rides every Saturday in October." literal><ds-button slot="actions" href="#ride">Book a ride</ds-button></ds-message>
+    html: `${composition}<ds-message medium="banner" text="Free test rides every Saturday in October." literal><ds-button slot="actions" href="#ride">Book a ride</ds-button></ds-message>
 <ds-header brand="Tern" href="#top" literal><a href="#bikes">Bikes</a><a href="#rides">Rides</a><a href="#specs">Specs</a><ds-button slot="actions" primary href="#ride">Test ride</ds-button></ds-header>
 <ds-page layout="column" measure="56" data-ds-surface>
 <div class="site" id="top">
@@ -140,7 +140,7 @@ table.data = [
   <section id="bikes" class="site-section site-rule">
     <div class="site-between">${big('Three bikes. One way of riding.')}${choices('Bike', 'bike', ['City', 'Gravel', 'Cargo'])}</div>
     <ds-bento>
-      ${card('tone="metal-green" data-span="2" data-rows="2" media="bleed"', { label: 'Motor', title: 'Help that feels like your own legs.', body: text('The motor reads how hard you push, a thousand times a second, and adds just enough.', 'wrap'), media: media('bike-city.jpg', 'A rider on a quiet city street at dawn', '3 / 2') })}
+      ${card('tone="metal" data-span="2" data-rows="2" media="bleed"', { label: 'Motor', title: 'Help that feels like your own legs.', body: text('The motor reads how hard you push, a thousand times a second, and adds just enough.', 'wrap'), media: media('bike-city.jpg', 'A rider on a quiet city street at dawn', '3 / 2') })}
       ${card('tone="chartreuse"', { label: 'Battery', title: 'Out in one click.', body: text('Charge it at your desk; it weighs what a laptop does.', 'wrap') })}
       ${card('tone="ink" media="center"', { label: 'Display', title: 'Only what you need.', media: media('bike-display.jpg', 'The small round display on the handlebar', '1') })}
       ${card('data-span="3"', { label: 'Lights', title: 'On when it is dark. Off when it is not.', body: text('Front and rear lights wired to the battery, with a sensor that switches them for you.', 'wrap tone="muted"') })}
@@ -191,7 +191,7 @@ show('city');`,
   festival: {
     name: 'Festival', use: 'A music festival in the Bloom library: Pink paper, Tuned red and round cards.', height: 900,
     library: library('bloom'),
-    html: `${composition}<ds-message form="banner" text="Early tickets are gone. Weekend tickets from €149." literal></ds-message>
+    html: `${composition}<ds-message medium="banner" text="Early tickets are gone. Weekend tickets from €149." literal></ds-message>
 <ds-header brand="Low Tide" href="#top" literal><a href="#line-up">Line-up</a><a href="#schedule">Schedule</a><a href="#tickets">Tickets</a><ds-button slot="actions" primary href="#tickets">Tickets</ds-button></ds-header>
 <ds-page layout="column" measure="56" data-ds-surface>
 <div class="site" id="top">
@@ -202,10 +202,10 @@ show('city');`,
   <section id="line-up" class="site-section">
     <div class="site-between">${big('The line-up')}${text('Forty acts on three stages', 'size="small" tone="muted"')}</div>
     <ds-carousel label="Line-up" literal slide-width="auto" no-dots buttons bleed="end">
-      ${card('tone="tuned-red" width="12" height="20" media="bleed" href="#schedule"', { label: 'Friday', title: 'Mira Sol', media: media('tide-sax.jpg', 'A saxophone on a stand under pink stage light', '4 / 5') })}
+      ${card('tone="tuned" width="12" height="20" media="bleed" href="#schedule"', { label: 'Friday', title: 'Mira Sol', media: media('tide-sax.jpg', 'A saxophone on a stand under pink stage light', '4 / 5') })}
       ${card('tone="ink" width="12" height="20" media="bleed" href="#schedule"', { label: 'Friday', title: 'Night Ferry', media: media('tide-decks.jpg', 'Record decks lit by a single lamp', '4 / 5') })}
       ${card('tone="orange" width="12" height="20" media="bleed" href="#schedule"', { label: 'Saturday', title: 'The Harbour Choir', media: media('tide-choir.jpg', 'Rows of empty chairs before a choir performance in a tent', '4 / 5') })}
-      ${card('tone="purple" width="12" height="20" media="bleed" href="#schedule"', { label: 'Sunday', title: 'Salt Strings', media: media('tide-strings.jpg', 'A cello leaning against a wooden beach hut', '4 / 5') })}
+      ${card('tone="pink" width="12" height="20" media="bleed" href="#schedule"', { label: 'Sunday', title: 'Salt Strings', media: media('tide-strings.jpg', 'A cello leaning against a wooden beach hut', '4 / 5') })}
     </ds-carousel>
   </section>
   <section id="schedule" class="site-section site-rule">
@@ -216,7 +216,7 @@ show('city');`,
     ${big('Tickets')}
     <div class="site-three">
       ${card('variant="outlined"', { label: 'One day', title: '€69', body: `<div class="site-price"><div class="site-list">${check('Any one day')}${check('All three stages')}</div><ds-button secondary data-ticket="One day" data-price="69">Choose</ds-button></div>` })}
-      ${card('tone="tuned-red"', { label: 'Weekend', title: '€149', body: `<div class="site-price"><div class="site-list">${check('Friday to Sunday')}${check('Re-entry all weekend')}</div><ds-button primary data-ticket="Weekend" data-price="149">Choose</ds-button></div>` })}
+      ${card('tone="tuned"', { label: 'Weekend', title: '€149', body: `<div class="site-price"><div class="site-list">${check('Friday to Sunday')}${check('Re-entry all weekend')}</div><ds-button primary data-ticket="Weekend" data-price="149">Choose</ds-button></div>` })}
       ${card('tone="ink"', { label: 'Weekend and tent', title: '€219', body: `<div class="site-price"><div class="site-list">${check('Weekend ticket')}${check('A pitch in the dunes')}</div><ds-button secondary data-ticket="Weekend and tent" data-price="219">Choose</ds-button></div>` })}
     </div>
     <div class="site-between"><ds-stat id="ticket-total" value="298" format="money" currency="EUR" whole label="2 × Weekend" literal></ds-stat><div class="site-actions"><ds-select><select id="ticket-count" aria-label="How many"><option value="1">1 ticket</option><option value="2" selected>2 tickets</option><option value="4">4 tickets</option></select></ds-select><ds-button primary id="ticket-buy">Buy tickets</ds-button></div></div>
@@ -272,9 +272,9 @@ showDay('friday'); total();`,
     ${big('Everything after git push.')}
     <ds-bento data-ds-fault-lines="off">
       ${card('tone="ink" data-span="2"', { label: 'Previews', title: 'Every branch gets an address.', body: text('Share a link with the people who need to see it. It goes away when the branch does.', 'wrap') })}
-      ${card('tone="drip-yellow"', { label: 'Rollbacks', title: 'One click back.', body: text('Every deploy is kept. Go back to any of them in a second.', 'wrap') })}
+      ${card('tone="orange"', { label: 'Rollbacks', title: 'One click back.', body: text('Every deploy is kept. Go back to any of them in a second.', 'wrap') })}
       ${card('', { label: 'Logs', title: 'Search a week of logs.', body: text('Across every region, as you type.', 'wrap tone="muted"') })}
-      ${card('tone="every-green" data-span="2"', { label: 'Health', title: 'We look before you have to.', body: '<ds-chart id="health" kind="area" rows="6" grid="none" aria-label="Requests over a week, steady with a midweek peak"></ds-chart>' })}
+      ${card('tone="evergreen" data-span="2"', { label: 'Health', title: 'We look before you have to.', body: '<ds-chart id="health" kind="area" rows="6" grid="none" aria-label="Requests over a week, steady with a midweek peak"></ds-chart>' })}
     </ds-bento>
   </section>
   <section id="changelog" class="site-section">
@@ -290,7 +290,7 @@ showDay('friday'); total();`,
     <div class="site-between">${big('Pricing')}${choices('Billing', 'billing', ['Monthly', 'Yearly'])}</div>
     <div class="site-three" data-ds-fault-lines="platform-pricing">
       ${card('variant="outlined"', { label: 'Hobby', title: '<span data-price="0">€0</span>', body: `<div class="site-price"><div class="site-list">${check('One project')}${check('Previews')}${check('Community help')}</div><ds-button secondary>Start free</ds-button></div>` })}
-      ${card('tone="drip-yellow"', { label: 'Team', title: '<span data-price="20">€20</span>', body: `<div class="site-price"><div class="site-list">${check('Unlimited projects')}${check('Rollbacks and logs')}${check('Help in a day')}</div><ds-button primary>Try it for 14 days</ds-button></div>` })}
+      ${card('tone="orange"', { label: 'Team', title: '<span data-price="20">€20</span>', body: `<div class="site-price"><div class="site-list">${check('Unlimited projects')}${check('Rollbacks and logs')}${check('Help in a day')}</div><ds-button primary>Try it for 14 days</ds-button></div>` })}
       ${card('tone="ink"', { label: 'Company', title: '<span data-price="90">€90</span>', body: `<div class="site-price"><div class="site-list">${check('Single sign-on')}${check('Audit trail')}${check('A person to call')}</div><ds-button secondary>Talk to us</ds-button></div>` })}
     </div>
     <ds-text id="billing-note" literal size="small" tone="muted">Per person, per month, billed monthly.</ds-text>
@@ -326,10 +326,10 @@ document.querySelectorAll('[data-billing]').forEach(button => button.addEventLis
   <section id="stories" class="site-section">
     <div class="site-between">${big('In this issue')}${text('Seven stories, four countries', 'size="small" tone="muted"')}</div>
     <ds-carousel label="Stories" literal slide-width="auto" no-dots buttons bleed="end">
-      ${card('tone="hysteric-blue" width="14" height="22" media="bleed" href="#stories"', { label: 'Alps', title: 'A village that closes its road for winter', media: media('atlas-alps.jpg', 'Snow on the roofs of a small alpine village', '4 / 5') })}
+      ${card('tone="hysteric" width="14" height="22" media="bleed" href="#stories"', { label: 'Alps', title: 'A village that closes its road for winter', media: media('atlas-alps.jpg', 'Snow on the roofs of a small alpine village', '4 / 5') })}
       ${card('tone="orange" width="14" height="22" media="bleed" href="#stories"', { label: 'Desert', title: 'Six hundred kilometres of empty road', media: media('atlas-desert.jpg', 'A straight road into the desert at noon', '4 / 5') })}
       ${card('tone="pink" width="14" height="22" media="bleed" href="#stories"', { label: 'Coast', title: 'The harbour that paints its boats every spring', media: media('atlas-harbour.jpg', 'Bright painted fishing boats in a small harbour', '4 / 5') })}
-      ${card('tone="sharp-blue" width="14" height="22" media="bleed" href="#stories"', { label: 'Rail', title: 'Sleeping on the night train, and why it is back', media: media('atlas-train.jpg', 'A night train compartment with a window onto snow', '4 / 5') })}
+      ${card('tone="sharp" width="14" height="22" media="bleed" href="#stories"', { label: 'Rail', title: 'Sleeping on the night train, and why it is back', media: media('atlas-train.jpg', 'A night train compartment with a window onto snow', '4 / 5') })}
     </ds-carousel>
   </section>
   <section id="essay" class="site-section site-rule">

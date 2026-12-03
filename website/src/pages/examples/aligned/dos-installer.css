@@ -1,0 +1,17 @@
+  html { background: #0000aa; --dos-size: 17px; --dos-scale: 1.9; --dos-rows: 45; }
+  .dos { background: #0000aa; }
+  .dos-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dos-probe { position: absolute; visibility: hidden; font: 100px/normal Menlo, Monaco, 'Courier New', monospace; white-space: pre; }
+  .dos-screen { grid-column: 1 / -1; grid-row: 1 / -1; overflow: hidden; cursor: default; user-select: none; }
+  .dos-screen:focus-visible { outline: 2px solid #ffff55; outline-offset: -2px; }
+  .dos-row {
+    height: var(--u);
+    width: max-content;
+    font: var(--dos-size) / normal Menlo, Monaco, 'Courier New', monospace;
+    white-space: pre;
+    transform: scaleX(var(--dos-scale));
+    transform-origin: 0 0;
+    overflow: hidden;
+  }
+  .dos-row span { display: inline; }
+  :root[data-narrow] .dos-screen { grid-row: 1 / span var(--dos-rows); }

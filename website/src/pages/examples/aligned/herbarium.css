@@ -1,0 +1,45 @@
+  html { background: #dfe3dc; }
+  .herbarium { --ink: #1f231d; --muted: #5e6658; color: var(--ink); background: #dfe3dc; font-family: var(--ds-typeface-regular); font-size: calc(14px * var(--ds-sf)); line-height: var(--u); }
+
+  .sheet { grid-column: 3 / span var(--sheet-w); grid-row: 3 / span var(--sheet-h); position: relative; margin: 0; box-shadow: 0 calc(1px * var(--ds-sf)) 0 #c3c8bd, 0 0 0 1px #cfd3c8; cursor: crosshair; }
+  .drawing { display: block; width: 100%; height: 100%; }
+  .drawing text, .loupe text { fill: #2a261c; }
+  .drawing .hand, .loupe .hand { font-family: Noteworthy, 'Bradley Hand', 'Marker Felt', cursive; fill: #2f3a6b; }
+  .drawing .type, .loupe .type, .drawing .head, .loupe .head { font-family: 'American Typewriter', 'Courier New', monospace; }
+  .drawing .head, .loupe .head { font-size: 0.42px; letter-spacing: 0.04em; }
+  .drawing .name, .loupe .name { font-family: 'Hoefler Text', Baskerville, Georgia, serif; font-style: italic; }
+  .drawing .mono, .loupe .mono { font-family: var(--ds-typeface-mono); }
+  .drawing .stamp, .loupe .stamp { font-family: var(--ds-typeface-compressed); fill: #b8322a; }
+
+  .loupe { position: absolute; left: calc((var(--x, 0) - var(--loupe) / 2) * var(--u)); top: calc((var(--y, 0) - var(--loupe) / 2) * var(--u)); width: calc(var(--loupe) * var(--u)); height: calc(var(--loupe) * var(--u)); border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; box-shadow: 0 0 0 calc(3px * var(--ds-sf)) #2b2f28, 0 calc(10px * var(--ds-sf)) calc(30px * var(--ds-sf)) rgb(30 34 28 / 0.35); background: #fbfaf4; transition: opacity 120ms ease-out; }
+  .loupe.on { opacity: 1; }
+  .loupe svg { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  @media (prefers-reduced-motion: reduce) { .loupe { transition: none; } }
+
+  .record { grid-row: 3 / -3; display: grid; grid-template-columns: repeat(auto-fill, var(--u)); grid-auto-rows: min-content; align-content: start; max-width: calc(34 * var(--u)); }
+  .record > * { grid-column: 1 / -1; margin: 0; }
+  .house { color: var(--muted); }
+  .record h1 { margin-top: var(--u); font: normal calc(44px * var(--ds-sf)) / calc(3 * var(--u)) 'Hoefler Text', Baskerville, Georgia, serif; }
+  .record h1 i { font-style: italic; }
+  .record h1 span { font-size: calc(20px * var(--ds-sf)); color: var(--muted); }
+  .common { margin-bottom: var(--u); font-family: var(--ds-typeface-medium); }
+  .fields { border-top: 1px solid #b9bfb2; margin-bottom: var(--u); }
+  .fields div { display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; border-bottom: 1px solid #c9cec2; min-height: calc(var(--u) - 1px); }
+  .fields dt { color: var(--muted); }
+  .fields dd { margin: 0; }
+  .notes { font-family: Noteworthy, 'Bradley Hand', cursive; font-size: calc(15px * var(--ds-sf)); color: #2f3a6b; margin-bottom: calc(2 * var(--u)); max-width: calc(28 * var(--u)); }
+  .others { display: flex; gap: var(--u); margin-bottom: var(--u); }
+  .others button { all: unset; cursor: pointer; display: grid; grid-template-rows: calc(10 * var(--u)) var(--u); width: calc(7 * var(--u)); }
+  .others svg { width: 100%; height: 100%; box-shadow: 0 0 0 1px #c3c8bd; }
+  .others span { font-size: calc(12px * var(--ds-sf)); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .others button[aria-pressed='true'] svg { box-shadow: 0 0 0 calc(2px * var(--ds-sf)) var(--ink); }
+  .others button[aria-pressed='true'] span { color: var(--ink); }
+  .others button:focus-visible svg { outline: 2px solid #2f3a6b; outline-offset: calc(3px * var(--ds-sf)); }
+  .hint { font-size: calc(12px * var(--ds-sf)); color: var(--muted); }
+
+  :root[data-narrow] .herbarium { display: flex; flex-direction: column; box-sizing: border-box; padding: calc(2 * var(--u)) var(--u) calc(3 * var(--u)); }
+  :root[data-narrow] .sheet { flex: none; width: calc((var(--across) - 2) * var(--u)); height: calc(var(--phone-sheet-h) * var(--u)); cursor: default; }
+  :root[data-narrow] .record { margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .others button { width: calc(3 * var(--u)); grid-template-rows: calc(5 * var(--u)) var(--u); }
+  :root[data-narrow] .record h1 { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .hint { display: none; }

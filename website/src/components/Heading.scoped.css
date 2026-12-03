@@ -1,0 +1,2 @@
+  .layer-title { display: flex; align-items: center; gap: calc(8px * var(--ds-sf, 1)); }
+  .layer-swatch { flex: none; width: calc(16px * var(--ds-sf, 1)); height: calc(16px * var(--ds-sf, 1)); }

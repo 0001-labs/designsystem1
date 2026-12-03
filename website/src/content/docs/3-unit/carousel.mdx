@@ -3,10 +3,10 @@ title: Carousel
 description: "Slides side by side that snap sideways, one to a stop, with page dots and optional buttons; or a strip of slides of their own width that can run to the window's edges, loop and move on by itself."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ComponentExample from "../../../components/ComponentExample";
+import ConstraintList from "../../../components/ConstraintList";
 
-A carousel shows one thing several ways in the space of one: tall cards side by side, one in view and the next cut at the edge, or one slide at a time across the whole width. The slides snap sideways, one to a stop, under a finger, a trackpad or the keyboard, and a row of [page dots](/2-core/pagedots/) one square below says which slide you are on and takes you to any other. Previous and next buttons can stand beside the dots.
+A carousel shows one thing several ways in the space of one: tall cards side by side, one in view and the next cut at the edge, or one slide at a time across the whole width. The slides snap sideways, one to a stop, under a finger, a trackpad or the keyboard, and a row of [page dots](/2-core/progress/#dots) one square below, centred, says which slide you are on and takes you to any other. Previous and next buttons can stand beside the dots.
 
 With `slide-width="auto"` it is a strip: [cards](/2-core/card/) of their own widths, tall ones and wide ones, a few in view and the next cut at the edge, each stopping at the strip's start. A strip can run on past its column to the window's edge while its first card keeps to the column, loop without an end, and, when asked, move on by itself.
 
@@ -17,7 +17,7 @@ Everything a carousel holds is in the page and reachable without it: never put t
 
 <ComponentExample example="carousel-quotes" />
 
-These examples use [Image](/2-core/image/) and [Card](/2-core/card/) with real photographs. [Photo credits](/start-here/examples/#photo-credits).
+These examples use [Image](/extensions/applike/image/) and [Card](/2-core/card/) with real photographs. [Photo credits](/start-here/examples/#photo-credits).
 
 ## Try it
 
@@ -61,9 +61,9 @@ carousel.current = 2; // goes there, smoothly unless the reader asks for less mo
 
 ```html
 <ds-carousel label="Work" slide-width="auto" no-dots bleed="end" buttons>
-  <ds-card href="/lists" tone="sharp-blue" width="14" height="22" media="center">…</ds-card>
+  <ds-card href="/lists" tone="sharp" width="14" height="22" media="center">…</ds-card>
   <ds-card href="/portal" tone="ink" width="28" height="22" media="bleed">…</ds-card>
-  <ds-card href="/money" tone="apple-green" width="14" height="22" media="center">…</ds-card>
+  <ds-card href="/money" tone="apple" width="14" height="22" media="center">…</ds-card>
 </ds-carousel>
 ```
 
@@ -118,7 +118,7 @@ A carousel moves on by itself only when asked to, with `autoplay`. Then it alway
 | `track` | The scroller holding the slides. |
 | `controls` | The row of buttons and dots. |
 | `previous`, `next`, `pause` | The buttons. |
-| `dots` | The [page dots](/2-core/pagedots/). |
+| `dots` | The [page dots](/2-core/progress/#dots). |
 
 ## Measures
 
@@ -128,15 +128,16 @@ Slides are the carousel's width or whole squares wide, a whole number of squares
 
 ## React
 
+React uses the element directly, with the slides in the light DOM and the region and its name in the markup. Register `ds-carousel` in the browser before hydration.
+
 ```tsx
-import { Carousel } from "@0001-labs/design-system-1/DS1/react/carousel";
+import "@0001-labs/design-system-1/ds1/3-unit/ds-carousel";
 
-<Carousel label={t("Colours")} slideWidth={12} buttons onChange={index => setColour(index)}>
+<ds-carousel label={t("Colours")} slide-width="12" buttons
+  onChange={event => setColour(event.detail.index)}>
   {colours.map(colour => <Card key={colour.key} colour={colour} />)}
-</Carousel>
+</ds-carousel>
 ```
-
-`Carousel` renders `ds-carousel` with the slides in the light DOM and the region and its name in the markup, so the server's HTML is already a named region. `label` is shown as given. `dots={false}` leaves the dots out; `slideWidth="auto"`, `bleed`, `loop`, `autoplay` and `free` make it a strip. Register `ds-carousel` in the browser before hydration.
 
 ## Constraints it keeps
 

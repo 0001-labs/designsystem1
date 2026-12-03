@@ -1,6 +1,6 @@
 import * as csstree from "css-tree";
 
-import { LIBRARY_BUTTON_LINK, LIBRARY_BUTTON_LINK_BASE, LIBRARY_REVISION, LIBRARY_SELECTORS, LIBRARY_TOKENS, libraryStamp } from "../../../DS1/1-root/library-tokens";
+import { LIBRARY_BUTTON_LINK, LIBRARY_BUTTON_LINK_BASE, LIBRARY_REVISION, LIBRARY_SELECTORS, LIBRARY_TOKENS, libraryStamp } from "../../../ds1/1-root/library-tokens";
 
 export interface PreparedLibrary {
   css: string;

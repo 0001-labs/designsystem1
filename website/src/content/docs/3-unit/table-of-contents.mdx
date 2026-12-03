@@ -3,7 +3,7 @@ title: Table of contents
 description: Section links for a longer page, with nested headings and the current section marked as you scroll.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A Table of contents lists the sections of a page. Its title stands above the links, each link on a one-square row. Nested sections stand one square further in. The section in view is marked in blue; the other links use the muted ink. Its width is twelve squares by default and stays within its container.
 
@@ -36,8 +36,6 @@ The Unit tracks the nearest scrolling ancestor of its targets, including an inde
 
 The Unit owns the links and current state. The page owns placement, sticky positioning and responsive visibility. The documentation uses it in the right sidebar; a full-width example page can leave it out.
 
-## React and customization
-
-`TableOfContents` from `react/table-of-contents.ts` accepts `items`, `label`, `literal`, `target` and `onSectionChange`. Register the Lit element in the browser before hydration.
+## Customization
 
 Use `--ds-toc-width`, `--ds-toc-color` and `--ds-toc-current-color` for a library-specific width or ink. Type, links, indentation and gaps follow the local `--ds-sf` scale. Light and dark colours come from the shared tokens.

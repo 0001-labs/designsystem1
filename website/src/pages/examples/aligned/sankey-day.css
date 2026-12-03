@@ -1,0 +1,61 @@
+  html { background: #e7eae6; }
+  .sk {
+    --sk-ground: #e7eae6;
+    --sk-ink: #24312c;
+    --sk-quiet: #5e6b65;
+    --sk-flow: #24312c;
+    color: var(--sk-ink);
+    background: var(--sk-ground);
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .sk p, .sk h1, .sk h2, .sk ol { margin: 0; }
+
+  .sk-head { grid-column: 3 / span 16; grid-row: 3 / span 12; }
+  .sk-date { color: var(--sk-quiet); }
+  .sk h1 { margin-top: var(--u); font: calc(44px * var(--ds-sf)) / calc(3 * var(--u)) 'Iowan Old Style', 'Palatino', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .sk .sk-dek { margin-top: var(--u); font: calc(16px * var(--ds-sf)) / var(--u) 'Iowan Old Style', 'Palatino', Georgia, serif; max-width: calc(16 * var(--u)); }
+
+  .sk-notes { grid-column: 3 / span 16; grid-row: 16 / -2; align-self: end; }
+  .sk-notes h2 { font: calc(14px * var(--ds-sf)) / var(--u) var(--ds-typeface-medium); }
+  .sk-notes ol { padding: 0; list-style: none; counter-reset: note; }
+  .sk-notes li { position: relative; padding-left: calc(2 * var(--u)); margin-top: var(--u); counter-increment: note; font-size: calc(13px * var(--ds-sf)); color: var(--sk-quiet); }
+  .sk-notes li::before { content: counter(note); position: absolute; left: 0; font-family: var(--ds-typeface-medium); color: var(--sk-ink); }
+  .sk .sk-hover { margin-top: var(--u); font-size: calc(13px * var(--ds-sf)); }
+
+  .sk-fig { grid-column: var(--chart-from) / span var(--chart-w); grid-row: var(--chart-row, 4) / span var(--chart-h); margin: 0; }
+  .sk-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .sk-foot { grid-column: var(--chart-from) / span 30; grid-row: -3; font-family: var(--ds-typeface-medium); }
+
+  .sk-band { opacity: 0.62; transition: opacity 160ms; }
+  .sk-band[data-from='morning'], .sk-band[data-from='afternoon'], .sk-band[data-from='evening'] { opacity: 0.16; }
+  .sk.is-tracing .sk-band, .sk-fig svg.is-tracing .sk-band { opacity: 0.08; }
+  .sk-fig svg.is-tracing .sk-band.is-on { opacity: 0.85; }
+  .sk-fig svg.is-tracing .sk-band.is-on[data-from='morning'], .sk-fig svg.is-tracing .sk-band.is-on[data-from='afternoon'], .sk-fig svg.is-tracing .sk-band.is-on[data-from='evening'] { opacity: 0.4; }
+  .sk-band.is-loan { opacity: 0.9; }
+  .sk-node { cursor: default; outline: none; }
+  .sk-node:focus-visible rect { stroke: var(--sk-ink); stroke-width: 0.12; }
+  .sk-fig svg.is-tracing .sk-node:not(.is-on) text { opacity: 0.35; }
+  .sk-node rect.is-loan { stroke: #7b5b47; stroke-width: 0.06; stroke-dasharray: 0.25 0.15; }
+
+  .sk-label { font-size: 0.72px; dominant-baseline: central; fill: var(--sk-ink); }
+  .sk-v { font-family: var(--ds-typeface-medium); fill: var(--sk-quiet); }
+  .sk-note { font-size: 0.6px; dominant-baseline: central; fill: var(--sk-quiet); }
+  .sk-time { font-size: 0.62px; dominant-baseline: central; text-anchor: middle; fill: var(--sk-ground); font-family: var(--ds-typeface-medium); letter-spacing: 0.02em; }
+  .sk-colhead { font-size: 0.65px; fill: var(--sk-quiet); font-family: var(--ds-typeface-medium); }
+  .sk-label.is-over { paint-order: stroke; stroke: var(--sk-ground); stroke-width: 0.2; stroke-linejoin: round; }
+
+  .sk:not([data-roomy]) .sk-head { grid-column: 3 / -3; grid-row: 2 / span 2; display: flex; gap: var(--u); align-items: baseline; }
+  .sk:not([data-roomy]) .sk h1, .sk:not([data-roomy]) h1 { margin: 0; font-size: calc(28px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  .sk:not([data-roomy]) .sk-dek, .sk:not([data-roomy]) .sk-notes { display: none; }
+  .sk:not([data-roomy]) .sk-fig { grid-row: 5 / span var(--chart-h); }
+
+  :root[data-narrow] .sk { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .sk > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .sk-head { display: block; margin-top: var(--u); }
+  :root[data-narrow] .sk h1 { font-size: calc(32px * var(--ds-sf)); line-height: calc(2 * var(--u)); margin-top: var(--u); }
+  :root[data-narrow] .sk .sk-dek { display: block; max-width: none; margin-bottom: var(--u); }
+  :root[data-narrow] .sk-fig { height: calc(var(--chart-h) * var(--u)); margin-block: var(--u); }
+  :root[data-narrow] .sk .sk-notes { display: block; }
+  :root[data-narrow] .sk-foot { margin-block: var(--u); }

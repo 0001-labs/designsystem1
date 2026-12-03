@@ -1,0 +1,50 @@
+  html { background: #0f1620; }
+  .atelier-vautrin {
+    --ground: #0f1620;
+    --ivory: #ece3d2;
+    --muted: #8f8a80;
+    --rose: #d8a37f;
+    background: var(--ground);
+    color: var(--ivory);
+    font-family: Didot, 'Bodoni 72', 'Times New Roman', serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  :where(.atelier-vautrin) :is(p, h1, dl, dd) { margin: 0; }
+
+  .watch { grid-column: var(--watch-col, 3) / span var(--watch-w, 40); grid-row: 1 / span var(--watch-h, 40); width: 100%; height: 100%; }
+  .watch .gold { fill: url(#rose); }
+  .watch .gold-dot { fill: #9c6a48; }
+  .watch .ink-ring { fill: none; stroke: #4a2a20; stroke-width: 0.05; }
+  .watch .ink-line { stroke: #4a2a20; fill: none; }
+  .watch .sub-ring { fill: none; stroke: #4a2a20; stroke-width: 0.05; }
+  .watch .snail { fill: none; stroke: #b9735b; stroke-opacity: 0.35; stroke-width: 0.03; }
+  .watch .num { font: 1.1px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .num-small { font: 0.7px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .maker-mark { font: 0.75px Didot, 'Bodoni 72', serif; letter-spacing: 0.12px; fill: #3a1f18; text-anchor: middle; }
+  .watch .dial-line { font: italic 0.7px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .hand { fill: url(#blued); stroke: #0f1d45; stroke-width: 0.03; }
+  .watch .needle { stroke: #23408f; stroke-width: 0.1; stroke-linecap: round; }
+  .watch .pin { fill: #1c3478; stroke: #0f1d45; stroke-width: 0.03; }
+  .watch .scale { stroke: #140b07; stroke-width: 0.06; }
+
+  .folio { grid-column: -24 / -2; grid-row: 3 / span 1; color: var(--muted); font-size: calc(12px * var(--ds-sf)); font-style: italic; }
+  .model { grid-column: -24 / -2; grid-row: 7 / span 10; }
+  .maker { font-style: italic; color: var(--rose); }
+  .model h1 { margin-top: var(--u); font-weight: normal; font-size: calc(64px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: -0.01em; }
+  .model h1 em { color: #e9a68b; }
+  .ref { margin-top: var(--u); font-size: calc(13px * var(--ds-sf)); color: var(--muted); font-variant-numeric: lining-nums; }
+  .note { grid-column: -24 / -4; grid-row: 18 / span 5; }
+  .specs { grid-column: -24 / -2; grid-row: -16 / span 9; align-self: end; font-size: calc(13px * var(--ds-sf)); }
+  .specs div { display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; box-shadow: inset 0 -1px 0 rgb(236 227 210 / 0.14); }
+  .specs dt { color: var(--muted); font-style: italic; }
+  .price { grid-column: -24 / -2; grid-row: -5 / span 2; font-size: calc(13px * var(--ds-sf)); color: var(--muted); }
+  .price em { display: block; color: var(--ivory); font-size: calc(18px * var(--ds-sf)); }
+
+  :root[data-narrow] .atelier-vautrin { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .watch { grid-column: 1 / -1; grid-row: 1 / span var(--watch-h); height: calc(var(--watch-h) * var(--u)); }
+  :root[data-narrow] .atelier-vautrin > :not(.watch) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .folio { margin-top: var(--u); }
+  :root[data-narrow] .model h1 { font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); }
+  :root[data-narrow] .specs div { grid-template-columns: calc(5 * var(--u)) 1fr; }
+  :root[data-narrow] .note, :root[data-narrow] .specs, :root[data-narrow] .price { margin-top: var(--u); }

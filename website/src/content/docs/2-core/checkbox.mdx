@@ -3,7 +3,7 @@ title: Checkbox
 description: A box that is ticked or not, around a native input, standing on the grid as an icon does.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 `ds-checkbox` draws a checkbox around a native input: a box one control (16px)
 square, on the lower sixteen at the start of its square, as an icon stands, so
@@ -20,13 +20,13 @@ The native input keeps the label, ref, disabled fieldset behavior, events and
 form owner, required validation, FormData and native reset; its `indeterminate`
 property draws the mixed state.
 
-React products import `Checkbox` from `DS1/react/choice`. Register the Lit
-element in the browser before hydration; the adapter is safe to render on the
-server. Pass standard input props, and put an accessible label on the native
-input.
+In React, put the native input inside `ds-checkbox` and give it an accessible label. Register the element in the browser before hydration.
 
 ```tsx
-<Checkbox name="updates" checked={updates} onChange={e => setUpdates(e.currentTarget.checked)} />
+<ds-checkbox>
+  <input type="checkbox" name="updates" aria-label="Updates" checked={updates}
+    onChange={e => setUpdates(e.currentTarget.checked)} />
+</ds-checkbox>
 ```
 
 Product wrapper classes arrange the checkbox in a row; the shared component owns

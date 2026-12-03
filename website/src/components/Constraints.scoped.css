@@ -1,0 +1,175 @@
+  .mark {
+    --mark: var(--ds-sharp-blue);
+    --hair: calc(1px / var(--z));
+    position: absolute;
+    display: none;
+    font-style: normal;
+    pointer-events: none;
+    z-index: 4;
+  }
+  :global(.loupe-scene--zoomed) .mark { display: block; }
+  .mark.y {
+    left: calc(-2 * var(--u));
+    right: calc(-2 * var(--u));
+    top: calc(var(--y) * var(--p));
+    height: var(--hair);
+    background: color-mix(in srgb, var(--mark) 70%, transparent);
+  }
+  .mark.x {
+    top: calc(-2 * var(--u));
+    bottom: calc(-2 * var(--u));
+    left: calc(var(--x) * var(--p));
+    width: var(--hair);
+    background: color-mix(in srgb, var(--mark) 70%, transparent);
+  }
+  .mark.span-y {
+    left: calc(var(--x) * var(--p) - 3 * var(--hair));
+    top: calc(var(--y) * var(--p));
+    width: calc(6 * var(--hair));
+    height: calc((var(--y2) - var(--y)) * var(--p));
+    background:
+      linear-gradient(var(--mark), var(--mark)) center / var(--hair) 100% no-repeat,
+      linear-gradient(var(--mark), var(--mark)) top / 100% var(--hair) no-repeat,
+      linear-gradient(var(--mark), var(--mark)) bottom / 100% var(--hair) no-repeat;
+  }
+  .mark.span-x {
+    left: calc(var(--x) * var(--p));
+    top: calc(var(--y) * var(--p) - 3 * var(--hair));
+    width: calc((var(--x2) - var(--x)) * var(--p));
+    height: calc(6 * var(--hair));
+    background:
+      linear-gradient(var(--mark), var(--mark)) center / 100% var(--hair) no-repeat,
+      linear-gradient(var(--mark), var(--mark)) left / var(--hair) 100% no-repeat,
+      linear-gradient(var(--mark), var(--mark)) right / var(--hair) 100% no-repeat;
+  }
+  .mark[data-label]::after {
+    content: attr(data-label);
+    position: absolute;
+    padding: 0 calc(3px * var(--ds-sf, 1));
+    border-radius: calc(2px * var(--ds-sf, 1));
+    background: var(--mark);
+    color: var(--ds-white);
+    font-size: var(--ds-type-size-small, 10px);
+    line-height: calc(14px * var(--ds-sf, 1));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mark.span-y[data-label]::after {
+    top: 50%;
+    left: calc(100% + 2 * var(--hair));
+    transform-origin: 0 0;
+    transform: scale(calc(1 / var(--z))) translateY(-50%);
+  }
+  .mark.span-y[data-side='start']::after {
+    left: auto;
+    right: calc(100% + 2 * var(--hair));
+    transform-origin: 100% 0;
+  }
+  .mark.span-x[data-label]::after {
+    left: 50%;
+    bottom: calc(100% + 2 * var(--hair));
+    transform-origin: 0 100%;
+    transform: scale(calc(1 / var(--z))) translateX(-50%);
+  }
+
+  .item {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(4 * var(--u));
+    height: var(--u);
+    background: var(--ds-background);
+  }
+  .item ds-text {
+    display: block;
+    width: 100%;
+    height: var(--u);
+    padding-inline: calc(4 * var(--p));
+    line-height: var(--u);
+  }
+  .item-borders {
+    position: absolute;
+    inset: calc(-0.5 * var(--p));
+    z-index: 3;
+    background:
+      linear-gradient(to right, var(--ds-border-color) var(--p), transparent 0) 0 0 / calc(4 * var(--u)) 100% repeat-x,
+      linear-gradient(to bottom, var(--ds-border-color) var(--p), transparent 0) 0 0 / 100% var(--u) repeat-y;
+    pointer-events: none;
+  }
+
+  .rows { display: flex; flex-direction: column; width: 100%; }
+  .rows ds-row, .one-row { width: 100%; }
+  .one-row { position: absolute; left: 0; top: var(--u); }
+  .end { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+
+  .snap { position: absolute; inset: 0; }
+  .block {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--bw) * var(--u));
+    height: calc(var(--bh) * var(--u));
+    margin: 0;
+    padding: calc(4 * var(--p)) calc(4 * var(--p)) 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--tone);
+    color: var(--ds-black);
+    font: inherit;
+    line-height: calc(16 * var(--p));
+    text-align: start;
+    vertical-align: top;
+    cursor: grab;
+    touch-action: none;
+    transform: translate(
+      calc(var(--x) * var(--u) + var(--dx, 0) * var(--p)),
+      calc(var(--y) * var(--u) + var(--dy, 0) * var(--p))
+    );
+    transition: transform 330ms cubic-bezier(0.2, 1, 0.1, 1);
+  }
+  .block:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+  .block[data-dragging] { cursor: grabbing; transition: none; }
+  .block[data-collides] { box-shadow: inset 0 0 0 1px var(--ds-danger-color); }
+  .overlap {
+    position: absolute;
+    left: calc(var(--ox) * var(--p));
+    top: calc(var(--oy) * var(--p));
+    width: calc(var(--ow) * var(--p));
+    height: calc(var(--oh) * var(--p));
+    background: repeating-linear-gradient(
+      45deg,
+      var(--ds-danger-color) 0 calc(1 * var(--p)),
+      transparent 0 calc(3 * var(--p))
+    );
+    outline: 1px solid var(--ds-danger-color);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .overlap[hidden] { display: none; }
+
+  .faces { position: absolute; inset: 0; }
+  .face, .face-name {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    width: calc(3 * var(--u));
+    padding-top: calc(4 * var(--p));
+    line-height: calc(16 * var(--p));
+    white-space: nowrap;
+  }
+  .face { top: var(--u); font-size: var(--ds-type-size-default, 14px); }
+  .face-name { top: calc(2 * var(--u)); line-height: 1; padding-top: calc(7 * var(--p)); }
+  .face--drawn { font-family: GT-Canon-M-Standard-Medium, serif; }
+  .face--adjusted { font-family: 'GT Canon on the sixteen', serif; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block { transition: none; }
+  }

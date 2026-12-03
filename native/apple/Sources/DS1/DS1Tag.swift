@@ -38,7 +38,7 @@ struct DS1TagColours {
     let background: DS1Color
     let ink: DS1Color
     init(accent: DS1Color?) {
-        let accent=accent ?? DS1Color(DS1Color.darkerGrey.light)
+        let accent=accent ?? DS1Color(DS1Color.slate500.light)
         let fillLight=Self.mix(accent.light,accent.lightOpacity,DS1Color.white.light,0.28)
         let fillDark=Self.mix(accent.dark,accent.darkOpacity,DS1Color.black.light,0.20)
         let inkLight=Self.mix(accent.light,accent.lightOpacity,0,0.45)

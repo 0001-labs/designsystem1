@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { readFaceMetrics } from '../DS1/0-face/face-correction.ts';
+import { readFaceMetrics } from '../ds1/1-root/face-correction.ts';
 
-const path = new URL('../DS1/0-face/google-face-metrics.json', import.meta.url);
+const path = new URL('../ds1/1-root/google-face-metrics.json', import.meta.url);
 const metrics = JSON.parse(readFileSync(path, 'utf8'));
 const families = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(metrics);
 

@@ -1,0 +1,16 @@
+  import { version } from '../../../package.json';
+
+  const hosts = new Set(['designsystem1.com', 'www.designsystem1.com', 'play.designsystem1.com']);
+  const privateSelector = '#play-file-list, #play-editor, .play-preview, [data-private]';
+
+  async function start() {
+    const { startFeedbackLoop } = await import('../vendor/feedback-loop/client');
+    startFeedbackLoop({ product: 'ds1', version, privateSelector, replay: true });
+    if (!location.pathname.startsWith('/play') && location.hostname !== 'play.designsystem1.com') {
+      const analytics = document.createElement('script');
+      analytics.src = '/google-analytics.js';
+      document.head.append(analytics);
+    }
+  }
+
+  if (hosts.has(location.hostname) && window.top === window) void start();

@@ -3,7 +3,7 @@ title: Accordion
 description: A native details and summary disclosure, its summary one square at the start with the library's chevron at its end.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 A native details and summary disclosure. The summary is a row one square high: its words at the start on the sixteen, the library's `chevron-down` (16px, in the title grey) at its end, turned over while open. The pointer fills the row 4px past its words and chevron, keyboard focus rings it, and the details start on the square below, a line to a square.
 
@@ -13,8 +13,6 @@ A native details and summary disclosure. The summary is a row one square high: i
 | The chevron | `chevron-down`, 16px, on the sixteen at the end; it turns over in transform alone (none with reduced motion). |
 | The details | From the square below the summary, every line one square; wrapping text is a paragraph, never a row one square high. |
 | The width | Twelve squares (`--ds-accordion-width`). |
-
-The React `Accordion` draws the same chevron on its trigger.
 
 
 ## Design examples
@@ -47,11 +45,16 @@ For rich detail content, use `slot="details"` as in the example; for a summary o
 
 [Row](/3-unit/row/) · [Text](/2-core/text/)
 
-## Controlled sections in React
+## Controlled sections
 
-The source-owned `react/accordion` binding accepts `summary`, `open`,
-`onOpenChange` and optional `actions`. Actions sit beside the disclosure trigger,
-outside its button, and wrap below it on narrow surfaces. They remain available
-while details are collapsed. Use shared Button controls for those actions.
-The product decides whether to accept an open request; DS1 owns visibility,
-the disclosure icon, accessible relationships and focus return on collapse.
+With `control="slotted"` the product supplies the trigger, the details and optional actions, and decides whether a request to open is accepted. Put a native button in the `trigger` slot and the content in `details`. Actions sit beside the trigger, outside its button, and wrap below it on narrow surfaces. They remain available while details are collapsed. Use shared Button components for those actions.
+
+```html
+<ds-accordion control="slotted">
+  <span slot="trigger"><button type="button">Delivery</button></span>
+  <ds-button slot="actions" secondary>Edit</ds-button>
+  <div slot="details" hidden>Ships within three days.</div>
+</ds-accordion>
+```
+
+A press on the trigger sends the cancelable `ds-accordion-toggle` with `{ open }`, the state it asks for. Cancel it to keep the section as it is, and set `open` once the product accepts. DS1 owns visibility, `aria-expanded`, and focus return on collapse.

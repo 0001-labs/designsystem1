@@ -23,6 +23,8 @@ export function syncVersions(write = false) {
       data.version = version;
       if (data.packages?.[""]) data.packages[""].version = version;
       after = JSON.stringify(data, null, 2) + "\n";
+    } else if (file === "ds1/1-root/version.ts") {
+      after = `export const DS1_VERSION = "${version}";\n`;
     } else if (!file.endsWith(".lock") && /\.(md|css|html|astro|mdx)$/.test(file)) {
       after = before.replace(references, version);
     }

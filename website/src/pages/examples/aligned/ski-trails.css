@@ -1,0 +1,86 @@
+  html { background: #10264a; }
+  .ski {
+    --board: #10264a;
+    --rule: #2c4878;
+    --snow: #f4f8fb;
+    color: var(--snow);
+    background: var(--board);
+    font-family: Futura, 'Avenir Next', 'Trebuchet MS', sans-serif;
+    font-size: calc(15px * var(--ds-sf));
+    line-height: var(--u);
+  }
+
+  .ski-head { grid-column: 3 / span 24; grid-row: 2 / span 5; }
+  .ski-head h1 { margin: 0; font: 700 calc(46px * var(--ds-sf)) / calc(3 * var(--u)) Futura, 'Avenir Next', sans-serif; letter-spacing: -0.01em; }
+  .ski-head p { margin: 0; width: calc(22 * var(--u)); color: #b7c6de; font-size: calc(13px * var(--ds-sf)); }
+
+  .ski-runs { grid-column: 3 / span 25; grid-row: 8 / span 17; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .ski-runs li { height: calc(2 * var(--u)); border-bottom: 1px solid var(--rule); box-sizing: border-box; }
+  .ski-run {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: grid; width: 100%; height: calc(2 * var(--u));
+    grid-template-columns: calc(3 * var(--u)) 1fr calc(5 * var(--u));
+    grid-template-rows: var(--u) var(--u);
+    align-items: center;
+  }
+  .ski-run:focus-visible { outline: 2px solid #ffd23f; outline-offset: -2px; }
+  .ski-plate { grid-row: 1 / span 2; display: grid; place-items: center; grid-auto-flow: column; gap: calc(2px * var(--ds-sf)); width: calc(2 * var(--u)); height: calc(2 * var(--u)); background: var(--snow); box-sizing: border-box; border: calc(3px * var(--ds-sf)) solid var(--board); }
+  .ski-plate i { display: block; width: calc(14px * var(--ds-sf)); height: calc(14px * var(--ds-sf)); }
+  .ski-green i { background: #1f9a4c; border-radius: 50%; }
+  .ski-blue i { background: #1660c8; }
+  .ski-black i, .ski-double i { background: #141414; transform: rotate(45deg) scale(0.82); }
+  .ski-double i { width: calc(11px * var(--ds-sf)); height: calc(11px * var(--ds-sf)); }
+  .ski-name { grid-column: 2; grid-row: 1; font-weight: 600; font-size: calc(17px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ski-aisle { grid-column: 2; grid-row: 2; color: #a9bbd7; font-size: calc(12px * var(--ds-sf)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ski-status { grid-column: 3; grid-row: 1 / span 2; justify-self: end; width: calc(5 * var(--u)); height: var(--u); text-align: center; font-size: calc(12px * var(--ds-sf)); font-weight: 600; color: #fff; background: #1f9a4c; }
+  [data-status='groom'] .ski-status { background: #e7a21b; color: #2a1a00; }
+  [data-status='closed'] .ski-status { background: #c8321f; }
+  [data-status='closed'] .ski-name { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .ski-run.ski-on, .ski-run:hover { background: #18335f; }
+
+  .ski-lifts { grid-column: 3 / span 25; grid-row: 26 / span 5; }
+  .ski-lifts h2, .ski-report dt { margin: 0; font-size: calc(12px * var(--ds-sf)); font-weight: 400; color: #8ea4c8; }
+  .ski-lifts ul { margin: 0; padding: 0; list-style: none; }
+  .ski-lifts li { display: grid; grid-template-columns: calc(9 * var(--u)) 1fr; font-size: calc(13px * var(--ds-sf)); }
+  .ski-lifts li::before { content: ''; position: absolute; }
+  .ski-lifts span { color: #b7c6de; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .ski-report { grid-column: 3 / span 25; grid-row: -7 / span 5; border-top: 1px solid var(--rule); }
+  .ski-report dl { display: grid; grid-template-columns: calc(6 * var(--u)) calc(11 * var(--u)) 1fr; margin: 0; height: calc(3 * var(--u)); }
+  .ski-report dd { margin: 0; font-size: calc(18px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 600; white-space: nowrap; }
+  .ski-report dd b { display: inline-block; width: var(--u); margin-right: calc(4px * var(--ds-sf)); text-align: center; background: #e7a21b; color: #2a1a00; line-height: var(--u); }
+  .ski-report p { margin: 0; font-size: calc(13px * var(--ds-sf)); color: #b7c6de; }
+
+  .ski-map { grid-column: span var(--map-w, 39) / -2; grid-row: 2 / span var(--map-h, 42); margin: 0; }
+  .ski-map svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ski-piste path { fill: none; stroke-width: 0.32; stroke-linejoin: round; stroke-linecap: round; transition: opacity 160ms; }
+  .ski-piste .ski-halo { stroke: var(--snow); stroke-width: 0.7; }
+  .ski-lift path { fill: none; stroke: #2b2b2b; stroke-width: 0.1; }
+  .ski-lift rect { fill: #2b2b2b; }
+  .ski-label { font: 600 0.62px Futura, 'Avenir Next', sans-serif; fill: #1b2a40; paint-order: stroke; stroke: var(--snow); stroke-width: 0.22; transition: opacity 160ms; }
+  .ski-peak { font: 600 0.7px Futura, 'Avenir Next', sans-serif; fill: var(--snow); }
+  .ski-lodge { font: 600 0.55px Futura, 'Avenir Next', sans-serif; fill: var(--snow); }
+  .ski[data-picking] .ski-piste:not(.ski-on), .ski[data-picking] .ski-label:not(.ski-on) { opacity: 0.18; }
+  .ski-piste.ski-on path:not(.ski-halo) { stroke-width: 0.5; }
+  .ski-piste { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .ski-piste path, .ski-label { transition: none; } }
+
+  :root[data-narrow] .ski { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .ski > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .ski-head { margin-top: var(--u); }
+  :root[data-narrow] .ski-head h1 { font-size: calc(32px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .ski-head p { width: auto; margin-bottom: var(--u); }
+  :root[data-narrow] .ski-map { height: calc(18 * var(--u)); margin-block: var(--u); }
+  :root[data-narrow] .ski-run { grid-template-columns: calc(3 * var(--u)) 1fr calc(4 * var(--u)); }
+  :root[data-narrow] .ski-name { grid-column: 2 / -1; font-size: calc(15px * var(--ds-sf)); }
+  :root[data-narrow] .ski-status { grid-row: 2; width: calc(4 * var(--u)); height: calc(16px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); font-size: calc(10px * var(--ds-sf)); }
+  :root[data-narrow] .ski-map { order: 1; }
+  :root[data-narrow] .ski-lifts, :root[data-narrow] .ski-report { order: 2; }
+  :root[data-narrow] .ski-label { display: none; }
+  :root[data-narrow] .ski-lifts { margin-top: var(--u); }
+  :root[data-narrow] .ski-lifts li { grid-template-columns: 1fr; height: calc(2 * var(--u)); }
+  :root[data-narrow] .ski-report { margin-top: var(--u); }
+  :root[data-narrow] .ski-report dl { grid-template-columns: 1fr; height: auto; }
+  :root[data-narrow] .ski-report dl div { display: grid; grid-template-columns: 1fr auto; }
+  :root[data-narrow] .ski-report dd { line-height: var(--u); font-size: calc(15px * var(--ds-sf)); }
+  :root[data-narrow] .ski-report p { margin-top: var(--u); }

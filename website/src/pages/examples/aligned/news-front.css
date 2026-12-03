@@ -1,0 +1,121 @@
+  html { background: #fff; }
+  .nf {
+    --ink: #17191e;
+    --blue: #1f3fbf;
+    --ds-yellow: #ffd23f;
+    --rule: #d9dbe0;
+    --soft: #5d626b;
+    color: var(--ink);
+    background: #fff;
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .nf p, .nf h2, .nf h3, .nf h4, .nf ul, .nf ol, .nf dl, .nf dd, .nf figure { margin: 0; padding: 0; }
+  .nf a { color: inherit; text-decoration: none; }
+  .nf a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .nf a:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+  .nf-util { grid-column: 2 / -2; grid-row: 1; display: flex; gap: calc(2 * var(--u)); color: var(--soft); font-size: calc(12px * var(--ds-sf)); border-bottom: 1px solid var(--rule); box-sizing: border-box; }
+  .nf-util-end { margin-left: auto; display: flex; gap: var(--u); }
+  .nf-util-end a:first-child { color: var(--blue); font-family: var(--ds-typeface-medium); }
+
+  .nf-mast { grid-column: 2 / -2; grid-row: 2 / span 3; display: flex; align-items: end; gap: calc(2 * var(--u)); }
+  .nf-mast h1 { font: 700 calc(46px * var(--ds-sf)) / calc(3 * var(--u)) Superclarendon, Rockwell, Georgia, serif; letter-spacing: -0.02em; color: var(--blue); white-space: nowrap; margin: 0; }
+  .nf-mast p { font-family: Charter, Georgia, serif; font-style: italic; color: var(--soft); max-width: calc(18 * var(--u)); padding-bottom: 0; }
+
+  /* The ticker: a cobalt row, the live label in yellow, the news moving left. */
+  .nf-ticker { grid-column: 2 / -2; grid-row: 5 / span 2; display: grid; grid-template-columns: calc(4 * var(--u)) 1fr; background: var(--blue); color: #fff; overflow: hidden; }
+  .nf-live { background: var(--ds-yellow); color: var(--ink); text-align: center; font: calc(14px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-medium); }
+  .nf-live::before { content: ''; display: inline-block; width: calc(var(--u) / 3); height: calc(var(--u) / 3); margin-right: calc(var(--u) / 4); border-radius: 50%; background: #e3261c; vertical-align: calc(1px * var(--ds-sf)); animation: nf-blink 1.2s steps(2) infinite; }
+  .nf-track { overflow: hidden; }
+  .nf-track p { display: flex; width: max-content; line-height: calc(2 * var(--u)); font-size: calc(14px * var(--ds-sf)); animation: nf-run 80s linear infinite; }
+  .nf-track span { padding-right: calc(2 * var(--u)); }
+  .nf-track span::before { content: ''; display: inline-block; width: calc(var(--u) / 4); height: calc(var(--u) / 4); background: var(--ds-yellow); margin-right: var(--u); vertical-align: calc(2px * var(--ds-sf)); }
+  .nf-track p:hover { animation-play-state: paused; }
+  .nf-track p.nf-still { animation: none; flex-wrap: nowrap; }
+  @keyframes nf-run { to { transform: translateX(-50%); } }
+  @keyframes nf-blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .nf-track p, .nf-live::before { animation: none; } }
+
+  /* The rail. */
+  .nf-rail { grid-column: 2 / span 8; grid-row: 8 / -2; border-right: 1px solid var(--rule); }
+  .nf-rail ul { list-style: none; }
+  .nf-rail li { height: var(--u); font-size: calc(14px * var(--ds-sf)); }
+  .nf-rail a[aria-current] { color: var(--blue); font-family: var(--ds-typeface-medium); box-shadow: inset 3px 0 0 var(--blue); padding-left: calc(var(--u) / 2); }
+  .nf-tip { margin-top: var(--u) !important; padding-right: var(--u); color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+
+  /* The middle, its own grid of squares: lead picture and words, a column of seconds, then more. */
+  .nf-main { grid-column: 11 / span var(--nfm, 44); grid-row: 8 / -2; display: grid; grid-template-columns: repeat(var(--nfm, 44), var(--u)); grid-template-rows: repeat(var(--nfr, 36), var(--u)); overflow: hidden; }
+  .nf-lead-pic { grid-column: 1 / span var(--nfl, 27); grid-row: 1 / span 13; display: grid; grid-template-rows: calc(12 * var(--u)) var(--u); }
+  .nf-lead-pic img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.05); }
+  .nf-lead-pic figcaption { font-size: calc(11px * var(--ds-sf)); color: var(--soft); }
+  .nf-lead { grid-column: 1 / span var(--nfl, 27); grid-row: 14 / span 12; }
+  :root[data-nf-tight] .nf-lead-pic { grid-row: 1 / span 11; grid-template-rows: calc(10 * var(--u)) var(--u); }
+  :root[data-nf-tight] .nf-lead { grid-row: 12 / span 14; }
+  :root[data-nf-tight] .nf-lead h2 { font-size: calc(26px * var(--ds-sf)); }
+  .nf-kicker { color: var(--blue); font-family: var(--ds-typeface-medium); font-size: calc(12px * var(--ds-sf)); }
+  .nf-opinion { color: #b3261e; }
+  .nf-lead h2 { font: 700 calc(32px * var(--ds-sf)) / calc(2 * var(--u)) Charter, Georgia, serif; letter-spacing: -0.015em; }
+  .nf-stand { margin-top: var(--u) !important; font-family: Charter, Georgia, serif; font-size: calc(15px * var(--ds-sf)); color: #30343b; }
+  .nf-by { margin-top: var(--u) !important; color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+  .nf-by a { color: var(--blue); }
+
+  .nf-seconds { grid-column: span var(--nfs, 16) / -1; grid-row: 1 / span 25; padding-left: var(--u); border-left: 1px solid var(--rule); overflow: hidden; }
+  .nf-second { padding-bottom: var(--u); }
+  .nf-second + .nf-second { border-top: 1px solid var(--rule); }
+  .nf-second img { display: block; width: 100%; height: calc(7 * var(--u)); object-fit: cover; margin-bottom: var(--u); }
+  .nf-second h3 { font: 700 calc(17px * var(--ds-sf)) / var(--u) Charter, Georgia, serif; }
+  .nf-meta { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+
+  .nf-more { grid-column: 1 / -1; grid-row: 27 / -1; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--u); border-top: 2px solid var(--ink); padding-top: calc(var(--u) - 2px); overflow: hidden; }
+  .nf-more h4 { font: 700 calc(14px * var(--ds-sf)) / var(--u) Charter, Georgia, serif; }
+  .nf-more p:not(.nf-kicker) + h4 { margin-top: var(--u); }
+  .nf-letter { font-family: Charter, Georgia, serif; font-style: italic; }
+  .nf-more .nf-meta + .nf-kicker { margin-top: var(--u); }
+
+  /* The side: weather, most read, bins, planning. */
+  .nf-side { grid-column: -18 / -2; grid-row: 8 / -2; overflow: hidden; }
+  .nf-weather { display: grid; grid-template-columns: calc(5 * var(--u)) 1fr; grid-template-rows: calc(3 * var(--u)) calc(3 * var(--u)); column-gap: var(--u); background: #eef2ff; padding: var(--u); }
+  .nf-temp { font: 300 calc(56px * var(--ds-sf)) / calc(3 * var(--u)) var(--ds-typeface-regular); letter-spacing: -0.04em; color: var(--blue); }
+  .nf-sky { font-size: calc(12px * var(--ds-sf)); }
+  .nf-sky b { display: block; font-family: var(--ds-typeface-medium); font-weight: 400; font-size: calc(13px * var(--ds-sf)); }
+  .nf-hours { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; text-align: center; font-size: calc(12px * var(--ds-sf)); }
+  .nf-hours li { display: grid; grid-template-rows: var(--u) var(--u) var(--u); justify-items: center; }
+  .nf-hours span { color: var(--soft); }
+  .nf-hours i { width: calc(var(--u) * 0.8); height: calc(var(--u) * 0.8); align-self: center; }
+  .nf-rain { background: radial-gradient(circle at 50% 35%, #9aa6c4 45%, transparent 47%), linear-gradient(transparent 65%, transparent 65%); border-bottom: 2px dotted #1f3fbf; box-sizing: border-box; }
+  .nf-cloud { background: radial-gradient(circle at 40% 55%, #9aa6c4 40%, transparent 42%), radial-gradient(circle at 66% 45%, #b6bfd6 34%, transparent 36%); }
+  .nf-sun { border-radius: 50%; background: var(--ds-yellow); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--ds-yellow); transform: scale(0.75); }
+
+  .nf-side h2 { font: calc(18px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-medium); border-bottom: 2px solid var(--ink); box-sizing: border-box; }
+  .nf-most { margin-top: var(--u); }
+  .nf-most ol { list-style: none; counter-reset: most; }
+  .nf-most li { counter-increment: most; display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; padding-block: calc(var(--u) / 2); border-bottom: 1px solid var(--rule); font-family: Charter, Georgia, serif; font-size: calc(14px * var(--ds-sf)); }
+  .nf-most li { padding-block: 0; min-height: calc(3 * var(--u)); align-content: center; box-sizing: border-box; }
+  .nf-most li::before { content: counter(most); font: calc(24px * var(--ds-sf)) / var(--u) var(--ds-typeface-compressed); color: var(--blue); }
+  .nf-bins { margin-top: var(--u); padding: var(--u); background: #e9f6ea; box-shadow: inset 4px 0 0 #2f8a3b; }
+  .nf-bins b { font-family: var(--ds-typeface-medium); font-weight: 400; }
+  .nf-plan { margin-top: var(--u); }
+  .nf-plan dl div { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--rule); padding-bottom: 0; }
+  .nf-plan dt { font-family: var(--ds-typeface-medium); grid-column: 1; }
+  .nf-plan dd { grid-column: 1 / -1; color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
+  .nf-plan .nf-state { grid-column: 2; grid-row: 1; color: var(--ink); }
+
+  /* Narrow: one column, top to bottom. */
+  :root[data-narrow] .nf > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .nf-util { flex-wrap: wrap; column-gap: var(--u); height: auto; }
+  :root[data-narrow] .nf-util span:nth-child(2) { display: none; }
+  :root[data-narrow] .nf-mast { flex-direction: column; align-items: start; gap: 0; padding-block: var(--u); }
+  :root[data-narrow] .nf-mast h1 { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); white-space: normal; }
+  :root[data-narrow] .nf-ticker { grid-column: 1 / -1; }
+  :root[data-narrow] .nf-rail { order: 9; border: 0; padding-block: var(--u) calc(3 * var(--u)); }
+  :root[data-narrow] .nf-rail ul { columns: 2; }
+  :root[data-narrow] .nf-main, :root[data-narrow] .nf-side { display: block; overflow: visible; margin-top: var(--u); }
+  :root[data-narrow] .nf-lead-pic img { height: calc(9 * var(--u)); }
+  :root[data-narrow] .nf-lead-pic { grid-template-rows: calc(9 * var(--u)) var(--u); }
+  :root[data-narrow] .nf-lead { margin-top: var(--u); }
+  :root[data-narrow] .nf-lead h2 { font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); }
+  :root[data-narrow] .nf-seconds { border: 0; padding: var(--u) 0 0; margin-top: var(--u); border-top: 1px solid var(--rule); }
+  :root[data-narrow] .nf-weather { grid-template-rows: auto auto; row-gap: var(--u); }
+  :root[data-narrow] .nf-more { grid-template-columns: 1fr; row-gap: var(--u); margin-top: var(--u); }

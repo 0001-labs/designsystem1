@@ -1,0 +1,28 @@
+  :root { color-scheme: light; --ds-sf: 1; }
+  html, body { margin: 0; background: var(--ds-background); color: var(--ds-text-color); font-family: var(--ds-typeface-regular); font-size: var(--ds-type-size-default); line-height: var(--ds-unit); }
+
+  body { --u: var(--ds-grid-unit); --tint: color-mix(in srgb, var(--ds-zenith-blue) 60%, transparent); }
+  #page { position: relative; box-sizing: border-box; height: 100vh; overflow: hidden; padding: calc(2 * var(--u)) calc(2 * var(--u)) 0 var(--u); }
+  #page :is(h1, p) { margin: 0; }
+
+  .words { position: relative; display: flex; flex-direction: column; gap: var(--u); max-width: calc(53 * var(--u)); }
+  h1 { font-family: var(--ds-typeface-medium, inherit); font-size: var(--ds-type-size-display); font-weight: inherit; line-height: calc(2 * var(--u)); }
+  .lead, .phone { max-width: calc(32 * var(--u)); }
+  .phone { display: none; }
+  .switches { display: flex; flex-direction: column; }
+  .switches label { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--u); width: calc(12 * var(--u)); min-height: var(--u); line-height: calc(16px * var(--ds-sf)); cursor: pointer; }
+
+  .ruler { position: absolute; font-size: var(--ds-type-size-small); line-height: 1; color: var(--ds-text-color); }
+  .ruler span { position: absolute; display: grid; place-items: center; width: var(--u); height: var(--u); }
+  .across { left: 0; top: calc((var(--rows) - 1) * var(--u)); width: calc(var(--columns) * var(--u)); height: var(--u); background: repeating-linear-gradient(to right, var(--tint) 0 var(--u), transparent var(--u) calc(2 * var(--u))); }
+  .across span { left: calc((var(--at)) * var(--u)); top: 0; }
+  .down { left: calc((var(--columns) - 1) * var(--u)); top: var(--u); width: var(--u); height: calc((var(--rows) - 2) * var(--u)); background: repeating-linear-gradient(to bottom, var(--tint) 0 var(--u), transparent var(--u) calc(2 * var(--u))); }
+  .down span { left: 0; top: calc((var(--at)) * var(--u)); }
+  .corner { position: absolute; left: calc((var(--columns) - 1) * var(--u)); top: calc((var(--rows) - 1) * var(--u)); width: var(--u); height: var(--u); background: var(--ds-accent-color); }
+  .over { position: absolute; background: var(--ds-palette-tuned-pastel); }
+  .over-x { top: 0; right: 0; bottom: 0; width: var(--over-x, 0px); }
+  .over-y { left: 0; right: 0; bottom: 0; height: var(--over-y, 0px); }
+
+  :root[data-mobile] #page { height: auto; padding: var(--u); }
+  :root[data-mobile] :is(.ruler, .corner, .over, .switches label:first-child, #stats) { display: none; }
+  :root[data-mobile] .phone { display: block; }

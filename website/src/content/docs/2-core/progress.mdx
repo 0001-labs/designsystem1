@@ -3,7 +3,7 @@ title: Progress
 description: "How far something has come, one square high: a value against its range, a sequence of steps, or a dot for each page."
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
+import ComponentExample from "../../../components/ComponentExample";
 
 Progress shows how far something has come, as HTML's `<progress>` names it. It is one square high and takes three shapes: a value against its range (money spent of a budget, seats taken, a goal saved towards), a numbered sequence of steps (signing up, a checkout), or a dot for each slide or page. One element, `ds-progress`, draws all three; which one, it reads from what it is given.
 
@@ -75,7 +75,7 @@ A step names its own state with `{ "label": "Approval", "state": "failed" }`, wh
 <ds-progress dots="5" active="1"></ds-progress>
 ```
 
-`dots` makes it a dot for each slide or page: one square apart, the current one filled and half again as large, those before it filled in the muted colour, the next in the text colour, the rest rings, so the row reads as how far you have come and where you go next. Each dot is a button that takes you to its page. A [Carousel](/3-unit/carousel/) draws its own; use them alone for pages that move some other way.
+`dots` makes it a dot for each slide or page: one square apart, the current one a pill in the text colour, the others filled in the muted colour and smaller the further they stand from it, so the row reads as where you are and fades towards its ends. Each dot is a button that takes you to its page. A [Carousel](/3-unit/carousel/) draws its own; use them alone for pages that move some other way.
 
 Pressing a dot fires `select` with `{ index, previous }`; unless a listener cancels it, the dot becomes current. Cancel it when the page decides, and set `active` once it has moved. `end` draws the last dot as a ring in the text colour, an end marker, unless it is current: the way on to something past the slides.
 
@@ -96,15 +96,17 @@ One square high. The bar is half a square high, a quarter of a square from the t
 
 ## React
 
+React uses the element directly. A value puts the role and the values in the markup from the first render, on the server too. Steps arrive as a property, with what belongs under a step in its `step-N` slot; the words are written as given. Register `ds-progress` in the browser before hydration.
+
 ```tsx
-import { Progress } from "@0001-labs/design-system-1/DS1/react/progress";
+import "@0001-labs/design-system-1/ds1/2-core/ds-progress";
 
-<Progress label="Spent" value={spent} max={budget} format="money" currency="JPY" />
-<Progress steps={[t("Apply"), t("Approval"), t("Connect payouts")]} current={2} vertical bodies={[null, null, <StripeActions />]} />
-<Progress dots={pages.length} active={page} onSelect={setPage} />
+<ds-progress label="Spent" value={spent} max={budget} format="money" currency="JPY" />
+<ds-progress steps={[t("Apply"), t("Approval"), t("Connect payouts")]} current={2} vertical>
+  <div slot="step-3"><StripeActions /></div>
+</ds-progress>
+<ds-progress dots={pages.length} active={page} />
 ```
-
-A value puts the role and the values in the markup from the first render, on the server too. Steps arrive as a property, with each of `bodies` under its step; the words are written as given. Register `ds-progress` in the browser before hydration.
 
 ## Bars and charts
 

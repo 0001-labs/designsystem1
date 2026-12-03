@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url';
 const [from, version] = process.argv.slice(2);
 if (!from || !version) throw new Error('Usage: node scripts/import-flags.mjs <country-flag-icons/3x2> <version>');
 
-const to = fileURLToPath(new URL('../DS1/x-flag/', import.meta.url));
+const to = fileURLToPath(new URL('../ds1/x-icon/', import.meta.url));
 const LEFT_OUT = new Set(['XA', 'XC', 'XO']);
 const JAPAN = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="20" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>\n';
 const unsafe = /<script|<image|<foreignObject|https?:\/\/(?!www\.w3\.org\/)|@import|\son[a-z]+=/i;
 
-rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
+for (const file of readdirSync(to)) if (file.startsWith('flag-') && (file.endsWith('.svg') || file === 'flag-LICENSE.md')) rmSync(join(to, file));
 const codes = [];
 for (const file of readdirSync(from).filter(name => name.endsWith('.svg')).sort()) {
   const code = file.slice(0, -4);
@@ -21,13 +21,13 @@ for (const file of readdirSync(from).filter(name => name.endsWith('.svg')).sort(
   const box = svg.match(/viewBox="([^"]+)"/)?.[1].split(/\s+/).map(Number);
   if (!box || Math.abs(box[2] / box[3] - 1.5) > 0.01) throw new Error(`${file} is not 3:2`);
   const name = code.toLowerCase();
-  writeFileSync(join(to, `${name}.svg`), name === 'jp' ? JAPAN : svg.replace('<svg ', '<svg width="30" height="20" ') + '\n');
+  writeFileSync(join(to, `flag-${name}.svg`), name === 'jp' ? JAPAN : svg.replace('<svg ', '<svg width="30" height="20" ') + '\n');
   codes.push(name);
 }
-writeFileSync(join(to, 'LICENSE.md'), `# Flags
+writeFileSync(join(to, 'flag-LICENSE.md'), `# Flags
 
-Drawn by country-flag-icons ${version} (https://gitlab.com/catamphetamine/country-flag-icons), 3:2, under the MIT licence below; Japan's is Ezo's own drawing. \`scripts/import-flags.mjs\` writes this folder.
+Drawn by country-flag-icons ${version} (https://gitlab.com/catamphetamine/country-flag-icons), 3:2, under the MIT licence below; Japan's is this system's own drawing. \`scripts/import-flags.mjs\` writes the \`flag-\` files in \`ds1/x-icon\`.
 
 ${readFileSync(join(from, '..', 'LICENSE'), 'utf8').trim()}
 `);
-console.log(`${codes.length} flags in DS1/x-flag/`);
+console.log(`${codes.length} flags in ds1/x-icon/`);

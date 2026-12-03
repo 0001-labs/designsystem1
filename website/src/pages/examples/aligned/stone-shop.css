@@ -1,0 +1,89 @@
+  html { background: #f1f1ee; }
+  .galet {
+    --paper: #f1f1ee;
+    --ground: #e6e5e0;
+    --ink: #2c2c29;
+    --quiet: #85847d;
+    --line: #d8d7d1;
+    --cols: 4;
+    --card: 13;
+        background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ds-typeface-regular);
+    font-size: calc(13px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .galet button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .galet a { color: inherit; text-decoration: none; }
+  .galet :is(a, button):focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+  .galet-notice { grid-column: 1 / -1; grid-row: 1; margin: 0; text-align: center; color: var(--quiet); font-size: calc(12px * var(--ds-sf)); border-bottom: 1px solid var(--line); }
+
+  .galet-bar { grid-column: 2 / -2; grid-row: 3 / span 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .galet-brand { font-family: var(--ds-typeface-canon); font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: 0.01em; }
+  .galet-nav { display: flex; gap: calc(2 * var(--u)); }
+  .galet-nav a[aria-current] { text-decoration: underline; text-underline-offset: calc(5px * var(--ds-sf)); text-decoration-thickness: 1px; }
+  .galet-tools { display: flex; gap: calc(2 * var(--u)); justify-content: end; }
+  .galet-bag { display: inline-flex; gap: calc(var(--u) / 2); align-items: center; }
+  .galet-badge { display: inline-grid; place-items: center; min-width: var(--u); height: var(--u); padding-inline: calc(var(--u) / 4); box-sizing: border-box; border-radius: calc(var(--u) / 2); background: var(--ink); color: var(--paper); font-size: calc(11px * var(--ds-sf)); font-variant-numeric: tabular-nums; }
+  .galet-badge[hidden] { display: none; }
+
+  .galet-filters { grid-column: 2 / var(--left-line, 13); grid-row: 8 / -2; display: grid; align-content: start; gap: calc(2 * var(--u)); }
+  .galet-filters fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .galet-filters legend { padding: 0; margin-bottom: var(--u); font-family: var(--ds-typeface-canon); font-size: calc(16px * var(--ds-sf)); line-height: var(--u); }
+  .galet-choices { display: grid; }
+  .galet-choices button { display: flex; justify-content: space-between; height: var(--u); text-align: left; color: var(--quiet); }
+  .galet-choices button::before { content: ''; width: calc(10px * var(--ds-sf)); height: calc(10px * var(--ds-sf)); margin: calc(5px * var(--ds-sf)) calc(10px * var(--ds-sf)) 0 0; border: 1px solid var(--quiet); box-sizing: border-box; flex: none; }
+  .galet-choices button[aria-pressed='true'] { color: var(--ink); }
+  .galet-choices button[aria-pressed='true']::before { background: var(--ink); border-color: var(--ink); }
+  .galet-choices button span { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .galet-smooth { display: grid; grid-template-columns: repeat(5, calc(2 * var(--u))); height: calc(2 * var(--u)); }
+  .galet-smooth button { width: calc(2 * var(--u)); height: calc(2 * var(--u)); border-radius: 50%; opacity: 0.5; }
+  .galet-smooth button svg { display: block; width: 100%; height: 100%; }
+  .galet-smooth button[aria-pressed='true'] { opacity: 1; background: var(--ground); }
+  .galet-scale { display: flex; justify-content: space-between; width: calc(10 * var(--u)); margin: 0; color: var(--quiet); font-size: calc(11px * var(--ds-sf)); }
+  .galet-colours { display: grid; grid-template-columns: repeat(6, var(--u)); gap: 0 calc(var(--u) / 2); }
+  .galet-colours button { width: var(--u); height: var(--u); border-radius: 50%; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+  .galet-colours button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+  .galet-clear { justify-self: start; text-decoration: underline; text-underline-offset: calc(4px * var(--ds-sf)); color: var(--quiet); }
+  .galet-clear[hidden] { display: none; }
+
+  .galet-main { grid-column: var(--main-line, 15) / -2; grid-row: 6 / -1; display: grid; grid-template-rows: calc(4 * var(--u)) auto 1fr; min-width: 0; }
+  .galet-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; column-gap: calc(2 * var(--u)); border-bottom: 1px solid var(--line); margin-bottom: calc(2 * var(--u)); padding-bottom: calc(var(--u) - 1px); }
+  .galet-head h1 { margin: 0; font-family: var(--ds-typeface-canon); font-weight: normal; font-size: calc(40px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: -0.01em; }
+  .galet-count, .galet-sort { margin: 0; color: var(--quiet); }
+  .galet-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), calc(var(--card) * var(--u))); grid-auto-rows: calc((var(--plinth) + 4) * var(--u)); gap: calc(2 * var(--u)) calc(var(--gap, 2) * var(--u)); align-content: start; }
+  .galet-card { position: relative; display: grid; grid-template-rows: calc(var(--plinth) * var(--u)) var(--u) var(--u) var(--u); grid-template-columns: 1fr auto; column-gap: var(--u); }
+  .galet-plinth { grid-column: 1 / -1; position: relative; background: var(--ground); display: grid; place-items: center; overflow: hidden; margin-bottom: var(--u); height: calc((var(--plinth) - 1) * var(--u)); }
+  .galet-plinth svg { width: 100%; height: 100%; }
+  .galet-name { grid-column: 1 / -1; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--ds-typeface-canon); font-size: calc(15px * var(--ds-sf)); }
+  .galet-no { position: absolute; right: var(--u); bottom: var(--u); line-height: var(--u); color: var(--quiet); font-size: calc(11px * var(--ds-sf)); font-variant-numeric: tabular-nums; }
+  .galet-meta { grid-column: 1; grid-row: 3; margin: 0; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .galet-price { grid-column: 2; grid-row: 3; margin: 0; font-variant-numeric: tabular-nums; }
+  .galet-add { grid-column: 1 / -1; justify-self: start; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: calc(4px * var(--ds-sf)); }
+  .galet-add:hover { text-decoration-color: var(--ink); }
+  .galet-card.is-sold .galet-plinth svg { filter: grayscale(0.6); opacity: 0.45; }
+  .galet-card.is-sold :is(.galet-name, .galet-price) { color: var(--quiet); }
+  .galet-flag { position: absolute; left: var(--u); top: var(--u); font-size: calc(12px * var(--ds-sf)); color: var(--quiet); font-style: italic; font-family: var(--ds-typeface-canon); }
+
+  .galet-pager { position: absolute; left: 0; bottom: var(--u); display: flex; gap: var(--u); height: var(--u); }
+  .galet-main { position: relative; }
+  .galet-pager button { min-width: var(--u); color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .galet-pager button[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: calc(4px * var(--ds-sf)); }
+  .galet-next { margin-left: var(--u); }
+
+  .galet-toast { position: fixed; right: var(--u); top: calc(6 * var(--u)); margin: 0; padding: var(--u); width: calc(18 * var(--u)); box-sizing: border-box; background: var(--ink); color: var(--paper); line-height: var(--u); opacity: 0; transform: translateY(calc(var(--u) / -2)); transition: opacity 240ms ease, transform 240ms ease; pointer-events: none; z-index: 5; }
+  .galet-toast.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .galet-toast { transition: none; } }
+
+  :root[data-narrow] .galet { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .galet-notice { grid-row: auto; padding-inline: var(--u); line-height: var(--u); }
+  :root[data-narrow] .galet-bar { grid-row: auto; grid-template-columns: 1fr auto; margin-top: var(--u); }
+  :root[data-narrow] .galet-nav { display: none; }
+  :root[data-narrow] .galet-tools a:not(.galet-bag) { display: none; }
+  :root[data-narrow] .galet-filters { grid-column: 2 / -2; grid-row: auto; grid-template-columns: 1fr; gap: calc(2 * var(--u)); margin-top: calc(2 * var(--u)); }
+  :root[data-narrow] .galet-colours-set { grid-column: 1 / -1; }
+  :root[data-narrow] .galet-main { grid-column: 2 / -2; grid-row: auto; margin-top: calc(2 * var(--u)); padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .galet-head { grid-template-columns: 1fr; }
+  :root[data-narrow] .galet-sort { display: none; }
+  :root[data-narrow] .galet-pager { position: static; margin-top: calc(2 * var(--u)); }

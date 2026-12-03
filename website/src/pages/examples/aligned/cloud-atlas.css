@@ -1,0 +1,79 @@
+  html[data-study='cloud-atlas'] { background: #173f73; }
+  .ca {
+    --prussian: #173f73;
+    --ink: #f4f7fb;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.05), transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgb(0 10 40 / 0.25), transparent 55%),
+      radial-gradient(ellipse at center, transparent 55%, rgb(0 10 40 / 0.4)),
+      var(--prussian);
+    font-family: Baskerville, 'Big Caslon', Georgia, serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .ca :is(h1, h2, p, ul) { margin: 0; padding: 0; }
+  .ca ul { list-style: none; }
+  .ca::before { content: ''; grid-column: 2 / -2; grid-row: 2 / -2; border: 1px solid rgb(244 247 251 / 0.6); outline: 1px solid rgb(244 247 251 / 0.3); outline-offset: 4px; pointer-events: none; }
+
+  .ca-head { grid-column: 4 / -4; grid-row: 3 / span 3; display: grid; grid-template-columns: max-content 1fr; column-gap: calc(2 * var(--u)); align-items: end; }
+  .ca-swipe { display: none; }
+  .ca-plate { font-family: 'Bodoni 72', Didot, serif; font-size: calc(15px * var(--ds-sf)); letter-spacing: 0.12em; font-variant: small-caps; line-height: calc(2 * var(--u)); }
+  .ca-head h1 { font-family: 'Bodoni 72', Didot, serif; font-weight: 400; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); font-style: italic; }
+
+  .ca-scale { grid-column: 3 / span 4; grid-row: 7 / span 31; display: grid; grid-template-rows: repeat(var(--rows, 30), var(--u)) var(--u); position: relative; border-right: 1px solid var(--ink); margin-right: calc(var(--u) / 2); background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px var(--u)) right top / calc(var(--u) / 3) 100% no-repeat; }
+  .ca-scale span { grid-row: var(--row) / span 1; grid-column: 1; align-self: start; translate: 0 -50%; text-align: right; padding-right: calc(var(--u) / 2); font-family: 'Bodoni 72', Didot, serif; font-size: calc(12px * var(--ds-sf)); font-variant-numeric: lining-nums; white-space: nowrap; }
+
+  .ca-frame { grid-column: 7 / span 44; grid-row: 7 / span 31; }
+  .ca-art { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ca-art .line circle { fill: none; stroke: var(--ink); stroke-width: 0.12; }
+  .ca-art .ground circle { fill: var(--prussian); }
+  .ca-art .stipple circle { fill: url(#dots); opacity: 0.55; }
+  .ca-art .shade circle { fill: url(#fine); opacity: 0.35; }
+  .ca-art .base, .ca-art .soft { stroke: var(--ink); stroke-width: 0.05; fill: none; }
+  .ca-art .wisp { fill: none; stroke: var(--ink); stroke-width: 0.07; stroke-linecap: round; }
+  .ca-art .wisp.thin { stroke-width: 0.03; opacity: 0.7; }
+  .ca-art .grain { fill: var(--ink); opacity: 0.8; }
+  .ca-art .sun { fill: var(--ink); }
+  .ca-art .dimsun { fill: rgb(244 247 251 / 0.45); }
+  .ca-art .halo { fill: none; stroke: var(--ink); stroke-width: 0.04; stroke-dasharray: 0.12 0.1; }
+  .ca-art .veil { stroke: var(--ink); stroke-width: 0.025; opacity: 0.6; }
+  .ca-art .rain { stroke: var(--ink); stroke-width: 0.025; opacity: 0.7; }
+  .ca-art .anvil { fill: url(#fine); stroke: var(--ink); stroke-width: 0.06; }
+  .ca-art .hill { fill: none; stroke: var(--ink); stroke-width: 0.06; }
+  .ca-art .etage { stroke: var(--ink); stroke-width: 0.04; stroke-dasharray: 0.08 0.18; opacity: 0.75; }
+  .ca-art .earth { stroke: var(--ink); stroke-width: 0.1; }
+  .ca-art .band { font: italic 0.6px 'Bodoni 72', Didot, serif; fill: var(--ink); opacity: 0.8; }
+  .ca-art .name { font: italic 0.68px Baskerville, Georgia, serif; fill: var(--ink); }
+  .ca-art .ab { font-style: normal; font-weight: 700; font-family: 'Bodoni 72', Didot, serif; }
+  .ca-art .genus { cursor: pointer; outline: none; transition: opacity 0.2s; }
+  .ca-art.choosing .genus:not(.on) { opacity: 0.62; }
+  .ca-art .genus:hover, .ca-art .genus:focus-visible { opacity: 1 !important; }
+  .ca-art .genus.on .name, .ca-art .genus:focus-visible .name { text-decoration: underline; text-decoration-thickness: 0.04px; }
+
+  .ca-key { grid-column: -18 / span 16; grid-row: 7 / -3; display: flex; flex-direction: column; gap: var(--u); min-height: 0; overflow: hidden; }
+  .ca-key h2 { font-family: 'Bodoni 72', Didot, serif; font-weight: 400; font-style: italic; font-size: calc(15px * var(--ds-sf)); border-bottom: 1px solid rgb(244 247 251 / 0.5); }
+  .ca-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: calc(2 * var(--u)) 1fr auto; width: 100%; height: var(--u); cursor: pointer; }
+  .ca-row b { font-family: 'Bodoni 72', Didot, serif; }
+  .ca-row span { font-size: calc(12px * var(--ds-sf)); opacity: 0.8; font-variant-numeric: lining-nums; }
+  .ca-row[aria-pressed='true'] i { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .ca-row:hover i { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: calc(3px * var(--ds-sf)); }
+  .ca-row:focus-visible { outline: 1px dotted var(--ink); outline-offset: 1px; }
+  .ca-note { margin-top: var(--u); }
+  .ca-note-name b { font-family: 'Bodoni 72', Didot, serif; }
+  .ca-note p:last-child { font-style: italic; }
+
+  .ca-foot { grid-column: 7 / -20; grid-row: -5 / span 2; font-size: calc(12px * var(--ds-sf)); opacity: 0.8; }
+
+  :root[data-narrow] .ca { padding-bottom: calc(2 * var(--u)); }
+  :root[data-narrow] .ca::before { grid-row: 1 / -1; display: none; }
+  :root[data-narrow] .ca > *:not(.ca-scale):not(.ca-frame) { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .ca-head { grid-template-columns: 1fr; margin-top: var(--u); grid-row: 1; }
+  :root[data-narrow] .ca-swipe { display: block; font-style: italic; opacity: 0.8; margin-bottom: var(--u); }
+  :root[data-narrow] .ca-head h1 { font-size: calc(28px * var(--ds-sf)); line-height: calc(2 * var(--u)); margin-bottom: var(--u); }
+  :root[data-narrow] .ca-scale { grid-column: 1 / span 3; grid-row: 2; height: calc(var(--h) * var(--u)); }
+  :root[data-narrow] .ca-frame { grid-column: 4 / -1; grid-row: 2; height: calc((var(--h) + 1) * var(--u)); overflow-x: auto; overflow-y: hidden; }
+  :root[data-narrow] .ca-art { width: calc(40 * var(--u)); height: calc(var(--h) * var(--u)); overflow: hidden; }
+  :root[data-narrow] .ca-scale span { font-size: calc(10px * var(--ds-sf)); padding-right: calc(var(--u) / 4); }
+  :root[data-narrow] .ca-key { margin-top: var(--u); overflow: visible; grid-row: 3; }
+  :root[data-narrow] .ca-foot { margin-top: var(--u); grid-row: 4; }

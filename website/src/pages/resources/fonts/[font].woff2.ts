@@ -3,5 +3,5 @@ const names = ['Inter-Arrows', 'GT-America-Standard-Regular', 'GT-America-Standa
 export const getStaticPaths = () => names.map(font => ({ params: { font } }));
 export const GET = ({ params }: { params: { font?: string } }) => {
   if (!params.font || !names.includes(params.font)) return new Response('Not found', { status: 404 });
-  return new Response(readFileSync(new URL(`../../../../../DS1/1-root/fonts/${params.font}.woff2`, import.meta.url)), { headers: { 'Content-Type': 'font/woff2', 'Access-Control-Allow-Origin': '*' } });
+  return new Response(readFileSync(new URL(`../../../../../ds1/1-root/fonts/${params.font}.woff2`, import.meta.url)), { headers: { 'Content-Type': 'font/woff2', 'Access-Control-Allow-Origin': '*' } });
 };

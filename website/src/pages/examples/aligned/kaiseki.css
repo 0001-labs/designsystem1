@@ -1,0 +1,101 @@
+  html { background: #e8e1d0; }
+  .kaiseki {
+    --paper: #e8e1d0;
+    --ink: #1f1c18;
+    --wash: #554d43;
+    --momiji: #b3261e;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', serif;
+    font-size: calc(16px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  .washi { grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .kaiseki > :not(.washi) { z-index: 1; }
+
+  /* Vertical lines: each character a square, the face sixteen units and four of air. */
+  .kaiseki [lang='ja'] { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: calc(4px * var(--ds-sf)); font-feature-settings: 'vpal' 0; }
+
+  /* The title column at the right edge, the seal under it. */
+  .title { grid-column: -11 / -3; grid-row: 4 / -6; display: flex; flex-direction: row-reverse; gap: var(--u); writing-mode: horizontal-tb; }
+  .title h1 { margin: 0; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: calc(12px * var(--ds-sf)); font-weight: 600; }
+  .title h1 { flex: none; width: calc(3 * var(--u)); }
+  .title p { flex: none; width: var(--u); margin: 0; color: var(--wash); }
+  .title .house { margin-top: calc(5 * var(--u)); color: var(--ink); }
+  .title .date { margin-top: calc(9 * var(--u)); }
+  .seal {
+    grid-column: -7 / span 3;
+    grid-row: -8 / span 4;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: var(--momiji);
+    color: var(--paper);
+    font-size: calc(30px * var(--ds-sf));
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0 !important;
+    box-shadow: inset 0 0 0 calc(3px * var(--ds-sf)) var(--momiji), inset 0 0 0 calc(4px * var(--ds-sf)) var(--paper);
+  }
+  .seal span { display: block; }
+
+  /* Seven courses, right to left, five squares each, a faint rule between them. */
+  .courses {
+    grid-column: -48 / -13;
+    grid-row: 4 / -3;
+    display: grid;
+    grid-template-columns: repeat(7, calc(5 * var(--u)));
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .course {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: repeat(5, var(--u));
+    grid-template-rows: calc(2 * var(--u)) 1fr calc(6 * var(--u));
+    box-shadow: inset calc(-1px * var(--ds-sf)) 0 rgb(31 28 24 / 0.18);
+    min-height: 0;
+  }
+  .course:first-child { box-shadow: none; }
+  .num { grid-column: 4 / span 1; grid-row: 1; color: var(--momiji); font-size: calc(16px * var(--ds-sf)); }
+  .course h2 { grid-column: 3 / span 2; grid-row: 2; margin: 0; font-size: calc(32px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: calc(8px * var(--ds-sf)); font-weight: 600; }
+  .dish { grid-column: 1 / span 2; grid-row: 2; margin: 0; justify-self: end; max-block-size: 100%; overflow: hidden; }
+  .en { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-inline: calc(var(--u) / 2); font-family: 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(12px * var(--ds-sf)); line-height: calc(var(--u) * 0.8); color: var(--wash); overflow: hidden; }
+  .en b { display: block; font-style: italic; font-weight: normal; color: var(--ink); font-size: calc(14px * var(--ds-sf)); line-height: var(--u); margin-block-end: calc(var(--u) * 0.2); }
+
+  /* The leaf and the colophon to the left. */
+  .leaf { grid-column: 6 / span 14; grid-row: 8 / span 14; width: 100%; height: 100%; overflow: visible; transform: rotate(-18deg); }
+  .leaf polygon { fill: var(--momiji); }
+  .leaf .stem { fill: none; stroke: var(--momiji); stroke-width: 1.6; stroke-linecap: round; }
+  .leaf .veins path { fill: none; stroke: rgb(232 225 208 / 0.35); stroke-width: 0.6; }
+  .colophon { grid-column: 4 / span 14; grid-row: -16 / -3; align-self: end; font-family: 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(14px * var(--ds-sf)); color: var(--ink); }
+  .colophon h3 { margin: 0 0 var(--u); font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: normal; font-style: italic; }
+  .colophon p { margin: 0 0 var(--u); }
+  .colophon .small { color: var(--wash); font-size: calc(12px * var(--ds-sf)); margin: 0; }
+
+  /* A smaller computer: the colophon gives way to the courses. */
+  @media (max-width: 1360px) {
+    .kaiseki .colophon { grid-column: 3 / span 14; }
+    .kaiseki .leaf { grid-column: 3 / span 12; grid-row: 4 / span 12; }
+  }
+  @media (max-width: 1100px) {
+    :root:not([data-narrow]) .kaiseki .colophon { display: none; }
+  }
+
+  /* Narrow: the title, then each course as a block of vertical lines with the English beside it. */
+  :root[data-narrow] .kaiseki { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .washi { grid-area: auto; position: absolute; inset: 0; z-index: 0; }
+  :root[data-narrow] .title { grid-column: 2 / -2; grid-row: 2 / span 14; }
+  :root[data-narrow] .title .house { margin-top: var(--u); }
+  :root[data-narrow] .title .date { margin-top: calc(4 * var(--u)); }
+  :root[data-narrow] .seal { grid-column: 2 / span 3; grid-row: 13 / span 3; }
+  :root[data-narrow] .leaf { grid-column: 2 / span 4; grid-row: 6 / span 4; }
+  :root[data-narrow] .courses { grid-column: 2 / -2; grid-row: 18; grid-template-columns: 1fr; direction: ltr; margin-top: var(--u); }
+  :root[data-narrow] .course { grid-template-columns: repeat(12, var(--u)); grid-template-rows: var(--u) calc(16 * var(--u)); box-shadow: inset 0 calc(-1px * var(--ds-sf)) rgb(31 28 24 / 0.18); padding-block: var(--u); }
+  :root[data-narrow] .num { grid-column: 12; grid-row: 1; }
+  :root[data-narrow] .course h2 { grid-column: 10 / span 2; grid-row: 1 / span 2; }
+  :root[data-narrow] .dish { grid-column: 8 / span 2; grid-row: 1 / span 2; justify-self: end; }
+  :root[data-narrow] .en { grid-column: 1 / span 7; grid-row: 1 / span 2; padding-inline: 0; font-size: calc(13px * var(--ds-sf)); line-height: var(--u); }
+  :root[data-narrow] .colophon { grid-column: 2 / -2; grid-row: 19; margin-top: calc(2 * var(--u)); }

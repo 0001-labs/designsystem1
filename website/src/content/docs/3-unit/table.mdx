@@ -3,8 +3,8 @@ title: Table
 description: Rows one square high on hairlines, from data or on a native table.
 ---
 
-import ComponentExample from "../../../components/ComponentExample.astro";
-import ConstraintList from "../../../components/ConstraintList.astro";
+import ComponentExample from "../../../components/ComponentExample";
+import ConstraintList from "../../../components/ConstraintList";
 
 <ConstraintList component="ds-table" />
 
@@ -31,6 +31,7 @@ Set the properties after the component has been registered. In Lit, bind them: `
 | `columns` | Array | `[]` | Headers. A string is a label read from its lowercase key (`"Users"` reads `users`); an object is `{ key, label, numeric? }`. Empty, the first row's keys are the headers. |
 | `footer` | Object or Array | none | A totals row under the body. |
 | `resizable` | boolean | false | Drag a column boundary; release snaps to whole grid squares. Arrow keys resize one square, Shift five; Escape cancels a drag. |
+| `frame` | boolean | false | Draws a frame and shared lines between cells. |
 | `sticky` | boolean | false | Keeps the first column in place while the table scrolls sideways. |
 | `sheet` | boolean | false | A spreadsheet: every cell four squares by one, columns lettered and rows numbered. See [Sheet](#sheet). |
 | `reorderable` | boolean | false | A sheet's rows move by the grip on their number. See [Moving rows](#moving-rows). |
@@ -55,15 +56,15 @@ table.footer = { product: "Total", users: 120 };
 
 ## Frame
 
-`data-frame` on a native `.ds-table` draws the same rows in a rounded 1px frame with a 1px line between columns, for a list of things a person opens. Every line is drawn inside the cells' squares, so each row keeps its 20px pitch and the last row's rule is the frame's foot; words stand 4px in from the lines, and fills in the cells stay inside the corners (`--ds-table-radius`, the card's corner by default).
+Use `frame` for a table with a rounded 1px outline. Neighbouring cells share one line on the grid, and text starts 4px inside each cell. The frame keeps fills within its corners (`--ds-table-radius`). Native tables use `data-frame`.
 
 ```html
-<table class="ds-table" data-frame>…</table>
+<ds-table frame></ds-table>
 ```
 
 ## Sheet
 
-For a lot of data, as in a spreadsheet, give the table `sheet`. Every cell is four squares wide and one high, 80 by 20, with its 1px lines at its end and its foot, so its words have 79 by 19 and stand 4px in on the sixteen, as an Ezo item's do. Numbers keep to the column's end. A cell's words never widen it: what does not fit fades out over the cell's last square, never an ellipsis. The fade is on the words alone, so it fades into whatever is behind them, the paper or a selected or hovered cell's fill, and only where they are cut: words that fit stay whole. Words fade at their end; a number keeps its last digits against the column's end and fades its first ones, in either direction of writing. Above the column labels a row of letters (A, B … Z, AA …) names the columns, and a column two squares wide numbers the rows; both stay in place while the sheet scrolls both ways. A selected cell (`aria-selected="true"`) is ringed rather than filled. With `reorderable` the rows move by a grip on their number; see [Moving rows](#moving-rows).
+For a lot of data, as in a spreadsheet, give the table `sheet`. Each data cell starts at four squares wide and one square high. Neighbours share one 1px line and text starts 4px in. Numbers keep to the column's end. A cell's words never widen it: what does not fit fades out over the cell's last square, never an ellipsis. The fade is on the words alone, so it fades into whatever is behind them, the paper or a selected or hovered cell's fill, and only where they are cut: words that fit stay whole. Words fade at their end; a number keeps its last digits against the column's end and fades its first ones, in either direction of writing. Above the column labels a row of letters (A, B … Z, AA …) names the columns, and a column two squares wide numbers the rows; both stay in place while the sheet scrolls both ways. A selected cell (`aria-selected="true"`) is ringed rather than filled. With `reorderable` the rows move by a grip on their number; see [Moving rows](#moving-rows).
 
 <ComponentExample example="table-sheet" />
 
@@ -97,7 +98,7 @@ The grips take the keyboard as one stop: ↑ and ↓, Home and End move between 
 Every move asks first with a cancelable `table-move` whose `detail` is `{ from, to }`, both counted from 0. Left alone, the table moves the row in its own `data` (a new array; read it back from `table.data`). When the rows are the page's, prevent it, move them in your own state and set `data` again; the row waits where it was dropped until they arrive, and glides back if they do not. `moveRow(rows, from, to)` from `ds-table.ts` gives the new order.
 
 ```js
-import { moveRow } from "@0001-labs/design-system-1/DS1/3-unit/ds-table";
+import { moveRow } from "@0001-labs/design-system-1/ds1/3-unit/ds-table";
 
 sheet.reorderable = true;
 sheet.addEventListener("table-move", event => {
@@ -107,20 +108,23 @@ sheet.addEventListener("table-move", event => {
 });
 ```
 
-In React, `Table` takes `onMove`, and with it the rows are the page's:
+In React, listen to `table-move` on the element, and the rows are the page's:
 
 ```tsx
-import { Table } from "@0001-labs/design-system-1/DS1/react/table";
-import { moveRow } from "@0001-labs/design-system-1/DS1/3-unit/ds-table";
+import "@0001-labs/design-system-1/ds1/3-unit/ds-table";
+import { moveRow } from "@0001-labs/design-system-1/ds1/3-unit/ds-table";
 
 const [rows, setRows] = useState(sales);
-<Table sheet reorderable label="A year of print sales" columns={columns} data={rows}
-  onMove={({ from, to }) => setRows(current => moveRow(current, from, to))} />
+<ds-table sheet reorderable label="A year of print sales" columns={columns} data={rows}
+  ontable-move={event => {
+    event.preventDefault();
+    setRows(current => moveRow(current, event.detail.from, event.detail.to));
+  }} />
 ```
 
 The totals row stays where it is. Moving rows belongs to the element; a native `.ds-table[data-sheet]` has no grips.
 
-[Row](/3-unit/row/) · [Use with HTML](/start-here/quick-start/)
+[Row](/3-unit/row/) · [Let's begin](/)
 
 ## Open row details
 

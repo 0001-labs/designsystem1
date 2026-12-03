@@ -3,7 +3,7 @@ title: Formatting
 description: Dates, times, relative time, numbers, money, prices and lists in the current language, through cached Intl formatters
 ---
 
-Design system 1 writes dates, times, numbers, money, prices and lists the way the reader's language writes them. Every function formats in the [current language](/1-root/languages/#choosing-and-remembering-a-language), or in a language passed to it, through the platform's `Intl` formatters (`DS1/0-face/format.ts`, and `DS1/0-face/pricing.ts` for prices).
+Design system 1 writes dates, times, numbers, money, prices and lists the way the reader's language writes them. Every function formats in the [current language](/1-root/languages/#choosing-and-remembering-a-language), or in a language passed to it, through the platform's `Intl` formatters (`ds1/1-root/i18n.ts`, and `ds1/1-root/i18n.ts` for prices).
 
 ```javascript
 import { formatDate, formatMoney, formatRelativeTime, setLanguage } from "@0001-labs/design-system-1";
@@ -167,7 +167,7 @@ Any other `Intl.NumberFormat` option applies too (`signDisplay: "exceptZero"` fo
 
 ## Prices
 
-The pricing module says which currency a reader is most likely to think in and writes prices in it (`DS1/0-face/pricing.ts`). The amounts come from the product's billing; this only says how they read. It writes them through `formatMoney`, so the currency's decimals and the language's separators are right.
+The pricing module says which currency a reader is most likely to think in and writes prices in it (`ds1/1-root/i18n.ts`). The amounts come from the product's billing; this only says how they read. It writes them through `formatMoney`, so the currency's decimals and the language's separators are right.
 
 ```javascript
 import { formatPrice, getPriceCurrency, getPriceLabel } from "@0001-labs/design-system-1";
@@ -239,10 +239,10 @@ formatMoney(order.amount, order.currency, { minor: true, language: request.langu
 
 ## Copying it
 
-Products that copy Design system 1 with Sync 1 get `format.ts` and `pricing.ts` in the `languages` export, beside the language runtime they import, in `0-face/`. A product with a vendored copy imports them from its copy:
+Products that copy Design system 1 with Sync 1 get `format.ts` and `pricing.ts` in the `languages` export, beside the language runtime they import, in `1-root/`. A product with a vendored copy imports them from its copy:
 
 ```javascript
-import { formatMoney } from "./ds1/0-face/format";
+import { formatMoney } from "./ds1/1-root/i18n";
 ```
 
-`format.ts` and every other module in `0-face/` type-check under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types), so a strict product can check its copy as it is; a test in Design system 1 holds them to it.
+`format.ts` and every other module in `1-root/` type-check under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types), so a strict product can check its copy as it is; a test in Design system 1 holds them to it.

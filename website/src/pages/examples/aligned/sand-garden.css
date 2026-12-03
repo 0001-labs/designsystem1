@@ -1,0 +1,49 @@
+  html { background: #e6e3db; }
+  .karesansui {
+    --paper: #e6e3db;
+    --ink: #3b3933;
+    --quiet: #7d796f;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Hiragino Mincho ProN', 'Hoefler Text', Georgia, serif;
+    font-size: calc(14px * var(--ds-sf));
+    line-height: var(--u);
+  }
+  :where(.karesansui) :is(p, h1) { margin: 0; }
+
+  .place { grid-column: 4 / -16; grid-row: 2 / span 2; display: flex; align-items: baseline; gap: calc(2 * var(--u)); }
+  .place h1 { font-size: calc(20px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 300; letter-spacing: 0.02em; }
+  .place p { color: var(--quiet); }
+
+  .garden { grid-column: 3 / -15; grid-row: 4 / -4; display: block; cursor: crosshair; touch-action: none; }
+
+  .poem { grid-column: -12 / -4; grid-row: 4 / span 12; display: flex; justify-content: center; }
+  .tate {
+    writing-mode: vertical-rl;
+    font-size: calc(26px * var(--ds-sf));
+    line-height: calc(2 * var(--u));
+    letter-spacing: 0.3em;
+    font-weight: 300;
+  }
+  .english { grid-column: -13 / -3; grid-row: 18 / -4; display: flex; flex-direction: column; gap: var(--u); }
+  .haiku { font-style: italic; font-family: 'Hoefler Text', 'Iowan Old Style', Georgia, serif; font-size: calc(15px * var(--ds-sf)); }
+  .how { color: var(--quiet); font-size: calc(12px * var(--ds-sf)); }
+  .rake {
+    all: unset;
+    align-self: start;
+    height: calc(2 * var(--u));
+    padding-inline: var(--u);
+    box-shadow: inset 0 0 0 1px var(--ink);
+    font: calc(14px * var(--ds-sf)) / calc(2 * var(--u)) 'Hiragino Mincho ProN', Georgia, serif;
+    cursor: pointer;
+  }
+  .rake:hover { background: var(--ink); color: var(--paper); }
+  .rake:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .foot { grid-column: 4 / -16; grid-row: -3 / span 1; color: var(--quiet); font-size: calc(12px * var(--ds-sf)); }
+
+  :root[data-narrow] .karesansui { padding-bottom: calc(3 * var(--u)); }
+  :root[data-narrow] .karesansui > * { grid-column: 2 / -2; grid-row: auto; }
+  :root[data-narrow] .place { flex-direction: column; gap: 0; margin-block: var(--u); }
+  :root[data-narrow] .garden { width: calc((var(--across) - 2) * var(--u)); height: calc(18 * var(--u)); }
+  :root[data-narrow] .poem { margin-block: var(--u); }
+  :root[data-narrow] .foot { margin-top: var(--u); }

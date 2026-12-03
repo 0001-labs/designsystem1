@@ -1,14 +1,14 @@
-import '../../website/src/styles/custom.css';
+import '../docs-kit/layout/docs-appearance.css';
 import '../../website/src/styles/component-example.css';
 import '../../website/src/styles/example-code.css';
-import '../../DS1/2-core/ds-button';
+import '../../ds1/2-core/ds-button';
 import { wireExampleView } from '../../website/src/lib/example-view';
 import { mountCodeEditors } from '../../website/src/lib/example-code-editor';
 import { wireCodeCopy } from '../../website/src/lib/example-controls';
-import './src/index';
-import '../../DS1/1-root/prose.css';
+import '../../ds1/extensions/applike/index';
+import '../../ds1/1-root/prose.css';
 
-export function mountPrivateExamples(root: ParentNode = document): void {
+export function mountAppLikeExamples(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>('.preview').forEach((preview, index) => {
     const section = document.createElement('section');
     section.className = 'component-example';
@@ -22,7 +22,7 @@ export function mountPrivateExamples(root: ParentNode = document): void {
     wireExampleView(section, mountCodeEditors);
     wireCodeCopy(section.querySelector('[data-example-code]')!);
   });
-  const handle = root.querySelector<import('./src/2-core/ds-spacing-handle').SpacingHandle>('ds-spacing-handle');
+  const handle = root.querySelector<import('../../ds1/extensions/applike/2-core/ds-spacing-handle').SpacingHandle>('ds-spacing-handle');
   if (handle) {
     const update = (value: number) => { handle.options = { ...handle.options, value }; };
     handle.options = { value: 20, min: 0, max: 100, step: 10, onPreview: update, onCommit: update };
@@ -30,14 +30,11 @@ export function mountPrivateExamples(root: ParentNode = document): void {
 }
 
 if (typeof document !== 'undefined' && location.pathname.startsWith('/private-app/')) {
-  mountPrivateExamples();
-  const component = document.documentElement.dataset.component ?? 'keyboard-shortcut';
-  if (window.parent === window) location.replace(`https://designsystem1.com/libraries/workspace/?internal=${encodeURIComponent(component)}`);
+  mountAppLikeExamples();
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'ds1:docs-theme') return;
     const scale = Number(event.data.scale);
     if (Number.isFinite(scale) && scale > 0 && scale <= 4) {
-      document.documentElement.style.setProperty('--sf', String(scale));
       document.documentElement.style.setProperty('--ds-sf', String(scale));
     }
     const dark = event.data.theme === 'dark';

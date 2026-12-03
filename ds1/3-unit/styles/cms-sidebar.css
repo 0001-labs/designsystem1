@@ -1,0 +1,64 @@
+ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site], summary) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ds-unit) / 2);
+  min-block-size: calc(2 * var(--ds-unit));
+  min-inline-size: 0;
+  padding-inline: calc(var(--ds-unit) / 2);
+  border-radius: var(--ds-radius);
+  color: var(--ds-text-color-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+ds-sidebar[variant="cms"] [slot="header"] {
+  color: var(--ds-text-color);
+  font-weight: var(--ds-type-weight-bold);
+}
+ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site])[aria-current="page"] {
+  background: var(--ds-row-fill-current);
+  color: var(--ds-text-color);
+}
+@media (hover: hover) {
+  ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site], summary):hover {
+    background: var(--ds-row-fill-hover);
+    color: var(--ds-text-color);
+  }
+}
+ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site], summary):active { background: var(--ds-row-fill-press); }
+ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site], summary):focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+ds-sidebar[variant="cms"] :is([data-sidebar-row], summary) ds-icon { flex: none; }
+ds-sidebar[variant="cms"] [data-sidebar-label] {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+ds-sidebar[variant="cms"] details > summary { list-style: none; }
+ds-sidebar[variant="cms"] details > summary::-webkit-details-marker { display: none; }
+ds-sidebar[variant="cms"] details[open] > summary ds-icon { transform: rotate(90deg); }
+ds-sidebar[variant="cms"] details [data-sidebar-row] { padding-inline-start: var(--ds-unit); }
+ds-sidebar[variant="cms"] [data-sidebar-avatar] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--ds-unit);
+  inline-size: var(--ds-unit);
+  block-size: var(--ds-unit);
+  border-radius: 50%;
+  background: var(--ds-row-fill-current);
+  color: var(--ds-text-color);
+}
+ds-sidebar[variant="cms"] [data-sidebar-site] {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--ds-border-color);
+}
+ds-sidebar[variant="cms"] [data-sidebar-site] img { display: block; inline-size: 100%; block-size: auto; }
+ds-sidebar[variant="cms"] [data-sidebar-site] [data-sidebar-row] { pointer-events: none; }
+@media (forced-colors: active) {
+  ds-sidebar[variant="cms"] :is([data-sidebar-row], [data-sidebar-site])[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

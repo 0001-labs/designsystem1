@@ -7,15 +7,15 @@ const composition = `<style>
 .brand-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-width:0; }
 .brand-between { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
 .brand-grow { flex:1; min-width:0; }
-.brand-giant { --ds-sf:calc(2 * var(--sf, 1)); --ds-display-text-size:36px; }
-.brand-big { --ds-sf:calc(1.5 * var(--sf, 1)); --ds-display-text-size:24px; }
-.brand-lead { --ds-sf:calc(1.5 * var(--sf, 1)); }
+.brand-giant { --ds-sf:calc(2 * var(--ds-sf, 1)); --ds-display-text-size:36px; }
+.brand-big { --ds-sf:calc(1.5 * var(--ds-sf, 1)); --ds-display-text-size:24px; }
+.brand-lead { --ds-sf:calc(1.5 * var(--ds-sf, 1)); }
 .brand-status:empty { display:none; }
 [hidden] { display:none!important; }
 
 /* The band: the brand's colour behind the header, the places and the opening, ending two squares
    under the search so the search stands across its edge. */
-.trip-band { color:var(--brand-band-ink); background:linear-gradient(var(--brand-band) calc(100% - 3 * var(--ds-unit)), transparent 0); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 80%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 55%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); --button-text-color:var(--brand-band-ink); }
+.trip-band { color:var(--brand-band-ink); background:linear-gradient(var(--brand-band) calc(100% - 3 * var(--ds-unit)), transparent 0); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 80%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 55%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); }
 .trip-band .trip-search { --ds-text-color:var(--brand-band-ink); }
 .trip-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
 .trip-places { display:flex; flex-wrap:wrap; gap:calc(var(--ds-unit) / 2); }
@@ -23,10 +23,10 @@ const composition = `<style>
 .trip-account { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); }
 .trip-level { color:var(--brand-highlight); }
 .trip-search { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) auto; gap:4px; margin:-4px; padding:4px; background:var(--brand-highlight); border-radius:var(--ds-radius-card); }
-.trip-field { box-sizing:border-box; display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:calc(56px * var(--sf, 1)); padding:0 calc(var(--ds-unit) / 2) calc(4px * var(--sf, 1)); background:var(--ds-paper); color:var(--ds-text-color); border-radius:calc(var(--ds-radius-card) - 4px); --ds-text-color:light-dark(#1a1a1a, #f2f5fa); --ds-text-color-muted:light-dark(#595959, #a8b3c4); --ds-border-color:light-dark(#e0e4ea, #2f3a49); --ds-fill:light-dark(#f2f4f7, #1f2733); }
+.trip-field { box-sizing:border-box; display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:calc(56px * var(--ds-sf, 1)); padding:0 calc(var(--ds-unit) / 2) calc(4px * var(--ds-sf, 1)); background:var(--ds-paper); color:var(--ds-text-color); border-radius:calc(var(--ds-radius-card) - 4px); --ds-text-color:light-dark(#1a1a1a, #f2f5fa); --ds-text-color-muted:light-dark(#595959, #a8b3c4); --ds-border-color:light-dark(#e0e4ea, #2f3a49); --ds-fill:light-dark(#f2f4f7, #1f2733); }
 .trip-field > ds-icon { flex:none; }
 .trip-field-words { display:grid; grid-template-columns:minmax(0,1fr); flex:1; min-width:0; justify-items:start; }
-.trip-field-words > ds-text { line-height:calc(16px * var(--sf, 1)); padding-top:calc(4px * var(--sf, 1)); }
+.trip-field-words > ds-text { line-height:calc(16px * var(--ds-sf, 1)); padding-top:calc(4px * var(--ds-sf, 1)); }
 .trip-field ds-input { width:100%; --ds-input-placeholder-color:#595959; }
 .trip-search > ds-button { align-self:stretch; }
 .trip-search > ds-button { --ds-control-size:56px; }
@@ -35,15 +35,15 @@ const composition = `<style>
 .trip-recent { display:grid; grid-template-columns:calc(6 * var(--ds-unit)) minmax(0,1fr); min-height:calc(8 * var(--ds-unit)); }
 .trip-recent ds-image { align-self:stretch; }
 .trip-recent-words { display:grid; align-content:center; gap:0; padding:0 var(--ds-unit); }
-.trip-recent-words > div { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); line-height:calc(16px * var(--sf, 1)); }
+.trip-recent-words > div { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
 .trip-review { display:grid; grid-template-columns:calc(5 * var(--ds-unit)) minmax(0,1fr); gap:var(--ds-unit); align-items:start; }
 .trip-review a { color:var(--ds-accent-color); }
 
 /* The design tool's page. */
 .easel-bar { display:flex; align-items:flex-end; gap:var(--ds-unit); padding:var(--ds-unit); border-bottom:1px solid var(--ds-border-color); }
-.easel-mark { display:inline-grid; grid-template-columns:repeat(2, calc(8px * var(--sf, 1))); gap:calc(2px * var(--sf, 1)); padding-bottom:calc(2px * var(--sf, 1)); }
-.easel-mark span { width:calc(8px * var(--sf, 1)); height:calc(8px * var(--sf, 1)); border-radius:50%; }
-.easel-nav { display:flex; align-items:flex-end; gap:calc(4px * var(--sf, 1)); }
+.easel-mark { display:inline-grid; grid-template-columns:repeat(2, calc(8px * var(--ds-sf, 1))); gap:calc(2px * var(--ds-sf, 1)); padding-bottom:calc(2px * var(--ds-sf, 1)); }
+.easel-mark span { width:calc(8px * var(--ds-sf, 1)); height:calc(8px * var(--ds-sf, 1)); border-radius:50%; }
+.easel-nav { display:flex; align-items:flex-end; gap:calc(4px * var(--ds-sf, 1)); }
 .easel-hero { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr); gap:calc(2 * var(--ds-unit)); align-items:center; padding:calc(4 * var(--ds-unit)) var(--ds-unit); }
 .easel-hero > :last-child { justify-self:center; }
 .easel-section { display:grid; gap:calc(2 * var(--ds-unit)); padding:calc(2 * var(--ds-unit)) var(--ds-unit); }
@@ -59,8 +59,8 @@ const composition = `<style>
  .easel-nav, .easel-secondary { display:none; }
 }
 @media(max-width:600px) {
- .brand-giant { --ds-sf:var(--sf, 1); --ds-display-text-size:30px; }
- .brand-big, .brand-lead { --ds-sf:var(--sf, 1); }
+ .brand-giant { --ds-display-text-size:30px; }
+ .brand-big, .brand-lead { }
  .trip-search { grid-template-columns:minmax(0,1fr); }
  .trip-account ds-text, .trip-secondary { display:none; }
  .trip-recent { grid-template-columns:calc(4 * var(--ds-unit)) minmax(0,1fr); }
@@ -142,7 +142,7 @@ document.querySelector('#recent').addEventListener('ds-card-press', () => { docu
     name: 'Design tool', use: 'A design tool’s home page in the Studio library: black on white, menus in the bar, outlined and ink buttons in three sizes and a strip held at the foot.', height: 900,
     library: library('studio'),
     html: `${composition}<header class="easel-bar">
-  <span class="easel-mark" aria-label="Easel" role="img"><span style="background:var(--one-tuned-red)"></span><span style="background:var(--one-orange)"></span><span style="background:var(--one-sharp-blue)"></span><span style="background:var(--one-apple-green)"></span></span>
+  <span class="easel-mark" aria-label="Easel" role="img"><span style="background:var(--ds-palette-tuned)"></span><span style="background:var(--ds-palette-orange)"></span><span style="background:var(--ds-palette-sharp)"></span><span style="background:var(--ds-palette-apple)"></span></span>
   <nav class="easel-nav" aria-label="Easel">${menu('menu-products', 'Products', ['Design', 'Prototype', 'Slides', 'Sites', 'Whiteboard'])}${menu('menu-solutions', 'Solutions', ['For teams', 'For schools', 'For agencies'])}${menu('menu-community', 'Community', ['Files', 'Plugins', 'Events'])}${menu('menu-resources', 'Resources', ['Help', 'Courses', 'Blog'])}<ds-button data-size="medium" href="#pricing">Pricing</ds-button></nav>
   <span class="brand-grow"></span>
   <ds-button data-size="medium" href="#sign-in" class="easel-secondary">Sign in</ds-button><ds-button data-size="medium" data-face="outlined" href="#sales" class="easel-secondary">Talk to sales</ds-button><ds-button data-size="medium" primary href="#start">Start for free</ds-button>
@@ -156,8 +156,8 @@ document.querySelector('#recent').addEventListener('ds-card-press', () => { docu
   <section class="easel-section" id="products">
     <div class="brand-between">${big('From the first sketch to the shipped thing.')}<ds-button data-size="medium" data-face="outlined" href="#products">See all products</ds-button></div>
     <ds-bento>
-      <ds-card tone="tuned-red" data-span="2" media="bleed"><span slot="label">Design</span><span slot="title">Every screen, every state, side by side.</span>${media('easel-file-app.jpg', 'App screens laid out on a canvas', '16 / 9')}</ds-card>
-      <ds-card tone="sharp-blue"><span slot="label">Prototype</span><span slot="title">Press play on a design.</span>${text('Link the screens, then try it on your phone before anything is built.', 'wrap')}</ds-card>
+      <ds-card tone="tuned" data-span="2" media="bleed"><span slot="label">Design</span><span slot="title">Every screen, every state, side by side.</span>${media('easel-file-app.jpg', 'App screens laid out on a canvas', '16 / 9')}</ds-card>
+      <ds-card tone="sharp"><span slot="label">Prototype</span><span slot="title">Press play on a design.</span>${text('Link the screens, then try it on your phone before anything is built.', 'wrap')}</ds-card>
       <ds-card tone="orange"><span slot="label">Slides</span><span slot="title">Decks in the same file.</span>${text('Present the work where it lives.', 'wrap')}</ds-card>
       <ds-card tone="ink" data-span="2" media="bleed"><span slot="label">Sites</span><span slot="title">Publish the design as it is.</span>${media('easel-file-poster.jpg', 'A website page designed on the canvas', '16 / 9')}</ds-card>
     </ds-bento>

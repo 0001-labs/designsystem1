@@ -1,0 +1,27 @@
+  html, body { margin: 0; padding: 0; background: var(--ds-paper, var(--ds-background)); color: var(--ds-text-color); }
+  .docs-app .docs-sidebar-shell { padding: 0; }
+  .main-content { height: 100%; min-width: 0; overflow-y: auto; }
+  .main-content--app { padding: 0; overflow: hidden; }
+  .docs-tool { container: tool / inline-size; min-width: 0; }
+  .main-content--tools :is(.docs-container, .content-panel) { max-width: none; }
+  .main-content--tools .right-sidebar-container { display: none; }
+  .docs-app--editor {
+    --shell-paper: light-dark(color-mix(in srgb, var(--ds-zenith-blue) 22%, var(--ds-paper, var(--ds-background))), color-mix(in srgb, var(--ds-zenith-blue) 7%, var(--ds-paper, var(--ds-background))));
+    --shell-ink: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
+  }
+  .docs-app--editor::part(nav),
+  .docs-app--editor::part(drawer) {
+    background-color: var(--shell-paper);
+    background-image: linear-gradient(to right, var(--shell-ink) 1px, transparent 1px), linear-gradient(to bottom, var(--shell-ink) 1px, transparent 1px);
+    background-size: var(--ds-unit) var(--ds-unit);
+    background-position: -0.5px -0.5px;
+    background-attachment: local;
+  }
+  .docs-app--editor::part(nav) { display: flex; flex-direction: column; margin-inline-start: calc(-1 * var(--ds-unit)); padding-inline-start: var(--ds-unit); }
+  .docs-app--editor .docs-navigation { display: flex; flex: 1 0 auto; height: auto; }
+  .docs-app--editor .docs-sidebar-shell { display: flex; flex: 1 0 auto; height: auto; overflow: visible; }
+  .docs-app--editor #docs-navigation {
+    height: auto;
+    --ds-row-fill-current: color-mix(in srgb, var(--ds-text-color) 14%, transparent);
+    --ds-row-fill-hover: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
+  }
