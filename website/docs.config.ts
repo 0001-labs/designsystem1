@@ -13,7 +13,7 @@ export default defineSite({
   includeDoc: id => id.startsWith('extensions/') || isPublicComponent(id.split('/').at(-1)!),
   remarkPlugins: [remarkDocBlocks],
   social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/0001-labs/ds-one' }],
-  sitemap: { filter: url => !/^https:\/\/designsystem1\.com\/(examples|play|adoption|architecture|libraries\/design-system-1)\//.test(url) },
+  sitemap: { filter: url => !/^https:\/\/designsystem1\.com\/(examples|play|architecture|libraries\/design-system-1)\//.test(url) },
   redirects: {
     "/advanced/native/": "/extensions/native/",
     "/advanced/android/": "/extensions/native/android/",
@@ -39,6 +39,7 @@ export default defineSite({
     "/4-page/panel/": "/extensions/applike/panel/",
     "/3-unit/matrix/": "/3-unit/overview/",
     "/4-page/document/": "/4-page/overview/",
+    "/1-root/overview/": "/",
     "/1-root/pricing/": "/1-root/formatting/#prices",
     "/start-here/": "/",
     "/start-here/overview/": "/",
@@ -60,7 +61,6 @@ export default defineSite({
     build: { rollupOptions: { output: { manualChunks: docChunk } } },
   },
   sidebar: [
-        { label: "Let's begin", link: "/" },
         {
           label: "Root",
           items: [

@@ -1,14 +1,5 @@
 {
   "sources": {
-    "Aa": {
-      "build": {
-        "to": "website/src/vendor/aa",
-        "entries": [
-          "diagram",
-          "parse"
-        ]
-      }
-    },
     "Feedback loop": {
       "client": {
         "to": "website/src/vendor/feedback-loop"

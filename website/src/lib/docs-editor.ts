@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
-import { atomPattern, createEditor, createPlainEditor, type Editor } from '../vendor/aa/aa';
-import '../vendor/aa/aa.css';
+import { atomPattern, createEditor, createPlainEditor, type Editor } from '@0001-labs/aa';
+import '@0001-labs/aa/aa.css';
 import '../../../ds1/2-core/ds-message';
 import '../../../ds1/2-core/ds-button';
 import type { DocHeading } from '../../../shared/doc-pages';

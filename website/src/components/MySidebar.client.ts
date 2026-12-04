@@ -26,7 +26,7 @@
   }
 
   const overviewPaths: Record<string, string> = {
-    Root: '/1-root/overview/', Core: '/2-core/overview/',
+    Root: '/', Core: '/2-core/overview/',
     Unit: '/3-unit/overview/', Page: '/4-page/overview/',
     Icon: '/2-core/icon/',
   };
@@ -46,7 +46,6 @@
       const href = hrefOf(entry);
       const id = idOf(entry, index, parent);
       const item: SidebarItem = { id, label: label(entry.label), depth, href, current: isCurrent(entry) };
-      if (depth === 0 && index === 0) item.afterSlot = "intro-gap";
       if (!entry.entries) return [item];
       item.expanded = open.has(id);
       const section = [item, ...(item.expanded ? rows(entry.entries, depth + 1, id) : [])];
@@ -54,7 +53,7 @@
       return section;
     });
   }
-  for (const slot of editing ? ["shell-gap"] : ["intro-gap", "play-gap"]) {
+  for (const slot of editing ? ["shell-gap"] : ["play-gap"]) {
     const gap = document.createElement('div');
     gap.slot = slot;
     gap.className = editing ? 'sidebar-gap' : 'docs-gap';

@@ -2,7 +2,7 @@
 import { type Ctx } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/controls.css","../vendor/aa/aa.css"], scripts: ["./FontCatalog.client.ts"], scoped: './FontCatalog.scoped.css' });
+const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/controls.css","@0001-labs/aa/aa.css"], scripts: ["./FontCatalog.client.ts"], scoped: './FontCatalog.scoped.css' });
 
 export default async function FontCatalog(ctx: Ctx<any>) {
   ctx.use(files);

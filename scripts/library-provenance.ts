@@ -8,10 +8,10 @@ import type { ComponentCell } from "../shared/component-adoption";
 const addressPattern = "designsystem1\\.com/ds1/[0-9a-hjkmnp-tv-z]{20}/(latest|v/[1-9][0-9]*)\\.css";
 export const libraryAddress = new RegExp(addressPattern);
 export const libraryMarker = "data-library-control";
-export const libraryIssue = (connection: string) => `Drawn by a published design library (connected in ${connection}). Its rules are not verifiable against a DS1 revision: no lock records the published library version and content hash this product carries.`;
+export const libraryIssue = (connection: string) => `Drawn by a published design library (connected in ${connection}). Its rules are not verifiable against a DS1 revision: no pinned copy records the published library version and content hash this product carries.`;
 const liveIssue = (connection: string, latest: boolean) => latest
-  ? `${libraryIssue(connection)} It is fetched from latest.css, which changes with every publish; pin a version through Sync 1's library export.`
-  : `${libraryIssue(connection)} It is loaded from its address rather than a pinned copy; pin the version through Sync 1's library export.`;
+  ? `${libraryIssue(connection)} It is fetched from latest.css, which changes with every publish; pin a version as a ds1-library copy with its manifest.`
+  : `${libraryIssue(connection)} It is loaded from its address rather than a pinned copy; pin the version as a ds1-library copy with its manifest.`;
 
 const stamp = /^(?:@charset "[^"]*";\s*)?\/\* Design system 1 library, revision (sha256:[0-9a-f]{12}) \*\//;
 const pinnedPath = /^(?:(.*)\/)?ds1-library\/([0-9a-hjkmnp-tv-z]{20})\/v\/([1-9][0-9]*)\.css$/;
@@ -27,41 +27,26 @@ export interface PinnedLibrary {
 }
 
 export function pinnedLibraries(root: string): PinnedLibrary[] {
-  const lockPath = join(root, "sync.lock.json");
-  if (!existsSync(lockPath)) return [];
-  let lock: Record<string, { commit?: string; dirty?: boolean; files?: Record<string, string> }>;
-  try { lock = JSON.parse(readFileSync(lockPath, "utf8")); } catch { return []; }
-  const source = lock["Design system 1"];
-  const files = source?.files ?? {};
+  let tracked: string[];
+  try { tracked = execFileSync("git", ["ls-files", "-z", "--", "."], { cwd: root, encoding: "utf8" }).split("\0"); } catch { return []; }
   const pins: PinnedLibrary[] = [];
-  for (const path of Object.keys(files)) {
+  for (const path of tracked) {
     const match = pinnedPath.exec(path);
     if (!match) continue;
     const [, folder, id, number] = match;
     const version = Number(number);
     const issues: string[] = [];
-    let revision: string | undefined;
     const at = (file: string) => resolve(root, file);
-    const inside = (file: string) => at(file).startsWith(resolve(root) + "/");
-    if (!/^[a-f0-9]{40}$/.test(source?.commit ?? "")) issues.push("sync.lock.json records no DS1 commit for the copy.");
-    if (source?.dirty) issues.push("The copy was taken from DS1 with uncommitted changes.");
-    if (!inside(path) || !existsSync(at(path))) issues.push(`Missing: ${path}`);
-    else {
-      const css = readFileSync(at(path));
-      if (sha256(css) !== files[path]) issues.push(`Locally modified: ${path}`);
-      revision = stamp.exec(css.toString("utf8"))?.[1];
-      if (!revision) issues.push(`${path} carries no DS1 library stamp: it was not prepared by publishing.`);
-    }
+    const css = readFileSync(at(path));
+    const revision = stamp.exec(css.toString("utf8"))?.[1];
+    if (!revision) issues.push(`${path} carries no DS1 library stamp: it was not prepared by publishing.`);
     const manifestPath = `${folder ? `${folder}/` : ""}ds1-library/library-manifest.json`;
-    if (!files[manifestPath]) issues.push(`sync.lock.json records no ${manifestPath}.`);
-    else if (!inside(manifestPath) || !existsSync(at(manifestPath))) issues.push(`Missing: ${manifestPath}`);
+    if (!existsSync(at(manifestPath))) issues.push(`Missing: ${manifestPath}`);
     else {
-      const body = readFileSync(at(manifestPath));
-      if (sha256(body) !== files[manifestPath]) issues.push(`Locally modified: ${manifestPath}`);
       let manifest: Record<string, unknown> = {};
-      try { manifest = JSON.parse(body.toString("utf8")) as Record<string, unknown>; } catch { issues.push(`${manifestPath} is not JSON.`); }
+      try { manifest = JSON.parse(readFileSync(at(manifestPath), "utf8")) as Record<string, unknown>; } catch { issues.push(`${manifestPath} is not JSON.`); }
       if (manifest.library !== id || manifest.version !== version || manifest.file !== `${id}/v/${version}.css`) issues.push(`${manifestPath} names another library or version than ${path}.`);
-      if (manifest.sha256 !== files[path]) issues.push(`${manifestPath} records another hash than sync.lock.json for ${path}.`);
+      if (manifest.sha256 !== sha256(css)) issues.push(`Locally modified: ${path} differs from the hash ${manifestPath} records.`);
       if (revision && manifest.revision !== revision) issues.push(`${manifestPath} records another revision than ${path} is stamped with.`);
     }
     pins.push({ id: id!, version, path, revision, verified: !issues.length, issues });
@@ -268,5 +253,5 @@ export function countLibrarySite(cell: ComponentCell, file: string, site: Site, 
 }
 
 export const libraryMethod = [
-  "Published design libraries: a native control marked with a literal data-library-control attribute, or an imported JSX use of a wrapper whose exported component renders exactly one such control, in an app whose tracked source connects a published library, counts in the control's column. It is DS1 styles when the app loads a pinned copy (ds1-library/<id>/v/<n>.css from Sync 1's library export) and no library address, and the copy verifies: sync.lock.json records it and its manifest at a DS1 commit, both are unchanged, and the stylesheet carries the stamp publishing writes, naming the DS1 library revision that prepared it. A library loaded from its address (designsystem1.com/ds1/<id>/latest.css changes with every publish), or a copy that does not verify, counts as needs review. A wrapper's own face counts at its uses, not again. Native text a page-wide library sheet may draw is not inferred.",
+  "Published design libraries: a native control marked with a literal data-library-control attribute, or an imported JSX use of a wrapper whose exported component renders exactly one such control, in an app whose tracked source connects a published library, counts in the control's column. It is DS1 styles when the app loads a pinned copy (ds1-library/<id>/v/<n>.css, tracked in its source) and no library address, and the copy verifies: its manifest names it with its hash, it is unchanged, and the stylesheet carries the stamp publishing writes, naming the DS1 library revision that prepared it. A library loaded from its address (designsystem1.com/ds1/<id>/latest.css changes with every publish), or a copy that does not verify, counts as needs review. A wrapper's own face counts at its uses, not again. Native text a page-wide library sheet may draw is not inferred.",
 ];

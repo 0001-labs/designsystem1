@@ -182,4 +182,4 @@ The bleed is multiplied by `--ds-sf` like every other measure, so it is 5.36px o
 
 ## Copying it
 
-The module imports nothing. Sync 1's `root` export copies it alone with `"modules": ["scaling"]`, as `1-root/scaling.ts` (`"scriptsTo"` puts it in a folder apart from the stylesheets); see [Root](/1-root/overview/).
+The module imports nothing. Sync 1's `root` export copies it alone with `"modules": ["scaling"]`, as `1-root/scaling.ts` (`"scriptsTo"` puts it in a folder apart from the stylesheets); see [Root](/).

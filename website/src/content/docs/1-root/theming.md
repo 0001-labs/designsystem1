@@ -3,7 +3,7 @@ title: Theming
 description: Customize colours, typography, spacing and light or dark appearance
 ---
 
-Theming belongs to Root: CSS custom properties define the appearance that components share. Set defaults on the document and override public tokens on a component or containing surface. Start with the [Root setup](/1-root/overview/) and the [Colours](/colours/) and [Fonts](/1-root/fonts/) catalogues.
+Theming belongs to Root: CSS custom properties define the appearance that components share. Set defaults on the document and override public tokens on a component or containing surface. Start with the [Root setup](/) and the [Colours](/colours/) and [Fonts](/1-root/fonts/) catalogues.
 
 <span id="quick-customization"></span>
 ## Color system
@@ -61,7 +61,7 @@ Document type uses `--ds-typeface-regular`, `--ds-typeface-mono`, `--ds-type-siz
 
 ### Spacing
 
-Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/1-root/overview/#configure-the-stylesheet) for document setup and scaling.
+Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/#configure-the-stylesheet) for document setup and scaling.
 
 <span id="dark-mode-support"></span>
 ## Dark mode
@@ -193,4 +193,4 @@ Use the [Fonts catalogue](/1-root/fonts/) to inspect the available faces. This d
 
 <span id="learn-more"></span>
 
-Related: [Root overview](/1-root/overview/) · [Colours](/colours/) · [Fonts](/1-root/fonts/) · [Preferences](/1-root/preferences/).
+Related: [Root overview](/) · [Colours](/colours/) · [Fonts](/1-root/fonts/) · [Preferences](/1-root/preferences/).

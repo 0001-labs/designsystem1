@@ -7,7 +7,7 @@ import { applyDocEdit, docsSiteApi, isDocsSiteRoute } from './doc-pages';
 
 const PLAY_HOST = "play.designsystem1.com";
 import assets from "./assets/index.ts";
-import { architectureReport, architectureDocument, componentReport, type ReportsEnv } from "./reports.ts";
+import { architectureReport, architectureDocument, type ReportsEnv } from "./reports.ts";
 import { baseApi } from "./base.ts";
 import { licensedAssets } from "./licensed.ts";
 import { designSystemRead } from './gateway-read';
@@ -39,7 +39,7 @@ export default {
     if (url.hostname === DASH_HOST) return dashSite(request, env);
     if (/^\/system-(?:data|previews)\//i.test(decodeURIComponent(url.pathname))) return new Response("Not found", { status: 404 });
     if (url.hostname === ICON_HOST) return iconSite(request, env);
-    const ownerPath = /^\/(adoption|architecture|libraries\/design-system-1)(\/.*)?$/i.exec(decodeURIComponent(url.pathname));
+    const ownerPath = /^\/(architecture|libraries\/design-system-1)(\/.*)?$/i.exec(decodeURIComponent(url.pathname));
     if (ownerPath && (url.hostname !== 'designsystem1.com' || (ownerPath[2] ?? '/') !== '/')) return new Response('Not found', { status: 404 });
     const ownerDocument = ownerPath?.[1]!.toLowerCase();
     if (url.hostname === 'designsystem1.com') {
@@ -88,7 +88,8 @@ export default {
       '/4-page/layouts': '/start-here/examples/layouts/',
       '/icons': '/2-core/icon/',
       '/2-core/icon/collection': '/2-core/icon/',
-      '/1-root/styling': '/1-root/overview/',
+      '/1-root/overview': '/',
+      '/1-root/styling': '/',
       '/built-ins/languages': '/1-root/languages/',
       '/advanced/theming': '/1-root/theming/',
       '/built-ins/theming': '/1-root/theming/',
@@ -107,7 +108,6 @@ export default {
       return assets.fetch(request, { LIBRARIES: env.LIBRARIES }, ctx);
     }
 
-    if (url.pathname === "/api/reports/components") return componentReport(request, env);
     if (url.pathname === "/api/reports/architecture") return architectureDocument(request, env);
     if (url.pathname === "/api/reports/architecture-report") return architectureReport(request, env);
     if (url.hostname === "designsystem1.com" && url.pathname === "/api/live") return receiveLive(request, env);
@@ -118,10 +118,6 @@ export default {
       response.headers.set('Cache-Control', 'private, no-store');
       response.headers.set('Vary', 'Cookie');
       return response;
-    }
-
-    if (/^\/(?:app\/)?reports(?:\/components)?\/?$/.test(url.pathname)) {
-      return new Response(null, { status: 302, headers: { Location: "https://designsystem1.com/adoption/", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store" } });
     }
 
     if (url.pathname.startsWith("/api/")) {

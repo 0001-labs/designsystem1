@@ -102,6 +102,6 @@
 
 .adoption-identity { display: inline-grid; }
 .adoption-identity > span { grid-area: 1 / 1; }
-.adoption-code-version { visibility: hidden; }
-.adoption-identity:is(:hover, :focus-visible) > .adoption-name { visibility: hidden; }
-.adoption-identity:is(:hover, :focus-visible) > .adoption-code-version { visibility: visible; }
+.adoption-name { visibility: hidden; }
+.adoption-identity:is(:hover, :focus-visible) > .adoption-code { visibility: hidden; }
+.adoption-identity:is(:hover, :focus-visible) > .adoption-name { visibility: visible; }

@@ -1,5 +1,5 @@
   import '../../../ds1/2-core/ds-button';
-  import { createPlainEditor } from '../vendor/aa/aa.js';
+  import { createPlainEditor } from '@0001-labs/aa';
 
   document.querySelectorAll<HTMLElement>('[data-font-editor]').forEach(host => {
     createPlainEditor(host);

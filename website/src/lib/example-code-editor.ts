@@ -1,5 +1,5 @@
-import { createEditor } from '../vendor/aa/aa.js';
-import '../vendor/aa/aa.css';
+import { createEditor } from '@0001-labs/aa';
+import '@0001-labs/aa/aa.css';
 
 export function codeDocument(source: string, language: string): string {
   const fence = '`'.repeat(Math.max(3, ...Array.from(source.matchAll(/`+/g), match => match[0].length + 1)));

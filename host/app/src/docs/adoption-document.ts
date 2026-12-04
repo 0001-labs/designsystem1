@@ -30,7 +30,7 @@ export class AdoptionDocument extends AppElement {
       ${this.error ? html`<p role="alert">${this.error}</p><ds-button @click=${() => void this.load()}>Try again</ds-button>`
         : this.report ? html`<ds1-component-matrix .report=${this.report}></ds1-component-matrix><ds1-icon-matrix .report=${this.report}></ds1-icon-matrix>`
         : html`<p role="status">Reading the source snapshot…</p>`}
-      ${this.report ? html`<section id="glossary"><h2>Component glossary</h2><ds1-component-glossary document></ds1-component-glossary></section>` : nothing}
+      ${this.report ? html`<section id="glossary"><h2>Component glossary</h2><ds1-component-glossary document .ids=${this.report.idv1 ?? {}}></ds1-component-glossary></section>` : nothing}
     </div>`;
   }
 }

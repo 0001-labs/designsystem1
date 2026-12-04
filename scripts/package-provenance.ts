@@ -56,8 +56,10 @@ export function packageSource(root: string, dsRoot: string): PackageSource {
   const linked = !real.split("/").includes("node_modules") || /^(?:link|file|workspace):/.test(declared);
   if (linked && !within(real, realpathSync(dsRoot))) throw new Error("The linked Design system 1 package is not the canonical source.");
   if (!linked && /^\d/.test(declared) && declared !== installed.version) throw new Error(`Design system 1 ${declared} is declared but ${installed.version} is installed.`);
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: dsRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const tag = `refs/tags/v${installed.version}`;
   let commit: string;
-  try { commit = execFileSync("git", ["rev-parse", "--verify", `${linked ? "HEAD" : `refs/tags/v${installed.version}`}^{commit}`], { cwd: dsRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
+  try { commit = linked ? git("rev-parse", "--verify", "HEAD^{commit}") : /^Source commit: ([0-9a-f]{40})$/m.exec(git("for-each-ref", "--format=%(contents)", tag))?.[1] ?? git("rev-parse", "--verify", `${tag}^{commit}`); }
   catch { throw new Error(`Design system 1 ${installed.version} has no release tag to verify against.`); }
   const files = sourceHashes(dsRoot, commit, !linked);
   const components = Object.keys(files).filter(file => /(?:^|\/)[234]-[a-z]+\/ds-[a-z-]+\.ts$/.test(file)).map(file => basename(file, ".ts").slice("ds-".length)).sort();

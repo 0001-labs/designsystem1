@@ -1,4 +1,4 @@
-import { architectureReport, architectureDocument, type ReportsEnv } from './reports';
+import { architectureReport, architectureDocument, componentReport, type ReportsEnv } from './reports';
 import { ownerOnly, ownerPage, ownerSignIn, protect } from './owner-site';
 import type { OwnerEnv } from './owner';
 import { listExamples, setExample } from './doc-examples';
@@ -18,6 +18,7 @@ export async function dashSite(request: Request, env: Env): Promise<Response> {
   const reading = request.method === 'GET' || request.method === 'HEAD';
   const signingIn = await ownerSignIn(request, env);
   if (signingIn) return signingIn;
+  if (path === '/api/reports/components') return componentReport(request, env);
   if (path === '/api/reports/architecture') return architectureDocument(request, env);
   if (path === '/api/reports/architecture-report') return architectureReport(request, env);
   if (reading && (/^\/app\/(?:assets|docs)\//.test(url.pathname) || url.pathname === '/icons/design-system-1.svg')) return env.ASSETS.fetch(request);

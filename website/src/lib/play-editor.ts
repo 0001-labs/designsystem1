@@ -1,4 +1,4 @@
-import { createPlainEditor } from '../vendor/aa/aa.js';
+import { createPlainEditor } from '@0001-labs/aa';
 
 export type TokenKind = 'tag' | 'attribute' | 'string' | 'comment' | 'keyword' | 'property' | 'number' | 'punctuation';
 export interface Token { from: number; to: number; kind: TokenKind }

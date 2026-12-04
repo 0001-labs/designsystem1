@@ -11,6 +11,7 @@ import { packageFile, packageManifest, packageSource, type SourceManifest } from
 import { surfaceCoverage, type ExcludedSurface } from "./adoption-coverage";
 import { countLibrarySite, libraryMethod, publishedLibrary } from "./library-provenance";
 import { markdownMethod, markdownScope } from "./markdown-sites";
+import componentCodes from "../shared/component-codes.json";
 import { COMPONENT_COLUMNS, IMPLEMENTATION_COLUMNS, catalogueApp, type AdoptionApp, type AdoptionReport, type ComponentCell, type UsageSite } from "../shared/component-adoption";
 
 const repository = fileURLToPath(new URL("../", import.meta.url));
@@ -18,34 +19,42 @@ const hash = (body: string | Buffer) => createHash("sha256").update(body).digest
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
 export const excluded = /^(?:(?:client|src|web)\/)?(?:design|ds1)\/|^src\/pages\/design\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures|stories)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
-export interface AppSpec { code?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+export interface AppSpec { idv1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+export function studioIdv1(studio: string): Record<string, string> {
+  const cli = join(studio, "System/bin/system.mjs");
+  if (!existsSync(cli)) return {};
+  const entries = JSON.parse(execFileSync(process.execPath, [cli, "glossary", "--local", "--json"], { cwd: studio, encoding: "utf8", maxBuffer: 50_000_000 })) as { id: string; idv1?: string }[];
+  return Object.fromEntries(entries.filter(entry => entry.idv1).map(entry => [entry.id, entry.idv1!]));
+}
 const adoptionConfig = (studio: string) => process.env.ADOPTION_CONFIG ? resolve(process.env.ADOPTION_CONFIG) : join(studio, "System/server/component-adoption.config.json");
 export function loadAppSpecs(studio: string, configPath = adoptionConfig(studio)): AppSpec[] {
   const config = JSON.parse(readFileSync(configPath, "utf8")) as { apps: AppSpec[] };
   if (!Array.isArray(config.apps) || !config.apps.length) throw new Error("The studio adoption configuration has no apps.");
   const ids = new Set<string>();
   for (const app of config.apps) {
-    if (!app.id || ids.has(app.id) || !app.name || !app.directory || !app.roots?.length || [app.directory, ...app.roots].some(path => path.startsWith("/") || path.split("/").includes(".."))) throw new Error("Invalid or duplicate adoption app scope.");
+    if (!app.id || ids.has(app.id) || !app.name || !app.directory || !app.roots?.length || app.directory.startsWith("/") || app.roots.some(path => path.startsWith("/") || path.split("/").includes(".."))) throw new Error("Invalid or duplicate adoption app scope.");
     ids.add(app.id);
   }
   const inventoryPath = join(studio, "System/server/system-inventory.json");
-  const nodes = existsSync(inventoryPath) ? (JSON.parse(readFileSync(inventoryPath, "utf8")) as { nodes: { id: string; code?: string; version?: string; instructions?: { path: string }[] }[] }).nodes : [];
+  const nodes = existsSync(inventoryPath) ? (JSON.parse(readFileSync(inventoryPath, "utf8")) as { nodes: { id: string; version?: string; instructions?: { path: string }[] }[] }).nodes : [];
+  const glossary = studioIdv1(studio);
   return config.apps.map(app => {
     const node = nodes.find(node => node.id === app.id) ?? nodes.find(node => node.instructions?.some(brief => resolve(brief.path) === resolve(studio, app.directory, "AGENTS.md")));
-    return { ...app, ...(node?.code ? { code: node.code } : {}), ...(node?.version ? { version: node.version } : {}) };
+    const idv1 = node && glossary[node.id];
+    return { ...app, ...(idv1 ? { idv1 } : {}), ...(node?.version ? { version: node.version } : {}) };
   });
 }
 const known = new Set(IMPLEMENTATION_COLUMNS.map(c => c.id));
 const siteChromeFiles = ["1-root/header.css", "1-root/footer.css", "1-root/header.ts"];
 const siteChromeBlocks: Record<string, { component: string; sheet: string }> = { "ds-header": { component: "header", sheet: "1-root/header.css" }, "ds-footer": { component: "footer", sheet: "1-root/footer.css" } };
-const blockClasses: Record<string, { component: string; sheet: string }> = { "ds-empty": { component: "empty", sheet: "1-root/empty.css" }, "ds-notice": { component: "message", sheet: "1-root/notice.css" }, "ds-table": { component: "table", sheet: "1-root/table.css" }, "ds-carousel": { component: "carousel", sheet: "1-root/carousel.css" }, "ds-card": { component: "card", sheet: "1-root/card.css" }, "ds-stat": { component: "stat", sheet: "1-root/figures.css" }, "ds-progress": { component: "progress", sheet: "1-root/progress.css" }, "ds-row": { component: "row", sheet: "1-root/row.css" }, ...siteChromeBlocks };
+const blockClasses: Record<string, { component: string; sheet: string }> = { "ds-context__item": { component: "context", sheet: "1-root/context.css" }, "ds-empty": { component: "empty", sheet: "1-root/empty.css" }, "ds-notice": { component: "message", sheet: "1-root/notice.css" }, "ds-table": { component: "table", sheet: "1-root/table.css" }, "ds-carousel": { component: "carousel", sheet: "1-root/carousel.css" }, "ds-card": { component: "card", sheet: "1-root/card.css" }, "ds-stat": { component: "stat", sheet: "1-root/figures.css" }, "ds-progress": { component: "progress", sheet: "1-root/progress.css" }, "ds-row": { component: "row", sheet: "1-root/row.css" }, ...siteChromeBlocks };
 const blockPart = /^ds-(?:empty|notice|carousel|progress|card|stat|header|footer)__/;
 const rowPart = /^ds-row__/;
-const entryFiles = ["1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
+const entryFiles = ["1-root/context.css", "1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
 const native: Record<string, string> = { a: "link", button: "button", input: "input", select: "select", textarea: "textarea", p: "text", h1: "text", h2: "text", h3: "text", h4: "text", h5: "text", h6: "text", ul: "list", ol: "list", table: "table", form: "form", dialog: "overlay", details: "accordion", meter: "progress", progress: "progress", kbd: "kbd" };
 export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
 type OpenElement = { tag: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
-type Stack = OpenElement[] & { inTag?: boolean };
+type Stack = OpenElement[] & { inTag?: boolean; pending?: OpenElement };
 const textTags = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6"]);
 const untitled = new Set(["abbr", "iframe", "link", "style", "meta", "title"]);
 const browserDialogs = new Set(["alert", "confirm", "prompt"]);
@@ -120,6 +129,12 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     let cursor = 0;
     if (stack.inTag) {
       const end = clean.indexOf(">");
+      const later = /\bclass\s*=\s*["']([^"']*)["']/.exec(clean.slice(0, end < 0 ? clean.length : end))?.[1];
+      const pending = stack.pending;
+      if (later && pending) {
+        pending.className = [pending.className, later].filter(Boolean).join(" ");
+        if (pending.site) pending.site.nativeStyle = nativeStyle(pending.tag, pending.className);
+      }
       if (end < 0) return;
       cursor = end + 1;
       stack.inTag = false;
@@ -153,6 +168,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const specimen = markupFlag(attributes, "data-ds-specimen") || stack.some(open => open.specimen);
       const open: OpenElement = { tag, prose, className, children: [], ...(specimen ? { specimen } : {}) };
       parentElement?.children?.push(open);
+      stack.pending = stack.inTag ? open : undefined;
       if (!/\/\s*$/.test(attributes) && !/^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) stack.push(open);
       if (specimen) continue;
       const at = line(offset + match.index!);
@@ -411,6 +427,50 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     return [...(host ? [{ tag: host, children: [] }] : []), { tag: element.tag, className: element.classes.join(" "), children: [], ...(element.specimen ? { specimen: true } : {}) }];
   };
   const templateStacks = new Map<ts.Node, Stack>();
+  const copyStack = (stack: OpenElement[]): Stack => stack.map(open => ({ tag: open.tag, className: open.className, prose: open.prose, ...(open.specimen ? { specimen: true } : {}), children: [] }));
+  const openTags = (text: string): Stack => {
+    const stack: Stack = [];
+    let cursor = 0;
+    for (const match of text.matchAll(/<(\/?)([A-Za-z][\w.-]*)(?=[\s/>])/g)) {
+      if (match.index! < cursor) continue;
+      const end = text.indexOf(">", match.index!);
+      const attributes = text.slice(match.index! + match[0].length, end < 0 ? text.length : end);
+      cursor = end < 0 ? text.length : end + 1;
+      const tag = match[2]!;
+      if (match[1]) { const at = stack.map(open => open.tag).lastIndexOf(tag); if (at >= 0) stack.length = at; continue; }
+      if (/\/\s*$/.test(attributes) || /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) continue;
+      stack.push({ tag, className: /\bclass\s*=\s*["']([^"']*)["']/.exec(attributes)?.[1] ?? "", children: [] });
+    }
+    return stack;
+  };
+  const before = (template: ts.TemplateExpression, span: ts.TemplateSpan) => [template.head, ...template.templateSpans.slice(0, template.templateSpans.indexOf(span)).map(part => part.literal)].map(part => part.text).join("x").replace(/<!--[\s\S]*?-->/g, "");
+  const wrapperStack = (callee: ts.Identifier, index: number, seen: Set<ts.Node>): Stack => {
+    const declaration = declarationOf(callee);
+    const fn = declaration && (ts.isFunctionDeclaration(declaration) ? declaration : ts.isVariableDeclaration(declaration) && declaration.initializer && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer)) ? declaration.initializer : undefined);
+    const parameter = fn?.parameters[index];
+    if (!fn?.body || !parameter || !ts.isIdentifier(parameter.name) || seen.has(fn)) return [];
+    seen.add(fn);
+    const name = parameter.name.text;
+    let found: Stack = [];
+    const visit = (node: ts.Node) => {
+      if (found.length) return;
+      if (ts.isTemplateSpan(node) && ts.isIdentifier(node.expression) && node.expression.text === name && markupStrings.has(node.parent)) found = [...enclosing(node.parent, seen), ...openTags(before(node.parent, node))];
+      else ts.forEachChild(node, visit);
+    };
+    visit(fn.body);
+    return found;
+  };
+  const enclosing = (template: ts.Node, seen = new Set<ts.Node>()): Stack => {
+    for (let child: ts.Node = template, node = template.parent; node && !ts.isSourceFile(node); child = node, node = node.parent) {
+      if (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node) || ts.isClassLike(node)) return [];
+      if (ts.isTemplateSpan(node) && markupStrings.has(node.parent) && node.expression === child) return copyStack(templateStacks.get(node.parent) ?? openTags(before(node.parent, node)));
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.arguments.includes(child as ts.Expression)) {
+        const wrapped = wrapperStack(node.expression, node.arguments.indexOf(child as ts.Expression), seen);
+        if (wrapped.length) return wrapped;
+      }
+    }
+    return [];
+  };
   const elementSites = new Map<ts.Node, OpenElement>();
   const jsxTag = (element: ts.JsxElement | ts.JsxSelfClosingElement | ts.JsxOpeningElement) => (ts.isJsxElement(element) ? element.openingElement : element).tagName.getText(ast);
   const jsxAttribute = (element: ts.JsxOpeningElement | ts.JsxSelfClosingElement, name: string) => element.attributes.properties.find((p): p is ts.JsxAttribute => ts.isJsxAttribute(p) && p.name.getText(ast) === name);
@@ -521,9 +581,13 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const template = ts.isTemplateHead(node) ? node.parent : (ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) ? node.parent.parent : node;
       if (markupStrings.has(template)) {
         let stack = templateStacks.get(template);
-        if (!stack) templateStacks.set(template, stack = seed(markupStrings.get(template)));
+        if (!stack) { stack = seed(markupStrings.get(template)); if (!stack.length) stack = enclosing(template); templateStacks.set(template, stack); }
         const followed = ts.isTemplateHead(node) || ts.isTemplateMiddle(node);
-        markup(node.getText(ast).slice(1, followed ? -2 : -1), node.getStart(ast) + 1, stack, followed);
+        const piece = node.getText(ast).slice(1, followed ? -2 : -1);
+        const spans = ts.isTemplateExpression(template) ? template.templateSpans : undefined;
+        const next = spans && (ts.isTemplateHead(node) ? spans[0] : ts.isTemplateMiddle(node) ? spans[spans.indexOf(node.parent as ts.TemplateSpan) + 1] : undefined);
+        const value = next && ts.isStringLiteralLike(next.expression) && /=\s*$/.test(piece) ? `"${next.expression.text.replace(/["<>]/g, "")}"` : "";
+        markup(piece + value, node.getStart(ast) + 1, stack, followed);
       }
     }
     ts.forEachChild(node, walk);
@@ -854,7 +918,7 @@ export function liveBaseLinks(root: string): string[] {
 
 export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): AdoptionApp {
   const root = join(studio, spec.directory);
-  const app: AdoptionApp = { id: spec.id, name: spec.name, code: spec.code, version: spec.version, status: "unavailable", commit: null, dirty: false, files: 0, scope: spec.roots, snapshotCommit: null, cells: {}, otherCustomElements: {}, group: spec.group ?? "Products", ...(spec.migration ? { migration: spec.migration, migrationReason: spec.migrationReason } : {}) };
+  const app: AdoptionApp = { id: spec.id, name: spec.name, version: spec.version, status: "unavailable", commit: null, dirty: false, files: 0, scope: spec.roots, snapshotCommit: null, cells: {}, otherCustomElements: {}, group: spec.group ?? "Products", ...(spec.migration ? { migration: spec.migration, migrationReason: spec.migrationReason } : {}) };
   try {
     app.commit = git(root, "rev-parse", "HEAD");
     app.dirty = Boolean(git(root, "status", "--porcelain", "--", "."));
@@ -900,7 +964,7 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     const tracked = git(root, "ls-files", "-z", "--", ...spec.roots).split("\0").filter(Boolean);
     const missing = spec.roots.filter(source => !existsSync(join(root, source)) || !tracked.some(file => source === "." || file === source || file.startsWith(source + "/")));
     if (missing.length) throw new Error(`Configured source not found: ${missing.join(", ")}.`);
-    const files = tracked.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
+    const files = tracked.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
     const moduleCells = new Map<string, ComponentCell>();
     const moduleEvidence = (path: string): ComponentCell => {
       if (!moduleCells.has(path)) {
@@ -1013,7 +1077,7 @@ export function adoptionStudio(start = repository): string {
 
 export function scanReport(studio = adoptionStudio()): AdoptionReport {
   const dsRoot = dirname(git(repository, "rev-parse", "--path-format=absolute", "--git-common-dir"));
-  const apps = loadAppSpecs(studio);
+  const apps = loadAppSpecs(studio), glossary = studioIdv1(studio);
   const { excludedSurfaces = [] } = JSON.parse(readFileSync(adoptionConfig(studio), "utf8")) as { excludedSurfaces?: ExcludedSurface[] };
   const { exceptions, problems } = surfaceCoverage(studio, apps, excludedSurfaces);
   if (problems.length) throw new Error(`The adoption configuration is incomplete:\n${problems.join("\n")}`);
@@ -1023,6 +1087,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
     columns: COMPONENT_COLUMNS,
     icons: { names: [...ds1Icons(dsRoot).keys()] },
     apps: apps.map(app => catalogueApp(scanApp(app, studio, dsRoot))),
+    idv1: { ...Object.fromEntries(apps.flatMap(app => app.idv1 ? [[app.id, app.idv1]] : [])), ...Object.fromEntries(Object.entries(glossary).filter(([id]) => componentCodes.some(entry => entry.id === id))) },
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and Page). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",

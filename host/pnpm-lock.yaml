@@ -18,8 +18,8 @@ importers:
   .:
     dependencies:
       '@0001-labs/design-system-1':
-        specifier: 0.6.17
-        version: 0.6.17(lit@3.3.3)
+        specifier: 0.6.28
+        version: 0.6.28(lit@3.3.3)
       '@lit-labs/signals':
         specifier: ^0.1.3
         version: 0.1.3
@@ -48,9 +48,12 @@ importers:
 
   app:
     dependencies:
+      '@0001-labs/aa':
+        specifier: 0.14.1
+        version: 0.14.1
       '@0001-labs/design-system-1':
-        specifier: 0.6.17
-        version: 0.6.17(lit@3.3.3)
+        specifier: 0.6.28
+        version: 0.6.28(lit@3.3.3)
       '@lit-labs/signals':
         specifier: ^0.1.3
         version: 0.1.3
@@ -97,8 +100,20 @@ importers:
 
 packages:
 
-  '@0001-labs/design-system-1@0.6.17':
-    resolution: {integrity: sha512-twg8iE/p+M5nDsL6HBz1AhxjhjlfxQKs9oQBv+JzCWlOKJW1isVOjSGGl5fNrc4zZs2XISZmbFwDg5iQdZDpCA==}
+  '@0001-labs/aa@0.14.1':
+    resolution: {integrity: sha512-Cs52/3XFnhruMVsN/3uhYE0inf/BE7zTRCFC9J9zk7OTIlR+mabMKh4OOq64ir31PqDwQxRKR8v1M3LnKFI0ug==}
+    hasBin: true
+    peerDependencies:
+      convex: '>=1.30'
+      react: '>=19'
+    peerDependenciesMeta:
+      convex:
+        optional: true
+      react:
+        optional: true
+
+  '@0001-labs/design-system-1@0.6.28':
+    resolution: {integrity: sha512-TEnogg1ZAF8R2q01Jf0xZnTFelHDKgSW8FePgRbrxBOLOhtaOXXuxB4sGYJ/4kPXRCdfAaXWX674UusZQJGQwQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       lit: ^3.0.0
@@ -1450,12 +1465,20 @@ packages:
   humanize-ms@1.2.1:
     resolution: {integrity: sha512-Fl70vYtsAFb/C06PTS9dZBo7ihau+Tu/DNCk/OyHhea07S+aeMWpFFkUaXRa8fI+ScZbEI8dfSxwY7gxZ9SAVQ==}
 
+  isomorphic.js@0.2.5:
+    resolution: {integrity: sha512-PIeMbHqMt4DnUP3MA/Flc0HElYjMXArsw1qwJZcm9sqR8mq3l8NYizFMty0pWwE/tzIGH3EKK5+jes5mAr85yw==}
+
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
   kleur@4.1.5:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
+
+  lib0@0.2.120:
+    resolution: {integrity: sha512-/a2eRImR8sZbmMVKe2we1/KukDQkuPyPf8yol6epvCu2PH6hurjcRI3mdGFFAi0uGoRJGyns99JquZgxwW1tQg==}
+    engines: {node: '>=16'}
+    hasBin: true
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -1862,6 +1885,10 @@ packages:
       utf-8-validate:
         optional: true
 
+  yjs@13.6.33:
+    resolution: {integrity: sha512-q/UYvr1gOk4XII+Cu1CW2dINjYqJJFifTzogEaIARznrvX7uOlHsdTEXcnOBMuIsrCGEEKdNxi74kyMLZlKVfw==}
+    engines: {node: '>=16.0.0', npm: '>=8.0.0'}
+
   youch-core@0.3.3:
     resolution: {integrity: sha512-ho7XuGjLaJ2hWHoK8yFnsUGy2Y5uDpqSTq1FkHLK4/oqKtyUU1AFbOOxY4IpC9f0fTLjwYbslUz0Po5BpD1wrA==}
 
@@ -1880,7 +1907,12 @@ packages:
 
 snapshots:
 
-  '@0001-labs/design-system-1@0.6.17(lit@3.3.3)':
+  '@0001-labs/aa@0.14.1':
+    dependencies:
+      lit: 3.3.3
+      yjs: 13.6.33
+
+  '@0001-labs/design-system-1@0.6.28(lit@3.3.3)':
     dependencies:
       '@lit-labs/signals': 0.1.3
       lit: 3.3.3
@@ -2952,9 +2984,15 @@ snapshots:
     dependencies:
       ms: 2.1.3
 
+  isomorphic.js@0.2.5: {}
+
   js-tokens@4.0.0: {}
 
   kleur@4.1.5: {}
+
+  lib0@0.2.120:
+    dependencies:
+      isomorphic.js: 0.2.5
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -3634,6 +3672,10 @@ snapshots:
   ws@8.21.0: {}
 
   ws@8.23.0: {}
+
+  yjs@13.6.33:
+    dependencies:
+      lib0: 0.2.120
 
   youch-core@0.3.3:
     dependencies:

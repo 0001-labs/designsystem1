@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const LIBRARY_ORIGIN = 'https://designsystem1.com/ds1';
 const PUBLIC_ID = /^[0-9a-hjkmnp-tv-z]{20}$/;
@@ -42,7 +43,7 @@ export async function pinnedLibrary(pin, { fetch = globalThis.fetch, cache = lib
 
 function verify(pin, css) {
   const hash = sha256(css);
-  if (pin.sha256 && pin.sha256 !== hash) throw new Error(`v${pin.version} of library ${pin.id} hashes to ${hash}, not the "sha256" sync.json names`);
+  if (pin.sha256 && pin.sha256 !== hash) throw new Error(`v${pin.version} of library ${pin.id} hashes to ${hash}, not the "sha256" the pin names`);
   const revision = STAMP.exec(css)?.[1];
   if (!revision) throw new Error(`v${pin.version} of library ${pin.id} was published before Design system 1 prepared and stamped libraries. Publish it again and pin the new version`);
   return { css, sha256: hash, revision };
@@ -54,4 +55,15 @@ export function pinnedFiles(pin, library) {
     [`ds1-library/${pin.file}`]: library.css,
     'ds1-library/library-manifest.json': JSON.stringify(manifest, null, 2) + '\n',
   };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [folder, id, version, hash] = process.argv.slice(2);
+  if (!folder || !id || !version) throw new Error('Usage: node library-pin.mjs <folder> <public id> <version> [sha256]');
+  const pin = libraryPin({ id, version: Number(version), sha256: hash });
+  for (const [file, content] of Object.entries(pinnedFiles(pin, await pinnedLibrary(pin)))) {
+    mkdirSync(dirname(join(folder, file)), { recursive: true });
+    writeFileSync(join(folder, file), content);
+    console.log(`wrote ${join(folder, file)}`);
+  }
 }

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { surfaceCoverage } from "./adoption-coverage";
-import { adoptionStudio, loadAppSpecs, scanApp, type AppSpec } from "./component-adoption";
+import { adoptionStudio, loadAppSpecs, scanApp, sourceSites, type AppSpec } from "./component-adoption";
 
 const name = "@0001-labs/design-system-1";
 let studio: string;
@@ -80,6 +80,14 @@ describe("packages", { timeout: 30_000 }, () => {
     expect(app.cells["root-languages"]).toMatchObject({ styled: 1, unverified: 0 });
     expect(app.cells["root-fonts"]).toMatchObject({ styled: 1, unverified: 0 });
   });
+  it("are verified against the source commit a tarball release tag names", () => {
+    const run = (...args: string[]) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], { cwd: join(studio, ds1), encoding: "utf8" }).trim();
+    const source = run("rev-parse", "HEAD");
+    const release = run("commit-tree", "4b825dc642cb6eb9a060e54bf8d69288fbee4904", "-m", "release");
+    run("tag", "-f", "-a", "v1.0.0", release, "-m", `${name} 1.0.0`, "-m", `Source commit: ${source}`);
+    install("1.0.0");
+    expect(scan().cells.button).toMatchObject({ shared: 1, unverified: 0, snapshot: "verified" });
+  });
   it("stay verified, not current, when the source moves on", () => {
     install("1.0.0");
     write(`${ds1}/ds1/2-core/ds-button.ts`, component + "export const later = 1;\n");
@@ -137,5 +145,21 @@ describe("coverage", () => {
   it("refuses exclusions that are stale or scanned", () => {
     const excluded = [{ id: "gone", directory: "Gone", reason: "Retired." }, { id: "app", directory: "App", reason: "Twice." }];
     expect(surfaceCoverage(studio, [spec], excluded).problems).toEqual(expect.arrayContaining(["The excluded gone (Gone) does not exist.", "app (App) is both scanned and excluded."]));
+  });
+});
+
+describe("markup", () => {
+  const tags = (source: string) => sourceSites("view.ts", source).map(site => site.tag + (site.nativeStyle ? `.${site.nativeStyle}` : ""));
+  it("reads a class after an interpolated attribute", () => {
+    expect(tags('html`<button @click=${go} class="ds-button">Go</button>`;')).toEqual(["button.ds-button"]);
+  });
+  it("reads a class given as an interpolated string", () => {
+    expect(tags('html`<button type="button" class=${"ds-button"}>Go</button>`;')).toEqual(["button.ds-button"]);
+  });
+  it("places a nested template inside the element around it", () => {
+    expect(tags('html`<ds-button control="slotted">${html`<button>Go</button>`}</ds-button>`;')).toEqual(["ds-button"]);
+  });
+  it("places a template handed to a wrapper inside the wrapper's element", () => {
+    expect(tags('function wrap(control) { return html`<ds-overlay>${control}</ds-overlay>`; }\nwrap(html`<dialog>Hi</dialog>`);')).toEqual(["ds-overlay"]);
   });
 });

@@ -1,6 +1,6 @@
 import { html } from "lit";
-import { createPlainEditor } from "../../../website/src/vendor/aa/aa.js";
-import "../../../website/src/vendor/aa/aa.css";
+import { createPlainEditor } from "@0001-labs/aa";
+import "@0001-labs/aa/aa.css";
 import { AppElement, defineElement } from "./lib/element";
 
 export class AaStylesheet extends AppElement {

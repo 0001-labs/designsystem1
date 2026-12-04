@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { AppElement, defineElement } from '../lib/element';
-import { createEditor } from '../../../../website/src/vendor/aa/aa.js';
-import { defineAaDiagram, diagramAtom } from '../../../../website/src/vendor/aa/diagram.js';
+import { createEditor } from '@0001-labs/aa';
+import { defineAaDiagram, diagramAtom } from '@0001-labs/aa/diagram';
 import './architecture-report';
 
 defineAaDiagram();

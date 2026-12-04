@@ -39,7 +39,6 @@ export interface IconAdoption {
 }
 
 export interface AdoptionApp {
-  code?: string;
   version?: string;
   id: string;
   name: string;
@@ -72,6 +71,7 @@ export interface AdoptionReport {
   method: string[];
   icons?: { names: string[] };
   exceptions?: { id: string; directory: string; reason: string }[];
+  idv1?: Record<string, string>;
 }
 
 const directoryColumns: ComponentColumn[] = ALL_LAYERS.flatMap(layer => layer.entries.map(entry => ({
@@ -117,9 +117,9 @@ export function catalogueApp(app: AdoptionApp): AdoptionApp {
 
 export const totalSites = (cell: ComponentCell): number => cell.shared + cell.styled + cell.local + cell.unverified;
 
-export function componentIdentity(column: ComponentColumn, includeName = true): string {
-  const entry = componentCodes.find(entry => ('columnId' in entry && entry.columnId === column.id) || entry.label.toLowerCase() === column.name.toLowerCase());
-  return entry ? [entry.code, ...(includeName ? [column.name] : []), entry.version].join(" ") : column.name;
-}
+const codeEntry = (column: ComponentColumn) => componentCodes.find(entry => ('columnId' in entry && entry.columnId === column.id) || entry.label.toLowerCase() === column.name.toLowerCase());
 
-export const appIdentity = (app: AdoptionApp, includeName = true): string => [app.code, ...(includeName ? [app.name] : []), app.version].filter(Boolean).join(" ") || app.name;
+export const componentIdv1 = (column: ComponentColumn, ids?: Record<string, string>): string => ids?.[codeEntry(column)?.id ?? ""] ?? column.name;
+export const componentIdentity = (column: ComponentColumn, ids?: Record<string, string>): string => [...new Set([componentIdv1(column, ids), column.name])].concat(codeEntry(column)?.version ?? []).join(" ");
+export const appIdv1 = (app: AdoptionApp, ids?: Record<string, string>): string => ids?.[app.id] ?? app.name;
+export const appIdentity = (app: AdoptionApp, ids?: Record<string, string>): string => [...new Set([appIdv1(app, ids), app.name])].concat(app.version ?? []).join(" ");

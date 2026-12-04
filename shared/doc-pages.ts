@@ -1,4 +1,4 @@
-import { blockRuns, parseBlocks, tableAlignments, tableRows, type Block } from '../website/src/vendor/aa/parse.js';
+import { blockRuns, parseBlocks, tableAlignments, tableRows, type Block } from '@0001-labs/aa/parse';
 
 export interface DocBlock { kind: 'atom' | 'text'; source: string; html: string }
 export interface DocPage { path: string; file: string; mdx: boolean; title: string; description: string; head: string; source: string; blocks: DocBlock[] }

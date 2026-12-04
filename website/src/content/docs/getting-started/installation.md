@@ -3,7 +3,7 @@ title: Installation
 description: Start with HTML and CSS, then add interactive components when needed.
 ---
 
-For ordinary HTML, follow [Let's begin](/). It uses the current public stylesheet and fonts, with no framework or build step. [Download a complete example](/start-here/examples/html/) to begin.
+For ordinary HTML, [download a complete example](/start-here/examples/html/). It uses the public stylesheet and module directly.
 
 Install the package for a project with a build step, or to host a pinned copy of the files yourself.
 
@@ -49,7 +49,7 @@ React apps use the same `ds-*` elements directly. Server-rendered apps register 
 
 ## Hosting the files yourself
 
-The public URLs in [Let's begin](/) follow the current documentation release and need a connection. For a pinned or offline copy, host the package's files on your own site:
+The public `ds1.css` and `ds1.js` URLs follow the current documentation release. For a pinned or offline copy, host the package's files on your own site:
 
 Copy `ds1.css` and `ds1.js` beside the package’s `dist/` and `ds1/` folders. Keep that layout when you serve the files so the module can load its chunks and the stylesheet can find its fonts.
 
@@ -60,4 +60,4 @@ Copy `ds1.css` and `ds1.js` beside the package’s `dist/` and `ds1/` folders. K
 
 jsDelivr serves the same files by version, at `https://cdn.jsdelivr.net/npm/@0001-labs/design-system-1@latest/` or with an exact version in place of `latest`.
 
-[Let's begin](/) · [Scaling](/1-root/scaling/) · [Theming](/1-root/theming/)
+[Root](/) · [Scaling](/1-root/scaling/) · [Theming](/1-root/theming/)

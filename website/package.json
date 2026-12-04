@@ -8,6 +8,7 @@
     "preview": "vp preview --outDir dist"
   },
   "dependencies": {
+    "@0001-labs/aa": "0.14.1",
     "@0001-labs/docs-kit": "workspace:*"
   },
   "devDependencies": {
