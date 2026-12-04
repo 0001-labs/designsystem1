@@ -39,7 +39,7 @@ beforeEach(() => {
   write("App/.gitignore", "node_modules\n");
   write("App/web/index.html", "<ds-button></ds-button>\n");
   write("App/web/main.ts", `import "${name}/DS1/1-root/i18n";\nimport "${name}/ds1/1-root/fonts.css";\n`);
-  write("System/parts/sync-1/projects.json", { projects: { app: { path: "App" }, old: { path: "Archive/Old" } } });
+  write("System/server/projects.json", { projects: { app: { path: "App" }, old: { path: "Archive/Old" } } });
   write("System/parts/sync-1/sync.sources.json", { sources: { Library: { external: ds1 } } });
   commit("App");
 }, 30_000);

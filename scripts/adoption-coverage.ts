@@ -32,7 +32,7 @@ function consumers(studio: string): string[] {
 
 export function surfaceCoverage(studio: string, apps: { id: string; directory: string }[], excluded: ExcludedSurface[]): Coverage {
   const problems: string[] = [];
-  const projects = Object.entries(read<{ projects: Record<string, { path: string }> }>(join(studio, "System/parts/sync-1/projects.json")).projects);
+  const projects = Object.entries(read<{ projects: Record<string, { path: string }> }>(join(studio, "System/server/projects.json")).projects);
   const exceptions = [...excluded];
   const scanned = (directory: string) => apps.some(app => within(directory, app.directory));
   const exempt = (directory: string) => excluded.some(surface => within(directory, surface.directory));
