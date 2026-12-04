@@ -1,9 +1,0 @@
-{
-  "sources": {
-    "Feedback loop": {
-      "client": {
-        "to": "website/src/vendor/feedback-loop"
-      }
-    }
-  }
-}

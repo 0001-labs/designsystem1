@@ -4,7 +4,7 @@
   const privateSelector = '#play-file-list, #play-editor, .play-preview, [data-private]';
 
   async function start() {
-    const { startFeedbackLoop } = await import('../vendor/feedback-loop/client');
+    const { startFeedbackLoop } = await import('../../../../../System/parts/feedback-loop/client');
     startFeedbackLoop({ product: 'ds1', version, privateSelector, replay: true });
     if (!location.pathname.startsWith('/play') && location.hostname !== 'play.designsystem1.com') {
       const analytics = document.createElement('script');
