@@ -120,6 +120,6 @@ export const totalSites = (cell: ComponentCell): number => cell.shared + cell.st
 const codeEntry = (column: ComponentColumn) => componentCodes.find(entry => ('columnId' in entry && entry.columnId === column.id) || entry.label.toLowerCase() === column.name.toLowerCase());
 
 export const componentIdv1 = (column: ComponentColumn, ids?: Record<string, string>): string => ids?.[codeEntry(column)?.id ?? ""] ?? column.name;
-export const componentIdentity = (column: ComponentColumn, ids?: Record<string, string>): string => [...new Set([componentIdv1(column, ids), column.name])].concat(codeEntry(column)?.version ?? []).join(" ");
+export const componentIdentity = (column: ComponentColumn, ids?: Record<string, string>): string => [...new Set([componentIdv1(column, ids), column.name])].join(" ");
 export const appIdv1 = (app: AdoptionApp, ids?: Record<string, string>): string => ids?.[app.id] ?? app.name;
 export const appIdentity = (app: AdoptionApp, ids?: Record<string, string>): string => [...new Set([appIdv1(app, ids), app.name])].concat(app.version ?? []).join(" ");
