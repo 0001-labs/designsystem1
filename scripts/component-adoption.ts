@@ -1068,9 +1068,9 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
 export function adoptionStudio(start = repository): string {
   let directory = resolve(start);
   while (true) {
-    if (existsSync(join(directory, "System/parts/sync-1/sync.sources.json"))) return directory;
+    if (existsSync(join(directory, "System/server/projects.json"))) return directory;
     const parent = dirname(directory);
-    if (parent === directory) throw new Error(`No studio registry (System/parts/sync-1/sync.sources.json) above ${start}. Set ADOPTION_STUDIO_ROOT.`);
+    if (parent === directory) throw new Error(`No studio project list (System/server/projects.json) above ${start}. Set ADOPTION_STUDIO_ROOT.`);
     directory = parent;
   }
 }

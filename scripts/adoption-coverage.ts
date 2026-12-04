@@ -12,9 +12,9 @@ const within = (path: string, directory: string) => path === directory || path.s
 const archived = (path: string) => within(path, "Archive");
 
 function consumers(studio: string): string[] {
-  const sources = Object.values(read<{ sources: Record<string, string | { external: string }> }>(join(studio, "System/parts/sync-1/sync.sources.json")).sources);
   const clients = existsSync(join(studio, "Clients")) ? readdirSync(join(studio, "Clients")).map(name => `Clients/${name}`) : [];
-  const checkouts = ["", ...clients, ...sources.flatMap(source => typeof source === "string" ? [] : [source.external])];
+  const open = existsSync(join(studio, "Open source")) ? readdirSync(join(studio, "Open source")).map(name => `Open source/${name}`) : [];
+  const checkouts = ["", ...clients, ...open];
   const found = new Set<string>();
   for (const checkout of checkouts) {
     const root = join(studio, checkout);

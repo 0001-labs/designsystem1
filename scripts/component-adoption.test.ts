@@ -40,19 +40,17 @@ beforeEach(() => {
   write("App/web/index.html", "<ds-button></ds-button>\n");
   write("App/web/main.ts", `import "${name}/DS1/1-root/i18n";\nimport "${name}/ds1/1-root/fonts.css";\n`);
   write("System/server/projects.json", { projects: { app: { path: "App" }, old: { path: "Archive/Old" } } });
-  write("System/parts/sync-1/sync.sources.json", { sources: { Library: { external: ds1 } } });
   commit("App");
 }, 30_000);
 afterEach(() => rmSync(studio, { recursive: true, force: true }));
 
 describe("studio", { timeout: 30_000 }, () => {
-  it("is the folder holding the Sync 1 registry", () => {
+  it("is the folder holding the project list", () => {
     expect(adoptionStudio(join(studio, ds1, "scripts"))).toBe(studio);
   });
   it("is reported when there is none", () => {
     rmSync(join(studio, "System"), { recursive: true });
-    write("sync.sources.json", { sources: {} });
-    expect(() => adoptionStudio(join(studio, ds1))).toThrow("No studio registry");
+    expect(() => adoptionStudio(join(studio, ds1))).toThrow("No studio project list");
   });
   it("holds the configuration", () => {
     write("System/server/component-adoption.config.json", { apps: [spec] });
