@@ -74,6 +74,6 @@ A2UI describes interface surfaces as data; MCP Apps carries an interactive appli
 
 Verify the real SDK handshake, tool discovery, permission failures, result updates, appearance changes and failed-save teardown in each target host before claiming acceptance. Unit tests and a build alone do not establish host compatibility.
 
-From the DS1 source checkout, run `node scripts/check-mcp-sdk.mjs /path/to/application` against the application's installed SDK and required peer dependencies. This checks TypeScript compatibility and exercises the actual SDK against an in-memory protocol host without adding it to DS1's runtime dependencies. `vp test shared/mcp-surface.test.ts` covers lifecycle races, conflicts, appearance and teardown refusal. These checks do not sign in to a real host or write product data.
+From the DS1 source checkout, run `node scripts/check-mcp-sdk.mjs /path/to/application` against the application's installed SDK and required peer dependencies. This checks TypeScript compatibility without adding the SDK to DS1’s runtime dependencies. It does not sign in to a host or write product data.
 
 References: [MCP Apps SDK](https://apps.extensions.modelcontextprotocol.io/api/classes/app.App.html), [MCP Apps specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx), [OpenAI app quickstart](https://developers.openai.com/plugins/build/app-quickstart), [Anthropic interactive apps](https://claude.com/resources/articles/interactive-connectors-full-tool).

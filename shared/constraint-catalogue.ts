@@ -20,8 +20,8 @@ export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> 
   'avatar.initial-contrast': { id: 'C010', tag: 'Avatar contrast' },
   'page.fault-lines': { id: 'C009', tag: 'Fault lines' },
 };
-export const CONSTRAINT_CATALOGUE = constraints.map(({ code, rule, why, components, check }) => ({
-  ...CONSTRAINT_IDENTITIES[code], code, rule, why, components, check,
+export const CONSTRAINT_CATALOGUE = constraints.map(({ code, rule, why, components }) => ({
+  ...CONSTRAINT_IDENTITIES[code], code, rule, why, components,
 }));
 export const FOUNDATION_CONSTRAINTS = [
   { id: 'F001', tag: 'Grid', code: 'foundation.squares', rule: 'Use 20px squares multiplied by the device scale. Widths and heights use whole squares; gaps use whole or half squares. Lines stay one pixel.', anchor: 'on-the-squares' },

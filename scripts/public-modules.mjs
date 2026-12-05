@@ -6,6 +6,6 @@ export const filesUnder = (root, pattern) =>
     .filter(file => pattern.test(file))
     .sort();
 
-export const publicModuleFiles = root => filesUnder(root, /\.(ts|js)$/).filter(file => !/(^|\/)x-|\.test\.ts$|\.d\.ts$/.test(file));
+export const publicModuleFiles = root => filesUnder(root, /\.(ts|js)$/).filter(file => !/(^|\/)x-|\.d\.ts$/.test(file));
 
 export const publicModules = root => publicModuleFiles(root).map(file => file.replace(/\.(ts|js)$/, ''));

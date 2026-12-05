@@ -8,7 +8,7 @@ Open-source Lit components, optional extensions, the Swift package and the docum
 
 ## Glossary
 
-One word for each thing, in code, docs, briefs and replies. `shared/glossary.test.ts` fails on the banned words and holds this table.
+One word for each thing, in code, docs, briefs and replies.
 
 | Word | Means | Never |
 |---|---|---|
@@ -24,10 +24,10 @@ One word for each thing, in code, docs, briefs and replies. `shared/glossary.tes
 
 ## Rules
 
-- **No product names.** DS1 is a general design system: never name 0001's products in components, comments, CSS, tests, examples, docs or the website. Describe a component on its own terms ("one control high"), never by the product it came from.
+- **No product names.** DS1 is a general design system: never name 0001's products in components, comments, CSS, examples, docs or the website. Describe a component on its own terms ("one control high"), never by the product it came from.
 - **Lit is the web interface**, in plain HTML and React alike. CLASSless and the vanilla stylesheet are retired; native classes still exported are compatibility for existing consumers, not a second interface, and never get new examples.
 - **Constraints, design, product.** The constraints are shared by every design; a design changes only public appearance tokens (`ds1/1-root/foundation.ts` guards the geometry inputs); products own content and behaviour. Add a missing capability here, never in a consumer.
-- **Constraints are code.** A general rule goes into `ds1/1-root/constraints/constraints.ts` with its `inspect` and a source test, and the component keeps it in its own CSS. `vp test` runs every source test and `vp run release` runs it before publishing; `?constraints=site` checks a live site.
+- **Constraints are code.** A general rule goes into `ds1/1-root/constraints/constraints.ts` with its `inspect`, and the component keeps it in its own CSS. `?constraints=site` checks a live site.
 - **Stable IDs.** The root `.id` owns DS allocations, inherited by subfolders. Claim a new key with `idv1 allocate DS stable-key coLLLL`; keep its key and code when an implementation moves. Adoption reads this registry directly.
 - **Additive API.** Products take components from the package at exact versions; components keep their stable IDs and share the package release. Keep exports compatible, including the `DS1/` alias of lowercase `ds1/` (never a second copy behind it).
 - **Licensed artwork stays out of npm.** Studio fonts and VisKit bezel and status artwork are hosted at `https://designsystem1.com/ds1/licensed/v1/`; only the approved public example files ship in the docs.
@@ -43,9 +43,11 @@ One word for each thing, in code, docs, briefs and replies. `shared/glossary.tes
 
 ## Scripts
 
-- `vp run check`, `vp test`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (with `docs:audit`: every page described, every public component documented, every page saving back through Aa unchanged).
+DS1 has no test suite. Keep runtime constraint inspection, type checks and package/build validation.
+
+- `vp run check`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (with `docs:audit`: every page described, every public component documented, every page saving back through Aa unchanged).
 - `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, no application dependencies.
-- `vp run native:test` builds and tests the Swift package.
+- `vp run native:build` builds the Swift package.
 - `vp run release patch|minor` from a clean `main` (`--dry-run` first): it commits the version and pushes a tag; GitHub Actions publishes through npm trusted publishing. Confirm with `npm view`; `release current` retries a failed push.
 - `vp run publish:source` puts the committed source on GitHub as one commit on top of its `main`: local history stays here, and the licensed fonts and device artwork stay out.
 

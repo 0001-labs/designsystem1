@@ -1,4 +1,4 @@
-const modules = import.meta.glob(["./2-core/ds-*.ts", "./3-unit/ds-*.ts", "./4-page/ds-*.ts", "!./**/*.test.ts"]);
+const modules = import.meta.glob(["./2-core/ds-*.ts", "./3-unit/ds-*.ts", "./4-page/ds-*.ts"]);
 const SHARED_FILES: Readonly<Record<string, string>> = { "ds-spark": "ds-chart", "ds-bars": "ds-chart", "ds-ratio": "ds-chart", "ds-range": "ds-chart" };
 
 const loaders = new Map<string, () => Promise<unknown>>(

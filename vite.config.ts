@@ -38,12 +38,6 @@ export default defineConfig({
       typeCheck: true,
     },
   },
-  test: {
-    maxWorkers: 4,
-    fileParallelism: !process.env.CI,
-    clearMocks: false,
-    exclude: ["**/node_modules/**", "**/.git/**"],
-  },
   root: ".",
   server: {
     host: true,

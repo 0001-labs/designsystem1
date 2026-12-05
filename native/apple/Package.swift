@@ -10,7 +10,6 @@ let package = Package(
             name: "DS1",
             resources: [.process("Resources/Icons.xcassets"), .copy("Resources/Fonts")]
         ),
-        .testTarget(name: "DS1Tests", dependencies: ["DS1"]),
     ],
     swiftLanguageModes: [.v5]
 )

@@ -23,11 +23,6 @@ tsconfig.json
 *.swp
 *.swo
 
-# Test files
-*.test.ts
-*.test.js
-__tests__/
-
 # CI/CD
 .github/
 

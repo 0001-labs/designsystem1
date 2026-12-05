@@ -11,4 +11,4 @@ DS1ComparisonBars(current: 0.2, previous: nil, maximum: 1,
     label: "Current: 20%. Previous: not recorded. Scale: 0 to 100%.")
 ```
 
-Apps take this source through Sync 1's `swift` export. The native package check is `vp run native:test` from the repository root. Swift rendering checks cover both themes, the one-square height, unknown/zero tracks and a fixed domain.
+Apps take this source through Sync 1's `swift` export. Build the native package with `vp run native:build` from the repository root.

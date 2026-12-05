@@ -15,7 +15,7 @@ A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1'
 | Library | `DS1`, one module imported as `import DS1` |
 | Interface | SwiftUI, with `UIColor` and `NSColor` versions of every colour for UIKit and AppKit code |
 | Platforms | iOS 18 and macOS 14 |
-| Checks | `vp run native:test`: lays out the resources, then `swift test` in `native/apple/` |
+| Checks | `vp run native:build`: lays out the resources, then `swift build` in `native/apple/` |
 
 ## What it contains
 

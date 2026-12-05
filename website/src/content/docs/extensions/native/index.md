@@ -71,7 +71,6 @@ The package gives native controls Design system 1's measures and colours rather 
 
 ## Checks
 
-- `vp run native:test`: writes the generated files, then builds and tests the Swift package.
-- `vp test`: holds the generated files to their sources and the Sync 1 exports to the package folders.
+- `vp run native:build`: writes the generated files, then builds the Swift package.
 
 On iPhone and iPad, `.ds1Theme()` owns one scene layer above presented sheets. Confirmations and prompts receive touches and the keyboard there; toast-only messages pass touches through outside their chips. Session owners can cancel all pending reviews with `DS1Overlays.cancelAll()` and clear messages with `DS1Toast.dismiss()`. macOS still uses a view overlay: keep sheet-specific reviews inline until that platform is verified. Other consumers receive this behavior when they next adopt the Swift snapshot.

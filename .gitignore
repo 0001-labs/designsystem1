@@ -48,13 +48,6 @@ pids
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-
-# nyc test coverage
-.nyc_output
-
 # Dependency directories
 jspm_packages/
 
@@ -105,10 +98,6 @@ dist
 .dev.vars.*
 .wrangler/
 
-# Playwright
-test-results/
-playwright-report/
-
 # Temporary folders
 tmp/
 temp/
@@ -118,7 +107,6 @@ CLAUDE.md
 
 # Private codebase reports are uploaded to authenticated R2 storage, never site assets.
 .reports/
-.vitest/
 
 # Separately licensed source artwork, available only to the owner preview build.
 /packages/visual-kit/private-assets/

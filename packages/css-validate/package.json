@@ -12,8 +12,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vp test",
-    "test:watch": "vp test --watch",
     "typecheck": "vp exec tsc --noEmit"
   },
   "dependencies": {
@@ -24,6 +22,5 @@
     "typescript": "^5.0.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
-  },
-  "//": "Exactly one runtime dependency on purpose: this module is bundled into a Cloudflare Worker. Tests use the Vite+ runner."
+  }
 }

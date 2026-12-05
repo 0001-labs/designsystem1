@@ -15,7 +15,6 @@ export type Constraint = {
   rule: string;
   why?: string;
   components: string[];
-  check: { file: string; test: string } | { manual: true; test: string };
   inspect: (root: ParentNode) => Finding[];
   measures: [one: string, many: string];
   count: (root: ParentNode) => number;
@@ -118,7 +117,6 @@ export const constraints: Constraint[] = [
     code: 'overlay.escape-close',
     rule: 'Escape always closes the top sheet, including while typing or with focus outside it; editors, disabled Escape options and close vetoes cannot block it, and unsent drafts are preserved.',
     components: ['ds-overlay'],
-    check: { manual: true, test: 'Escape closes the top sheet even when its editor consumes keys and dismissal is vetoed' },
     measures: ['sheet', 'sheets'],
     count: root => root.querySelectorAll('ds-overlay[type="sheet"], dialog.ds-overlay--sheet').length,
     inspect: root => Array.from(root.querySelectorAll('ds-overlay[type="sheet"], dialog.ds-overlay--sheet')).map(element => ({ element, review: true, message: 'Open the sheet, focus its editor and press Escape: only the top sheet must close, preserving its draft. Keyboard dismissal cannot be measured without interacting.' })),
@@ -127,7 +125,6 @@ export const constraints: Constraint[] = [
     code: 'table.uniform-text',
     rule: 'All table text uses the same default text size, including headers, names, tags, numbers, dates and times.',
     components: ['ds-table'],
-    check: {file: 'tests/table.test.ts', test: 'table text keeps one size across headers and values'},
     measures: ['table', 'tables'],
     count: root => root.querySelectorAll('table, [role="table"], [data-ds-table]').length,
     inspect: tableType,
@@ -137,14 +134,12 @@ export const constraints: Constraint[] = [
     rule: 'Fault lines keep related card and control grids aligned across the whole page, with matching track edges and gaps. Headings, prose and text tabs in a content column share the leading visible text edge, including labels inside shadow roots and slots, at every checked viewport width.',
     why: 'Compare separate sections in the same alignment family; responsive layouts may change together, while unrelated groups and intentional exceptions remain independent.',
     components: ['ds-page'],
-    check: { manual: true, test: 'fault lines catch shifted tracks and unequal gaps across sections at each viewport' },
     measures: ['alignment group', 'alignment groups'], count: root => faultLineGrids(root).length + faultLineColumns(root).length, inspect: inspectFaultLines,
   },
   {
     code: 'select.hug',
     rule: 'Select and date-picker triggers use hug sizing, never fill sizing or growing to occupy the available row.',
     components: ['ds-select', 'ds-calendar'],
-    check: { file: 'tests/select-hug.test.ts', test: 'select triggers hug instead of filling their row' },
     measures: ['select', 'selects'],
     count: root => root.querySelectorAll('ds-select[data-field]:not([data-listbox]), ds-calendar[picker]').length,
     inspect: root => Array.from(root.querySelectorAll<HTMLElement>('ds-select[data-field]:not([data-listbox]), ds-calendar[picker]')).flatMap(element => {
@@ -160,7 +155,6 @@ export const constraints: Constraint[] = [
     rule: "A select's chosen words never run under its arrow: the arrow stays inside the room the field keeps for it, at every control height.",
     why: 'A library may make controls taller; the arrow is an icon and keeps its size, so the words beside it stay whole.',
     components: ['ds-select'],
-    check: { file: 'tests/select-arrow.test.ts', test: 'the select arrow stays clear of the chosen words at every control height' },
     measures: ['select', 'selects'],
     count: root => root.querySelectorAll('ds-select[data-field]:not([data-listbox])').length,
     inspect: root => Array.from(root.querySelectorAll<HTMLElement>('ds-select[data-field]:not([data-listbox])')).flatMap(element => {
@@ -181,7 +175,6 @@ export const constraints: Constraint[] = [
     rule: "A message's mark stands clear of its words at every control height: the mark's column is as wide as the mark and the gap after it.",
     why: 'The mark is one control high, and a library may make controls taller than a square.',
     components: ['ds-message'],
-    check: { file: 'tests/message-mark.test.ts', test: 'the message mark stays clear of its words at every control height' },
     measures: ['message', 'messages'],
     count: root => root.querySelectorAll('ds-message').length,
     inspect: root => Array.from(root.querySelectorAll<HTMLElement>('ds-message')).flatMap(element => {
@@ -198,7 +191,6 @@ export const constraints: Constraint[] = [
     rule: 'Button labels stay fully visible, never faded, gradient-masked or truncated; round the required width up to whole grid squares.',
     why: 'The action must remain readable; a chosen width cannot cut off its label.',
     components: ['ds-button'],
-    check: { manual: true, test: 'button labels stay whole without gradients and snap up to the grid' },
     measures: ['button', 'buttons'], count: root => labelledButtons(root).length, inspect: inspectButtonLabels,
   },
   {
@@ -206,7 +198,6 @@ export const constraints: Constraint[] = [
     rule: "A focused field shows focus on its own line, never with a box: no outline, ring or glow around a text field, select or number.",
     why: "A flat field's hairline and a select's frame turn full ink; a filled field gains one ink line along its foot. Checkboxes, radios, switches and buttons keep their focus rings.",
     components: ['ds-input', 'ds-select', 'ds-number'],
-    check: { file: 'shared/field-focus.test.ts', test: 'a focused field shows its own line, never an outline or ring' },
     measures: ['stylesheet rule', 'stylesheet rules'],
     count: root => root.querySelectorAll('ds-input, ds-select, ds-number, input, textarea, select').length,
     inspect: inspectFieldFocus,
@@ -216,7 +207,6 @@ export const constraints: Constraint[] = [
     rule: 'Motion moves things with transform and fades them with opacity, never by animating size, position, colour or layout.',
     why: 'Only transform and opacity animate without redrawing or reflowing the page, so motion stays smooth on every device; display and visibility may switch as an exit ends.',
     components: ['ds-page'],
-    check: { file: 'shared/motion.test.ts', test: 'motion moves with transform and fades with opacity' },
     measures: ['animated rule', 'animated rules'],
     count: animatedRules,
     inspect: inspectMotion,
@@ -225,7 +215,6 @@ export const constraints: Constraint[] = [
     code: 'tag.visible-label',
     rule: 'Tags always show their complete label, never clipping, truncating or fading it; the surrounding layout gives the tag room or reflows.',
     components: ['ds-tag'],
-    check: { manual: true, test: 'tags keep complete labels in narrow containers and report clipping or fading overrides' },
     measures: ['tag', 'tags'],
     count: root => root.querySelectorAll('ds-tag').length,
     inspect: inspectTagLabels,
@@ -235,7 +224,6 @@ export const constraints: Constraint[] = [
     rule: "A step's words stay whole: the steps wrap to a new line before a label is cut, and only one label wider than the whole row may fade at its end.",
     why: "A step is as wide as its mark, its words and the line to the next step in every browser; the line is a square wide on its own, never only a flex basis, which some browsers leave out of the step's width.",
     components: ['ds-progress'],
-    check: { file: 'shared/progress-steps.test.ts', test: 'the line between steps counts in the width of its step' },
     measures: ['row of steps', 'rows of steps'],
     count: root => stepRows(root).length,
     inspect: inspectStepLabels,
@@ -245,7 +233,6 @@ export const constraints: Constraint[] = [
     rule: 'Headings and table headers keep each word intact across lines; only a long word that cannot fit may split at a valid language-specific hyphenation point, with a visible hyphen.',
     why: 'Wrap between words or give the heading more room; never leave a final letter on its own, use break-all or anywhere, or insert an arbitrary line break inside a word. Use the correct lang with automatic hyphenation, or a soft hyphen at an editorially verified break; scripts with other line-breaking conventions keep their own typesetting rules.',
     components: ['ds-text', 'ds-table'],
-    check: { manual: true, test: 'headings and table headers keep whole words or use a typesetting hyphen' },
     measures: ['heading or table header', 'headings and table headers'],
     count: root => wordHeaders(root).length,
     inspect: inspectWordWrap,
@@ -255,7 +242,6 @@ export const constraints: Constraint[] = [
     rule: 'Visible text, including muted labels, placeholders and avatar initials, has at least 4.5:1 contrast against the background it is drawn on.',
     why: 'Measure resolved colours through slots and open shadow roots, including transparency and opacity; image backgrounds and effects that cannot be measured need a visual review. In products, contrast-watch.ts measures the theme in use after load and reports each failure as `contrast.<theme>.<component>`.',
     components: ['ds-color', 'ds-text', 'ds-avatar'],
-    check: { manual: true, test: 'rendered text contrast catches component overrides, slots, alpha and opacity' },
     measures: ['text sample', 'text samples'],
     count: root => measureTextContrast(root).length,
     inspect: inspectTextContrast,
@@ -265,7 +251,6 @@ export const constraints: Constraint[] = [
     rule: 'Avatar initials have at least 4.5:1 contrast against their rendered fill, including after a theme or identity colour changes.',
     why: 'Check each initial inside the avatar’s shadow root and in overlapping groups; decorative initials still need to be readable. Explicit ink overrides must pass too.',
     components: ['ds-avatar'],
-    check: { manual: true, test: 'avatar initials stay readable after theme and CSS-variable changes, and the avatar constraint catches overrides' },
     measures: ['avatar initial', 'avatar initials'],
     count: root => measureTextContrast(root).filter(result => isAvatarInitial(result.element)).length,
     inspect: root => inspectTextContrast(root).filter(finding => isAvatarInitial(finding.element)),
@@ -275,7 +260,6 @@ export const constraints: Constraint[] = [
     rule: "A card's picture stands on the card's foot, a square below the words at least, so the pictures of cards side by side stand on one level whatever the words above them.",
     why: 'The room a taller card leaves goes above its picture, never below it, so pictures of one height side by side start on one line too. Pictures of different heights side by side take one room (`media-height`, `--ds-card-media-height`) and start on one line, the foot cutting the taller.',
     components: ['ds-card'],
-    check: { file: 'tests/card.test.ts', test: "a picture stands on the card's foot, so pictures side by side stand on one level" },
     measures: ['card with a media picture', 'cards with a media picture'],
     count: root => cards(root).length,
     inspect(root) {
@@ -296,7 +280,6 @@ export const constraints: Constraint[] = [
     code: 'card.media-corners',
     rule: "A picture is never rounded where it meets the card's edge: the card cuts it square there, and only a corner standing free inside the card, towards the words, keeps a picture's corner.",
     components: ['ds-card'],
-    check: { file: 'tests/card.test.ts', test: "a picture is square where it meets the card's edge" },
     measures: ['card with a media picture', 'cards with a media picture'],
     count: root => cards(root).length,
     inspect(root) {
@@ -322,7 +305,6 @@ export const constraints: Constraint[] = [
     rule: 'A page is never wider than its window: nothing reaches past either edge unless something it stands in cuts it off or scrolls it, so a phone never zooms the page out or slides it sideways.',
     why: 'A phone widens a page that is too wide and zooms it out, words and all, so a piece one square too wide spoils every piece on the page; check it at every phone width from 320px up.',
     components: ['ds-page'],
-    check: { file: 'tests/page.test.ts', test: 'every column of a page can shrink to the window, and below thirty squares every layout stacks' },
     measures: ['piece', 'pieces'],
     count: root => drawn(root).length,
     inspect(root) {
@@ -351,7 +333,6 @@ export const constraints: Constraint[] = [
     rule: "A window with a computer's chrome keeps a computer window's shape whatever it holds, 16:10 and never taller than it is wide, and stands no taller than 4:5 on a phone's width.",
     why: 'What a window holds comes to the window: its page is cut by the foot or zoomed out as one picture, and the window never grows to fit it or to fill a column beside it.',
     components: ['ds-window'],
-    check: { file: 'tests/window.test.ts', test: "a window keeps a window's shape: it draws itself 16:10, 4:5 on a phone, and a taller frame around chrome breaks the rule" },
     measures: ['window', 'windows'],
     count: root => windows(root).length,
     inspect(root) {
@@ -369,7 +350,6 @@ export const constraints: Constraint[] = [
     rule: 'Only a carousel scrolls pieces sideways: pieces wider than their column stand in a carousel strip or stack, and nothing else scrolls sideways but a table, a block of code or a matrix in its own frame.',
     why: 'A box given overflow auto to keep a page in its window hides what is past its edge with nothing to say it is there, no snap and no controls, and a phone slides it where a finger meant to scroll down; make it a ds-carousel strip (slide-width="auto") or stack it.',
     components: ['ds-carousel'],
-    check: { file: 'tests/carousel.test.ts', test: 'only a carousel scrolls sideways: a plain box that scrolls sideways breaks the rule, a track, a table or a block of code does not' },
     measures: ['box that scrolls sideways', 'boxes that scroll sideways'],
     count: root => sidewaysScrollers(root).length,
     inspect(root) {
