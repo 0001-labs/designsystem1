@@ -4,10 +4,20 @@ import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readDirectory, directoryHealth } from '@0001-labs/idv1';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const args = process.argv.slice(2);
+const option = (name: string, fallback: string) => {
+  const index = args.indexOf(name);
+  if (index < 0) return fallback;
+  const value = args[index + 1];
+  if (!value || value.startsWith('--')) throw new Error(`${name} requires a value`);
+  args.splice(index, 2);
+  return value;
+};
+const root = resolve(option('--root', fileURLToPath(new URL('../', import.meta.url))));
+const namespace = option('--namespace', 'DS');
 const directory = readDirectory(readFileSync(resolve(root, '.id'), 'utf8'));
 const errors = directoryHealth(directory);
-const allocations = new Map((directory.allocations ?? []).filter(x => x.namespace === 'DS').map(x => [x.code, x]));
+const allocations = new Map((directory.allocations ?? []).filter(x => x.namespace === namespace).map(x => [x.code, x]));
 const paths = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0');
 const files = new Map([...new Set(paths)].filter(path => /\.(?:[cm]?[jt]sx?|css|mdx?|html|swift|json)$/.test(path) && existsSync(resolve(root, path))).map(path => [path, readFileSync(resolve(root, path), 'utf8')]));
 type Reference = { path: string; line: number; kind: string; text?: string };
@@ -15,7 +25,7 @@ const references = new Map<string, Reference[]>();
 const owners = new Map<string, string>();
 const lineAt = (text: string, offset: number) => text.slice(0, offset).split('\n').length;
 const add = (code: string, reference: Reference) => {
-  if (!allocations.has(code)) errors.push(`${reference.path}:${reference.line}: unallocated DS ${code}`);
+  if (!allocations.has(code)) errors.push(`${reference.path}:${reference.line}: unallocated ${namespace} ${code}`);
   const list = references.get(code) ?? [];
   if (!list.some(x => x.path === reference.path && x.line === reference.line && x.kind === reference.kind)) list.push(reference);
   references.set(code, list);
@@ -29,7 +39,7 @@ for (const [path] of files) {
     owners.set(path, code);
   }
 }
-const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; idv1: string }[];
+const catalogue = JSON.parse(files.get('shared/component-codes.json') ?? '[]') as { id: string; idv1: string }[];
 for (const entry of catalogue) {
   const allocation = [...allocations.values()].find(x => x.key === entry.id);
   if (!allocation || entry.idv1 !== allocation.code) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
@@ -39,16 +49,15 @@ for (const [path, source] of files) {
   if (/^ds1\/.*\.ts$/.test(path) && /\bdefine\(['"]ds-/.test(source) && !owners.has(path)) errors.push(`${path}: component implementation needs an ID-prefixed component folder`);
   if (/^ds1\/.*\/styles\/ds-[\w-]+\.css$/.test(path) && !owners.has(path)) errors.push(`${path}: dedicated component styles need an ID-prefixed component folder`);
 }
-const args = process.argv.slice(2);
-const requested = args.filter(x => !x.startsWith('--')).join(' ').replace(/^DS /, '');
+const requested = args.filter(x => !x.startsWith('--')).join(' ').replace(new RegExp(`^${namespace} `), '');
 if (requested && !allocations.has(requested)) errors.push(`Unknown component: ${requested}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 if (!requested) {
   const uncovered = [...allocations.values()].filter(x => !x.key.startsWith('components-ds1-layer-') && !references.has(x.code));
-  console.log(`${owners.size} owned files; ${references.size} referenced DS identities; ${catalogue.length} catalogue references checked.`);
-  const catalogueOnly = [...references].filter(([, refs]) => refs.every(ref => ref.kind === 'record')).map(([code]) => `DS ${code} (${allocations.get(code)!.key})`);
+  console.log(`${owners.size} owned files; ${references.size} referenced ${namespace} identities; ${catalogue.length} catalogue references checked.`);
+  const catalogueOnly = [...references].filter(([, refs]) => refs.every(ref => ref.kind === 'record')).map(([code]) => `${namespace} ${code} (${allocations.get(code)!.key})`);
   if (catalogueOnly.length) console.log('Catalogue records without component folder: ' + catalogueOnly.join(', '));
-  if (uncovered.length) console.log('Reserved identities without current source: ' + uncovered.map(x => `DS ${x.code} (${x.key})`).join(', '));
+  if (catalogue.length && uncovered.length) console.log('Reserved identities without current source: ' + uncovered.map(x => `${namespace} ${x.code} (${x.key})`).join(', '));
   process.exit(0);
 }
 const allocation = allocations.get(requested)!;
@@ -66,7 +75,7 @@ for (const [path, source] of files) {
   }
   for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|@import\s*(?:url\(\s*)?)["'](\.[^"']+)["']/g)) {
     const base = relative(root, resolve(root, dirname(path), match[1]!.split('?')[0]!));
-    const target = [base, base + '.ts', base + '.css', base.replace(/\.js$/, '.ts'), base + '/index.ts'].find(candidate => files.has(candidate));
+    const target = [base, base + '.ts', base + '.tsx', base + '.js', base + '.mjs', base + '.json', base + '.css', base.replace(/\.js$/, '.ts'), base + '/index.ts'].find(candidate => files.has(candidate));
     if (target && owned.includes(target)) {
       const reference = { path, line: lineAt(source, match.index!), kind: 'import', text: match[0] };
       dependencies.push(reference);
@@ -76,7 +85,7 @@ for (const [path, source] of files) {
 }
 const unique = [...new Map(dependencies.map(x => [`${x.path}:${x.line}:${x.kind}`, x])).values()];
 const report = {
-  id: `DS ${requested}`, key: allocation.key,
+  id: `${namespace} ${requested}`, key: allocation.key,
   ownedFiles: owned,
   sharedParts: direct.filter(x => x.kind === 'record'),
   uses: unique,
