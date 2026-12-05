@@ -5,7 +5,7 @@
   "description": "The Design system 1 Cloudflare Worker: website, published stylesheets and the owner's places.",
   "type": "module",
   "scripts": {
-    "typecheck": "vp exec tsc --noEmit",
+    "typecheck": "vp exec tsrs --noEmit",
     "dev:assets": "vp exec wrangler dev --config ../wrangler.jsonc --port 8788",
     "deploy:assets": "cd .. && vp run deploy",
     "deploy": "cd .. && vp run deploy",

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "vp exec tsc --noEmit -p app/tsconfig.json && vp exec tsc --noEmit -p services/tsconfig.json",
+    "check": "vp exec tsrs --noEmit -p app/tsconfig.json && vp exec tsrs --noEmit -p services/tsconfig.json",
     "app:build": "cd app && vp run build",
     "deploy": "node scripts/library-clean.mjs && vp run build && cd services && vp exec wrangler deploy --config ../wrangler.jsonc && node ../scripts/check-dash-files.mjs",
     "services:dryrun": "cd services && vp run dryrun",
@@ -24,6 +24,7 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "esbuild": "^0.27.0",
+    "tsrs": "0.18.0-ts7.1.0-dev.20260929",
     "tsx": "^4.21.0",
     "typescript": "^5.0.0",
     "vite": "catalog:",
