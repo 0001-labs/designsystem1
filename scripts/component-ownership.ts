@@ -20,17 +20,13 @@ const add = (code: string, reference: Reference) => {
   if (!list.some(x => x.path === reference.path && x.line === reference.line && x.kind === reference.kind)) list.push(reference);
   references.set(code, list);
 };
-for (const [path, source] of files) {
-  for (const match of source.matchAll(/^\s*(?:\/\/|\/\*|<!--|\{\/\*)\s*@idv1\s+([^\n]*?)(?:\s*\*\/\}?|\s*-->|$)/gm)) {
-    const parsed = /^(owns|part|uses) DS ([a-zA-Z0-9]{6})$/.exec(match[1]!.trim());
-    const line = lineAt(source, match.index!);
-    if (!parsed) { errors.push(`${path}:${line}: invalid @idv1 directive`); continue; }
-    const [, kind, code] = parsed;
-    add(code!, { path, line, kind: kind! });
-    if (kind === 'owns') {
-      if (owners.has(path)) errors.push(`${path}: only one whole-file owner is allowed`);
-      owners.set(path, code!);
-    }
+for (const [path] of files) {
+  const folders = [...path.matchAll(/(?:^|\/)(co[A-Za-z]{4})-[a-z0-9-]+(?=\/)/g)];
+  const codes = new Set(folders.map(match => match[1]!));
+  if (codes.size > 1) errors.push(`${path}: conflicting component folders`);
+  for (const code of codes) {
+    add(code, { path, line: 1, kind: 'owns' });
+    owners.set(path, code);
   }
 }
 const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; idv1: string }[];
@@ -40,8 +36,8 @@ for (const entry of catalogue) {
   else add(allocation.code, { path: 'shared/component-codes.json', line: lineAt(files.get('shared/component-codes.json')!, files.get('shared/component-codes.json')!.indexOf(JSON.stringify(entry.id))), kind: 'record' });
 }
 for (const [path, source] of files) {
-  if (/^ds1\/.*\.ts$/.test(path) && /\bdefine\(['"]ds-/.test(source) && !owners.has(path)) errors.push(`${path}: component implementation needs an @idv1 owns directive`);
-  if (/^ds1\/.*\/styles\/ds-[\w-]+\.css$/.test(path) && !owners.has(path)) errors.push(`${path}: dedicated component styles need an @idv1 owns directive`);
+  if (/^ds1\/.*\.ts$/.test(path) && /\bdefine\(['"]ds-/.test(source) && !owners.has(path)) errors.push(`${path}: component implementation needs an ID-prefixed component folder`);
+  if (/^ds1\/.*\/styles\/ds-[\w-]+\.css$/.test(path) && !owners.has(path)) errors.push(`${path}: dedicated component styles need an ID-prefixed component folder`);
 }
 const args = process.argv.slice(2);
 const requested = args.filter(x => !x.startsWith('--')).join(' ').replace(/^DS /, '');
@@ -51,7 +47,7 @@ if (!requested) {
   const uncovered = [...allocations.values()].filter(x => !x.key.startsWith('components-ds1-layer-') && !references.has(x.code));
   console.log(`${owners.size} owned files; ${references.size} referenced DS identities; ${catalogue.length} catalogue references checked.`);
   const catalogueOnly = [...references].filter(([, refs]) => refs.every(ref => ref.kind === 'record')).map(([code]) => `DS ${code} (${allocations.get(code)!.key})`);
-  if (catalogueOnly.length) console.log('Catalogue records without annotated implementation: ' + catalogueOnly.join(', '));
+  if (catalogueOnly.length) console.log('Catalogue records without component folder: ' + catalogueOnly.join(', '));
   if (uncovered.length) console.log('Reserved identities without current source: ' + uncovered.map(x => `DS ${x.code} (${x.key})`).join(', '));
   process.exit(0);
 }
@@ -66,7 +62,6 @@ const needles = [...tags, allocation.key, ...owned.map(path => path.replace(/^ds
 for (const [path, source] of files) {
   if (owned.includes(path) || path === 'scripts/component-ownership.ts') continue;
   for (const [index, line] of source.split('\n').entries()) {
-    if (line.includes('@idv1')) continue;
     if (needles.some(needle => line.includes(needle))) dependencies.push({ path, line: index + 1, kind: 'review', text: line.trim().slice(0, 180) });
   }
   for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|@import\s*(?:url\(\s*)?)["'](\.[^"']+)["']/g)) {
@@ -83,10 +78,9 @@ const unique = [...new Map(dependencies.map(x => [`${x.path}:${x.line}:${x.kind}
 const report = {
   id: `DS ${requested}`, key: allocation.key,
   ownedFiles: owned,
-  relatedIdentities: [...references].flatMap(([code, refs]) => code === requested ? [] : refs.filter(ref => owned.includes(ref.path)).map(ref => ({ id: `DS ${code}`, ...ref }))),
-  sharedParts: direct.filter(x => x.kind === 'part' || x.kind === 'record'),
-  uses: [...direct.filter(x => x.kind === 'uses'), ...unique],
+  sharedParts: direct.filter(x => x.kind === 'record'),
+  uses: unique,
   removal: { simulated: args.includes('--simulate-removal'), deletedFiles: 0, virtuallyRemovedFiles: [...removed], danglingImports, remainingReferences: unique.length, safeToRemove: false },
-  limits: 'Whole-file ownership is explicit. Parts and search matches require editing and review. Imports and literal tags are scanned in this checkout; dynamic references, generated output, live editor pages and other repositories require separate review. Keep the .id allocation reserved after removal.',
+  limits: 'Files inherit ownership from their ID-prefixed folder. Shared records and search matches require editing and review. Imports and literal tags are scanned in this checkout; dynamic references, generated output, live editor pages and other repositories require separate review. Keep the .id allocation reserved after removal.',
 };
 console.log(JSON.stringify(report, null, 2));

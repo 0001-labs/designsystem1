@@ -1,6 +1,6 @@
-import type { createLayoutInspector } from './constraints/layout-inspector';
-import { initGridFit } from './constraints/grid-fit';
-import { initConstraintShortcut } from './constraints/constraint-shortcut';
+import type { createLayoutInspector } from './coFNaq-constraints/constraints/layout-inspector';
+import { initGridFit } from './coFNaq-constraints/constraints/grid-fit';
+import { initConstraintShortcut } from './coFNaq-constraints/constraints/constraint-shortcut';
 
 export const GRID_PRESSES = 5;
 let canTouchToggle: (() => boolean) | undefined;
@@ -70,7 +70,7 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
   document.body.appendChild(overlay);
   let layout: ReturnType<typeof createLayoutInspector> | null = null;
   let layoutLoading: Promise<ReturnType<typeof createLayoutInspector>> | null = null;
-  const toggleLayout = () => void (layoutLoading ??= import('./constraints/layout-inspector').then(module => (layout = module.createLayoutInspector()))).then(inspector => inspector.toggle());
+  const toggleLayout = () => void (layoutLoading ??= import('./coFNaq-constraints/constraints/layout-inspector').then(module => (layout = module.createLayoutInspector()))).then(inspector => inspector.toggle());
 
   const pageGrid = shadow.querySelector<HTMLElement>('.grid')!;
   const scopedGrids = new Map<HTMLElement, HTMLElement>();

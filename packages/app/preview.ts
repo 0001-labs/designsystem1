@@ -1,7 +1,7 @@
 import '../docs-kit/layout/docs-appearance.css';
 import '../../website/src/styles/component-example.css';
 import '../../website/src/styles/example-code.css';
-import '../../ds1/2-core/ds-button';
+import '../../ds1/2-core/coSzdm-button/ds-button';
 import { wireExampleView } from '../../website/src/lib/example-view';
 import { mountCodeEditors } from '../../website/src/lib/example-code-editor';
 import { wireCodeCopy } from '../../website/src/lib/example-controls';
@@ -22,7 +22,7 @@ export function mountAppLikeExamples(root: ParentNode = document): void {
     wireExampleView(section, mountCodeEditors);
     wireCodeCopy(section.querySelector('[data-example-code]')!);
   });
-  const handle = root.querySelector<import('../../ds1/extensions/applike/2-core/ds-spacing-handle').SpacingHandle>('ds-spacing-handle');
+  const handle = root.querySelector<import('../../ds1/extensions/applike/2-core/coaeSJ-spacing-handle/ds-spacing-handle').SpacingHandle>('ds-spacing-handle');
   if (handle) {
     const update = (value: number) => { handle.options = { ...handle.options, value }; };
     handle.options = { value: 20, min: 0, max: 100, step: 10, onPreview: update, onCommit: update };

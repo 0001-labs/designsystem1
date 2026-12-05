@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--ds-card-width, auto);
+  height: var(--ds-card-height, auto);
+  min-width: 0;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+:host([disabled]) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ds-card {
+  flex: 1;
+  width: auto;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::slotted([slot="media"]) {
+  flex: none;
+}
+
+::slotted(:is(img, picture, video, canvas, svg)[slot="media"]) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}

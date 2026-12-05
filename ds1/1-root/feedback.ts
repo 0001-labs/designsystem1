@@ -1,6 +1,6 @@
-export { configureToaster, pageToaster, toast } from "./toaster";
-export type { ToasterOptions } from "./toaster";
-export type { ToastButton, ToastData, ToastId, ToastOptions, ToastPosition, ToastPromiseMessages, ToastType } from "./toast-queue";
+export { configureToaster, pageToaster, toast } from "./coUVdJ-toast/toaster";
+export type { ToasterOptions } from "./coUVdJ-toast/toaster";
+export type { ToastButton, ToastData, ToastId, ToastOptions, ToastPosition, ToastPromiseMessages, ToastType } from "./coUVdJ-toast/toast-queue";
 export { alert, confirm, prompt } from "./feedback-overlays";
 export type { AlertOptions, ConfirmOptions, PromptOptions } from "./feedback-overlays";
 export { copyText } from "./copy-text";

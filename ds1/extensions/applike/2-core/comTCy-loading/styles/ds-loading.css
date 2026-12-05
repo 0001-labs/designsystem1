@@ -1,0 +1,28 @@
+.ds-loading { display: inline-block; position: relative; overflow: hidden; vertical-align: middle; width: var(--ds-loading-width, calc(60px * var(--ds-sf, 1))); height: calc(2 * var(--ds-stroke, 1px)); border-radius: var(--ds-radius, 0); background: color-mix(in srgb, currentColor 16%, transparent); }
+.ds-loading__fill { display: block; width: 100%; height: 100%; background: var(--ds-loading-fill, currentColor); transform: translateX(-100%); animation: ds-loading-slide var(--ds-loading-duration, 1.8s) ease-in-out infinite; }
+.ds-loading[data-variant="spinner"] { --ds-loading-box: var(--ds-loading-size, var(--ds-loading-context-size, calc(20px * var(--ds-sf, 1)))); width: var(--ds-loading-box); height: var(--ds-loading-box); border: 2px solid color-mix(in srgb, currentColor 18%, transparent); border-top-color: currentColor; border-radius: 50%; background: none; box-sizing: border-box; animation: ds-loading-spin .72s linear infinite; }
+.ds-loading[data-variant="spinner"] > .ds-loading__fill { display: none; }
+:where(button, [role="button"], ds-button, .ds-button, ds-input, ds-select, .ds-field, .ds-input, .ds-select) .ds-loading[data-variant="spinner"],
+.ds-loading[data-variant="spinner"][data-context="control"] { --ds-loading-context-size: var(--ds-control-height, calc(16px * var(--ds-sf, 1))); }
+@keyframes ds-loading-slide { to { transform: translateX(100%); } }
+@keyframes ds-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ds-loading, .ds-loading__fill { animation: none !important; } .ds-loading__fill { transform: none; opacity: .65; } }
+
+.ds-loading[data-gradient] {
+  --ds-loading-spectrum: var(--ds-apple-green), var(--ds-yellow), var(--ds-pink), var(--ds-zenith-blue), var(--ds-apple-green);
+}
+.ds-loading[data-gradient] > .ds-loading__fill {
+  background: linear-gradient(90deg, var(--ds-loading-spectrum));
+}
+.ds-loading[data-gradient][data-variant="spinner"] {
+  border: 0;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+}
+
+.ds-loading[data-gradient][data-variant="spinner"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(var(--ds-apple-green) 0deg, var(--ds-yellow) 45deg, var(--ds-pink) 90deg, var(--ds-zenith-blue) 135deg, transparent 180deg 360deg);
+}

@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+::slotted(*) {
+  box-sizing: border-box;
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+:host(:not([slide-width="auto"])) ::slotted(*) {
+  scroll-snap-stop: always;
+}
+
+:host(:dir(rtl)) :is(.ds-carousel__previous, .ds-carousel__next) > ds-icon {
+  transform: scaleX(-1);
+}

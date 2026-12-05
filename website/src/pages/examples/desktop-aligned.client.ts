@@ -1,8 +1,8 @@
-      import '../../../../ds1/2-core/ds-switch';
-      import '../../../../ds1/2-core/ds-stat';
+      import '../../../../ds1/2-core/coXHKd-switch/ds-switch';
+      import '../../../../ds1/2-core/cofMAO-stat/ds-stat';
       import '../../../../ds1/1-root/grid';
       import { startScaling } from '../../../../ds1/1-root/scaling';
-      import type { Stat } from '../../../../ds1/2-core/ds-stat';
+      import type { Stat } from '../../../../ds1/2-core/cofMAO-stat/ds-stat';
 
       const SQUARE = 20;
       const root = document.documentElement;

@@ -1,1 +1,1 @@
-import '@ds1/4-page/ds-page';
+import '@ds1/4-page/coPraQ-page/ds-page';

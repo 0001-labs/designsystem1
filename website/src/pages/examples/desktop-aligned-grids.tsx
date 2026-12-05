@@ -2,7 +2,7 @@
 import { type Ctx, raw } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/one.css","./desktop-aligned-grids.css"], scripts: ["./desktop-aligned-grids.client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/cocNMJ-styling/one.css","./desktop-aligned-grids.css"], scripts: ["./desktop-aligned-grids.client.ts"] });
 
 export default async function DesktopAlignedGrids(ctx: Ctx<any>) {
   ctx.use(files);

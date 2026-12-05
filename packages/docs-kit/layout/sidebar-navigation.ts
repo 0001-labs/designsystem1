@@ -1,4 +1,4 @@
-import type { Sidebar, SidebarItem } from '@ds1/3-unit/ds-sidebar';
+import type { Sidebar, SidebarItem } from '@ds1/3-unit/coKJNV-sidebar/ds-sidebar';
 import { openSections } from './open-sections';
 type Entry = { label: string; href?: string; isCurrent?: boolean; entries?: Entry[] };
 

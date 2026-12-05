@@ -1,1 +1,1 @@
-import '@ds1/3-unit/ds-table-of-contents';
+import '@ds1/3-unit/coqLOa-table-of-contents/ds-table-of-contents';

@@ -3,7 +3,7 @@ import { defineVars } from '@0001-labs/docs-kit';
 import translations from '../data/translations.json';
 import { readFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
-import themeBootstrapSource from '../../../ds1/1-root/theme-bootstrap.js?raw';
+import themeBootstrapSource from '../../../ds1/1-root/coexGN-theming/theme-bootstrap.js?raw';
 
 export default async function PublicPreferences(ctx: { props: { docs?: boolean } }) {
   const themeBootstrap = transformSync(themeBootstrapSource, { minify: true }).code;

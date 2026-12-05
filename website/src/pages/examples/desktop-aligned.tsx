@@ -2,7 +2,7 @@
 import { type Ctx, raw } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/one.css","../../../../ds1/1-root/figures.css","./desktop-aligned.css"], scripts: ["./desktop-aligned.client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/cocNMJ-styling/one.css","../../../../ds1/1-root/figures.css","./desktop-aligned.css"], scripts: ["./desktop-aligned.client.ts"] });
 
 export default async function DesktopAligned(ctx: Ctx<any>) {
   ctx.use(files);

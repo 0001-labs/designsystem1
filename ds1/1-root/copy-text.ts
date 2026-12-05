@@ -1,5 +1,5 @@
 import { feedbackWord } from "./feedback-words";
-import { toast, toasterListening } from "./toast-queue";
+import { toast, toasterListening } from "./coUVdJ-toast/toast-queue";
 
 export interface CopyTextOptions {
   toast?: string | false;
@@ -62,7 +62,7 @@ export async function copyText(text: string, options: CopyTextOptions = {}): Pro
 async function say(copied: boolean, words: string): Promise<void> {
   if (!toasterListening()) {
     try {
-      (await import("./load-toaster")).pageToaster();
+      (await import("./coUVdJ-toast/load-toaster")).pageToaster();
     } catch {
     }
   }

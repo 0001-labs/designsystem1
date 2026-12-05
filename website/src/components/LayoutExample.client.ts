@@ -1,4 +1,4 @@
-  import '../../../ds1/1-root/row.css';
+  import '../../../ds1/1-root/coBypy-row/row.css';
   import { onChoice, followPageTheme } from '../lib/example-controls';
   document.querySelectorAll<HTMLElement>('[data-layout-example]').forEach(example => {
     const frame = example.querySelector<HTMLIFrameElement>('iframe')!;

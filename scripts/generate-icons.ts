@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const ICONS_DIR = join(scriptDir, "..", "ds1", "x-icon");
-const OUTPUT_DIR = join(scriptDir, "..", "ds1", "2-core", "generated");
+const OUTPUT_DIR = join(scriptDir, "..", "ds1", "2-core", "cogUOZ-icon", "generated");
 const OUTPUT_FILE = join(OUTPUT_DIR, "ds-icon-map.ts");
 
 const immediate = new Set<string>([

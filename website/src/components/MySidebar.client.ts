@@ -1,10 +1,10 @@
-  import '../../../ds1/3-unit/ds-sidebar';
+  import '../../../ds1/3-unit/coKJNV-sidebar/ds-sidebar';
   import { openSections } from '@0001-labs/docs-kit/layout/open-sections';
-  import '../../../ds1/1-root/row.css';
+  import '../../../ds1/1-root/coBypy-row/row.css';
   import { translate } from '../../../ds1/1-root/i18n';
   import { editorChoice, editorSidebarItems, type EditorNavigation } from '../../../shared/editor-navigation';
   import { OWNER_EVENT, expectsOwner } from '../lib/owner';
-  import type { SidebarItem } from '../../../ds1/3-unit/ds-sidebar';
+  import type { SidebarItem } from '../../../ds1/3-unit/coKJNV-sidebar/ds-sidebar';
   const navigation = document.querySelector('ds-sidebar#docs-navigation')!;
   type Entry = { label: string; href?: string; isCurrent?: boolean; entries?: Entry[] };
   const groups: Entry[] = JSON.parse(navigation.dataset.groups ?? '[]');

@@ -3,7 +3,6 @@ title: Formatting
 description: Dates, times, relative time, numbers, money, prices and lists in the current language, through cached Intl formatters
 ---
 
-<!-- @idv1 owns DS conhMZ -->
 
 
 Design system 1 writes dates, times, numbers, money, prices and lists the way the reader's language writes them. Every function formats in the [current language](/1-root/languages/#choosing-and-remembering-a-language), or in a language passed to it, through the platform's `Intl` formatters (`ds1/1-root/i18n.ts`, and `ds1/1-root/i18n.ts` for prices).

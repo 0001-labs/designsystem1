@@ -1,0 +1,74 @@
+@import "../../../1-root/component-metrics.css";
+
+:host {
+  --_switch-size: var(--ds-switch-size);
+  --_switch-unit: calc(var(--_switch-size) * var(--ds-sf));
+  --ds-choice-unit: var(--_switch-unit, var(--ds-control-height));
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  width: calc(2 * var(--ds-choice-unit) - 4px * var(--ds-sf));
+  height: var(--ds-choice-unit);
+}
+:host([hidden]) { display: none !important; }
+::slotted(button) {
+  appearance: none !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: calc(2px * var(--ds-sf)) !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--ds-choice-unit) !important;
+  corner-shape: round !important;
+  background: var(--ds-switch-track-off, var(--ds-fill)) !important;
+  color: var(--ds-white) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  touch-action: manipulation;
+}
+::slotted(button)::after {
+  content: "";
+  display: block;
+  width: calc(var(--ds-choice-unit) - 4px * var(--ds-sf));
+  height: 100%;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--ds-white);
+  transform: translateX(0);
+  transition: transform 140ms ease;
+}
+::slotted(button[aria-checked="true"]) {
+  background: var(--ds-switch-track-on) !important;
+}
+::slotted(button[aria-checked="true"])::after { transform: translateX(calc(var(--ds-choice-unit) - 4px * var(--ds-sf))); }
+::slotted(button:focus-visible) { outline: 2px solid var(--ds-focus-ring) !important; outline-offset: 1px !important; }
+::slotted(button:disabled) { cursor: default !important; opacity: .5 !important; }
+@media (prefers-reduced-motion: reduce) { ::slotted(button)::after { transition: none; } }
+
+:host([monochrome]) ::slotted(button[aria-checked="true"]) { background: var(--ds-text-color) !important; }
+:host([monochrome]) ::slotted(button[aria-checked="true"])::after { background: var(--ds-paper); }
+:host([compact]) { --ds-choice-unit: var(--ds-control-height); width: calc(40px * var(--ds-sf)); height: calc(20px * var(--ds-sf)); }
+:host([compact]) ::slotted(button),
+:host([compact]) ::slotted(button[aria-checked="true"]) { padding: 0 !important; background: transparent !important; }
+:host([compact]) ::slotted(button)::before {
+ content: ""; position: absolute; inset-inline-end: 0; bottom: 0;
+ width: calc(24px * var(--ds-sf)); height: calc(12px * var(--ds-sf));
+ border-radius: calc(12px * var(--ds-sf)); background: var(--ds-fill);
+ box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--ds-text-color) 24%,transparent);
+}
+:host([compact]) ::slotted(button)::after {
+ position: absolute; left: calc(18px * var(--ds-sf)); bottom: calc(2px * var(--ds-sf));
+ width: calc(8px * var(--ds-sf)); height: calc(8px * var(--ds-sf));
+ background: var(--ds-text-color-muted);
+}
+:host([compact]) ::slotted(button[aria-checked="true"])::before { background: var(--ds-switch-track-on); box-shadow: none; }
+:host([compact]) ::slotted(button[aria-checked="true"])::after { transform: translateX(calc(12px * var(--ds-sf))); background: var(--ds-white); }
+:host([compact][monochrome]) ::slotted(button[aria-checked="true"])::before { background: var(--ds-text-color); }
+:host([compact][monochrome]) ::slotted(button[aria-checked="true"])::after { background: var(--ds-paper); }
+:host([compact]:dir(rtl)) ::slotted(button)::after { left: auto; right: calc(18px * var(--ds-sf)); }
+:host([compact]:dir(rtl)) ::slotted(button[aria-checked="true"])::after { transform: translateX(calc(-12px * var(--ds-sf))); }

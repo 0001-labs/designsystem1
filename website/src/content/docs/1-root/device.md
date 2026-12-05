@@ -3,7 +3,6 @@ title: Device
 description: Built-in device detection and responsive scaling in Design system 1
 ---
 
-<!-- @idv1 owns DS colrAj -->
 
 
 Built-in device detection and responsive scaling in Design system 1.

@@ -1,7 +1,7 @@
 /** @jsxImportSource @0001-labs/docs-kit */
 import { type Ctx } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
-import { byComponent, componentName, constraints } from '../../../ds1/1-root/constraints/constraints';
+import { byComponent, componentName, constraints } from '../../../ds1/1-root/coFNaq-constraints/constraints/constraints';
 
 const files = assets(import.meta.url, { scoped: './ConstraintList.scoped.css' });
 

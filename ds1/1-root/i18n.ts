@@ -107,7 +107,6 @@ for (const code of LANGUAGES) {
 
 const ORDER = new Map<string, number>(LANGUAGES.map((code, index) => [code, index]));
 
-// @idv1 part DS cosSYT
 export function isLanguage(value: unknown): value is Language {
   return typeof value === "string" && ORDER.has(value);
 }
@@ -123,19 +122,16 @@ function within(language: Language, allowed: ReadonlySet<Language>): Language | 
   return RELATED_LANGUAGES[language]?.find((related) => allowed.has(related)) ?? null;
 }
 
-// @idv1 part DS cosSYT
 export function normalizeLanguage(
   input: string | null | undefined,
   fallback?: Language,
   languages?: readonly Language[]
 ): Language;
-// @idv1 part DS cosSYT
 export function normalizeLanguage(
   input: string | null | undefined,
   fallback: null,
   languages?: readonly Language[]
 ): Language | null;
-// @idv1 part DS cosSYT
 export function normalizeLanguage(
   input: string | null | undefined,
   fallback: Language | null = DEFAULT_LANGUAGE,
@@ -163,7 +159,6 @@ export function normalizeLanguage(
   return fallback;
 }
 
-// @idv1 part DS cosSYT
 export function pickLanguages(subset: Iterable<string>): Language[] {
   const wanted = new Set<Language>();
   for (const code of subset) {
@@ -175,14 +170,12 @@ export function pickLanguages(subset: Iterable<string>): Language[] {
   return LANGUAGES.filter((code) => wanted.has(code));
 }
 
-// @idv1 part DS cosSYT
 export function languageOrder(code: string): number {
   const normalized = String(code ?? "").toLowerCase().replace(/_/g, "-");
   const member = ALIASES.get(normalized) ?? ALIASES.get(primarySubtag(normalized));
   return member ? (ORDER.get(member) ?? LANGUAGES.length) : LANGUAGES.length;
 }
 
-// @idv1 part DS cosSYT
 export function fallbackLanguages(language: string): string[] {
   const codes: string[] = [];
   const add = (code: string | undefined) => {
@@ -216,12 +209,10 @@ export type LanguagePath = {
 
 let routing: LanguageRoutingOptions = {};
 
-// @idv1 part DS cosSYT
 export function configureLanguageRouting(options: LanguageRoutingOptions): void {
   routing = { ...routing, ...options };
 }
 
-// @idv1 part DS cosSYT
 export function getLanguageRoutingOptions(): Required<LanguageRoutingOptions> {
   return resolve();
 }
@@ -235,12 +226,10 @@ function resolve(options?: LanguageRoutingOptions): Required<LanguageRoutingOpti
   };
 }
 
-// @idv1 part DS cosSYT
 export function languageSlug(language: string): string {
   return String(language ?? "").toLowerCase().replace(/_/g, "-");
 }
 
-// @idv1 part DS cosSYT
 export function languageFromSlug(
   segment: string,
   languages: readonly string[] = resolve().languages
@@ -252,7 +241,6 @@ export function languageFromSlug(
   return languages.find((code) => languageSlug(code) === slug) ?? null;
 }
 
-// @idv1 part DS cosSYT
 export function isLanguageSlug(segment: string, languages?: readonly string[]): boolean {
   return languageFromSlug(segment, languages) !== null;
 }
@@ -262,7 +250,6 @@ function splitSuffix(path: string): [string, string] {
   return index === -1 ? [path, ""] : [path.slice(0, index), path.slice(index)];
 }
 
-// @idv1 part DS cosSYT
 export function parseLanguagePath(
   pathname: string,
   options?: LanguageRoutingOptions
@@ -281,12 +268,10 @@ export function parseLanguagePath(
   return { language, restPath: `${rest}${suffix}` };
 }
 
-// @idv1 part DS cosSYT
 export function stripLanguagePrefix(path: string, options?: LanguageRoutingOptions): string {
   return parseLanguagePath(path, options).restPath;
 }
 
-// @idv1 part DS cosSYT
 export function withLanguagePrefix(
   path: string,
   language: string,
@@ -316,7 +301,6 @@ export const FALLBACK_LANGUAGE = DEFAULT_LANGUAGE;
 
 const PLACEHOLDER = /\{\{\s*([\w.-]+)\s*\}\}|\{([\w.-]+)\}/g;
 
-// @idv1 part DS cosSYT
 export function placeholdersIn(text: string): string[] {
   const names: string[] = [];
   for (const match of String(text ?? "").matchAll(PLACEHOLDER)) {
@@ -328,7 +312,6 @@ export function placeholdersIn(text: string): string[] {
   return names;
 }
 
-// @idv1 part DS cosSYT
 export function fillPlaceholders(text: string, params?: TranslationParams): string {
   if (!params) {
     return text;
@@ -339,7 +322,6 @@ export function fillPlaceholders(text: string, params?: TranslationParams): stri
   });
 }
 
-// @idv1 part DS cosSYT
 export function englishText(file: TranslationsFile, key: string): string {
   return file[FALLBACK_LANGUAGE]?.[key] || key;
 }
@@ -349,7 +331,6 @@ export type ResolvedText = {
   language: string | null;
 };
 
-// @idv1 part DS cosSYT
 export function resolveText(
   key: string,
   language: string,
@@ -376,7 +357,6 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
-// @idv1 part DS cosSYT
 export function readLanguageFile(language: string, value: unknown): TranslationsFile | null {
   if (!isPlainObject(value)) {
     return null;
@@ -407,7 +387,6 @@ export type TranslationsCheckOptions = {
 
 const ID_KEY = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/;
 
-// @idv1 part DS cosSYT
 export function validateTranslations(
   value: unknown,
   options: TranslationsCheckOptions = {}
@@ -467,7 +446,6 @@ export function validateTranslations(
   return { valid: errors.length === 0, errors, warnings: [...new Set(warnings)] };
 }
 
-// @idv1 part DS cosSYT
 export function isTranslationsFile(value: unknown): value is TranslationsFile {
   return validateTranslations(value).valid;
 }
@@ -818,7 +796,6 @@ async function loadExternalTranslations(): Promise<boolean> {
 
 const languageLoads = new Map<string, Promise<void>>();
 
-// @idv1 part DS cosSYT
 export function loadLanguage(language: LanguageCode): Promise<void> {
   if (typeof window === "undefined" || !i18nOptions.languageFile) {
     return Promise.resolve();
@@ -919,7 +896,6 @@ function getFallbackDisplayName(code: LanguageCode): string | undefined {
   return language ? LANGUAGE_METADATA[language].label : undefined;
 }
 
-// @idv1 part DS cosSYT
 export function getLanguageDisplayName(
   code: LanguageCode,
   options: { locale?: string } = {}
@@ -993,7 +969,6 @@ function resolvePreferredLanguage(languageTag: string): LanguageCode | null {
   return configured ? fileLanguage(languageTag) : null;
 }
 
-// @idv1 part DS cosSYT
 export function getBrowserLanguage(): LanguageCode {
   if (typeof navigator === "undefined" || !navigator) {
     return defaultLanguage;
@@ -1068,7 +1043,6 @@ export const currentLanguage = {
   },
 };
 
-// @idv1 part DS cosSYT
 export function configureI18n(next: I18nOptions): void {
   const previousPersist = i18nOptions.persist;
   const previousKey = storageKey();
@@ -1161,7 +1135,6 @@ function loadSharedWordFile(code: string): Promise<void> {
   return pending;
 }
 
-// @idv1 part DS cosSYT
 export function loadSharedWords(): Promise<void> {
   sharedWordsWanted = true;
   const codes = sharedWordLanguages(currentLanguage.value);
@@ -1268,7 +1241,6 @@ function reportMissingKey(key: string, language: LanguageCode): void {
   );
 }
 
-// @idv1 part DS cosSYT
 export function translate(key: string, params?: TranslationParams): string {
   return textInLanguage(key, currentLanguage.value, params);
 }
@@ -1276,7 +1248,6 @@ export function translate(key: string, params?: TranslationParams): string {
 (globalThis as unknown as Record<symbol, unknown>)[Symbol.for("design-system-1.translate")] = translate;
 (globalThis as unknown as Record<symbol, unknown>)[Symbol.for("design-system-1.language")] = () => currentLanguage.value;
 
-// @idv1 part DS cosSYT
 export function textInLanguage(
   key: string,
   language: LanguageCode,
@@ -1301,7 +1272,6 @@ export function textInLanguage(
   return resolved.text;
 }
 
-// @idv1 part DS cosSYT
 export function hasTranslation(
   key: string,
   language: LanguageCode = currentLanguage.value
@@ -1325,17 +1295,14 @@ export function hasTranslation(
   );
 }
 
-// @idv1 part DS cosSYT
 export function getText(key: string, params?: TranslationParams): string {
   return translate(key, params);
 }
 
-// @idv1 part DS cosSYT
 export function getAvailableLanguages(): Promise<LanguageCode[]> {
   return Promise.resolve(getAvailableLanguagesSync());
 }
 
-// @idv1 part DS cosSYT
 export function getAvailableLanguagesSync(): LanguageCode[] {
   if (i18nOptions.languages && i18nOptions.languages.length > 0) {
     return sortLanguageCodes([...i18nOptions.languages]);
@@ -1349,14 +1316,11 @@ export function getAvailableLanguagesSync(): LanguageCode[] {
   return [defaultLanguage];
 }
 
-// @idv1 part DS cosSYT
 export function loadTranslations(
   language: LanguageCode,
   translations: TranslationTable
 ): void;
-// @idv1 part DS cosSYT
 export function loadTranslations(translations: TranslationsFile): void;
-// @idv1 part DS cosSYT
 export function loadTranslations(
   languageOrMap: LanguageCode | TranslationsFile,
   translations?: TranslationTable
@@ -1391,7 +1355,6 @@ export function loadTranslations(
   }
 }
 
-// @idv1 part DS cosSYT
 export function setLanguage(language: LanguageCode, options?: SetLanguageOptions): void {
   currentLanguage.set(language, options);
 }
@@ -1425,7 +1388,6 @@ let settings: FormatSettings = {};
 
 const resolvedTags = new Map<string, string>();
 
-// @idv1 part DS cosSYT
 export function configureFormat(next: FormatSettings): void {
   settings = {
     ...settings,
@@ -1448,7 +1410,6 @@ function regional(language: Language): string {
   return (own && canonical(own)) || LOCALE_TAGS[language];
 }
 
-// @idv1 part DS cosSYT
 export function localeTag(language?: string | null): string {
   const tag = String(language || currentLanguage.value || "")
     .trim()
@@ -1535,7 +1496,6 @@ function split<T extends WithLanguage>(
   return [localeTag(language), rest];
 }
 
-// @idv1 part DS cosSYT
 export function dateFormatter(
   options: Intl.DateTimeFormatOptions & WithLanguage = {}
 ): Intl.DateTimeFormat {
@@ -1547,7 +1507,6 @@ export function dateFormatter(
   return kept("date", locale, resolved, () => new Intl.DateTimeFormat(locale, resolved));
 }
 
-// @idv1 part DS cosSYT
 export function numberFormatter(
   options: Intl.NumberFormatOptions & WithLanguage = {}
 ): Intl.NumberFormat {
@@ -1555,7 +1514,6 @@ export function numberFormatter(
   return kept("number", locale, rest, () => new Intl.NumberFormat(locale, rest));
 }
 
-// @idv1 part DS cosSYT
 export function relativeTimeFormatter(
   options: Intl.RelativeTimeFormatOptions & WithLanguage = {}
 ): Intl.RelativeTimeFormat {
@@ -1580,7 +1538,6 @@ type ListFormatConstructor = new (
   options: { type?: ListType; style?: ListStyle }
 ) => ListFormatter;
 
-// @idv1 part DS cosSYT
 export function listFormatter(
   options: { type?: ListType; style?: ListStyle } & WithLanguage = {}
 ): ListFormatter {
@@ -1645,7 +1602,6 @@ function formatMoment(
   return dateFormatter({ ...parts, timeZone: zone, language }).format(time);
 }
 
-// @idv1 part DS conhMZ
 export function formatDate(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1654,7 +1610,6 @@ export function formatDate(
   return formatMoment(value, { dateStyle: length }, rest);
 }
 
-// @idv1 part DS conhMZ
 export function formatTime(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1663,7 +1618,6 @@ export function formatTime(
   return formatMoment(value, { timeStyle: length }, rest);
 }
 
-// @idv1 part DS conhMZ
 export function formatDateTime(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1678,7 +1632,6 @@ const MONTH: Record<DateLength, "numeric" | "short" | "long"> = {
   long: "long",
 };
 
-// @idv1 part DS conhMZ
 export function formatMonthYear(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1687,7 +1640,6 @@ export function formatMonthYear(
   return formatMoment(value, { year: "numeric", month: MONTH[length] }, rest);
 }
 
-// @idv1 part DS conhMZ
 export function formatMonthDay(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1696,7 +1648,6 @@ export function formatMonthDay(
   return formatMoment(value, { month: MONTH[length], day: "numeric" }, rest);
 }
 
-// @idv1 part DS conhMZ
 export function formatMonthDayTime(
   value: DateInput,
   options?: DateOptions | DateLength
@@ -1769,7 +1720,6 @@ function dayNumber(time: number, timeZone: string | undefined): number {
   return Math.round(Date.UTC(part("year"), part("month") - 1, part("day")) / DAY);
 }
 
-// @idv1 part DS cosSYT
 export function relativeTimeUnit(
   value: DateInput,
   now: DateInput = Date.now(),
@@ -1813,7 +1763,6 @@ function inDays(days: number): [number, RelativeUnit] {
   return [sign * Math.max(1, Math.round(whole / YEAR_DAYS)), "year"];
 }
 
-// @idv1 part DS conhMZ
 export function formatRelativeTime(
   value: DateInput,
   options: RelativeTimeOptions = {}
@@ -1834,12 +1783,10 @@ export function formatRelativeTime(
 
 export type NumberOptions = WithLanguage & Intl.NumberFormatOptions;
 
-// @idv1 part DS conhMZ
 export function formatNumber(value: number | bigint, options: NumberOptions = {}): string {
   return numberFormatter(options).format(value);
 }
 
-// @idv1 part DS conhMZ
 export function formatCompact(value: number | bigint, options: NumberOptions = {}): string {
   return numberFormatter({
     notation: "compact",
@@ -1848,7 +1795,6 @@ export function formatCompact(value: number | bigint, options: NumberOptions = {
   }).format(value);
 }
 
-// @idv1 part DS conhMZ
 export function formatPercent(value: number, options: NumberOptions = {}): string {
   return numberFormatter({ style: "percent", ...options }).format(value);
 }
@@ -1866,7 +1812,6 @@ function currencyCode(currency: string): string {
   return String(currency ?? "").trim().toUpperCase();
 }
 
-// @idv1 part DS cosSYT
 export function currencyDigits(currency: string): number {
   const code = currencyCode(currency);
   try {
@@ -1881,12 +1826,10 @@ export function currencyDigits(currency: string): number {
   }
 }
 
-// @idv1 part DS cosSYT
 export function fromMinorUnits(amount: number, currency: string): number {
   return amount / 10 ** currencyDigits(currency);
 }
 
-// @idv1 part DS cosSYT
 export function toMinorUnits(amount: number, currency: string): number {
   return Math.round(amount * 10 ** currencyDigits(currency));
 }
@@ -1914,7 +1857,6 @@ function moneyFormatter(
   }
 }
 
-// @idv1 part DS conhMZ
 export function formatMoney(
   amount: number,
   currency: string,
@@ -1932,7 +1874,6 @@ export function formatMoney(
   })} ${code}`;
 }
 
-// @idv1 part DS conhMZ
 export function formatMoneyToParts(
   amount: number,
   currency: string,
@@ -1945,7 +1886,6 @@ export function formatMoneyToParts(
   return [{ type: "literal", value: formatMoney(amount, currency, options) }];
 }
 
-// @idv1 part DS cosSYT
 export function currencySymbol(
   currency: string,
   options: WithLanguage & { display?: "symbol" | "narrowSymbol" } = {}
@@ -1959,7 +1899,6 @@ export type ListOptions = WithLanguage & {
   style?: ListStyle;
 };
 
-// @idv1 part DS conhMZ
 export function formatList(items: Iterable<string>, options: ListOptions = {}): string {
   const { type = "conjunction", style = "long", language } = options;
   return listFormatter({ type, style, language }).format(
@@ -2019,7 +1958,6 @@ const PRICE_LABELS: Record<string, string> = {
   BRL: "R$",
 };
 
-// @idv1 part DS coJZlw
 export function getPriceCurrency(options: PriceLabelOptions = {}): string {
   const country = options.country?.toUpperCase();
   if (country && COUNTRY_CURRENCIES[country]) {
@@ -2033,7 +1971,6 @@ export function getPriceCurrency(options: PriceLabelOptions = {}): string {
   return LANGUAGE_CURRENCIES[language] ?? LANGUAGE_CURRENCIES[primary] ?? "USD";
 }
 
-// @idv1 part DS coJZlw
 export function getPriceLabel(options: PriceLabelOptions = {}): string {
   const currency = getPriceCurrency(options);
   return (
@@ -2042,7 +1979,6 @@ export function getPriceLabel(options: PriceLabelOptions = {}): string {
   );
 }
 
-// @idv1 part DS coJZlw
 export function formatPrice(
   amount: number,
   options: PriceLabelOptions & MoneyOptions & { currency?: string } = {}

@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+:host([dots]) {
+  display: inline-flex;
+  vertical-align: top;
+}
+
+:host([hidden]),
+[hidden] {
+  display: none !important;
+}
+
+::slotted(*) {
+  min-height: var(--ds-unit);
+  margin: 0;
+}

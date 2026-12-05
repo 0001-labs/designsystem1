@@ -1,5 +1,5 @@
 import { SHOWCASE_EXAMPLES, SHOWCASE_PAGES } from "./showcase-examples";
-import { mountChartExample } from './chart-example';
+import { mountChartExample } from './coYqhu-chart/chart-example';
 export interface ComponentExample {
   title: string;
   hint: string;
@@ -147,7 +147,6 @@ message.promise(save(), { loading: "Saving", success: "Saved", error: "Could not
 </section>`,
     script: `(${mountChartExample.toString()})(document);`,
   },
-  /* @idv1 part DS coKJNV */
   'sidebar': {
     title: 'Compact document navigation', hint: 'Open a section, choose a document, or navigate with the arrow keys.', height: 240,
     html: '<ds-sidebar label="Library"></ds-sidebar>',
@@ -170,7 +169,6 @@ sidebar.addEventListener('sidebar-toggle', event => { expanded = event.detail.ex
 sidebar.addEventListener('sidebar-activate', event => { selected = event.detail.id; render(); });
 render();`,
   },
-  /* @idv1 part DS coKJNV */
   'cms-sidebar': {
     title: 'CMS sidebar', hint: 'Open the sidebar from the rail. The account stays in view while the links scroll.', height: 400,
     html: `<ds-page layout="inspector" sidebar-rail drawer fill style="height: calc(16 * var(--ds-unit))">
@@ -192,95 +190,77 @@ render();`,
 </ds-page>`,
     script: `(${mountCmsSidebarExample.toString()})(document.querySelector('ds-page[sidebar-rail]'));`,
   },
-  /* @idv1 part DS coSzdm */
   'split': {
     title: 'Choices and repeated actions', hint: 'Choose a view or step through the date.',
     html: '<ds-button split aria-label="View" options="day:Day,week:Week,month:Month" value="week"></ds-button>\n<ds-button split actions aria-label="Date" options="back:@left:Back,today:Today,next:@right:Next"></ds-button>',
   },
-  /* @idv1 part DS coLHur */
   'avatar-borderless': {
     title: 'Colour without an outline',
     hint: 'A solid colour, one initial, and no outline. Names sit beside each avatar.',
     html: "<div>\n  <ds-row><ds-avatar initial=\"M\" color=\"#f5aad1\"></ds-avatar><ds-text literal>Mika</ds-text></ds-row>\n  <ds-row><ds-avatar initial=\"J\" color=\"#99ff73\"></ds-avatar><ds-text literal>Jonas</ds-text></ds-row>\n  <ds-row><ds-avatar initial=\"S\" color=\"#fec20d\"></ds-avatar><ds-text literal>Sara</ds-text></ds-row>\n  <ds-row><ds-avatar initial=\"A\" color=\"#ccccff\"></ds-avatar><ds-text literal>Ari</ds-text></ds-row>\n</div>",
   },
-  /* @idv1 part DS coLHur */
   'avatar': {
     title: 'People and workspaces', hint: 'Fill an avatar with a colour, or letter it in an ink on the neutral fill. A square one takes a picture’s corners.',
     html: '<ds-avatar-group aria-label="People">\n  <ds-avatar initial="A" color="#99ff73" outlined></ds-avatar>\n  <ds-avatar initial="J" color="#f5aad1" outlined></ds-avatar>\n  <ds-avatar initial="M" color="#fec20d" outlined></ds-avatar>\n</ds-avatar-group>\n<ds-avatar-group aria-label="People">\n  <ds-avatar initial="E" ink="light-dark(#2e9e1f, #99ff73)" outlined></ds-avatar>\n  <ds-avatar initial="高橋" ink="light-dark(#4b44e6, #b3aeff)" outlined></ds-avatar>\n  <ds-avatar initial="S" pending></ds-avatar>\n</ds-avatar-group>\n<ds-avatar shape="square" initial="S" color="#ccccff" label="Studio"></ds-avatar>\n<ds-avatar shape="square" size="large" initial="S" color="#ccccff" label="Studio"></ds-avatar>',
   },
-  /* @idv1 part DS coSzdm */
   'button': {
     title: 'Button styles', hint: 'Click a button. The event appears below.',
     html: '<ds-button primary>Save changes</ds-button>\n<ds-button secondary>Cancel</ds-button>\n<ds-button>Text button</ds-button>\n<ds-button primary disabled>Disabled</ds-button>',
   },
-  /* @idv1 part DS coSzdm */
   'button-icon': {
     title: 'An icon and an action', hint: 'Icons follow the button’s text colour.',
     html: '<ds-button primary>\n  <ds-icon type="check"></ds-icon> Save\n</ds-button>',
   },
-  /* @idv1 part DS cooJRV */
   'tabs': {
     title: 'Buttons', hint: 'The default face: each tab muted on no ground, the current one on the fill. Arrow keys move between them.',
     html: '<ds-tabs aria-label="Views">\n  <ds-button control="host" role="tab" active aria-selected="true">Overview</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Activity</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Settings</ds-button>\n</ds-tabs>',
   },
-  /* @idv1 part DS cooJRV */
   'tabs-text': {
     title: 'Text', hint: 'The words alone, 4px apart, the current one in the ink. For tabs that stand where a heading would.',
     html: '<ds-tabs text aria-label="Payment">\n  <ds-button control="host" role="tab" active aria-selected="true">Details</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Items</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Receipt</ds-button>\n</ds-tabs>',
   },
-  /* @idv1 part DS cooJRV */
   'tabs-paper': {
     title: 'Paper', hint: "A notebook's tabs hanging from the page's top edge: a row high, the current one on the paper and joined to the page below.",
     html: '<div style="padding: var(--ds-unit) var(--ds-unit) 0; background: var(--ds-fill-hover); border-radius: var(--ds-radius)">\n  <ds-tabs paper aria-label="Document">\n    <ds-button control="host" role="tab" active aria-selected="true">Description</ds-button>\n    <ds-button control="host" role="tab" aria-selected="false">Material</ds-button>\n  </ds-tabs>\n  <div style="height: calc(3 * var(--ds-unit)); background: var(--ds-background); border-start-end-radius: var(--ds-radius)"></div>\n</div>',
   },
-  /* @idv1 part DS cooJRV */
   'tabs-split': {
     title: 'Split', hint: 'Joined into one face as the split button, the current one on the accent.',
     html: '<ds-tabs split aria-label="Show">\n  <ds-button control="host" role="tab" active aria-selected="true">List</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Calendar</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Chart</ds-button>\n</ds-tabs>',
   },
-  /* @idv1 part DS cokDUR */
   'tooltip': {
     title: 'Hover or focus', hint: 'The label starts visible. Hover over the button, or focus it with Tab to try it.',
     html: '<ds-tooltip text="Save your changes">\n  <ds-button secondary>Hover or focus me</ds-button>\n</ds-tooltip>',
   },
-  /* @idv1 part DS cokDUR */
   'tooltip-fallback': {
     title: 'A translated label with a fallback', hint: 'Hover or focus to see the fallback when the key has no translation.',
     html: '<ds-tooltip text="actions.save.help" default-value="Keep your changes">\n  <ds-button primary>Save</ds-button>\n</ds-tooltip>',
   },
-  /* @idv1 part DS cogUOZ */
   'icon': {
     title: 'Real library icons', hint: 'Each drawing is selected with the type attribute.',
     html: '<ds-icon type="check"></ds-icon>\n<ds-icon type="star"></ds-icon>\n<ds-icon type="search"></ds-icon>\n<ds-icon type="close"></ds-icon>\n<ds-icon type="plus"></ds-icon>',
   },
-  /* @idv1 part DS cogUOZ */
   'icon-variants': {
     title: 'Glyph, primary and secondary', hint: 'The same drawing in three treatments.',
     html: '<ds-icon type="star"></ds-icon>\n<ds-icon type="star" variant="primary"></ds-icon>\n<ds-icon type="star" variant="secondary"></ds-icon>',
   },
-  /* @idv1 part DS coHImH */
   'input': {
     title: 'Type something', hint: 'The input-change event shows the current value below.',
     html: '<ds-input label="Your name" name="name" placeholder="Enter your name"></ds-input>',
     height: 180,
   },
-  /* @idv1 part DS coHImH */
   'input-states': {
     title: 'Error and disabled states', hint: 'Error messages belong to the field they explain.',
     html: '<ds-input label="Email" type="email" name="email" value="hello" error="Enter a valid email address"></ds-input>\n<ds-input label="Unavailable" value="Read only" disabled></ds-input>',
     height: 240,
   },
-  /* @idv1 part DS coRlsf */
   'text': {
     title: 'Text and translation keys', hint: 'Slot text is the translation key and the fallback.',
     html: '<ds-text>Welcome to the app</ds-text>\n<ds-text text="Save" strong></ds-text>\n<ds-text tone="danger" wrap>Could not save your changes</ds-text>',
   },
-  /* @idv1 part DS coOxex */
   'banner': {
     title: 'A notice across the top', hint: 'With banner, the notice is a strip at the top of this isolated preview, its action at the end of the line.',
     html: '<ds-message medium="banner" tone="success" text="Your changes are saved" literal><a slot="actions" class="ds-link" href="/icons/">Browse icons</a></ds-message>',
   },
-  /* @idv1 part DS coOxex */
   'message-app': {
     title: 'Leading to the app', hint: 'medium="app" at the top of the page: drawn in iOS browsers other than Safari, which shows Apple\'s own banner. preview draws it here on any device.',
     html: '<ds-message medium="app" heading="Field notes" text="Notes for the day, kept on your phone" literal src="/favicon.svg" app-id="1234567890" open="https://example.com/notes" preview></ds-message>',
@@ -289,19 +269,16 @@ render();`,
     title: 'An action and a dismiss', hint: 'The close button fires ds-message-dismiss and hides the banner.',
     html: '<ds-message medium="banner" text="A new version is ready" literal dismissible><ds-button slot="actions" secondary>Reload</ds-button></ds-message>',
   },
-  /* @idv1 part DS coBfCN */
   'empty': {
     title: 'Nothing here yet', hint: 'Without a heading, the title is the shared words in the current language.',
     html: '<ds-empty icon="lists" text="Lists you make or are given appear here.">\n  <ds-button slot="actions" primary>New list</ds-button>\n</ds-empty>',
     height: 200,
   },
-  /* @idv1 part DS coBfCN */
   'empty-search': {
     title: 'No results, centred', hint: 'A heading and text of the page\'s own, centred in the space they stand in.',
     html: '<ds-empty icon="search" heading="No results" text="Try another word, or clear the search." literal centered>\n  <ds-button slot="actions" secondary>Clear the search</ds-button>\n</ds-empty>',
     height: 200,
   },
-  /* @idv1 part DS coQhqI */
   'header': {
     title: 'A site header', hint: 'Make the preview narrower than thirty squares to fold the links into the drawer: Escape, the close button or a link closes it.',
     height: 140,
@@ -312,7 +289,6 @@ render();`,
   <ds-button slot="actions" primary>Get in touch</ds-button>
 </ds-header>`,
   },
-  /* @idv1 part DS cobTES */
   'footer': {
     title: 'A site footer', hint: 'The cycles change this preview\'s language and theme. Columns that do not fit go under the brand.',
     height: 260,
@@ -320,7 +296,6 @@ render();`,
   columns='[{"heading":"Product","links":[{"label":"Download","href":"#download"},{"label":"Help","href":"#help"}]},{"heading":"Company","links":[{"label":"About","href":"#about"},{"label":"Terms","href":"#terms"}]}]'>
 </ds-footer>`,
   },
-  /* @idv1 part DS cobTES */
   'footer-contact': {
     title: 'Contact lines and marks', hint: 'Words alone beside links, which are underlined among them; a heading that is a link; a column twelve squares wide; round marks stacked at the end; the policy under the copyright.',
     height: 260,
@@ -329,12 +304,10 @@ render();`,
   policies='[{"label":"Privacy policy","href":"#privacy"}]'>
 </ds-footer>`,
   },
-  /* @idv1 part DS coOxex */
   'message-assistant': {
     title: 'An assistant message', hint: 'The same Message face, with an identity and actions supplied by the app.',
     html: '<ds-message medium="assistant" heading="Assistant" text="Your draft is ready to review." literal><ds-button slot="actions" secondary>Review draft</ds-button></ds-message>',
   },
-  /* @idv1 part DS coOxex */
   'message': {
     title: 'Four tones', hint: 'Danger is an alert, the others a status. The close button fires ds-message-dismiss and hides the notice.',
     html: `<ds-message text="Changes from an earlier session are stored on this device." literal></ds-message>
@@ -348,14 +321,12 @@ render();`,
 </ds-message>`,
     height: 340,
   },
-  /* @idv1 part DS coHVio */
   'pagedots': {
     title: 'Where you are, and where you can go', hint: 'Click a dot, or focus one and use the arrow keys, Home and End. Each pick fires select.',
     html: `<ds-progress dots="6" active="2"></ds-progress>
 <ds-progress dots="4" active="0" end></ds-progress>`,
     height: 140,
   },
-  /* @idv1 part DS coCJze */
   'calendar': {
     title: 'A month, four squares a day', hint: 'Press a day to select it, or move with the arrow keys and Page Up and Page Down. The third event on a day folds into +2; press it to unfold them.',
     html: `<ds-calendar selectable week-numbers></ds-calendar>`,
@@ -369,13 +340,11 @@ calendar.events = [
 calendar.addEventListener('change', event => console.log(event.detail.value));`,
     height: 620,
   },
-  /* @idv1 part DS coCJze */
   'calendar-compact': {
     title: 'A small month, one square a day', hint: 'compact draws a month one square a day, as a year of months is drawn. With events, the days that have one keep the ink.',
     html: `<ds-calendar compact selectable fixed></ds-calendar>`,
     height: 280,
   },
-  /* @idv1 part DS coCJze */
   'calendar-heat': {
     title: 'Heat, as a contribution graph', hint: 'heat lights each day by how much happens on it: the events’ counts added up, in four steps of the busiest day. Quiet days stay plain.',
     html: `<ds-calendar compact heat fixed outside-days day-width="2"></ds-calendar>`,
@@ -385,13 +354,11 @@ const counts = [0, 2, 5, 1, 0, 0, 3, 8, 4, 0, 1, 6, 12, 2, 0, 0, 7, 3, 9, 1, 0, 
 calendar.events = counts.flatMap((count, index) => count ? [{ title: count + ' changes', start: month + '-' + String(index + 1).padStart(2, '0'), count }] : []);`,
     height: 400,
   },
-  /* @idv1 part DS coCJze */
   'calendar-range': {
     title: 'One day or a range, two squares a day', hint: 'Press a day to choose it; press another to end a range from it, and the pointer previews the end. The press after starts again. Each press fires change.',
     html: `<ds-calendar compact selectable fixed outside-days day-width="2"></ds-calendar>`,
     height: 400,
   },
-  /* @idv1 part DS coCJze */
   'calendar-swimlane': {
     title: 'Projects over weeks', hint: 'The swimlane: a week to each square across, a project to each row, one bar from its first week to its last. Calendar and Swimlane in the header change the view; the arrows move a month.',
     html: `<ds-calendar views="month swimlane" view="swimlane" fixed></ds-calendar>`,
@@ -404,7 +371,6 @@ calendar.events = [
 ];`,
     height: 640,
   },
-  /* @idv1 part DS coCJze */
   'calendar-activity': {
     title: 'Activity squares', hint: 'A contribution grid: weeks across a square each, the days down them as quiet squares, a day something happened on filled with its colour. Hover a day for its date.',
     html: `<ds-calendar activity no-header></ds-calendar>`,
@@ -416,7 +382,6 @@ calendar.events = [
 ];`,
     height: 220,
   },
-  /* @idv1 part DS coCJze */
   'calendar-picker': {
     title: 'Pick a day or a range', hint: 'Open it with a click, Enter or the down arrow. Press a first day and a last; press one day twice, or leave, for a single day. Escape closes it.',
     html: `<div style="display:flex;flex-wrap:wrap;gap:var(--ds-unit)">
@@ -426,7 +391,6 @@ calendar.events = [
     height: 100,
     fit: 'content',
   },
-  /* @idv1 part DS covQLp */
   'carousel': {
     title: "A gallery of photographs",
     hint: "Real photographs in twelve-square frames. Swipe, scroll, or use the arrows and dots.",
@@ -438,7 +402,6 @@ calendar.events = [
 </ds-carousel>`,
     height: 320,
   },
-  /* @idv1 part DS covQLp */
   'carousel-full': {
     title: "One photograph at a time",
     hint: "Each photograph fills the carousel. The last dot marks the end of the gallery.",
@@ -449,7 +412,6 @@ calendar.events = [
 </ds-carousel>`,
     height: 430,
   },
-  /* @idv1 part DS covQLp */
   'slide': {
     title: "A collection of photo cards",
     hint: "Cards keep their own widths. Product photos and editorial cards share one strip.",
@@ -477,7 +439,6 @@ calendar.events = [
 </ds-carousel>`,
     height: 420,
   },
-  /* @idv1 part DS covQLp */
   'slide-loop': {
     title: "A collection that keeps moving",
     hint: "The photo cards loop every five seconds. Pause with the button, or hold by hovering or focusing the strip.",
@@ -505,7 +466,6 @@ calendar.events = [
 </ds-carousel>`,
     height: 420,
   },
-  /* @idv1 part DS cofMAO */
   'stat': {
     title: 'Figures in the language', hint: 'Money, a change with its sign and a meter between figure and caption. The group stands on columns of eight squares.',
     html: `<div class="ds-stats">
@@ -518,7 +478,6 @@ calendar.events = [
 </div>`,
     height: 220,
   },
-  /* @idv1 part DS coHVio */
   'meter': {
     title: 'A bar, squares and over', hint: 'The words say the value and when it is past the end: 12 of 10, over by 2.',
     html: `<ds-progress label="Spent" value="7400" max="10000" literal></ds-progress>
@@ -526,7 +485,6 @@ calendar.events = [
 <ds-progress label="Tickets" value="12" max="10" squares="10" literal></ds-progress>`,
     height: 120,
   },
-  /* @idv1 part DS coHVio */
   'steps': {
     title: 'Where someone is', hint: 'The current step is aria-current="step"; done steps say so in hidden words. The vertical sequence has room under each step.',
     html: `<ds-progress current="2" label="Getting started" steps='["Apply", "Approval", "Connect payouts", "Start earning"]' literal></ds-progress>
@@ -535,7 +493,6 @@ calendar.events = [
 </ds-progress>`,
     height: 200,
   },
-  /* @idv1 part DS cownny */
   'card': {
     title: 'A thing shown on its own fill', hint: 'Its name, a title and a picture that runs off the foot. With href the whole card is one link.',
     html: `<ds-card href="#lists" tone="sharp" width="14" height="18" media="center">
@@ -545,7 +502,6 @@ calendar.events = [
 </ds-card>`,
     height: 420,
   },
-  /* @idv1 part DS cownny */
   'card-outlined': {
     title: 'Outlined, with writing', hint: 'variant="outlined" draws a 1px line and no fill.',
     html: `<ds-card variant="outlined" width="16">
@@ -555,28 +511,23 @@ calendar.events = [
 </ds-card>`,
     height: 240,
   },
-  /* @idv1 part DS coQXNC */
   'cycle': {
     title: 'Cycle through a setting', hint: 'Click to switch light and dark inside this preview.',
     html: '<ds-cycle type="theme"></ds-cycle>',
   },
-  /* @idv1 part DS coQXNC */
   'language': {
     title: 'Choose a language', hint: 'Click to cycle through the configured languages. Each choice is saved automatically.',
     html: '<ds-cycle type="language"></ds-cycle>\n<ds-cycle type="language" primary></ds-cycle>',
   },
-  /* @idv1 part DS coItvU */
   'gap': {
     title: 'One square of space', hint: 'The gap separates two lines by one 20px square.',
     html: '<div>First line</div>\n<ds-gap unit></ds-gap>\n<div>Second line</div>',
     height: 200,
   },
-  /* @idv1 part DS coBypy */
   'row': {
     title: 'Label and value', hint: 'Fill places content at opposite ends of the row.',
     html: '<ds-row fill>\n  <ds-text>Language</ds-text>\n  <ds-text>English</ds-text>\n</ds-row>',
   },
-  /* @idv1 part DS coBypy */
   'row-centered': {
     title: 'A centred group', hint: 'An icon and its label share one row.',
     html: '<ds-row centered>\n  <ds-icon type="check"></ds-icon>\n  <ds-text>Completed</ds-text>\n</ds-row>',
@@ -608,75 +559,64 @@ document.addEventListener('ds-row-press', event => {
   rows.forEach(row => { row.current = row === event.target ? 'page' : null; });
 });`,
   },
-  /* @idv1 part DS coASTU */
   "list": {
     "title": "Receipts and totals",
     "hint": "Names, reference codes and tabular amounts share one baseline. The currency column stays aligned as values change.",
     "height": 200,
     "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Bookbinding</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1042</ds-text><ds-text literal class=\"number\" >48.00</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Studio paper</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1043</ds-text><ds-text literal class=\"number\" >126.50</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Courier</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1044</ds-text><ds-text literal class=\"number\" >9.80</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Print proofs</ds-text><ds-text literal class=\"meta code secondary\" tone=\"muted\">RC-1045</ds-text><ds-text literal class=\"number\" >72.00</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"name\" strong>Total</ds-text><ds-text literal class=\"number\" strong>256.30</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS coASTU */
   "list-reading": {
     "title": "Reading queue",
     "hint": "A check, a title and a small reading time sit on the same row. The current destination is highlighted; muted text marks what is finished.",
     "height": 200,
     "html": "<ds-list class=\"showcase\">\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"check\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" tone=\"muted\">The shape of a city</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">12 min</ds-text></ds-row>\n  <ds-row interactive nav current><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Walking after rain</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">8 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Notes from the coast</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">16 min</ds-text></ds-row>\n  <ds-row interactive nav ><span class=\"mark\"><ds-icon size=\"large\" type=\"star\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A small observatory</ds-text><ds-text literal class=\"meta\" size=\"small\" tone=\"muted\">6 min</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS coASTU */
   "list-files": {
     "title": "A working folder",
     "hint": "Different file icons occupy the same square. Filenames use a monospace face; the names, formats and sizes keep their columns.",
     "height": 200,
     "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"folder\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >Reference</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Folder</ds-text><ds-text literal class=\"number\" >6 files</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"pdf\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >field-guide.pdf</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Document</ds-text><ds-text literal class=\"number\" >2.4 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"image\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >north-window.jpg</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Image</ds-text><ds-text literal class=\"number\" >840 KB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"music\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >room-tone.wav</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Audio</ds-text><ds-text literal class=\"number\" >18 MB</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name code\" >notes.txt</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Text</ds-text><ds-text literal class=\"number\" >4 KB</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS coASTU */
   "list-schedule": {
     "title": "An afternoon programme",
     "hint": "Times use a fixed-width face, session names use regular text, and room labels use the small size. Every session is one square high.",
     "height": 200,
     "html": "<ds-list class=\"showcase\">\n  <ds-row ><ds-text literal class=\"time\" >13:00</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Doors open</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >13:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Drawing with light</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 2</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:15</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >A short interval</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Garden</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >14:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Listening to spaces</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Room 1</ds-text></ds-row>\n  <ds-row ><ds-text literal class=\"time\" >15:30</ds-text><span class=\"mark\"><ds-icon size=\"large\" type=\"calendar\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" >Questions and tea</ds-text><ds-text literal class=\"meta\" tone=\"muted\" size=\"small\">Foyer</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS coASTU */
   "list-people": {
     "title": "A small team",
     "hint": "Initials, names, roles and availability align without pictures. The avatar and label share the lower sixteen of each row.",
     "height": 200,
     "html": "<ds-list class=\"showcase\">\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Mina Ito\" initial=\"M\"></ds-avatar></span><ds-text literal class=\"name\" >Mina Ito</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Editor</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Alex Reed\" initial=\"A\"></ds-avatar></span><ds-text literal class=\"name\" >Alex Reed</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Photographer</ds-text><ds-text literal class=\"meta\" size=\"small\">Away</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Noor Patel\" initial=\"N\"></ds-avatar></span><ds-text literal class=\"name\" >Noor Patel</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Researcher</ds-text><ds-text literal class=\"meta\" size=\"small\">Available</ds-text></ds-row>\n  <ds-row ><span class=\"mark\"><ds-avatar label=\"Sam Rivera\" initial=\"S\"></ds-avatar></span><ds-text literal class=\"name\" >Sam Rivera</ds-text><ds-text literal class=\"meta secondary\" tone=\"muted\" size=\"small\">Producer</ds-text><ds-text literal class=\"meta\" size=\"small\">In a meeting</ds-text></ds-row>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS coASTU */
   "list-details": {
     "title": "Titles with a second line",
     "hint": "Each entry uses two aligned rows: a stronger title above, with a quiet description and reference below. The icon column stays open on the second line.",
     "height": 240,
     "html": "<ds-list class=\"showcase\">\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Field recordings</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">FR-028</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Coastal paths, early morning</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Material studies</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">MS-013</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Paper, cloth and translucent surfaces</ds-text></ds-row></div>\n<div>  <ds-row ><span class=\"mark\"><ds-icon size=\"large\" type=\"page\" aria-hidden=\"true\"></ds-icon></span><ds-text literal class=\"name\" strong>Exhibition notes</ds-text><ds-text literal class=\"meta code\" tone=\"muted\">EN-006</ds-text></ds-row>  <ds-row ><span class=\"mark\"></span><ds-text literal class=\"name\" tone=\"muted\" size=\"small\">Measurements and installation references</ds-text></ds-row></div>\n</ds-list>\n<style>\n.showcase { width: 100%; --cell: calc(20px * var(--ds-sf, 1)); }\n.showcase ds-row { gap: 0; }\n.showcase .mark { display: inline-flex; align-items: flex-end; height: var(--ds-control-height); width: var(--cell); flex: 0 0 var(--cell); }\n.showcase .name { flex: 1; min-width: 0; }\n.showcase .meta { width: calc(5 * var(--cell)); flex: 0 0 calc(5 * var(--cell)); }\n.showcase .number { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); text-align: right; font-variant-numeric: tabular-nums; --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .code { --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .time { width: calc(4 * var(--cell)); flex: 0 0 calc(4 * var(--cell)); --ds-typeface-regular: var(--ds-typeface-mono); }\n.showcase .group { margin-top: var(--cell); }\n@media (max-width: 420px) { .showcase .secondary { display: none; } }\n</style>"
 },
-  /* @idv1 part DS codQOF */
   'accordion': {
     title: 'Open the details', hint: 'Click the summary or focus it and press Enter.',
     html: '<ds-accordion summary="How does this work?">\n  <div slot="details">The summary opens and closes this content.</div>\n</ds-accordion>',
     height: 100,
     fit: 'content',
   },
-  /* @idv1 part DS cobRNO */
   'form': {
     title: 'A local form', hint: 'Type a name and submit. The result stays in this preview.',
     html: '<ds-form>\n  <ds-input label="Your name" name="name" required></ds-input>\n  <button type="submit">Try submission</button>\n</ds-form>',
     height: 240,
   },
-  /* @idv1 part DS cohNnH */
   'table': {
     title: 'A table with data', hint: 'Rows and the totals are assigned in JavaScript; the headers come from the keys.',
     html: '<ds-table frame label="Products"></ds-table>',
     script: `const table = document.querySelector("ds-table");\ntable.data = ${JSON.stringify(TABLE_DATA, null, 2)};\ntable.footer = ${JSON.stringify(TABLE_FOOTER)};`,
     height: 240,
   },
-  /* @idv1 part DS coSSCq */
   'container': {
     title: 'A responsive container', hint: 'The container follows the available width and stacks its content.',
     html: '<ds-container>\n  <ds-text>First line</ds-text>\n  <ds-text>Second line</ds-text>\n  <ds-button primary>Continue</ds-button>\n</ds-container>',
     height: 200,
   },
-  /* @idv1 part DS coxheS */
   'grid': {
     title: 'Patterns and paper', hint: 'Change the ruling, spacing, ink and paper. The content stays in place.',
     html: `<div class="grid-controls">
@@ -735,13 +675,11 @@ document.querySelectorAll('[data-grid-option]').forEach(control => {
     html: '<ds-radio choice preview label="Green"><input type="radio" name="ink" value="green" aria-label="Green" checked><ds-swatch slot="preview" value="#99ff73" aria-hidden="true"></ds-swatch></ds-radio>\n<ds-radio choice preview label="Blue"><input type="radio" name="ink" value="blue" aria-label="Blue"><ds-swatch slot="preview" value="#ccccff" aria-hidden="true"></ds-swatch></ds-radio>\n<ds-radio choice preview label="Pink"><input type="radio" name="ink" value="pink" aria-label="Pink"><ds-swatch slot="preview" value="#f5aad1" aria-hidden="true"></ds-swatch></ds-radio>',
     height: 140,
   },
-  /* @idv1 part DS coRgty */
   'app': {
     title: 'An application in its frame', hint: 'The bar, the navigation, the work and an inspector. Drag a line beside a pane, or focus it and use the arrow keys: the pane moves in whole squares.',
     html: '<ds-app name="Docs" home="#" resize-key="example-app" grid-anchor="bottom" nav-width="8" aside-width="8" fixed-scale>\n  <span slot="bar">Workspace / Spring survey</span>\n  <div slot="actions"><ds-button secondary>Share</ds-button></div>\n  <ds-sidebar slot="nav" label="Notebooks"></ds-sidebar>\n  <ds-row slot="header" fill><ds-text literal strong>Spring survey</ds-text><ds-button primary>New note</ds-button></ds-row>\n  <ds-list>\n    <ds-row fill><ds-text literal>Heron by the north pond</ds-text><ds-text literal tone="muted">Today</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Willows coming into leaf</ds-text><ds-text literal tone="muted">Monday</ds-text></ds-row>\n    <ds-row fill><ds-text literal>Frogspawn in the ditch</ds-text><ds-text literal tone="muted">Sunday</ds-text></ds-row>\n  </ds-list>\n  <ds-list slot="aside" aria-label="Properties">\n    <ds-row fill><ds-text literal tone="muted">Notes</ds-text><ds-text literal>3</ds-text></ds-row>\n    <ds-row fill><ds-text literal tone="muted">Started</ds-text><ds-text literal>12 April</ds-text></ds-row>\n  </ds-list>\n</ds-app>',
     height: 400,
   },
-  /* @idv1 part DS coPraQ */
   'page': {
     title: 'A standard page', hint: 'The sidebar layout: navigation on the left, a header and the work on the right. Every area is named.',
     html: '<ds-page layout="sidebar" divided view>\n  <ds-list slot="nav">\n    <ds-row><ds-text>Inbox</ds-text></ds-row>\n    <ds-row><ds-text>Projects</ds-text></ds-row>\n  </ds-list>\n  <ds-row slot="header" fill>\n    <ds-text literal strong>Projects</ds-text>\n    <ds-button primary>New item</ds-button>\n  </ds-row>\n  <ds-list>\n    <ds-row fill><ds-text>Write the brief</ds-text><ds-badge>Done</ds-badge></ds-row>\n    <ds-row fill><ds-text>Sketch the home page</ds-text><ds-badge>Next</ds-badge></ds-row>\n  </ds-list>\n</ds-page>',

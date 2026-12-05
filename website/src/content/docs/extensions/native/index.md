@@ -13,7 +13,7 @@ The stylesheet stays the reference, and nothing in the native package is typed b
 
 | Source | Web | Swift |
 | --- | --- | --- |
-| `ds1/1-root/palette.ts` and the component tokens: every colour, its pastel, dark and dim versions, and the surfaces | `light-dark()` tokens | `DS1Color`, a `ShapeStyle` that follows light and dark |
+| `ds1/1-root/coaFqi-colours/palette.ts` and the component tokens: every colour, its pastel, dark and dim versions, and the surfaces | `light-dark()` tokens | `DS1Color`, a `ShapeStyle` that follows light and dark |
 | `ds1/1-root/measures.ts`: the square, control and row heights, type, tracking, lines, corners, the scale | `grid.css`, `one.css`, `component-metrics.css` | `DS1Metrics` in points |
 | Typefaces in `ds1/1-root/fonts` | `@font-face` | The woff2 files, which Core Text reads |
 | Icons in `ds1/x-icon` | SVG | Vector images in an asset catalogue |

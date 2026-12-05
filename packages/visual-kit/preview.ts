@@ -1,7 +1,7 @@
-import '../../ds1/3-unit/ds-select';
-import '../../ds1/2-core/ds-input';
-import '../../ds1/extensions/viskit/window';
-import '../../ds1/extensions/viskit/device-bezel';
+import '../../ds1/3-unit/cooKaf-select/ds-select';
+import '../../ds1/2-core/coHImH-input/ds-input';
+import '../../ds1/extensions/viskit/cosmJZ-window/window';
+import '../../ds1/extensions/viskit/coyeqD-device-bezel/device-bezel';
 import { BEZELS } from '../../ds1/extensions/viskit/bezels';
 const desktop=document.querySelector('ds-window')!;
 const phone=document.querySelector('ds-device-bezel')!;

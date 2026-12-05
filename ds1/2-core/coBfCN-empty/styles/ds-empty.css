@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+:host([hidden]),
+[hidden] {
+  display: none !important;
+}
+
+::slotted([slot="heading"]),
+::slotted(:not([slot])) {
+  margin: 0;
+}

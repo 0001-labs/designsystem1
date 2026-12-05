@@ -15,7 +15,7 @@ window.DS_ONE_I18N = { autoLoad: false, persist: false };
 await import('../../../ds1/index');
 await import('../../../ds1/extensions/applike/index');
 const { startScaling } = await import('../../../ds1/1-root/scaling');
-const { setScalingConfig } = await import('../../../ds1/1-root/device');
+const { setScalingConfig } = await import('../../../ds1/1-root/colrAj-device/device');
 setScalingConfig({ desktop: 'aligned' });
 document.documentElement.style.setProperty('--ds-sf', 'var(--ds-sf)');
 const { configureI18n, setLanguage } = await import('../../../ds1/1-root/i18n');

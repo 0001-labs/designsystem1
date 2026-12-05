@@ -1,0 +1,74 @@
+@import "../../../1-root/component-metrics.css";
+
+:host {
+  display: block;
+  width: var(--ds-accordion-width, calc(12 * var(--ds-unit)));
+  max-width: 100%;
+  color: var(--ds-text-color);
+}
+:host([hidden]) { display: none !important; }
+
+details {
+  width: 100%;
+}
+
+summary {
+  display: block;
+  margin-inline: calc(-4px * var(--ds-sf, 1));
+  padding-inline: calc(4px * var(--ds-sf, 1));
+  border-radius: var(--ds-radius);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  outline: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover { background: var(--ds-row-fill-hover, var(--ds-fill)); }
+summary:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+
+.summaryRow {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(4px * var(--ds-sf, 1));
+  min-height: var(--ds-unit);
+  line-height: var(--ds-type-lineheight-default);
+}
+.summaryText { display: block; flex: 1 1 auto; min-width: 0; }
+
+.chevron {
+  flex: 0 0 auto;
+  color: var(--ds-title-color);
+}
+details[open] .chevron { transform: rotate(180deg); }
+:host([icon="plus"]) details[open] .chevron { transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .chevron { transition: transform 140ms ease; }
+}
+
+.detailsBody {
+  padding: 0;
+}
+
+.detailsText {
+  display: block;
+  white-space: normal;
+  text-align: start;
+}
+
+:host([control="slotted"]) { width: 100%; }
+.header { display: flex; flex-wrap: wrap; align-items: start; gap: calc(var(--ds-unit) / 2); }
+:host([control="slotted"]) ::slotted([slot="trigger"]) {
+  flex: 1 1 0;
+  min-width: min(calc(8 * var(--ds-unit)), 100%);
+  --ds-button-height: var(--ds-row-height);
+}
+:host([control="slotted"]) ::slotted([slot="actions"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ds-unit) / 2);
+  max-width: 100%;
+}
+:host([control="slotted"]) ::slotted([slot="details"]) { display: block; }
+:host([control="slotted"]) ::slotted([slot="details"][hidden]) { display: none !important; }

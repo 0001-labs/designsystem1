@@ -1,10 +1,10 @@
 import { mountShowcase } from "./showcase-runtime";
-import { mountChartExample } from './chart-example';
+import { mountChartExample } from './coYqhu-chart/chart-example';
 import { fillSheetExample } from './sheet-example';
 import { TABLE_DATA, TABLE_FOOTER, calendarEvents, mountCmsSidebarExample } from './examples';
 import { loadDocElements } from './doc-elements';
-import type { DsTable } from '../../../ds1/3-unit/ds-table';
-import type { SidebarItem } from '../../../ds1/3-unit/ds-sidebar';
+import type { DsTable } from '../../../ds1/3-unit/cohNnH-table/ds-table';
+import type { SidebarItem } from '../../../ds1/3-unit/coKJNV-sidebar/ds-sidebar';
 
 const preferences = new Map<string, string>();
 Object.defineProperty(window, 'localStorage', {
@@ -18,7 +18,7 @@ Object.defineProperty(window, 'localStorage', {
   } satisfies Storage,
 });
 window.DS_ONE_I18N = { autoLoad: false, persist: false };
-await import('../../../ds1/1-root/device');
+await import('../../../ds1/1-root/colrAj-device/device');
 const followDocumentScale = () => {
   if (parent === window) return;
   try { if (parent.location.origin !== location.origin) return; } catch { return; }
@@ -100,7 +100,7 @@ for (const name of ['change', 'press']) sample.addEventListener(name, event => {
 });
 
 sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.addEventListener('click', async () => {
-  const { toast } = await import('../../../ds1/2-core/ds-toast');
+  const { toast } = await import('../../../ds1/2-core/coUVdJ-toast/ds-toast');
   const kind = button.dataset.toast;
   if (kind === 'success') toast.success('Changes saved');
   else if (kind === 'persistent') toast('Review required', { duration: Infinity });

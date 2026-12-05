@@ -5,7 +5,7 @@ import ComponentExample from './ComponentExample';
 import { PAGE_EXAMPLES } from '../lib/examples';
 import { LAYERS } from '../lib/component-directory';
 
-const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/one.css","./ComponentCatalog.css"], scripts: ["./ComponentCatalog.client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/cocNMJ-styling/one.css","./ComponentCatalog.css"], scripts: ["./ComponentCatalog.client.ts"] });
 
 export default async function ComponentCatalog(ctx: Ctx<any>) {
   ctx.use(files);
