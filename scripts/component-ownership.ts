@@ -73,8 +73,9 @@ for (const [path, source] of files) {
   for (const [index, line] of source.split('\n').entries()) {
     if (needles.some(needle => line.includes(needle))) dependencies.push({ path, line: index + 1, kind: 'review', text: line.trim().slice(0, 180) });
   }
-  for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|@import\s*(?:url\(\s*)?)["'](\.[^"']+)["']/g)) {
-    const base = relative(root, resolve(root, dirname(path), match[1]!.split('?')[0]!));
+  for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|@import\s*(?:url\(\s*)?|\b(?:src|href)\s*=\s*)["']([./][^"']+)["']/g)) {
+    const specifier = match[1]!.split('?')[0]!;
+    const base = specifier.startsWith('/') ? 'web' + specifier : relative(root, resolve(root, dirname(path), specifier));
     const target = [base, base + '.ts', base + '.tsx', base + '.js', base + '.mjs', base + '.json', base + '.css', base.replace(/\.js$/, '.ts'), base + '/index.ts'].find(candidate => files.has(candidate));
     if (target && owned.includes(target)) {
       const reference = { path, line: lineAt(source, match.index!), kind: 'import', text: match[0] };
