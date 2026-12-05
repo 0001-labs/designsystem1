@@ -1,3 +1,4 @@
+/* @idv1 owns DS couGsA */
 @import "../../../../1-root/component-metrics.css";
 :host { display: block; min-width: 0; width: 100%; }
 :host([hidden]) { display: none !important; }

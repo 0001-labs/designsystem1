@@ -1,3 +1,4 @@
+// @idv1 owns DS coSzdm
 import { html, nothing } from "lit";
 import { getText } from "../1-root/words";
 import "./ds-icon";

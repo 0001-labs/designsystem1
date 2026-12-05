@@ -1,3 +1,4 @@
+// @idv1 owns DS colrAj
 import { signal } from "@lit-labs/signals";
 import { applyScaling, calculateScalingFactor as calculateScale, defaultScalingConfig, detectMobileDevice, type ScalingConfig } from "./scaling";
 export type { ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap } from "./scaling";

@@ -1,3 +1,4 @@
+// @idv1 owns DS cojtpe
 import { LitElement, html, unsafeCSS } from "lit";
 import styles from "./styles/ds-panel.css?inline";
 import { define } from "../../../1-root/define";

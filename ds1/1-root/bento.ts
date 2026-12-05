@@ -1,3 +1,4 @@
+// @idv1 owns DS corXgi
 import { isHTMLElement } from "./light-dom";
 
 export type BentoPlace = readonly [x: number, y: number, w: number, h: number];

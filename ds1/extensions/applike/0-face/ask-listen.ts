@@ -1,3 +1,4 @@
+// @idv1 owns DS coRYte
 type Recognition = {
   lang: string
   continuous: boolean

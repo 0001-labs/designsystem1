@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.29",
+  "version": "0.6.30",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -106,7 +106,7 @@
     "reports:scan": "vp exec tsx scripts/component-adoption.ts",
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
-    "check": "tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
+    "check": "vp run components:check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
     "generate:inner-controls": "node scripts/inner-controls.mjs",
     "native:tokens": "vp exec tsx scripts/write-native-tokens.ts",
@@ -142,7 +142,9 @@
     "app-controls:build": "vp build --config packages/app/vite.config.ts && node scripts/copy-app-docs.mjs",
     "package:check": "node scripts/check-public-package.mjs",
     "visual-kit:build": "node packages/visual-kit/build.mjs",
-    "native:build": "vp run native:tokens && cd native/apple && swift build"
+    "native:build": "vp run native:tokens && cd native/apple && swift build",
+    "components:check": "vp exec tsx scripts/component-ownership.ts",
+    "components:find": "vp exec tsx scripts/component-ownership.ts"
   },
   "dependencies": {
     "@lit-labs/signals": "^0.1.3",

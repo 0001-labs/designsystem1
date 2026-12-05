@@ -1,3 +1,4 @@
+/* @idv1 owns DS coRYte */
 :host {
   --ds-unit: calc(20px * var(--ds-sf, 1));
   --ds-half: calc(var(--ds-unit) / 2);

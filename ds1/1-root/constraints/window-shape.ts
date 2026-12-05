@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 export const WINDOW_RATIO = 16 / 10;
 export const PHONE_WINDOW_RATIO = 4 / 5;
 export const PHONE_WIDTH = 600;

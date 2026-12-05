@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 export function initGridFit(): void {
   const scopes = Array.from(document.querySelectorAll<HTMLElement>('[data-ds-grid-fit]'));
   if (!scopes.length || document.documentElement.hasAttribute('data-ds-grid-fit-ready')) return;

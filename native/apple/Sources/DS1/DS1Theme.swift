@@ -1,3 +1,4 @@
+// @idv1 owns DS coexGN
 import SwiftUI
 
 public enum DS1ThemeMode: String, CaseIterable, Sendable {

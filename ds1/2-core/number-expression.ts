@@ -1,3 +1,4 @@
+// @idv1 owns DS coFkfc
 export function readNumberExpression(text: string, current = 0): number | null {
   let source = text.trim().replace(/[−–]/g, "-").replace(/×/g, "*").replace(/÷/g, "/").replace(/,/g, ".");
   source = source.replace(/\s*[a-z%°]+\s*$/i, "");

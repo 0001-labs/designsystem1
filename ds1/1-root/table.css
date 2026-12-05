@@ -1,3 +1,4 @@
+/* @idv1 owns DS cohNnH */
 .ds-table {
   --ds-table-row: var(--ds-row-height, calc(20px * var(--ds-sf, 1)));
   --ds-table-gap: calc(var(--ds-table-row) / 2);

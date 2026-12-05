@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 import { colorReader, composite, contrastRatio, paintedParent, TEXT_CONTRAST_MINIMUM, type RGBA } from "./text-contrast";
 
 export class ChoiceContrast {

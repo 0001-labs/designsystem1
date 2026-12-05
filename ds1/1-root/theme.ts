@@ -1,3 +1,4 @@
+// @idv1 owns DS coexGN
 import { signal } from "@lit-labs/signals";
 import "./theme-bootstrap.js";
 import type { PreferenceOptions } from "./preference-options";

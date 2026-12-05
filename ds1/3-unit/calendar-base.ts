@@ -1,3 +1,4 @@
+// @idv1 owns DS coCJze
 import { LitElement, type PropertyValues } from "lit";
 import { getText } from "../1-root/words";
 import {

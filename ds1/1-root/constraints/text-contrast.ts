@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 export type RGBA = [number, number, number, number];
 const clear: RGBA = [0, 0, 0, 0];
 export const TEXT_CONTRAST_MINIMUM = 4.5;

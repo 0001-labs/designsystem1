@@ -1,3 +1,4 @@
+// @idv1 owns DS cooKaf
 import { isHTMLElement, isTag } from "../1-root/light-dom";
 import { html, nothing, unsafeCSS, type PropertyValues, type TemplateResult } from "lit";
 import { define } from "../1-root/define";

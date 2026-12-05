@@ -3,6 +3,9 @@ title: Languages
 description: One language list for every product, the words, the translations file format, language-aware addresses, the Convex validator and the picker
 ---
 
+<!-- @idv1 owns DS cosSYT -->
+
+
 Design system 1 owns languages for every product built on it: the list of languages, choosing and remembering one, looking words up, the shared interface words, addresses that carry a language, the server's check and the picker. Each product keeps its own words in its own translations file, in the format below.
 
 ## The list and a product's subset

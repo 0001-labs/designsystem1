@@ -1,3 +1,4 @@
+/* @idv1 owns DS corXgi */
 :host {
   --ds-bento-unit: var(--ds-unit);
   --ds-bento-gap: calc(var(--ds-bento-unit) / 2);

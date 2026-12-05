@@ -3,6 +3,9 @@ title: Theming
 description: Customize colours, typography, spacing and light or dark appearance
 ---
 
+<!-- @idv1 owns DS coexGN -->
+
+
 Theming belongs to Root: CSS custom properties define the appearance that components share. Set defaults on the document and override public tokens on a component or containing surface. Start with the [Root setup](/) and the [Colours](/colours/) and [Fonts](/1-root/fonts/) catalogues.
 
 <span id="quick-customization"></span>

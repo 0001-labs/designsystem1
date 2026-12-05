@@ -1,3 +1,4 @@
+// @idv1 owns DS cokDUR
 export const TOUCH_TOOLTIP_DURATION = 2000;
 export const LONG_PRESS_DELAY = 500;
 const PRESS_SLOP = 10;

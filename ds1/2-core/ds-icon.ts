@@ -1,3 +1,4 @@
+// @idv1 owns DS cogUOZ
 import { LitElement, html, unsafeCSS } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import styles from "./styles/ds-icon.css?inline";

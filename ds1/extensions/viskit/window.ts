@@ -1,3 +1,4 @@
+// @idv1 owns DS cosmJZ
 import { LitElement, css, html, unsafeCSS } from 'lit';
 import { define } from '../../1-root/define';
 import { PHONE_WIDTH, PHONE_WINDOW_RATIO, WINDOW_RATIO } from '../../1-root/constraints/window-shape';

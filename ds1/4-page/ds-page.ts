@@ -1,3 +1,4 @@
+// @idv1 owns DS coPraQ
 import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { define } from "../1-root/define";

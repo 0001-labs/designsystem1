@@ -38,3 +38,9 @@ import '@0001-labs/design-system-1/extensions/applike/2-core/ds-loading'
 The core bundle does not load extensions or application backends. React apps use the same `ds-*` elements.
 
 [Extensions](https://designsystem1.com/extensions/)
+
+## Component ownership
+
+In the source checkout, `vp run components:find "DS coSzdm" --simulate-removal` traces Button through dedicated files, shared declarations and references. It reports imports that would break, without deleting files. `vp run components:check` validates the references against the authoritative `.id` registry.
+
+`@idv1 owns DS coSzdm` assigns one dedicated file; `part` marks the following declaration or record in a shared file; `uses` marks a dependency. Shared files and search matches need review, not whole-file deletion. The scan covers this checkout, not live editor pages or other products. Keep the allocation reserved after removal.

@@ -1,3 +1,4 @@
+// @idv1 owns DS coCJze
 import { currentLanguage, dateFormatter, localeTag } from "./i18n";
 
 export type Day = string;

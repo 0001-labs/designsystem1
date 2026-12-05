@@ -1,3 +1,4 @@
+// @idv1 owns DS coRgty
 import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
 import { getText } from "../1-root/words";

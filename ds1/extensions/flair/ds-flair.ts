@@ -1,3 +1,4 @@
+// @idv1 owns DS cojCqV
 import { LitElement, css, html } from 'lit';
 import { define } from '../../1-root/define';
 import { Ticker, still, watch } from './ticker';

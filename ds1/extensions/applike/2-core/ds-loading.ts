@@ -1,3 +1,4 @@
+// @idv1 owns DS comTCy
 import { LitElement, html, unsafeCSS } from "lit";
 import { define } from "../../../1-root/define";
 import { getText } from "../../../1-root/words";

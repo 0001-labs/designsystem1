@@ -1,3 +1,4 @@
+// @idv1 owns DS cooJRV
 import { LitElement, html, unsafeCSS, type PropertyValues } from "lit";
 import styles from "./styles/ds-tabs.css?inline";
 import { define } from "../1-root/define";

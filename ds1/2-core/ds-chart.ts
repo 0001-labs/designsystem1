@@ -1,3 +1,4 @@
+// @idv1 owns DS coYqhu
 import { html, LitElement, nothing, unsafeCSS, type PropertyDeclarations, type PropertyValues } from "lit";
 import { type DataPoint, drawSparkline, GridChart, type Marker, type Series, type SeriesKind, STEPS } from "./chart/grid-chart";
 

@@ -1,3 +1,4 @@
+// @idv1 owns DS coRlsf
 import { LitElement, html, unsafeCSS } from "lit";
 import { define } from "../1-root/define";
 import { CutFades } from "../1-root/cut-fade";

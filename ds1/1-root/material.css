@@ -1,3 +1,4 @@
+/* @idv1 owns DS coGimg */
 :where([data-ds-material="solid"], [data-ds-material="paper"], [data-ds-material="glass"], [data-ds-material="wash"]) {
   color: var(--ds-material-ink, var(--ds-text-color));
   background-color: var(--ds-material-base, var(--ds-paper));

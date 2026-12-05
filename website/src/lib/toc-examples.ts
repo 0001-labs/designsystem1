@@ -1,3 +1,4 @@
+// @idv1 owns DS coqLOa
 import type { ComponentExample } from './component-examples';
 export const TOC_EXAMPLES: Record<string, ComponentExample> = {
   'table-of-contents': {

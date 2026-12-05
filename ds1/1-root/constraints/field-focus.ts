@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 import type { Finding } from './constraints';
 
 const FIELD = /(?:^|[\s>+~(,]|::slotted\()(?:input|textarea|select|\.ds-input|\.ds-select)(?![\w-])[^,]*:focus(?:-visible|-within)?/;

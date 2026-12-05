@@ -1,3 +1,4 @@
+// @idv1 owns DS cosSYT
 import type { TranslationParams } from "./i18n";
 
 const TRANSLATE = Symbol.for("design-system-1.translate");

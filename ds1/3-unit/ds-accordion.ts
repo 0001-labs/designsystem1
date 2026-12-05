@@ -1,3 +1,4 @@
+// @idv1 owns DS codQOF
 import { LitElement, html, unsafeCSS } from "lit";
 import "../2-core/ds-text";
 import "../2-core/ds-icon";

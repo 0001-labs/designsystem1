@@ -1,3 +1,4 @@
+// @idv1 owns DS covQLp
 export type CarouselWord = "Carousel" | "Slide" | "Slides" | "Slide {index}" | "{index} of {count}" | "Previous slide" | "Next slide" | "Pause" | "Play";
 
 export interface CarouselDriveOptions {

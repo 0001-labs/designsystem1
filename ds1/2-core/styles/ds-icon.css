@@ -1,3 +1,4 @@
+/* @idv1 owns DS cogUOZ */
 :host {
   --ds-icon-box: calc(var(--ds-icon-size, 14px) * var(--ds-sf));
   display: inline-flex;

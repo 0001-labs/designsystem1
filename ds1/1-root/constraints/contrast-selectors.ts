@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 import { paintedParent } from './text-contrast';
 
 export type ContrastSelector = {

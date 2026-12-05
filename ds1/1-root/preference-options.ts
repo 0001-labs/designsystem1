@@ -1,3 +1,4 @@
+// @idv1 owns DS coVuTP
 export interface PreferenceOptions {
   storageKey?: string;
   themeStorageKey?: string;

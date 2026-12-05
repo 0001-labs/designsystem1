@@ -3,6 +3,9 @@ title: Device
 description: Built-in device detection and responsive scaling in Design system 1
 ---
 
+<!-- @idv1 owns DS colrAj -->
+
+
 Built-in device detection and responsive scaling in Design system 1.
 
 Design system 1 includes automatic mobile and device detection with integrated responsive scaling. The device module automatically detects device type, sets CSS classes, and configures the scaling factor.

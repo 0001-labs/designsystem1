@@ -1,3 +1,4 @@
+/* @idv1 owns DS coyaiW */
 ds-overlay > dialog {
   box-sizing: border-box;
   position: var(--ds-overlay-position, fixed);

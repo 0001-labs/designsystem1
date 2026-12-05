@@ -1,3 +1,4 @@
+// @idv1 owns DS cobTES
 import { LitElement, html, nothing, unsafeCSS } from "lit";
 import { getText } from "../1-root/words";
 import { define } from "../1-root/define";

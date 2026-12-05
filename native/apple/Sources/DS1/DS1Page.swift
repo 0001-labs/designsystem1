@@ -1,3 +1,4 @@
+// @idv1 owns DS coPraQ
 import SwiftUI
 
 public struct DS1Page<Content: View>: View {

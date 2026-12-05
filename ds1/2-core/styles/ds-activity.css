@@ -1,3 +1,4 @@
+/* @idv1 owns DS covwuP */
 :host { display: inline-flex; align-items: flex-end; min-height: var(--ds-unit); gap: calc(var(--ds-unit) - var(--ds-control-height)); color: var(--ds-activity-color, var(--ds-text-color)); }
 :host([hidden]) { display: none !important; }
 .mark { position: relative; display: block; flex: none; width: var(--ds-control-height); height: var(--ds-control-height); }

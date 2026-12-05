@@ -1,3 +1,4 @@
+// @idv1 owns DS cofMAO
 import SwiftUI
 
 public struct DS1Stat: View {

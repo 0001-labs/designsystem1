@@ -1,3 +1,4 @@
+// @idv1 owns DS coFNaq
 import { scanTextContrast, paintedParent, TEXT_CONTRAST_MINIMUM } from './text-contrast';
 import { reportFailure, type Failure } from '../failures';
 import { contrastIdentity, contrastSelectorRegistry, type ContrastSelector } from './contrast-selectors';

@@ -1,3 +1,4 @@
+// @idv1 owns DS coASTU
 import { LitElement, html, nothing, unsafeCSS } from "lit";
 import styles from "./styles/ds-list.css?inline";
 import { define } from "../1-root/define";

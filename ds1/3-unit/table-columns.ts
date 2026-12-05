@@ -1,3 +1,4 @@
+// @idv1 owns DS cohNnH
 import { html, type ReactiveController, type ReactiveControllerHost } from 'lit';
 
 export const snapColumn = (width: number, unit: number, minimum = 2 * unit) => Math.max(minimum, Math.round(width / unit) * unit);

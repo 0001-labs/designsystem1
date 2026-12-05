@@ -1,3 +1,4 @@
+// @idv1 owns DS coTjCW
 import { LitElement, html, css, unsafeCSS } from "lit";
 import { define } from "../1-root/define";
 import "./styles/ds-color.css";
