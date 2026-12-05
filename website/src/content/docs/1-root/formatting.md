@@ -245,4 +245,4 @@ Products that copy Design system 1 with Sync 1 get `format.ts` and `pricing.ts` 
 import { formatMoney } from "./ds1/1-root/i18n";
 ```
 
-`format.ts` and every other module in `1-root/` type-check under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types), so a strict product can check its copy as it is; a test in Design system 1 holds them to it.
+`format.ts` and every other module in `1-root/` type-check under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types), so a strict product can check its copy as it is..

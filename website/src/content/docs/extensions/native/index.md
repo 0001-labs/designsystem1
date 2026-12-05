@@ -5,11 +5,11 @@ description: Design system 1 in Swift, generated from the same sources as the CS
 
 Design system 1 comes as a Swift package for iPhone, iPad and Mac as well as the stylesheet. It carries the same colours, type, square, scale, icons and words as the web, and offers the same pieces under the same names, so a screen built from Design system 1 matches the web.
 
-**Status: first version.** The package builds and tests on its own, and apps copy it with Sync 1. It is not published to a package registry yet. Android support is [coming soon](/extensions/native/android/).
+**Status: first version.** The package builds on its own, and apps copy it with Sync 1. It is not published to a package registry yet. Android support is [coming soon](/extensions/native/android/).
 
 ## One source, two outputs
 
-The stylesheet stays the reference, and nothing in the native package is typed by hand. A script (`vp run native:tokens`) reads Design system 1's sources and writes the Swift files, and a test fails when a generated file and its source disagree.
+The stylesheet stays the reference, and nothing in the native package is typed by hand. A script (`vp run native:tokens`) reads Design system 1's sources and writes the Swift files.
 
 | Source | Web | Swift |
 | --- | --- | --- |
