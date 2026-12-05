@@ -3,8 +3,6 @@ title: Theming
 description: Customize colours, typography, spacing and light or dark appearance
 ---
 
-
-
 Theming belongs to Root: CSS custom properties define the appearance that components share. Set defaults on the document and override public tokens on a component or containing surface. Start with the [Root setup](/) and the [Colours](/colours/) and [Fonts](/1-root/fonts/) catalogues.
 
 <span id="quick-customization"></span>
@@ -70,7 +68,7 @@ Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` 
 
 ### Before the first paint
 
-`ds1/1-root/coexGN-theming/theme-bootstrap.js` is a classic script with no imports. Inline it in the `<head>`, before the stylesheets, so the first paint is already in the chosen theme. Set any options on `window.DS_ONE_PREFERENCES` before it:
+`ds1/1-root/theme-bootstrap.js` is a classic script with no imports. Inline it in the `<head>`, before the stylesheets, so the first paint is already in the chosen theme. Set any options on `window.DS_ONE_PREFERENCES` before it:
 
 ```html
 <head>
@@ -80,7 +78,7 @@ Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` 
 </head>
 ```
 
-A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/1-root/coexGN-theming/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. Sync 1's `root` export copies it with `"modules": ["theme-bootstrap"]`.
+A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/1-root/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. Sync 1's `root` export copies it with `"modules": ["theme-bootstrap"]`.
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -107,7 +105,7 @@ After the first paint it keeps the page right: in System mode it follows `prefer
 
 ### Changing the theme
 
-The theme module (`ds1/1-root/coexGN-theming/theme.ts`) runs the same script, so a page that did not inline it still gets it, and mirrors it in signals:
+The theme module (`ds1/1-root/theme.ts`) runs the same script, so a page that did not inline it still gets it, and mirrors it in signals:
 
 ```js
 import { setThemeMode, getThemeMode, currentTheme, currentThemeMode } from './ds1/1-root/theme';

@@ -47,7 +47,7 @@ header.writeUInt32BE(size, 4);
 header[8] = 8;
 header[9] = 4;
 const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', deflateSync(pixels, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
-const path = new URL('../ds1/1-root/coGimg-material/material.css', import.meta.url);
+const path = new URL('../ds1/1-root/material.css', import.meta.url);
 const current = readFileSync(path, 'utf8');
 const next = current.replace(/\/\* paper-tile:start \*\/[\s\S]*?\/\* paper-tile:end \*\//, `/* paper-tile:start */\n  background-image: url("data:image/png;base64,${png.toString('base64')}");\n  /* paper-tile:end */`);
 if (process.argv.includes('--check')) {

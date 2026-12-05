@@ -9,7 +9,7 @@ interface Props {
   scroll?: boolean;
 }
 
-const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/cocNMJ-styling/one.css","./AlignedStudy.css"], scripts: ["./AlignedStudy.client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/one.css","./AlignedStudy.css"], scripts: ["./AlignedStudy.client.ts"] });
 
 export default async function AlignedStudy(ctx: Ctx<any>) {
   ctx.use(files);

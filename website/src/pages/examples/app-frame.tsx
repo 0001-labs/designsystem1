@@ -2,7 +2,7 @@
 import { type Ctx, raw } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/cocNMJ-styling/one.css","./app-frame.css"], scripts: ["./app-frame.client.ts","./app-frame.client-2.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/one.css","./app-frame.css"], scripts: ["./app-frame.client.ts","./app-frame.client-2.ts"] });
 
 export default async function AppFrame(ctx: Ctx<any>) {
   ctx.use(files);

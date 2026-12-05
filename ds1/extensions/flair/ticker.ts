@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from '../../1-root/covQLp-carousel/carousel';
+import { prefersReducedMotion } from '../../1-root/carousel';
 
 export class Ticker {
   private frame = 0;

@@ -1,4 +1,3 @@
-import { filesUnder, publicPath } from './public-modules.mjs';
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
@@ -12,7 +11,6 @@ export const packageManifest = `${packageFolder}/ds1/components-manifest.json`;
 export interface SourceManifest { commit: string; components: string[]; files: Record<string, string> }
 export interface PackageSource { version: string; linked: boolean; manifest: SourceManifest }
 
-const sourcePaths = new Map<string, Map<string, string>>();
 const within = (path: string, directory: string) => path === directory || path.startsWith(directory + "/");
 
 export function packageFile(root: string, address: string): string | undefined {
@@ -22,12 +20,7 @@ export function packageFile(root: string, address: string): string | undefined {
   if (!file) return undefined;
   const directory = resolve(root, packageFolder, "ds1"), full = resolve(directory, file);
   if (!within(full, directory)) return undefined;
-  const direct = [full, `${full}.ts`, full.replace(/\.js$/, ".ts"), join(full, "index.ts")].find(path => existsSync(path) && statSync(path).isFile());
-  if (direct) return direct;
-  if (!sourcePaths.has(directory)) sourcePaths.set(directory, new Map(filesUnder(directory, /\.(ts|js|css|json)$/).map(path => [publicPath(path), path])));
-  const paths = sourcePaths.get(directory)!;
-  const found = [file, `${file}.ts`, file.replace(/\.js$/, '.ts'), `${file}/index.ts`].map(path => paths.get(path)).find(Boolean);
-  return found ? resolve(directory, found) : undefined;
+  return [full, `${full}.ts`, full.replace(/\.js$/, ".ts"), join(full, "index.ts")].find(path => existsSync(path) && statSync(path).isFile());
 }
 
 const fontSheet = "ds1/1-root/fonts.css";
@@ -43,7 +36,7 @@ function sourceHashes(dsRoot: string, commit: string, published: boolean): Recor
     for (const file of files) {
       const header = bodies.indexOf(10, at), size = Number(bodies.subarray(at, header).toString().split(" ")[2]);
       const body = bodies.subarray(header + 1, header + 1 + size);
-      hashes[file.path.slice("ds1/".length)] = createHash("sha256").update(published && publicPath(file.path) === fontSheet ? publicFontSheet(body.toString()) : body).digest("hex");
+      hashes[file.path.slice("ds1/".length)] = createHash("sha256").update(published && file.path === fontSheet ? publicFontSheet(body.toString()) : body).digest("hex");
       at = header + size + 2;
     }
     releases.set(key, hashes);
@@ -69,6 +62,6 @@ export function packageSource(root: string, dsRoot: string): PackageSource {
   try { commit = linked ? git("rev-parse", "--verify", "HEAD^{commit}") : /^Source commit: ([0-9a-f]{40})$/m.exec(git("for-each-ref", "--format=%(contents)", tag))?.[1] ?? git("rev-parse", "--verify", `${tag}^{commit}`); }
   catch { throw new Error(`Design system 1 ${installed.version} has no release tag to verify against.`); }
   const files = sourceHashes(dsRoot, commit, !linked);
-  const components = Object.keys(files).filter(file => /(?:^|\/)[234]-[a-z]+\/(?:co[A-Za-z]{4}-[a-z0-9-]+\/)?ds-[a-z-]+\.ts$/.test(file)).map(file => basename(file, ".ts").slice("ds-".length)).sort();
+  const components = Object.keys(files).filter(file => /(?:^|\/)[234]-[a-z]+\/ds-[a-z-]+\.ts$/.test(file)).map(file => basename(file, ".ts").slice("ds-".length)).sort();
   return { version: installed.version, linked, manifest: { commit, components, files } };
 }

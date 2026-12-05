@@ -73,7 +73,7 @@ export class Dash extends AppElement {
       ${CONSTRAINT_CATALOGUE.filter(matches).map(rule => html`<section class="system-rule" id=${rule.id}>
         <div class="system-line"><a class="ds-link" href=${`#${rule.id}`}>${rule.id}</a><ds-tag>${rule.tag}</ds-tag><code>${rule.code}</code></div>
         <div data-ds-prose><p>${rule.rule}${rule.why ? ` ${rule.why}` : ''}</p></div>
-        <div class="system-line">${rule.components.map(tag => html`<ds-tag>${tag}</ds-tag>`)}<a class="ds-link" href=${source('ds1/1-root/coFNaq-constraints/constraints/constraints.ts')} target="_blank" rel="noopener">Core rule</a></div>
+        <div class="system-line">${rule.components.map(tag => html`<ds-tag>${tag}</ds-tag>`)}<a class="ds-link" href=${source('ds1/1-root/constraints/constraints.ts')} target="_blank" rel="noopener">Core rule</a></div>
       </section>`)}
       ${FOUNDATION_CONSTRAINTS.filter(matches).map(rule => html`<section class="system-rule" id=${rule.id}>
         <div class="system-line"><a class="ds-link" href=${`#${rule.id}`}>${rule.id}</a><ds-tag>${rule.tag}</ds-tag><code>${rule.code}</code><ds-tag>Manual review</ds-tag></div>

@@ -6,7 +6,7 @@ import FeedbackLoop from '../components/FeedbackLoop';
 import ExampleDevice from '../components/ExampleDevice';
 import { LIBRARIES } from '../lib/library-example-parts';
 
-const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/cocNMJ-styling/one.css","@0001-labs/aa/aa.css","../../../ds1/1-root/coBypy-row/row.css","../../../ds1/1-root/coQhqI-header/header.css","./play.css"], scripts: ["./play.client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/one.css","@0001-labs/aa/aa.css","../../../ds1/1-root/row.css","../../../ds1/1-root/header.css","./play.css"], scripts: ["./play.client.ts"] });
 
 export default async function Play(ctx: Ctx<any>) {
   ctx.use(files);

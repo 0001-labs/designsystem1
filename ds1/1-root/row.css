@@ -1,0 +1,231 @@
+@import "./component-metrics.css";
+
+:where(.ds-row):not(tr) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: calc(4px * var(--ds-sf));
+  min-width: 0;
+  height: var(--ds-row-height);
+  margin: 0;
+  line-height: var(--ds-type-lineheight-default);
+}
+
+:where(.ds-row--auto):not(tr) {
+  height: auto;
+  min-height: var(--ds-row-height);
+}
+
+:where(.ds-row--stacked):not(tr) {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  height: auto;
+}
+
+a.ds-row,
+button.ds-row,
+.ds-row__target {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.ds-row,
+button.ds-row {
+  position: relative;
+  width: 100%;
+  line-height: var(--ds-type-lineheight-default);
+  padding: 0 var(--ds-row-padding, calc(4px * var(--ds-sf)));
+  border-radius: var(--ds-row-radius, 0);
+}
+
+.ds-row__target {
+  padding: 0;
+}
+
+.ds-row.ds-row--stacked {
+  line-height: var(--ds-row-height);
+}
+
+.ds-row:has(.ds-row__target) {
+  position: relative;
+  isolation: isolate;
+}
+:where(.ds-row:has(.ds-row__target)):not(tr) {
+  padding-inline: var(--ds-row-padding, calc(4px * var(--ds-sf)));
+}
+.ds-row__target::before,
+.ds-row__target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ds-row-radius, 0);
+}
+.ds-row__target::before { z-index: 1; }
+.ds-row__target::after { z-index: -1; }
+.ds-row:has(.ds-row__target) :where(a[href], button, input, select, textarea, label, summary, [tabindex]):not(.ds-row__target) {
+  position: relative;
+  z-index: 2;
+}
+
+a.ds-row,
+button.ds-row {
+  isolation: isolate;
+}
+a.ds-row::after,
+button.ds-row::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+a.ds-row::after,
+button.ds-row::after,
+.ds-row__target::after {
+  --ds-row-overhang: var(--ds-row-fill-overhang, calc(2px * var(--ds-sf)));
+  inset:
+    calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
+    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-overhang))
+    calc(0px - var(--ds-row-overhang));
+  border-radius: var(--ds-row-radius, var(--ds-row-fill-radius, calc(6px * var(--ds-sf))));
+}
+:is(a, button).ds-row:is(.ds-row--stacked, .ds-row--auto)::after,
+:is(.ds-row--stacked, .ds-row--auto) .ds-row__target::after {
+  inset: 0;
+}
+a.ds-row[href]:hover::after,
+button.ds-row:hover:not(:disabled)::after,
+.ds-row__target:is(a[href], button:not(:disabled)):hover::after {
+  background: var(--ds-row-fill-hover, var(--ds-fill));
+}
+a.ds-row[href]:active::after,
+button.ds-row:active:not(:disabled)::after,
+.ds-row__target:is(a[href], button:not(:disabled)):active::after {
+  background: var(--ds-row-fill-press, var(--ds-fill-hover));
+}
+.ds-row:is(a, button)[aria-current]:not([aria-current="false"])::after,
+.ds-row__target[aria-current]:not([aria-current="false"])::after {
+  background: var(--ds-row-fill-current, var(--ds-fill-hover));
+}
+.ds-row:is(a, button)[aria-current]:not([aria-current="false"]),
+.ds-row:has(.ds-row__target[aria-current]:not([aria-current="false"])) {
+  --ds-type-weight-default: var(--ds-row-current-weight, 500);
+  font-weight: var(--ds-row-current-weight, 500);
+}
+a.ds-row:focus-visible::after,
+button.ds-row:focus-visible::after,
+.ds-row__target:focus-visible::after {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+a.ds-row:not([href]),
+a.ds-row[aria-disabled="true"],
+button.ds-row:disabled,
+button.ds-row[aria-disabled="true"],
+.ds-row:has(.ds-row__target:is(:disabled, [aria-disabled="true"], a:not([href]))) {
+  cursor: default;
+  opacity: 0.5;
+}
+.ds-row__target:is(:disabled, [aria-disabled="true"], a:not([href])) {
+  cursor: default;
+}
+a.ds-row[aria-disabled="true"]:hover::after,
+button.ds-row[aria-disabled="true"]:hover::after {
+  background: none;
+}
+
+.ds-row--nav {
+  --ds-row-radius: calc(2px * var(--ds-sf));
+}
+
+:is(.ds-row, ds-row, .ds-row__target) > .ds-row__picture {
+  flex: none;
+  display: inline-flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  width: var(--ds-control-height) !important;
+  min-width: 0 !important;
+  height: var(--ds-control-height);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.ds-row__picture:has(button, a) {
+  position: relative;
+  z-index: 2;
+}
+.ds-row__picture :is(ds-button, button, a) {
+  display: flex;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.ds-row .ds-row__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.ds-row .ds-row__name[data-cut="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--ds-unit)), transparent);
+}
+.ds-row:dir(rtl) .ds-row__name[data-cut="end"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--ds-unit)), transparent);
+}
+.ds-row .ds-row__value {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .ds-row:is(a, button)[aria-current]:not([aria-current="false"]),
+  .ds-row__target[aria-current]:not([aria-current="false"])::after {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+.ds-row[data-open]:not([data-open="false"]) {
+  position: relative;
+  isolation: isolate;
+}
+.ds-row[data-open]:not([data-open="false"])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  --ds-row-overhang: var(--ds-row-fill-overhang, calc(2px * var(--ds-sf)));
+  inset: calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
+    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-overhang))
+    calc(0px - var(--ds-row-overhang));
+  border-radius: var(--ds-row-radius, var(--ds-row-fill-radius, calc(6px * var(--ds-sf))));
+  background: var(--ds-row-fill-current, var(--ds-fill-hover));
+}
+.ds-row[data-open]:not([data-open="false"]):not(a, button, .ds-row--stacked, .ds-row--auto, :has(.ds-row__target))::after {
+  inset: calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
+    calc(0px - var(--ds-row-overhang))
+    calc(0px - var(--ds-row-overhang));
+}
+.ds-row[data-open]:is(.ds-row--stacked, .ds-row--auto)::after { inset: 0; }
+@media (forced-colors: active) {
+  .ds-row[data-open]:not([data-open="false"])::after { outline: 1px solid Highlight; outline-offset: -1px; }
+}

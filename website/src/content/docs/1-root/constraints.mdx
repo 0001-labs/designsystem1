@@ -2,9 +2,6 @@
 title: Constraints
 description: The rules every piece keeps, seen up close - everything on the squares, nothing on top of anything else, words on the lower sixteen, and a face you add adjusted onto the same line.
 ---
-
-
-
 import Constraints from "../../../components/Constraints";
 import ConstraintList from "../../../components/ConstraintList";
 
@@ -132,7 +129,7 @@ The panel comes with the grid shortcut (`1-root/grid`, Sync 1's root `"modules":
 
 A page has to keep the rules at every phone width, not only on the phone in your hand. When anything on a page is wider than the window, a phone widens the whole page and zooms it out, so its words shrink and it slides sideways. A piece that fits at 393px can break at 320px. The scale (`1-root/scaling`) keeps a page that a phone has zoomed out from getting worse: it never takes the page's width as wider than the screen's, so the scale cannot grow and widen the page further.
 
-A new small rule goes into `ds1/1-root/coFNaq-constraints/constraints/constraints.ts` with its `inspect`, which measures it on a page, and the component keeps it in its own CSS.
+A new small rule goes into `ds1/1-root/constraints/constraints.ts` with its `inspect`, which measures it on a page, and the component keeps it in its own CSS.
 
 ## Checking it
 

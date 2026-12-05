@@ -1,4 +1,3 @@
-import { filesUnder, publicPath } from './scripts/public-modules.mjs';
 import { build as bundleNativeClient } from 'esbuild';
 import { resolve as resolveNativeClient } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -110,29 +109,20 @@ export default {
       },
     },
     root: {
-      files({ read, options, source }) {
-        const paths = new Map(filesUnder(join(source, 'ds1/1-root'), /\.(css|ts|js|json|swift)$/).map(path => [publicPath(path), path]));
-        const readRoot = file => {
-          const actual = paths.get(file) ?? file;
-          return String(read(`ds1/1-root/${actual}`)).replace(/(["'])(\.{1,2}\/[^"'\s]+)\1/g, (_match, quote, address) => {
-            const target = publicPath(posix.normalize(posix.join(posix.dirname(actual), address)));
-            const relative = posix.relative(posix.dirname(file), target);
-            return quote + (relative.startsWith('.') ? relative : './' + relative) + quote;
-          });
-        };
+      files({ read, options }) {
         const files = {};
         const styles = [...(options.styles ?? rootStyles), ...askedSheets(options)];
         for (const file of styles) {
           if (file !== 'inter-arrows.css' && !rootStyles.includes(file) && !Object.values(writingSheets).includes(file)) throw new Error(`Unknown root stylesheet: ${file}`);
-          files[file] = readRoot(file);
+          files[file] = read(`ds1/1-root/${file}`);
         }
-        if (options.nativeControls) for (const file of [...controlSheets, 'controls.css']) files[file] = readRoot(file);
-        if (Object.keys(files).some(file => importsText.includes(file))) files['text.css'] = readRoot('text.css');
-        if (files['one.css']) for (const file of oneImports) files[file] ??= readRoot(file);
+        if (options.nativeControls) for (const file of [...controlSheets, 'controls.css']) files[file] = read(`ds1/1-root/${file}`);
+        if (Object.keys(files).some(file => importsText.includes(file))) files['text.css'] = read('ds1/1-root/text.css');
+        if (files['one.css']) for (const file of oneImports) files[file] ??= read(`ds1/1-root/${file}`);
         if (options.fonts !== false) for (const font of rootFonts) files[`fonts/${font}`] = read(`ds1/1-root/fonts/${font}`);
         for (const name of options.modules ?? []) {
           if (!Object.hasOwn(rootModules, name)) throw new Error(`Unknown page script: ${name}`);
-          for (const file of rootModules[name]) files[posix.join(options.scriptsTo ?? '.', '1-root', file)] = readRoot(file);
+          for (const file of rootModules[name]) files[posix.join(options.scriptsTo ?? '.', '1-root', file)] = read(`ds1/1-root/${file}`);
         }
         return files;
       },
@@ -150,7 +140,7 @@ export default {
       files({ tree, read }) {
         const files = new Map();
         for (const dir of ['src', 'layout']) for (const [file, content] of tree(`packages/docs-kit/${dir}`, { only: /^[^/]+\.(ts|tsx|css|md|svg)$/ })) files.set(`${dir}/${file}`, content);
-        files.set('layout/docs-tables.css', read('ds1/1-root/cohNnH-table/table.css'));
+        files.set('layout/docs-tables.css', read('ds1/1-root/table.css'));
         files.set('layout/code-copy.svg', read('ds1/x-icon/page.svg'));
         files.set('layout/code-copied.svg', read('ds1/x-icon/check.svg'));
         files.set('package.json', read('packages/docs-kit/package.json'));

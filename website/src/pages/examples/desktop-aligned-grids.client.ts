@@ -1,6 +1,6 @@
-      import '../../../../ds1/2-core/coSzdm-button/ds-button';
-      import '../../../../ds1/2-core/coXHKd-switch/ds-switch';
-      import '../../../../ds1/3-unit/cooJRV-tabs/ds-tabs';
+      import '../../../../ds1/2-core/ds-button';
+      import '../../../../ds1/2-core/ds-switch';
+      import '../../../../ds1/3-unit/ds-tabs';
       import '../../../../ds1/1-root/grid';
       import { startScaling } from '../../../../ds1/1-root/scaling';
 

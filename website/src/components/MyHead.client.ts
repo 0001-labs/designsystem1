@@ -1,5 +1,5 @@
   import { initGridShortcut } from '../../../ds1/1-root/grid';
-  import '../../../ds1/1-root/cocNMJ-styling/one.css';
+  import '../../../ds1/1-root/one.css';
   import { loadDocElements } from '../lib/doc-elements';
   import { prefetchDocLinks } from '../lib/doc-prefetch';
   void loadDocElements(document);

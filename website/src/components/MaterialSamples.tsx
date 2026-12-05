@@ -2,7 +2,7 @@
 import { type Ctx } from '@0001-labs/docs-kit/jsx-runtime';
 import { assets } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/coGimg-material/material.css"], scoped: './MaterialSamples.scoped.css' });
+const files = assets(import.meta.url, { styles: ["../../../ds1/1-root/material.css"], scoped: './MaterialSamples.scoped.css' });
 
 export default async function MaterialSamples(ctx: Ctx<any>) {
   ctx.use(files);

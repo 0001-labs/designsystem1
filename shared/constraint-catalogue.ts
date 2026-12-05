@@ -1,4 +1,4 @@
-import { constraints } from '../ds1/1-root/coFNaq-constraints/constraints/constraints';
+import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
   'motion.transform-opacity': { id: 'C018', tag: 'Light motion' },

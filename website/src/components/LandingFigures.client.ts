@@ -1,1 +1,1 @@
-import '../../../ds1/2-core/cofMAO-stat/ds-stat';
+import '../../../ds1/2-core/ds-stat';

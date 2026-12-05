@@ -1,5 +1,5 @@
-  import '../../../ds1/extensions/viskit/cosmJZ-window/window';
-  import '../../../ds1/extensions/viskit/coyeqD-device-bezel/device-bezel';
+  import '../../../ds1/extensions/viskit/window';
+  import '../../../ds1/extensions/viskit/device-bezel';
   const fit = (box: HTMLElement) => box.style.setProperty('--fit', String(box.clientWidth / Number(box.dataset.fit)));
   const resize = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target as HTMLElement)));
   document.querySelectorAll<HTMLElement>('.wall [data-fit]').forEach(box => { fit(box); resize.observe(box); });

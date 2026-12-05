@@ -2,7 +2,7 @@
   import { connectCodeCopy } from '../lib/code-copy';
   import { connectOwner } from '../lib/owner';
   connectCodeCopy();
-  import '../../../ds1/1-root/colrAj-device/device';
+  import '../../../ds1/1-root/device';
   const updateLayout = () => {
     const root = document.documentElement;
     root.toggleAttribute('data-docs-compact', root.clientWidth <= 599);

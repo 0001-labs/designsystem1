@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/docs-kit",
-  "version": "0.6.31",
+  "version": "0.6.32",
   "private": true,
   "description": "A static documentation site builder on Vite+: TSX pages and MDX, rendered to HTML.",
   "type": "module",

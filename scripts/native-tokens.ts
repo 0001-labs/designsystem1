@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dark, dim, palette, pastel, renamed, steps } from '../ds1/1-root/coaFqi-colours/palette';
+import { dark, dim, palette, pastel, renamed, steps } from '../ds1/1-root/palette';
 import { measures } from '../ds1/1-root/measures';
 import { LANGUAGES, LANGUAGE_METADATA, fallbackLanguages } from '../ds1/1-root/i18n';
 
@@ -101,7 +101,7 @@ function nativePalette(): NativeColour[] {
 }
 
 export function paletteSwift() {
-  const lines = [header('ds1/1-root/coaFqi-colours/palette.ts and the surfaces of ds1/1-root/component-tokens.css'), 'extension DS1Color {'];
+  const lines = [header('ds1/1-root/palette.ts and the surfaces of ds1/1-root/component-tokens.css'), 'extension DS1Color {'];
   const entries: string[] = [];
   for (const c of nativePalette()) {
     if (c.renamed) lines.push(`    @available(*, deprecated, renamed: "${c.renamed}")`, `    public static var ${identifier(c.name)}: DS1Color { ${identifier(c.renamed)} }`);

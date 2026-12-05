@@ -18,7 +18,7 @@ await build({entryPoints:[resolve(here,'preview.ts')],outfile:resolve(out,'visua
 await copyFile(resolve(here,'index.html'),resolve(out,'visual-kit.html'));
 console.log(`VisKit: ${bezels.length} verified bezels in the owner-only preview.`);
 
-await build({entryPoints:[resolve(here,'../../ds1/1-root/cocNMJ-styling/one.css')],outfile:resolve(out,'visual-kit.css'),bundle:true,minify:true,loader:{'.woff2':'file','.woff':'file'},assetNames:'[name]-[hash]'});
+await build({entryPoints:[resolve(here,'../../ds1/1-root/one.css')],outfile:resolve(out,'visual-kit.css'),bundle:true,minify:true,loader:{'.woff2':'file','.woff':'file'},assetNames:'[name]-[hash]'});
 
 const resources=resolve(here,'../../website/dist/resources');
 await mkdir(resources,{recursive:true});

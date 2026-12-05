@@ -3,8 +3,6 @@ title: Preferences
 description: A record of a reader's choices in the browser, and the options that name where theme and shape are stored.
 ---
 
-
-
 The preferences module keeps a reader's choices together in the browser, as one object you can add to.
 
 ## Overview

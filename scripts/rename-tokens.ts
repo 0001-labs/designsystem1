@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { renamed, tokenName } from '../ds1/1-root/coaFqi-colours/palette';
+import { renamed, tokenName } from '../ds1/1-root/palette';
 import { oldTokens, renameTokens } from '../ds1/1-root/renamed-tokens';
 
 const slug = (name: string) => tokenName(name).replace(/^--[a-z]+-(?:palette-)?/, '');

@@ -1,2 +1,2 @@
-  import '../../../ds1/extensions/viskit/cosmJZ-window/window';
-  import '../../../ds1/extensions/viskit/couLkM-app-chrome/app-chrome';
+  import '../../../ds1/extensions/viskit/window';
+  import '../../../ds1/extensions/viskit/app-chrome';

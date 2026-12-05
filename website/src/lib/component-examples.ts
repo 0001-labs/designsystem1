@@ -1,5 +1,5 @@
 import { SHOWCASE_EXAMPLES, SHOWCASE_PAGES } from "./showcase-examples";
-import { mountChartExample } from './coYqhu-chart/chart-example';
+import { mountChartExample } from './chart-example';
 export interface ComponentExample {
   title: string;
   hint: string;

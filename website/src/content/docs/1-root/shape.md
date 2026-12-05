@@ -3,9 +3,7 @@ title: Shape
 description: Square, rounded or circular corners on every component, the reader's choice, remembered and put on the page before it paints
 ---
 
-
-
-A reader can choose the corners every component draws: **Square**, **Rounded** or **Circular**. The choice is remembered and put on the page before its first paint, like a theme (`ds1/1-root/coFcoA-shape/shape.ts`).
+A reader can choose the corners every component draws: **Square**, **Rounded** or **Circular**. The choice is remembered and put on the page before its first paint, like a theme (`ds1/1-root/shape.ts`).
 
 <ds-cycle type="shape" label="Shape"></ds-cycle>
 

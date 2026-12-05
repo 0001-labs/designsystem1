@@ -1,6 +1,6 @@
-import { startAppScale } from '@ds1/4-page/coRgty-app/app-scale';
-import '@ds1/4-page/coRgty-app/ds-app';
-import '@ds1/2-core/coRlsf-text/ds-text';
+import { startAppScale } from '@ds1/4-page/app-scale';
+import '@ds1/4-page/ds-app';
+import '@ds1/2-core/ds-text';
 import { extendSidebarDividers } from './sidebar-divider';
 
 startAppScale();
@@ -11,5 +11,5 @@ for (const app of document.querySelectorAll<HTMLElementTagNameMap['ds-app']>('ds
 
 const proseTable = '[data-ds-prose] table:not(:where([data-ds-not-prose] *, .not-content *))';
 if (document.querySelector(proseTable)) {
-  void import('@ds1/3-unit/cohNnH-table/native-table-columns').then(({ watchTableColumns }) => watchTableColumns(document, proseTable));
+  void import('@ds1/3-unit/native-table-columns').then(({ watchTableColumns }) => watchTableColumns(document, proseTable));
 }

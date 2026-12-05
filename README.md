@@ -41,6 +41,4 @@ The core bundle does not load extensions or application backends. React apps use
 
 ## Component ownership
 
-In the source checkout, `vp run components:find "DS coSzdm" --simulate-removal` traces Button through dedicated files, shared records and source references. It reports imports that would break, without deleting files. `vp run components:check` validates the references against the authoritative `.id` registry.
-
-Dedicated files live in ID-prefixed folders, such as `ds1/2-core/coSzdm-button/`, with descriptive filenames. Files inherit ownership from that folder; shared modules stay outside. Shared records and search matches need review, not whole-file deletion. The scan covers this checkout, not live editor pages or other products. Keep the allocation reserved after removal. Published import paths remain supported through generated package exports.
+In the source checkout, `vp run components:find "DS coSzdm" --simulate-removal` traces Button through its files and references. It reports imports that would break, without deleting files. A file or folder named after a key in `.id` (`ds-button.ts`, `button-split.ts`, `constraints/`) belongs to that component; `vp run components:check` requires every component and its styles to resolve to one. Other matches need review, not whole-file deletion. The scan covers this checkout, not live editor pages or other products. Keep the allocation reserved after removal.

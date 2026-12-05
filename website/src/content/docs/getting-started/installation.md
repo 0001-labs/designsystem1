@@ -43,7 +43,7 @@ React apps use the same `ds-*` elements directly. Server-rendered apps register 
 | Import | What it gives you |
 | --- | --- |
 | `@0001-labs/design-system-1` | The component modules, `dist/index.js`. |
-| `@0001-labs/design-system-1/styles` | The foundations, `ds1/1-root/cocNMJ-styling/one.css`. |
+| `@0001-labs/design-system-1/styles` | The foundations, `ds1/1-root/one.css`. |
 | `@0001-labs/design-system-1/ds1/*` | Any source file. |
 | `@0001-labs/design-system-1/dist/*` | Any built file. |
 

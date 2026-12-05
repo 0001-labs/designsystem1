@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return Object.keys(LAYOUT_EXAMPLES).map(layout => ({ params: { layout } }));
 }
 
-const files = assets(import.meta.url, { styles: ["../../../../../ds1/1-root/cocNMJ-styling/one.css","./[layout].css"], scripts: ["./[layout].client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../../../ds1/1-root/one.css","./[layout].css"], scripts: ["./[layout].client.ts"] });
 
 export default async function Layout(ctx: Ctx<any>) {
   ctx.use(files);

@@ -6,7 +6,7 @@ export function getStaticPaths() {
   return Object.keys(EXAMPLES).map(example => ({ params: { example } }));
 }
 
-const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/cocNMJ-styling/one.css","../../../../ds1/1-root/figures.css","./[example].css"], scripts: ["./[example].client.ts"] });
+const files = assets(import.meta.url, { styles: ["../../../../ds1/1-root/one.css","../../../../ds1/1-root/figures.css","./[example].css"], scripts: ["./[example].client.ts"] });
 
 export default async function Example(ctx: Ctx<any>) {
   ctx.use(files);

@@ -1,1 +1,1 @@
-  import '../../../ds1/1-root/cokDUR-tooltip/tooltips';
+  import '../../../ds1/1-root/tooltips';
