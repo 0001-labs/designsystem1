@@ -50,6 +50,8 @@ if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 if (!requested) {
   const uncovered = [...allocations.values()].filter(x => !x.key.startsWith('components-ds1-layer-') && !references.has(x.code));
   console.log(`${owners.size} owned files; ${references.size} referenced DS identities; ${catalogue.length} catalogue references checked.`);
+  const catalogueOnly = [...references].filter(([, refs]) => refs.every(ref => ref.kind === 'record')).map(([code]) => `DS ${code} (${allocations.get(code)!.key})`);
+  if (catalogueOnly.length) console.log('Catalogue records without annotated implementation: ' + catalogueOnly.join(', '));
   if (uncovered.length) console.log('Reserved identities without current source: ' + uncovered.map(x => `DS ${x.code} (${x.key})`).join(', '));
   process.exit(0);
 }
