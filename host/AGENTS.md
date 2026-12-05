@@ -2,7 +2,7 @@
 
 > **Read first:** `/Users/joachim/.agents/harness-instructions.md`, `/Users/joachim/0001/AGENTS.md`, `../AGENTS.md`.
 
-The Cloudflare Worker that serves designsystem1.com (the public docs site and published stylesheets) and the owner's places. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
+The Cloudflare Worker that serves published stylesheets and the owner’s places. Public docs at designsystem1.com are served through Consistency’s docs routes from site `91PMRH`; this Worker’s assets are not their publication source. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
 
 ## Source
 

@@ -39,7 +39,8 @@ One word for each thing, in code, docs, briefs and replies.
 - `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, AppLike, Flair: opt-in, never in the core bundle).
 - `native/apple`: the Swift package (module `DS1`), copied into apps by Sync 1's `swift` export.
 - `packages/docs-kit`: the documentation kit (TSX on the server, MDX in `website/src/content/docs`), owns the shared docs frame and sidebar. DS1 uses it directly; Aa, Drag and Consistency Docs take the `documentation` export through Sync 1.
-- `website/`: designsystem1.com, a public docs site with no sign-in that opens on the Root overview. The Worker gives the System owner a `ds1-owner=1` marker cookie; `website/src/lib/owner.ts` confirms it with `GET /api/owner`, sets `data-ds-owner` and sends `ds1-owner`, which opens in-place editing, the sidebar's Dash row and the editor framed at `/libraries/design-system-1/`. `website/docs.config.ts` sets the sidebar order, and `MySidebar.client.ts` inserts half-square gaps after the first link and before Play. The docs audit budgets startup assets on the overview and representative component pages.
+- `website/`: source documentation and its build. Public docs at designsystem1.com are editor-owned Consistency site `91PMRH` (wood-whip-black.c9y.site), routed by `Consistency/platform/docs-routes`. Read each live page and preserve its revision before editing; rebuilding this folder does not publish those pages. The host still serves stylesheets and owner surfaces.
+
 
 ## Scripts
 
@@ -53,7 +54,7 @@ DS1 has no test suite. Keep runtime constraint inspection, type checks and packa
 
 ## Docs editing
 
-`website/src/lib/docs-editor.ts` edits these docs in place for the owner, here and in the Consistency app. Saved pages live in the libraries bucket until `vp run docs:pull` writes them back to Git, which stays the source.
+Public docs: edit the current native page on Consistency site `91PMRH`, preserving unrelated fields, build, base and revision. Keep relevant source documentation current too. The host's older in-place editor and R2 saves do not own the public pages.
 
 ## Git
 
