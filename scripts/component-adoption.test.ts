@@ -39,6 +39,7 @@ beforeEach(() => {
   write("App/.gitignore", "node_modules\n");
   write("App/web/index.html", "<ds-button></ds-button>\n");
   write("App/web/main.ts", `import "${name}/DS1/1-root/i18n";\nimport "${name}/ds1/1-root/fonts.css";\n`);
+  write("System/.id", "LLNNNN\nLLNNLL\nLLLLNN\nLLLLLL\nXXXXXX\n");
   write("System/server/projects.json", { projects: { app: { path: "App" }, old: { path: "Archive/Old" } } });
   commit("App");
 }, 30_000);

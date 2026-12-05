@@ -230,6 +230,9 @@ importers:
       '@0001-labs/aa':
         specifier: 0.14.1
         version: 0.14.1
+      '@0001-labs/idv1':
+        specifier: 4.0.11
+        version: 4.0.11
       '@ds-one/css-validate':
         specifier: file:./packages/css-validate
         version: link:packages/css-validate
@@ -359,6 +362,11 @@ packages:
         optional: true
       react:
         optional: true
+
+  '@0001-labs/idv1@4.0.11':
+    resolution: {integrity: sha512-X6+nedhDHXrRaNIL4ZFH2STYHyNLrOqrYD1jI9nj9Yt9nbTD7aeWmE0vG4AVAgA0VHYJ8uDAr35WozXq5JeRpQ==}
+    engines: {node: '>=22.18'}
+    hasBin: true
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -2408,6 +2416,8 @@ snapshots:
     dependencies:
       lit: 3.3.3
       yjs: 13.6.33
+
+  '@0001-labs/idv1@4.0.11': {}
 
   '@babel/code-frame@7.29.7':
     dependencies:

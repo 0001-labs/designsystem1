@@ -1,3 +1,4 @@
+import { readDirectory, directoryHealth } from "@0001-labs/idv1";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync, realpathSync } from "node:fs";
@@ -21,10 +22,14 @@ export const excluded = /^(?:(?:client|src|web)\/)?(?:design|ds1)\/|^src\/pages\
 
 export interface AppSpec { idv1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
 export function studioIdv1(studio: string): Record<string, string> {
-  const cli = join(studio, "System/bin/system.mjs");
-  if (!existsSync(cli)) return {};
-  const entries = JSON.parse(execFileSync(process.execPath, [cli, "glossary", "--local", "--json"], { cwd: studio, encoding: "utf8", maxBuffer: 50_000_000 })) as { id: string; idv1?: string }[];
-  return Object.fromEntries(entries.filter(entry => entry.idv1).map(entry => [entry.id, entry.idv1!]));
+  const codes = Object.fromEntries([join(studio, "System/.id"), join(repository, ".id")].flatMap(file => {
+    const directory = readDirectory(readFileSync(file, "utf8"));
+    const errors = directoryHealth(directory);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return (directory.allocations ?? []).map(entry => [entry.key.replace(/^catalogue:/, ""), entry.code]);
+  }));
+  for (const entry of componentCodes) if (!codes[entry.id]) throw new Error(`Missing component allocation: ${entry.id}`);
+  return codes;
 }
 const adoptionConfig = (studio: string) => process.env.ADOPTION_CONFIG ? resolve(process.env.ADOPTION_CONFIG) : join(studio, "System/server/component-adoption.config.json");
 export function loadAppSpecs(studio: string, configPath = adoptionConfig(studio)): AppSpec[] {

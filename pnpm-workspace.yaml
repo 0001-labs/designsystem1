@@ -18,3 +18,6 @@ peerDependencyRules:
     - vite
   allowedVersions:
     vite: "*"
+minimumReleaseAgeExclude:
+  - '@0001-labs/idv1@4.0.10'
+  - '@0001-labs/idv1@4.0.11'
