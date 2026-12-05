@@ -5,7 +5,7 @@
     "code": "CNST",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/constraints/",
-    "idv1": "DS coFNaq"
+    "idv1": "coFNaq"
   },
   {
     "id": "component:/1-root/styling/",
@@ -14,7 +14,7 @@
     "kind": "component",
     "summary": "Design system 1 1-root.",
     "url": "https://designsystem1.com/1-root/styling/",
-    "idv1": "DS cocNMJ"
+    "idv1": "cocNMJ"
   },
   {
     "id": "component:/colours/",
@@ -23,7 +23,7 @@
     "kind": "component",
     "summary": "Design system 1 colours.",
     "url": "https://designsystem1.com/colours/",
-    "idv1": "DS coaFqi"
+    "idv1": "coaFqi"
   },
   {
     "id": "component:/1-root/fonts/",
@@ -32,7 +32,7 @@
     "kind": "component",
     "summary": "Design system 1 1-root.",
     "url": "https://designsystem1.com/1-root/fonts/",
-    "idv1": "DS coOQgE"
+    "idv1": "coOQgE"
   },
   {
     "id": "component:/2-core/spacing-handle/",
@@ -41,7 +41,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/spacing-handle/",
-    "idv1": "DS coaeSJ"
+    "idv1": "coaeSJ"
   },
   {
     "id": "component:/2-core/loading/",
@@ -50,7 +50,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/loading/",
-    "idv1": "DS comTCy"
+    "idv1": "comTCy"
   },
   {
     "id": "component:/2-core/avatar/",
@@ -59,7 +59,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/avatar/",
-    "idv1": "DS coLHur"
+    "idv1": "coLHur"
   },
   {
     "id": "component:/2-core/button/",
@@ -68,7 +68,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/button/",
-    "idv1": "DS coSzdm"
+    "idv1": "coSzdm"
   },
   {
     "id": "component:/2-core/card/",
@@ -77,7 +77,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/card/",
-    "idv1": "DS cownny"
+    "idv1": "cownny"
   },
   {
     "id": "component:/2-core/checkbox/",
@@ -86,7 +86,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/checkbox/",
-    "idv1": "DS comPEj"
+    "idv1": "comPEj"
   },
   {
     "id": "component:/2-core/switch/",
@@ -95,7 +95,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/switch/",
-    "idv1": "DS coXHKd"
+    "idv1": "coXHKd"
   },
   {
     "id": "component:/2-core/chart/",
@@ -104,7 +104,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/chart/",
-    "idv1": "DS coYqhu"
+    "idv1": "coYqhu"
   },
   {
     "id": "component:/2-core/cycle/",
@@ -113,7 +113,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/cycle/",
-    "idv1": "DS coQXNC"
+    "idv1": "coQXNC"
   },
   {
     "id": "component:/2-core/empty/",
@@ -122,7 +122,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/empty/",
-    "idv1": "DS coBfCN"
+    "idv1": "coBfCN"
   },
   {
     "id": "component:/extensions/applike/gap/",
@@ -131,7 +131,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/extensions/applike/gap/",
-    "idv1": "DS coItvU"
+    "idv1": "coItvU"
   },
   {
     "id": "component:/2-core/icon/",
@@ -140,7 +140,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/icon/",
-    "idv1": "DS cogUOZ"
+    "idv1": "cogUOZ"
   },
   {
     "id": "component:/2-core/input/",
@@ -149,7 +149,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/input/",
-    "idv1": "DS coHImH"
+    "idv1": "coHImH"
   },
   {
     "id": "component:/2-core/number/",
@@ -158,7 +158,7 @@
     "kind": "component",
     "summary": "A number set by hand: scrubbed, stepped or typed as arithmetic.",
     "url": "https://designsystem1.com/2-core/number/",
-    "idv1": "DS coFkfc"
+    "idv1": "coFkfc"
   },
   {
     "id": "component:/2-core/link/",
@@ -167,7 +167,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/link/",
-    "idv1": "DS couCTs"
+    "idv1": "couCTs"
   },
   {
     "id": "component:/2-core/message/",
@@ -176,7 +176,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/message/",
-    "idv1": "DS coOxex"
+    "idv1": "coOxex"
   },
   {
     "id": "component:/2-core/progress/",
@@ -185,7 +185,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/progress/",
-    "idv1": "DS coHVio"
+    "idv1": "coHVio"
   },
   {
     "id": "component:/2-core/stat/",
@@ -194,7 +194,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/stat/",
-    "idv1": "DS cofMAO"
+    "idv1": "cofMAO"
   },
   {
     "id": "component:/2-core/tag/",
@@ -203,7 +203,7 @@
     "kind": "component",
     "summary": "A compact label that hugs its words.",
     "url": "https://designsystem1.com/2-core/tag/",
-    "idv1": "DS coBxZW"
+    "idv1": "coBxZW"
   },
   {
     "id": "component:/2-core/text/",
@@ -212,7 +212,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/text/",
-    "idv1": "DS coRlsf"
+    "idv1": "coRlsf"
   },
   {
     "id": "component:/2-core/tooltip/",
@@ -221,7 +221,7 @@
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/tooltip/",
-    "idv1": "DS cokDUR"
+    "idv1": "cokDUR"
   },
   {
     "id": "component:/3-unit/accordion/",
@@ -230,7 +230,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/accordion/",
-    "idv1": "DS codQOF"
+    "idv1": "codQOF"
   },
   {
     "id": "component:/3-unit/calendar/",
@@ -239,7 +239,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/calendar/",
-    "idv1": "DS coCJze"
+    "idv1": "coCJze"
   },
   {
     "id": "component:/3-unit/bento/",
@@ -248,7 +248,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/bento/",
-    "idv1": "DS corXgi"
+    "idv1": "corXgi"
   },
   {
     "id": "component:/3-unit/carousel/",
@@ -257,7 +257,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/carousel/",
-    "idv1": "DS covQLp"
+    "idv1": "covQLp"
   },
   {
     "id": "component:/extensions/applike/form/",
@@ -266,7 +266,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/extensions/applike/form/",
-    "idv1": "DS cobRNO"
+    "idv1": "cobRNO"
   },
   {
     "id": "component:/3-unit/list/",
@@ -275,7 +275,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/list/",
-    "idv1": "DS coASTU"
+    "idv1": "coASTU"
   },
   {
     "id": "component:/extensions/applike/panel/",
@@ -284,7 +284,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/extensions/applike/panel/",
-    "idv1": "DS cojtpe"
+    "idv1": "cojtpe"
   },
   {
     "id": "component:/3-unit/row/",
@@ -293,7 +293,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/row/",
-    "idv1": "DS coBypy"
+    "idv1": "coBypy"
   },
   {
     "id": "component:/3-unit/sidebar/",
@@ -302,7 +302,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/sidebar/",
-    "idv1": "DS coKJNV"
+    "idv1": "coKJNV"
   },
   {
     "id": "component:/3-unit/table/",
@@ -311,7 +311,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/table/",
-    "idv1": "DS cohNnH"
+    "idv1": "cohNnH"
   },
   {
     "id": "component:/3-unit/table-of-contents/",
@@ -320,7 +320,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/table-of-contents/",
-    "idv1": "DS coqLOa"
+    "idv1": "coqLOa"
   },
   {
     "id": "component:/extensions/applike/container/",
@@ -329,7 +329,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/extensions/applike/container/",
-    "idv1": "DS coSSCq"
+    "idv1": "coSSCq"
   },
   {
     "id": "component:/4-page/footer/",
@@ -338,7 +338,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/footer/",
-    "idv1": "DS cobTES"
+    "idv1": "cobTES"
   },
   {
     "id": "component:/extensions/applike/grid/",
@@ -347,7 +347,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/extensions/applike/grid/",
-    "idv1": "DS coxheS"
+    "idv1": "coxheS"
   },
   {
     "id": "component:/4-page/header/",
@@ -356,7 +356,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/header/",
-    "idv1": "DS coQhqI"
+    "idv1": "coQhqI"
   },
   {
     "id": "component:/4-page/overlay/",
@@ -365,7 +365,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/overlay/",
-    "idv1": "DS coyaiW"
+    "idv1": "coyaiW"
   },
   {
     "id": "component:/3-unit/select/",
@@ -374,7 +374,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/select/",
-    "idv1": "DS cooKaf"
+    "idv1": "cooKaf"
   },
   {
     "id": "component:/3-unit/tabs/",
@@ -383,7 +383,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/tabs/",
-    "idv1": "DS cooJRV"
+    "idv1": "cooJRV"
   },
   {
     "id": "component:/3-unit/context/",
@@ -392,7 +392,7 @@
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/context/",
-    "idv1": "DS conXJJ"
+    "idv1": "conXJJ"
   },
   {
     "id": "component:/4-page/app/",
@@ -401,7 +401,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/app/",
-    "idv1": "DS coRgty"
+    "idv1": "coRgty"
   },
   {
     "id": "component:/4-page/page/",
@@ -410,7 +410,7 @@
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/page/",
-    "idv1": "DS coPraQ"
+    "idv1": "coPraQ"
   },
   {
     "id": "component:/1-root/languages/",
@@ -418,7 +418,7 @@
     "code": "LGS",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/languages/",
-    "idv1": "DS cosSYT"
+    "idv1": "cosSYT"
   },
   {
     "id": "component:/1-root/formatting/",
@@ -426,7 +426,7 @@
     "code": "FMT",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/formatting/",
-    "idv1": "DS conhMZ"
+    "idv1": "conhMZ"
   },
   {
     "id": "component:/1-root/theming/",
@@ -434,7 +434,7 @@
     "code": "THEM",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/theming/",
-    "idv1": "DS coexGN"
+    "idv1": "coexGN"
   },
   {
     "id": "component:/1-root/shape/",
@@ -442,7 +442,7 @@
     "code": "SHAP",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/shape/",
-    "idv1": "DS coFcoA"
+    "idv1": "coFcoA"
   },
   {
     "id": "component:/1-root/device/",
@@ -450,7 +450,7 @@
     "code": "DVC",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/device/",
-    "idv1": "DS colrAj"
+    "idv1": "colrAj"
   },
   {
     "id": "component:/1-root/preferences/",
@@ -458,7 +458,7 @@
     "code": "PREF",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/preferences/",
-    "idv1": "DS coVuTP"
+    "idv1": "coVuTP"
   },
   {
     "id": "component:/1-root/pricing/",
@@ -466,7 +466,7 @@
     "code": "PRIC",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/pricing/",
-    "idv1": "DS coJZlw"
+    "idv1": "coJZlw"
   },
   {
     "id": "component:/extensions/applike/image/",
@@ -475,7 +475,7 @@
     "kind": "component",
     "summary": "Responsive images, crops and captions.",
     "url": "https://designsystem1.com/extensions/applike/image/",
-    "idv1": "DS cokSrM"
+    "idv1": "cokSrM"
   },
   {
     "id": "component:/visual-kit/",
@@ -483,7 +483,7 @@
     "code": "VSKT",
     "kind": "component",
     "url": "https://designsystem1.com/visual-kit/",
-    "idv1": "DS coeZWf"
+    "idv1": "coeZWf"
   },
   {
     "id": "component:/visual-kit/windows/",
@@ -491,7 +491,7 @@
     "code": "WNDW",
     "kind": "component",
     "url": "https://designsystem1.com/visual-kit/windows/",
-    "idv1": "DS cocGDa"
+    "idv1": "cocGDa"
   },
   {
     "id": "component:/visual-kit/device-bezels/",
@@ -499,7 +499,7 @@
     "code": "BZEL",
     "kind": "component",
     "url": "https://designsystem1.com/visual-kit/device-bezels/",
-    "idv1": "DS coCujI"
+    "idv1": "coCujI"
   },
   {
     "id": "component:/visual-kit/app-chrome/",
@@ -507,7 +507,7 @@
     "code": "APCH",
     "kind": "component",
     "url": "https://designsystem1.com/visual-kit/app-chrome/",
-    "idv1": "DS comqPc"
+    "idv1": "comqPc"
   },
   {
     "id": "component:/1-root/material/",
@@ -515,7 +515,7 @@
     "code": "MATL",
     "kind": "component",
     "url": "https://designsystem1.com/1-root/material/",
-    "idv1": "DS coGimg"
+    "idv1": "coGimg"
   },
   {
     "id": "component:ds-badge",
@@ -524,7 +524,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/extensions/applike/badge/",
     "columnId": "badge",
-    "idv1": "DS coLtxw"
+    "idv1": "coLtxw"
   },
   {
     "id": "component:ds-color",
@@ -533,7 +533,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/color/",
     "columnId": "color",
-    "idv1": "DS coTjCW"
+    "idv1": "coTjCW"
   },
   {
     "id": "component:ds-composer",
@@ -542,7 +542,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/extensions/applike/composer/",
     "columnId": "composer",
-    "idv1": "DS coIVrV"
+    "idv1": "coIVrV"
   },
   {
     "id": "component:ds-file-picker",
@@ -551,7 +551,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/file-picker/",
     "columnId": "file-picker",
-    "idv1": "DS colHdw"
+    "idv1": "colHdw"
   },
   {
     "id": "component:ds-radio",
@@ -560,7 +560,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/radio/",
     "columnId": "radio",
-    "idv1": "DS coyYZD"
+    "idv1": "coyYZD"
   },
   {
     "id": "component:ds-swatch",
@@ -569,7 +569,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/swatch/",
     "columnId": "swatch",
-    "idv1": "DS coSeAG"
+    "idv1": "coSeAG"
   },
   {
     "id": "component:ds-token",
@@ -578,7 +578,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/tag/",
     "columnId": "token",
-    "idv1": "DS coNMkG"
+    "idv1": "coNMkG"
   },
   {
     "id": "component:ds-avatar-group",
@@ -587,7 +587,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/avatar/",
     "columnId": "avatar-group",
-    "idv1": "DS coTgVM"
+    "idv1": "coTgVM"
   },
   {
     "id": "component:ds-navigation",
@@ -596,7 +596,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/3-unit/sidebar/",
     "columnId": "navigation",
-    "idv1": "DS cosqnG"
+    "idv1": "cosqnG"
   },
   {
     "id": "component:ds-token-field",
@@ -605,7 +605,7 @@
     "kind": "component",
     "url": "https://designsystem1.com/extensions/applike/token-field/",
     "columnId": "token-field",
-    "idv1": "DS couGsA"
+    "idv1": "couGsA"
   },
   {
     "id": "component:ds-unit-card",
@@ -614,6 +614,6 @@
     "kind": "component",
     "url": "https://designsystem1.com/2-core/card/",
     "columnId": "unit-card",
-    "idv1": "DS coBgTD"
+    "idv1": "coBgTD"
   }
 ]

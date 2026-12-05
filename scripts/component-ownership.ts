@@ -36,7 +36,7 @@ for (const [path, source] of files) {
 const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; idv1: string }[];
 for (const entry of catalogue) {
   const allocation = [...allocations.values()].find(x => x.key === entry.id);
-  if (!allocation || entry.idv1 !== `DS ${allocation.code}`) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
+  if (!allocation || entry.idv1 !== allocation.code) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
   else add(allocation.code, { path: 'shared/component-codes.json', line: lineAt(files.get('shared/component-codes.json')!, files.get('shared/component-codes.json')!.indexOf(JSON.stringify(entry.id))), kind: 'record' });
 }
 for (const [path, source] of files) {
