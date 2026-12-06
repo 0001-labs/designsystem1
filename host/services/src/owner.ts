@@ -7,7 +7,7 @@ export interface OwnerEnv { OWNER_IDENTITY?: OwnerIdentity }
 
 export const OWNER_COOKIE = '__Host-ds1_owner';
 export const PENDING_COOKIE = '__Host-ds1_pending';
-const SYSTEM = 'https://system.0001.dev';
+const SYSTEM = 'https://sy.0001.dev';
 const CLIENTS: Record<string, string> = {
   'https://designsystem1.com': 'ds1', 'https://dash.designsystem1.com': 'ds1-dash', 'https://icon.designsystem1.com': 'ds1-icon',
 };

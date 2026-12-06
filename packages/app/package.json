@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/applike-examples",
-  "version": "0.6.32",
+  "version": "0.6.33",
   "private": true,
   "description": "Examples for the open-source AppLike extension.",
   "type": "module",

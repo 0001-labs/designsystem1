@@ -158,6 +158,18 @@ Complete an item in a sample Weekend list. The video uses Ezo’s actual compone
 
 The downloadable video includes the complete frame. Playback cannot scroll or interact with the app. Its editable `.vis` source is created and rendered through the Visual CLI.
 
+### Screen
+
+`ds-screen` lays a display's surface over what it holds: a pixel grid one device pixel fine, a soft band rolling down every 8 seconds and grain that jumps eight times a second. It draws its own textures, pauses off screen and stands still when motion is reduced.
+
+```html
+<ds-screen style="border-radius:inherit">
+  <img src="/app.webp" alt="The app on a sample day">
+</ds-screen>
+```
+
+Set `--ds-screen-opacity` (default `.5`) for its strength and `--ds-screen-pixel` for the grid's pitch. The `glass` part owns the layers.
+
 ## Instagram Reels
 
 <InstagramExample />

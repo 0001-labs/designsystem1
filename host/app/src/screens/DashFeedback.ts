@@ -14,7 +14,7 @@ export interface FeedbackSession { id: string; visitor: string; account: string 
 interface Feedback { overview: FeedbackOverview; paths: FeedbackPath[]; errors: FeedbackError[]; sessions: FeedbackSession[] }
 
 export const FEEDBACK_PERIODS = [7, 30, 90] as const;
-const FULL_VIEW = 'https://system.0001.dev/system/feedback?product=ds1';
+const FULL_VIEW = 'https://sy.0001.dev/system/feedback?product=ds1';
 const count = (value: number) => formatNumber(value);
 const length = (session: FeedbackSession) => { const seconds = Math.max(0, Math.round((session.last - session.started) / 1000)); return seconds < 60 ? `${seconds} s` : `${Math.round(seconds / 60)} min`; };
 const place = (session: FeedbackSession) => [session.city, session.country].filter(Boolean).join(', ');
