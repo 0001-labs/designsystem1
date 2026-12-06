@@ -1,1 +1,1 @@
-export const DS1_VERSION = "0.6.33";
+export const DS1_VERSION = "0.6.34";

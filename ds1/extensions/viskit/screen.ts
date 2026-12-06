@@ -32,20 +32,9 @@ export class DsScreen extends LitElement {
     .grain { mix-blend-mode: overlay; background-image: ${unsafeCSS(grain)}; background-size: calc(128 * var(--d)) calc(128 * var(--d)); }
     @media (prefers-reduced-motion: no-preference) {
       .band { animation: band 8s linear infinite; }
-      .grain { animation: grain .3333s step-end infinite; }
-      :host([away]) .glass > span { animation-play-state: paused; }
+      :host([away]) .band { animation-play-state: paused; }
     }
     @keyframes band { from { transform: translateY(-50%); } to { transform: none; } }
-    @keyframes grain {
-      0% { background-position: 0 0; }
-      12.5% { background-position: calc(53 * var(--d)) calc(-29 * var(--d)); }
-      25% { background-position: calc(-41 * var(--d)) calc(67 * var(--d)); }
-      37.5% { background-position: calc(97 * var(--d)) calc(11 * var(--d)); }
-      50% { background-position: calc(-83 * var(--d)) calc(-61 * var(--d)); }
-      62.5% { background-position: calc(19 * var(--d)) calc(109 * var(--d)); }
-      75% { background-position: calc(71 * var(--d)) calc(-101 * var(--d)); }
-      87.5% { background-position: calc(-113 * var(--d)) calc(37 * var(--d)); }
-    }
   `;
 
   connectedCallback() {

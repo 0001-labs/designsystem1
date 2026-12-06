@@ -1,7 +1,7 @@
 {
   "name": "website",
   "type": "module",
-  "version": "0.6.33",
+  "version": "0.6.34",
   "scripts": {
     "dev": "node scripts/paper.mjs && tsx ../packages/docs-kit/src/cli.ts dev .",
     "build": "node scripts/paper.mjs && tsx ../packages/docs-kit/src/cli.ts build .",

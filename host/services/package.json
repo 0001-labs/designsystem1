@@ -1,6 +1,6 @@
 {
   "name": "@ds-one/services",
-  "version": "0.6.33",
+  "version": "0.6.34",
   "private": true,
   "description": "The Design system 1 Cloudflare Worker: website, published stylesheets and the owner's places.",
   "type": "module",
