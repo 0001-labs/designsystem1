@@ -40,7 +40,7 @@ chart.addEventListener('scrub', event => {
 
 ## Series charts
 
-`ds-chart` accepts `data`, `kind`, `base` (the baseline value), `color` (a CSS colour or custom-property name), `rows`, `markers`, `timeRange`, `extremes`, `labels`, `live`, `format` and `drawKey`. Data and markers are JavaScript properties. Each marker has a Unix-seconds `time` and `text`. Assign a new array after editing data. Changing `drawKey` replays the draw-in; reduced motion skips it. The `scrub` event bubbles and is composed across shadow roots. Mouse hover or pointer dragging moves the crosshair.
+`ds-chart` accepts `data`, `kind`, `base` (the baseline value), `color` (a CSS colour or custom-property name), `rows`, `markers`, `timeRange`, `extremes`, `labels`, `live`, `format`, `dates`, `dateFormat` and `drawKey`. `dates` adds one square under the plot with a few dates spread across it, one about every six squares, the first and last at its ends; `dateFormat` writes each from its Unix-seconds time (day and short month by default). Data and markers are JavaScript properties. Each marker has a Unix-seconds `time` and `text`. Assign a new array after editing data. Changing `drawKey` replays the draw-in; reduced motion skips it. The `scrub` event bubbles and is composed across shadow roots. Mouse hover or pointer dragging moves the crosshair.
 
 For multiple series, use `createChart(canvas, options)`, `addSeries`, `setData`, `update`, `setMarkers`, `applyOptions`, `setTimeRange`, `resize` and `subscribeCrosshairMove`. Unsubscribe listeners and call `destroy` when removing a chart. `timeRange` sets the horizontal viewport; vertical scale currently includes all supplied data. The components resize automatically and can be removed and reinserted.
 

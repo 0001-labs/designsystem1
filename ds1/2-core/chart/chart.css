@@ -25,6 +25,30 @@
 }
 
 
+.dates {
+  position: relative;
+  height: var(--ds-chart-unit);
+}
+
+.date {
+  position: absolute;
+  top: 0;
+  font-size: var(--ds-chart-small);
+  line-height: var(--ds-chart-unit);
+  white-space: nowrap;
+  color: var(--ds-chart-muted);
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+.date:first-child {
+  transform: none;
+}
+
+.date:last-child {
+  transform: translateX(-100%);
+}
+
 :host([data-chart-kind="spark"]) {
   display: block;
   height: var(--ds-chart-unit);

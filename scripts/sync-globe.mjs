@@ -59,7 +59,7 @@ const statements = commands.map(([, command, args]) => {
 });
 const marker = '// BEGIN generated DS1 globe';
 const native = `${marker}\n// Source: Design system 1/ds1/x-icon/globe.svg; run icons:sync-globe to update.\nprivate func ds1GlobePath() -> Path {\n    var path = Path()\n${statements.map(line => '    ' + line).join('\n')}\n    return path\n}\n// END generated DS1 globe\n`;
-for (const file of ['Ezo/ios/Ezo/Views/ScreenPills.swift', 'Link/ios/Link/Views/DirectoryView.swift']) {
+for (const file of ['Ezo/ios/Ezo/Views/ScreenPills.swift']) {
   put(file, source => source.includes(marker)
     ? replace(source, /\/\/ BEGIN generated DS1 globe[\s\S]*?\/\/ END generated DS1 globe\n/, native)
     : source.trimEnd() + '\n\n' + native);

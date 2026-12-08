@@ -5,6 +5,8 @@ import { define } from "../1-root/define";
 import styles from "./chart/chart.css?inline";
 export * from "./chart/grid-chart";
 
+const shortDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
+
 export class ChartElement extends LitElement {
   static properties: PropertyDeclarations = {
     unit: { type: Number },
@@ -62,8 +64,11 @@ export class GridLineChart extends ChartElement {
     labels: { type: Boolean },
     live: { type: Boolean },
     format: { attribute: false },
+    dates: { type: Boolean, reflect: true },
+    dateFormat: { attribute: false },
     drawKey: {},
     dot: { state: true },
+    width: { state: true },
   };
   connectedCallback(): void { this.dataset.chartKind = "line"; super.connectedCallback(); }
   declare data: DataPoint[];
@@ -77,9 +82,12 @@ export class GridLineChart extends ChartElement {
   declare labels: boolean;
   declare live: boolean;
   declare format: (value: number) => string;
+  declare dates: boolean;
+  declare dateFormat: (time: number) => string;
   declare drawKey: string;
 
   private declare dot: { x: number; y: number } | null;
+  private declare width: number;
 
   constructor() {
     super();
@@ -93,8 +101,11 @@ export class GridLineChart extends ChartElement {
     this.labels = false;
     this.live = false;
     this.format = (v) => v.toFixed(2);
+    this.dates = false;
+    this.dateFormat = (time) => shortDate.format(new Date(time * 1000));
     this.drawKey = "";
     this.dot = null;
+    this.width = 0;
   }
 
   private chart?: GridChart;
@@ -114,7 +125,20 @@ export class GridLineChart extends ChartElement {
       ></canvas
       >${this.live && this.dot
         ? html`<span class="live-dot" style="transform: translate(${this.dot.x - 2}px, ${this.dot.y - 2}px)"></span>`
-        : nothing}`;
+        : nothing}${this.dates ? this.dateRow() : nothing}`;
+  }
+
+  private dateRow() {
+    const times = this.timeRange ?? (this.data.length ? [this.data[0]!.time, this.data[this.data.length - 1]!.time] : null);
+    const plot = Math.max(0, this.width - (this.labels ? 2 * this.unit : 0));
+    if (!times || times[1] <= times[0] || plot < this.unit) return nothing;
+    const count = Math.max(2, Math.min(6, Math.floor(plot / (6 * this.unit)) + 1));
+    return html`<div class="dates" style="width: ${plot}px" aria-hidden="true">
+      ${Array.from({ length: count }, (_, index) => {
+        const share = index / (count - 1);
+        return html`<span class="date" style="left: ${Math.round(share * (plot - 1))}px">${this.dateFormat(times[0] + (times[1] - times[0]) * share)}</span>`;
+      })}
+    </div>`;
   }
 
   protected initialize(): void {
@@ -132,6 +156,7 @@ export class GridLineChart extends ChartElement {
       this.dispatchEvent(new CustomEvent("scrub", { detail: event.point, bubbles: true, composed: true }));
     });
     this.observer = observeWidth(this, (width) => {
+      this.width = width;
       this.chart?.resize(width, this.rows * this.unit);
       this.placeDot();
     });
