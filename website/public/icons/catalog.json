@@ -1958,6 +1958,13 @@
     "shapes": 2
   },
   {
+    "key": "translate",
+    "name": "Translate",
+    "source": "Library",
+    "url": "/icons/library/translate.svg",
+    "shapes": 6
+  },
+  {
     "key": "tv",
     "name": "Tv",
     "source": "Library",

@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readDirectory, directoryHealth } from '@0001-labs/idv1';
+import { readDirectory, directoryHealth } from '@0001-labs/id-1';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const directory = readDirectory(readFileSync(resolve(root, '.id'), 'utf8'));
@@ -34,10 +34,10 @@ for (const [path] of files) {
   const code = ownerOf(path);
   if (code) { owners.set(path, code); add(code, { path, line: 1, kind: 'owns' }); }
 }
-const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; idv1: string }[];
+const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; id1: string }[];
 for (const entry of catalogue) {
   const allocation = [...allocations.values()].find(x => x.key === entry.id);
-  if (!allocation || entry.idv1 !== allocation.code) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
+  if (!allocation || entry.id1 !== allocation.code) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
   else add(allocation.code, { path: 'shared/component-codes.json', line: lineAt(files.get('shared/component-codes.json')!, files.get('shared/component-codes.json')!.indexOf(JSON.stringify(entry.id))), kind: 'record' });
 }
 for (const [path, source] of files) {

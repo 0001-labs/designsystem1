@@ -37,11 +37,11 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-:host([split]) button:first-child {
+:host([split]) button:first-of-type {
   border-start-start-radius: var(--ds-radius);
   border-end-start-radius: var(--ds-radius);
 }
-:host([split]) button:last-child {
+:host([split]) button:last-of-type {
   border-start-end-radius: var(--ds-radius);
   border-end-end-radius: var(--ds-radius);
 }

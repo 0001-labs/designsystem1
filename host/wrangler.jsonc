@@ -14,6 +14,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
+  "d1_databases": [{ "binding": "SITES", "database_name": "consistency-registry", "database_id": "42b48008-4a50-41ab-a7da-5ac87270f40a" }],
   "r2_buckets": [
     {
       "binding": "LIBRARIES",

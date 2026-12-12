@@ -13,37 +13,25 @@ public struct DS1Page<Content: View>: View {
         self.content = content()
     }
 
+    @Environment(\.ds1Paper) private var paper
+    @Environment(\.displayScale) private var pixels
+
     public var body: some View {
-        Column(measure: measure, grid: grid, bleed: bleed, content: content).ds1Scaled()
-    }
-
-    struct Column: View {
-        @Environment(\.ds1Scale) private var scale
-        @Environment(\.ds1Paper) private var paper
-        let measure: CGFloat
-        let grid: Bool
-        let bleed: CGFloat
-        let content: Content
-
-        @Environment(\.displayScale) private var pixels
-
-        var body: some View {
-            GeometryReader { geometry in
-                let width = min(scale.squares(measure), scale.wholeSquares(in: geometry.size.width - 2 * scale.unit))
-                let inset = ((geometry.size.width - width) / 2 * pixels).rounded(.down) / pixels
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) { content }
-                        .frame(width: width + 2 * scale(bleed), alignment: .leading)
-                        .padding(.vertical, scale.unit)
-                        .padding(.leading, inset - scale(bleed))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .frame(minHeight: geometry.size.height, alignment: .top)
-                        .background(alignment: .topLeading) {
-                            if grid { DS1PaperGrid(origin: CGPoint(x: inset, y: 0)) }
-                        }
-                }
-                .background { Rectangle().fill(paper).ignoresSafeArea() }
+        DS1Viewport { geometry, scale in
+            let width = min(scale.squares(measure), scale.wholeSquares(in: geometry.size.width - 2 * scale.unit))
+            let inset = ((geometry.size.width - width) / 2 * pixels).rounded(.down) / pixels
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) { content }
+                    .frame(width: width + 2 * scale(bleed), alignment: .leading)
+                    .padding(.vertical, scale.unit)
+                    .padding(.leading, inset - scale(bleed))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(minHeight: geometry.size.height, alignment: .top)
+                    .background(alignment: .topLeading) {
+                        if grid { DS1PaperGrid(origin: CGPoint(x: inset, y: 0)) }
+                    }
             }
+            .background { Rectangle().fill(paper).ignoresSafeArea() }
         }
     }
 }

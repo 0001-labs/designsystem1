@@ -20,7 +20,25 @@ const pattern = (origin: string) => new RegExp(`^${escape(origin).replace('://\\
 const compiled = new Map<string, RegExp[]>();
 const patterns = (extra = '') => compiled.get(extra) ?? compiled.set(extra, [...BUILT_IN, ...extra.split(/\s+/).filter(Boolean)].map(pattern)).get(extra)!;
 
+export interface LicensedEnv { LIBRARIES: R2Bucket; LICENSED_ORIGINS?: string; SITES?: D1Database }
+
 export const isLicensedOrigin = (origin: string | null, extra?: string): origin is string => origin !== null && patterns(extra).some(each => each.test(origin));
+
+const STUDIO_HOST = "SELECT 1 AS own FROM hostnames h JOIN sites s ON s.id = h.site WHERE h.host = ? AND h.status = 'active' AND s.status = 'active' AND s.workspace = '0001'";
+const ASKED_FOR = 60_000;
+const asked = new Map<string, { own: boolean; until: number }>();
+
+async function isStudioOrigin(origin: string, sites?: D1Database): Promise<boolean> {
+  const host = /^https:\/\/([a-z0-9.-]{4,253})$/.exec(origin)?.[1];
+  if (!host || !sites) return false;
+  const known = asked.get(host);
+  if (known && known.until > Date.now()) return known.own;
+  let own = false;
+  try { own = await sites.withSession('first-unconstrained').prepare(STUDIO_HOST).bind(host).first() !== null; } catch {}
+  if (asked.size >= 1000) asked.clear();
+  asked.set(host, { own, until: Date.now() + ASKED_FOR });
+  return own;
+}
 
 export function licensedSheet(base: URL): string {
   return LICENSED_FACES.map(face => [
@@ -33,7 +51,7 @@ export function licensedSheet(base: URL): string {
   ].join('\n')).join('\n\n') + '\n';
 }
 
-export async function licensedAssets(request: Request, env: { LIBRARIES: R2Bucket; LICENSED_ORIGINS?: string }, ctx: Pick<ExecutionContext, 'waitUntil'>): Promise<Response> {
+export async function licensedAssets(request: Request, env: LicensedEnv, ctx: Pick<ExecutionContext, 'waitUntil'>): Promise<Response> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(request.url);
   const path = url.pathname.startsWith(LICENSED_PREFIX) ? url.pathname.slice(LICENSED_PREFIX.length) : '';
@@ -55,13 +73,13 @@ function stored(type: string): Record<string, string> {
   return { 'content-type': type, 'cache-control': IMMUTABLE, 'x-content-type-options': 'nosniff' };
 }
 
-function answer(request: Request, env: { LICENSED_ORIGINS?: string }, response: Response): Response {
+async function answer(request: Request, env: LicensedEnv, response: Response): Promise<Response> {
   const result = new Response(request.method === 'HEAD' ? null : response.body, response);
   const origin = request.headers.get('origin');
   result.headers.set('vary', 'Origin');
   const path = new URL(request.url).pathname.slice(LICENSED_PREFIX.length);
   if (path === OPEN_FONT || path === OPEN_FONT_LICENSE) result.headers.set('access-control-allow-origin', '*');
-  else if (isLicensedOrigin(origin, env.LICENSED_ORIGINS)) result.headers.set('access-control-allow-origin', origin);
+  else if (origin !== null && (isLicensedOrigin(origin, env.LICENSED_ORIGINS) || await isStudioOrigin(origin, env.SITES))) result.headers.set('access-control-allow-origin', origin);
   return result;
 }
 

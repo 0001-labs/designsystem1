@@ -16,6 +16,10 @@ public struct DS1Scale: Equatable, Sendable {
         return DS1Scale(factor: (clamped * step).rounded() / step)
     }
 
+    public func columnWidth(in width: CGFloat, measure: CGFloat, margin: CGFloat) -> CGFloat {
+        max(0, min(squares(measure), width - 2 * margin))
+    }
+
     public static let desktop = DS1Scale(factor: 1)
 
     public func callAsFunction(_ length: CGFloat) -> CGFloat { length * factor }
@@ -51,12 +55,20 @@ extension EnvironmentValues {
     }
 }
 
-private struct DS1Scaled: ViewModifier {
+public struct DS1Viewport<Content: View>: View {
     @Environment(\.displayScale) private var pixels
     let corner: CGFloat
-    func body(content: Content) -> some View {
+    let content: (GeometryProxy, DS1Scale) -> Content
+
+    public init(corner: CGFloat = DS1Metrics.radius, @ViewBuilder content: @escaping (GeometryProxy, DS1Scale) -> Content) {
+        self.corner = corner
+        self.content = content
+    }
+
+    public var body: some View {
         GeometryReader { geometry in
-            content.environment(\.ds1Scale, scale(width: geometry.size.width))
+            let scale = scale(width: geometry.size.width)
+            content(geometry, scale).environment(\.ds1Scale, scale)
         }
     }
     private func scale(width: CGFloat) -> DS1Scale {
@@ -72,6 +84,6 @@ private struct DS1Scaled: ViewModifier {
 
 extension View {
     public func ds1Scaled(corner: CGFloat = DS1Metrics.radius) -> some View {
-        modifier(DS1Scaled(corner: corner))
+        DS1Viewport(corner: corner) { _, _ in self }
     }
 }

@@ -28,7 +28,12 @@ try {
   if (Object.keys(manifest.exports).some(name => name.startsWith('./DS1/'))) throw new Error('The uppercase DS1/ export paths are back; products import ds1/.');
   const focusVision = 'package/ds1/1-root/focus-vision.swift';
   if (!files.includes(focusVision)) throw new Error('Missing ds1/1-root/focus-vision.swift: build steps run it from the package to find photo focus points.');
-  const stray = files.filter(file => file !== focusVision && /(^|\/)\.DS_Store$|\.swift$|\/sync\.exports\.mjs$/.test(file));
+  const apple = 'package/native/apple/';
+  for (const path of ['Package.swift', 'Sources/DS1/DS1Scale.swift', 'Sources/DS1/Generated/Metrics.swift', 'Sources/DS1/Resources/Icons.xcassets/Contents.json', 'Sources/DS1/Resources/Fonts/Inter-Arrows.woff2']) {
+    if (!files.includes(apple + path)) throw new Error(`Missing Swift package file: ${path}`);
+  }
+  const stray = files.filter(file => /(^|\/)\.DS_Store$|\/sync\.exports\.mjs$|OlivettiDot-.*\.woff2$/i.test(file) ||
+    (file.endsWith('.swift') && file !== focusVision && !file.startsWith(apple)));
   if (stray.length) throw new Error(`Files only Sync 1 or the Mac uses in the public package: ${stray.join(', ')}`);
   if (files.some(file => /\.min\.js$/.test(file))) throw new Error('A second, minified copy of the bundle in the public package.');
   const unpacked = join(directory, 'unpacked');

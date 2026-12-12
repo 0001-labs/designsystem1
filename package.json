@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.35",
+  "version": "0.6.37",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -25,6 +25,7 @@
     "ds1.js",
     "ds1.css",
     "dist/",
+    "native/apple/",
     "ds1/",
     "!ds1/**/*.swift",
     "ds1/1-root/focus-vision.swift",
@@ -115,7 +116,7 @@
     "build:vite": "vp build --config vite.config.lib.ts",
     "build:vite:feedback": "FEEDBACK=true vp build --config vite.config.lib.ts",
     "build:types": "vp exec tsc --noEmit",
-    "prepack": "node scripts/stage-public-package.mjs",
+    "prepack": "node scripts/stage-public-package.mjs && tsx scripts/write-native-tokens.ts --package",
     "prepublishOnly": "vp run check:versions",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
@@ -152,7 +153,7 @@
   },
   "devDependencies": {
     "@0001-labs/aa": "0.14.1",
-    "@0001-labs/idv1": "4.0.11",
+    "@0001-labs/id-1": "4.0.11",
     "@ds-one/css-validate": "file:./packages/css-validate",
     "@types/node": "^20.0.0",
     "esbuild": "^0.27.0",

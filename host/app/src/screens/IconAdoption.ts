@@ -1,4 +1,4 @@
-import { appIdentity, appIdv1 } from "../../../../shared/component-adoption";
+import { appIdentity, appId1 } from "../../../../shared/component-adoption";
 import { html, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import "@0001-labs/design-system-1/ds1/1-root/controls.css";
@@ -100,7 +100,7 @@ export class IconMatrix extends AppElement {
         <table class="adoption-matrix ds-table" data-sticky style=${`width: calc(${apps.length + 9} * var(--report-unit))`}>
           <caption class="adoption-sr">Icons by app. Counts are source sites${kind === "all" ? "" : `, ${kindName(kind)} only`}.</caption>
           <colgroup><col style="width: calc(8 * var(--report-unit))" />${apps.map(() => html`<col style="width: var(--report-unit)" />`)}<col style="width: var(--report-unit)" /></colgroup>
-          <thead><tr class="adoption-column-names"><th class="adoption-app-column" scope="col" aria-label="Icon"></th>${apps.map(app => html`<th scope="col"><span data-tooltip=${appIdentity(app, report.idv1)}>${appIdv1(app, report.idv1)}</span></th>`)}<th class="adoption-total" scope="col" data-numeric>Total</th></tr></thead>
+          <thead><tr class="adoption-column-names"><th class="adoption-app-column" scope="col" aria-label="Icon"></th>${apps.map(app => html`<th scope="col"><span data-tooltip=${appIdentity(app, report.id1)}>${appId1(app, report.id1)}</span></th>`)}<th class="adoption-total" scope="col" data-numeric>Total</th></tr></thead>
           <tbody>${groups.map(group => html`
             <tr class="adoption-app-group"><th colspan=${apps.length + 2} scope="rowgroup">${group.name}</th></tr>
             ${repeat(group.rows, name => name, name => {
@@ -131,7 +131,7 @@ export class IconMatrix extends AppElement {
         ${presentKinds.map(option => html`<div><dt>${option.name}</dt><dd>${option.about}</dd></div>`)}
       </dl>
       ${selectedApp && selection && (selected || selectedExtra) ? html`<section class="adoption-detail" aria-label="Selected icon" aria-live="polite">
-        <div class="adoption-detail-heading"><h2>${appIdv1(selectedApp, report.idv1)} · ${selection.icon ?? selectedExtra!.name}</h2><ds-button @click=${() => { this.selection = null; }}>Close details</ds-button></div>
+        <div class="adoption-detail-heading"><h2>${appId1(selectedApp, report.id1)} · ${selection.icon ?? selectedExtra!.name}</h2><ds-button @click=${() => { this.selection = null; }}>Close details</ds-button></div>
         ${selected ? html`<p>${selected.uses} sites. ${drawsThroughMap ? copyText[selected.copy] : `${statusName[selected.status]}.`}${selected.ds1 ? ` It stands for DS1's ${selected.ds1}.` : ""}${drawsThroughMap && selectedApp.icons!.copy ? ` Icon map copy: ${selectedApp.icons!.copy}.` : ""}</p>`
           : html`<p>${selectedSites.length} sites. ${selectedExtra!.about}</p>`}
         ${selectedSites.length ? html`<div class="adoption-evidence"><table class="ds-table"><thead><tr><th>Source</th><th>Kind</th><th>Written as</th><th>Drawing</th><th>Status</th></tr></thead><tbody>${selectedSites.map(site => html`<tr><td><code>${site.file}:${site.line}</code></td><td>${kindName(siteKind(site))}</td><td><code>${site.name}</code></td><td>${site.drawing ? html`<code>${site.drawing}</code>` : "–"}</td><td>${statusName[siteStatus(site, selected)]}</td></tr>`)}</tbody></table></div>` : html`<p>Named in the app's copy only, not in its source.</p>`}

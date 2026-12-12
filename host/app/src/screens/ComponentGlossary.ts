@@ -29,8 +29,8 @@ export class ComponentGlossary extends AppElement {
 
   override render() {
     const selected = ALL_LAYERS.find(entry => entry.number === this.layer)!;
-    const layerCodes = codes.filter(code => selected.entries.some(entry => code.url === `https://designsystem1.com${entry.href}`)).map(entry => ({ ...entry, idv1: this.ids[entry.id] ?? "" }));
-    const matches = layerCodes.filter(entry => `${entry.idv1} ${entry.label}`.toLowerCase().includes(this.query.trim().toLowerCase())).sort((a, b) => a.idv1.localeCompare(b.idv1));
+    const layerCodes = codes.filter(code => selected.entries.some(entry => code.url === `https://designsystem1.com${entry.href}`)).map(entry => ({ ...entry, id1: this.ids[entry.id] ?? "" }));
+    const matches = layerCodes.filter(entry => `${entry.id1} ${entry.label}`.toLowerCase().includes(this.query.trim().toLowerCase())).sort((a, b) => a.id1.localeCompare(b.id1));
     const glossary = html`<section class=${this.document ? "adoption-glossary" : "adoption"}>
       <ds-tabs aria-label="Component layers">
         ${ALL_LAYERS.map(entry => html`<ds-button control="slotted" ?active=${this.layer === entry.number}><button type="button" id=${`glossary-layer-${entry.number}`} role="tab"
@@ -39,11 +39,11 @@ export class ComponentGlossary extends AppElement {
       </ds-tabs>
       <section id="glossary-layer-panel" role="tabpanel" aria-labelledby=${`glossary-layer-${this.layer}`} tabindex="0">
         <div class="adoption-controls">
-          <label>Find an IDv1 or component <input class="ds-input" type="search" .value=${live(this.query)} @input=${(event: Event) => { this.query = (event.target as HTMLInputElement).value; }} /></label>
+          <label>Find an ID-1 or component <input class="ds-input" type="search" .value=${live(this.query)} @input=${(event: Event) => { this.query = (event.target as HTMLInputElement).value; }} /></label>
         </div>
         <p role="status">${matches.length} of ${layerCodes.length} ${selected.name} components</p>
-        <table class="ds-table"><thead><tr><th scope="col">IDv1</th><th scope="col">Component</th></tr></thead>
-          <tbody>${repeat(matches, entry => entry.id, entry => html`<tr><td style="font-family: var(--ds-typeface-mono, var(--typeface-mono))">${entry.idv1}</td><td><a href=${entry.url}>${entry.label}</a></td></tr>`)}</tbody>
+        <table class="ds-table"><thead><tr><th scope="col">ID-1</th><th scope="col">Component</th></tr></thead>
+          <tbody>${repeat(matches, entry => entry.id, entry => html`<tr><td style="font-family: var(--ds-typeface-mono, var(--typeface-mono))">${entry.id1}</td><td><a href=${entry.url}>${entry.label}</a></td></tr>`)}</tbody>
         </table>
       </section>
     </section>`;

@@ -1,7 +1,7 @@
 {
   "name": "@0001-labs/ds1-workspace-client",
   "private": true,
-  "version": "0.6.35",
+  "version": "0.6.37",
   "type": "module",
   "scripts": {
     "dev": "vp dev --host 127.0.0.1",

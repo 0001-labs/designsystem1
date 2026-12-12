@@ -28,7 +28,7 @@ One word for each thing, in code, docs, briefs and replies.
 - **Lit is the web interface**, in plain HTML and React alike. CLASSless and the vanilla stylesheet are retired; native classes still exported are compatibility for existing consumers, not a second interface, and never get new examples.
 - **Constraints, design, product.** The constraints are shared by every design; a design changes only public appearance tokens (`ds1/1-root/foundation.ts` guards the geometry inputs); products own content and behaviour. Add a missing capability here, never in a consumer.
 - **Constraints are code.** A general rule goes into `ds1/1-root/constraints/constraints.ts` with its `inspect`, and the component keeps it in its own CSS. `?constraints=site` checks a live site.
-- **Stable IDs.** The root `.id` owns DS allocations, inherited by subfolders. Claim a new key with `idv1 allocate DS stable-key coLLLL`; keep its key and code when an implementation moves. Adoption reads this registry directly. Source carries no ID comments or ID folders: a file or folder named after its key (`ds-button.ts`, `button-split.ts`, `constraints/`) belongs to that component. `vp run components:find "DS coSzdm" --simulate-removal` lists owned files and references without deleting anything; `components:check` requires every component and its styles to resolve to a key and validates catalogue references. Keep allocations reserved when components retire.
+- **Stable IDs.** The root `.id` owns DS allocations, inherited by subfolders. Claim a new key with `id1 allocate DS stable-key coLLLL`; keep its key and code when an implementation moves. Adoption reads this registry directly. Source carries no ID comments or ID folders: a file or folder named after its key (`ds-button.ts`, `button-split.ts`, `constraints/`) belongs to that component. `vp run components:find "DS coSzdm" --simulate-removal` lists owned files and references without deleting anything; `components:check` requires every component and its styles to resolve to a key and validates catalogue references. Keep allocations reserved when components retire.
 - **Additive API.** Products take components from the package at exact versions; components keep their stable IDs and share the package release. Keep exports compatible, including the `DS1/` alias of lowercase `ds1/` (never a second copy behind it).
 - **Licensed artwork stays out of npm.** Studio fonts and VisKit bezel and status artwork are hosted at `https://designsystem1.com/ds1/licensed/v1/`; only the approved public example files ship in the docs.
 - **Live use.** `define` notes every component a page draws, and `1-root/live.ts` sends the page's address, version and components to designsystem1.com once a day; pages without https and pages with `<meta name="ds1-live" content="off">` send nothing. `scripts/versions.mjs` writes `1-root/version.ts` on release.
@@ -37,7 +37,7 @@ One word for each thing, in code, docs, briefs and replies.
 ## Folders
 
 - `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, AppLike, Flair: opt-in, never in the core bundle).
-- `native/apple`: the Swift package (module `DS1`), copied into apps by Sync 1's `swift` export.
+- `native/apple`: the Swift package (module `DS1`). Apps reference `native/apple` in their exact npm release of `@0001-labs/design-system-1`.
 - `packages/docs-kit`: the documentation kit (TSX on the server, MDX in `website/src/content/docs`), owns the shared docs frame and sidebar. DS1 uses it directly; Aa, Drag and Consistency Docs take the `documentation` export through Sync 1.
 - `website/`: source documentation and its build. Public docs at designsystem1.com are editor-owned Consistency site `91PMRH` (wood-whip-black.c9y.site), routed by `Consistency/platform/docs-routes`. Read each live page and preserve its revision before editing; rebuilding this folder does not publish those pages. The host still serves stylesheets and owner surfaces.
 
@@ -45,6 +45,8 @@ One word for each thing, in code, docs, briefs and replies.
 ## Scripts
 
 DS1 has no test suite. Keep runtime constraint inspection, type checks and package/build validation.
+
+**Release immediately.** When a change is done and its checks pass, commit, push and release it at once, without asking. The host Worker deploys the same way ([its brief](host/AGENTS.md)).
 
 - `vp run check`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (with `docs:audit`: every page described, every public component documented, every page saving back through Aa unchanged).
 - `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, no application dependencies.

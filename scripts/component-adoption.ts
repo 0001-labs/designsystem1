@@ -1,4 +1,4 @@
-import { readDirectory, directoryHealth } from "@0001-labs/idv1";
+import { readDirectory, directoryHealth } from "@0001-labs/id-1";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync, realpathSync } from "node:fs";
@@ -20,8 +20,8 @@ const hash = (body: string | Buffer) => createHash("sha256").update(body).digest
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
 export const excluded = /^(?:(?:client|src|web)\/)?(?:design|ds1)\/|^src\/pages\/design\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures|stories)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
-export interface AppSpec { idv1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
-export function studioIdv1(studio: string): Record<string, string> {
+export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+export function studioId1(studio: string): Record<string, string> {
   const codes = Object.fromEntries([join(studio, "System/.id"), join(repository, ".id")].flatMap(file => {
     const directory = readDirectory(readFileSync(file, "utf8"));
     const errors = directoryHealth(directory);
@@ -42,11 +42,11 @@ export function loadAppSpecs(studio: string, configPath = adoptionConfig(studio)
   }
   const inventoryPath = join(studio, "System/server/system-inventory.json");
   const nodes = existsSync(inventoryPath) ? (JSON.parse(readFileSync(inventoryPath, "utf8")) as { nodes: { id: string; version?: string; instructions?: { path: string }[] }[] }).nodes : [];
-  const glossary = studioIdv1(studio);
+  const glossary = studioId1(studio);
   return config.apps.map(app => {
     const node = nodes.find(node => node.id === app.id) ?? nodes.find(node => node.instructions?.some(brief => resolve(brief.path) === resolve(studio, app.directory, "AGENTS.md")));
-    const idv1 = node && glossary[node.id];
-    return { ...app, ...(idv1 ? { idv1 } : {}), ...(node?.version ? { version: node.version } : {}) };
+    const id1 = node && glossary[node.id];
+    return { ...app, ...(id1 ? { id1 } : {}), ...(node?.version ? { version: node.version } : {}) };
   });
 }
 const known = new Set(IMPLEMENTATION_COLUMNS.map(c => c.id));
@@ -1082,7 +1082,7 @@ export function adoptionStudio(start = repository): string {
 
 export function scanReport(studio = adoptionStudio()): AdoptionReport {
   const dsRoot = dirname(git(repository, "rev-parse", "--path-format=absolute", "--git-common-dir"));
-  const apps = loadAppSpecs(studio), glossary = studioIdv1(studio);
+  const apps = loadAppSpecs(studio), glossary = studioId1(studio);
   const { excludedSurfaces = [] } = JSON.parse(readFileSync(adoptionConfig(studio), "utf8")) as { excludedSurfaces?: ExcludedSurface[] };
   const { exceptions, problems } = surfaceCoverage(studio, apps, excludedSurfaces);
   if (problems.length) throw new Error(`The adoption configuration is incomplete:\n${problems.join("\n")}`);
@@ -1092,7 +1092,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
     columns: COMPONENT_COLUMNS,
     icons: { names: [...ds1Icons(dsRoot).keys()] },
     apps: apps.map(app => catalogueApp(scanApp(app, studio, dsRoot))),
-    idv1: { ...Object.fromEntries(apps.flatMap(app => app.idv1 ? [[app.id, app.idv1]] : [])), ...Object.fromEntries(Object.entries(glossary).filter(([id]) => componentCodes.some(entry => entry.id === id))) },
+    id1: { ...Object.fromEntries(apps.flatMap(app => app.id1 ? [[app.id, app.id1]] : [])), ...Object.fromEntries(Object.entries(glossary).filter(([id]) => componentCodes.some(entry => entry.id === id))) },
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and Page). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",

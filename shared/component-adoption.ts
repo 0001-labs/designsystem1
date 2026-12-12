@@ -71,7 +71,7 @@ export interface AdoptionReport {
   method: string[];
   icons?: { names: string[] };
   exceptions?: { id: string; directory: string; reason: string }[];
-  idv1?: Record<string, string>;
+  id1?: Record<string, string>;
 }
 
 const directoryColumns: ComponentColumn[] = ALL_LAYERS.flatMap(layer => layer.entries.map(entry => ({
@@ -119,7 +119,7 @@ export const totalSites = (cell: ComponentCell): number => cell.shared + cell.st
 
 const codeEntry = (column: ComponentColumn) => componentCodes.find(entry => ('columnId' in entry && entry.columnId === column.id) || entry.label.toLowerCase() === column.name.toLowerCase());
 
-export const componentIdv1 = (column: ComponentColumn, ids?: Record<string, string>): string => ids?.[codeEntry(column)?.id ?? ""] ?? column.name;
-export const componentIdentity = (column: ComponentColumn, ids?: Record<string, string>): string => [...new Set([componentIdv1(column, ids), column.name])].join(" ");
-export const appIdv1 = (app: AdoptionApp, ids?: Record<string, string>): string => ids?.[app.id] ?? app.name;
-export const appIdentity = (app: AdoptionApp, ids?: Record<string, string>): string => [...new Set([appIdv1(app, ids), app.name])].concat(app.version ?? []).join(" ");
+export const componentId1 = (column: ComponentColumn, ids?: Record<string, string>): string => ids?.[codeEntry(column)?.id ?? ""] ?? column.name;
+export const componentIdentity = (column: ComponentColumn, ids?: Record<string, string>): string => [...new Set([componentId1(column, ids), column.name])].join(" ");
+export const appId1 = (app: AdoptionApp, ids?: Record<string, string>): string => ids?.[app.id] ?? app.name;
+export const appIdentity = (app: AdoptionApp, ids?: Record<string, string>): string => [...new Set([appId1(app, ids), app.name])].concat(app.version ?? []).join(" ");

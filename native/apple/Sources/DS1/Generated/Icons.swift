@@ -163,6 +163,7 @@ public enum DS1IconName: String, CaseIterable, Sendable {
     case eyeOff = "eye-off"
     case facebook
     case figma
+    case fingerprint
     case firefox
     case flame
     case flip
@@ -343,6 +344,7 @@ public enum DS1IconName: String, CaseIterable, Sendable {
     case toggle
     case train
     case transfer
+    case translate
     case tv
     case underline
     case undo
