@@ -1,5 +1,5 @@
 const modules = import.meta.glob(["./2-core/ds-*.ts", "./3-unit/ds-*.ts", "./4-page/ds-*.ts"]);
-const SHARED_FILES: Readonly<Record<string, string>> = { "ds-spark": "ds-chart", "ds-bars": "ds-chart", "ds-ratio": "ds-chart", "ds-range": "ds-chart" };
+const SHARED_FILES: Readonly<Record<string, string>> = { "ds-view": "ds-page", "ds-spark": "ds-chart", "ds-bars": "ds-chart", "ds-ratio": "ds-chart", "ds-range": "ds-chart" };
 
 const loaders = new Map<string, () => Promise<unknown>>(
   Object.entries(modules).map(([path, load]) => [path.slice(path.lastIndexOf("/") + 1, -3), load]),
