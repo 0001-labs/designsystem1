@@ -117,7 +117,7 @@ export class Carousel extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    if (this.hasUpdated) this.startDrag();
+    if (this.hasUpdated) { this.startDrag(); this.startDrive(); }
     window.addEventListener("language-changed", this.relabel);
     window.addEventListener("translations-loaded", this.relabel);
   }
@@ -173,13 +173,17 @@ export class Carousel extends LitElement {
     else this.style.removeProperty("--ds-carousel-gap");
   }
 
-  protected firstUpdated() {
+  private startDrive() {
     const track = this.track;
-    this.startDrag();
     const bleed = bleedOf(this.bleed);
-    if (track && (bleed !== "none" || this.loop || this.every > 0)) {
+    if (track && !this.drive && (bleed !== "none" || this.loop || this.every > 0)) {
       this.drive = driveCarousel(this, track, this, { bleed, loop: this.loop, autoplay: this.every });
     }
+  }
+
+  protected firstUpdated() {
+    this.startDrag();
+    this.startDrive();
   }
 
   protected updated(changed: PropertyValues<this>) {

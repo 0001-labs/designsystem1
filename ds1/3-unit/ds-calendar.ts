@@ -3,6 +3,7 @@ import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-pa
 import { html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
 import { CutFades } from "../1-root/cut-fade";
+import { isComposing } from "../1-root/keys";
 import { ChoiceContrast } from "../1-root/constraints/choice-contrast";
 import { dateFormatter, getText, type DateLength } from "../1-root/i18n";
 import {
@@ -574,16 +575,26 @@ export class Calendar extends CalendarBase {
     } else if (event.key in moves) {
       event.preventDefault();
       let next = value + moves[event.key];
+      let year = this.browseYear;
       if (this.level === "months") {
-        if (next < 0 || next > 11) { this.browseYear += next < 0 ? -1 : 1; next = (next + 12) % 12; }
+        if (next < 0 || next > 11) { year += next < 0 ? -1 : 1; next = (next + 12) % 12; }
       } else {
         const [first, last] = this.yearSpan;
-        if (next < first || next > last) this.browseYear = next;
+        if (next < first || next > last) year = next;
       }
+      if (!this.pickAllowed(year, next)) return;
+      this.browseYear = year;
       this.pickFocus = next;
       void this.focusPick();
     }
   };
+
+  private pickAllowed(year: number, value: number) {
+    const min = this.minDay, max = this.maxDay;
+    if (this.level === "years") return !(min && value < Number(min.slice(0, 4))) && !(max && value > Number(max.slice(0, 4)));
+    const month = `${String(year).padStart(4, "0")}-${String(value + 1).padStart(2, "0")}`;
+    return !(min && month < min.slice(0, 7)) && !(max && month > max.slice(0, 7));
+  }
 
   private get pickColumns() {
     return 7 * this.squaresPerDay >= 12 ? 4 : 3;
@@ -605,12 +616,7 @@ export class Calendar extends CalendarBase {
     const name = (value: number) => level === "months" ? monthName(`${String(year).padStart(4, "0")}-${String(value + 1).padStart(2, "0")}-01`, long ? "long" : "short") : this.yearName(value);
     const isToday = (value: number) => level === "months" ? today.slice(0, 7) === `${String(year).padStart(4, "0")}-${String(value + 1).padStart(2, "0")}` : Number(today.slice(0, 4)) === value;
     const isChosen = (value: number) => Boolean(chosen) && (level === "months" ? chosen.slice(0, 7) === `${String(year).padStart(4, "0")}-${String(value + 1).padStart(2, "0")}` : Number(chosen.slice(0, 4)) === value);
-    const allowed = (value: number) => {
-      const min = this.minDay, max = this.maxDay;
-      if (level === "years") return !(min && value < Number(min.slice(0, 4))) && !(max && value > Number(max.slice(0, 4)));
-      const month = `${String(year).padStart(4, "0")}-${String(value + 1).padStart(2, "0")}`;
-      return !(min && month < min.slice(0, 7)) && !(max && month > max.slice(0, 7));
-    };
+    const allowed = (value: number) => this.pickAllowed(year, value);
     return html`<div
       class="picks"
       part="picks"
@@ -1141,10 +1147,10 @@ export class Calendar extends CalendarBase {
               ?data-round-bottom-start=${corners[index].bottomStart}
               ?data-round-bottom-end=${corners[index].bottomEnd}
               ?data-undated=${!isDay(event.start)}
-              aria-label=${`${event.title}, ${isDay(event.start) ? range(event) : this.undatedLabel}`}
+              aria-label=${`${event.title}, ${isDay(event.start) ? range(event) : this.words(this.undatedLabel)}`}
               style=${`${fill}grid-row: ${row + 1}; grid-column: ${from + 1} / ${to + 2}`}
               @click=${() => this.pressEvent(event, event.start)}
-            ><span class="name">${event.title}${!isDay(event.start) ? ` · ${this.undatedLabel}` : ""}</span></button>`;
+            ><span class="name">${event.title}${!isDay(event.start) ? ` · ${this.words(this.undatedLabel)}` : ""}</span></button>`;
           })}
         </div></div>
       </div>`));
@@ -1605,7 +1611,7 @@ export class Calendar extends CalendarBase {
   }
 
   private formatter(withTime: boolean) {
-    return dateFormatter({ dateStyle: this.length ?? "medium", ...(withTime ? { timeStyle: "short" } : {}), timeZone: "UTC" }) as Intl.DateTimeFormat & {
+    return dateFormatter({ dateStyle: ["short", "medium", "long"].includes(this.length!) ? this.length : "medium", ...(withTime ? { timeStyle: "short" } : {}), timeZone: "UTC" }) as Intl.DateTimeFormat & {
       formatRange?: (from: number, to: number) => string;
     };
   }
@@ -1633,7 +1639,7 @@ export class Calendar extends CalendarBase {
           placeholder=${side === "start" ? this.pickerWords(this.placeholder, "Choose a date") : this.pickerWords(undefined, "End date")}
           .value=${this.fieldText(value)}
           @change=${(event: Event) => this.typed(side, event.target as HTMLInputElement)}
-          @keydown=${(event: KeyboardEvent) => { if (event.key === "Enter") { event.preventDefault(); this.typed(side, event.target as HTMLInputElement); } }}
+          @keydown=${(event: KeyboardEvent) => { if (event.key === "Enter" && !isComposing(event)) { event.preventDefault(); this.typed(side, event.target as HTMLInputElement); } }}
         />
       </div>
       ${this.time

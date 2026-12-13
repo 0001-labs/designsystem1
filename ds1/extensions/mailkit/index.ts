@@ -1,6 +1,8 @@
+import interArrows from './inter-arrows'
+
 export const ink = '#2a2a2a'
 const green = '#99ff73'
-export const font = "'GT-America-Standard-Regular',Arial,Helvetica,sans-serif"
+export const font = "'Inter Arrows','GT-America-Standard-Regular',Arial,Helvetica,sans-serif"
 export const emailType = `font-family:${font};font-size:14px;font-weight:400;line-height:20px;mso-line-height-rule:exactly;letter-spacing:-0.4px;color:${ink}`
 const gridPosition = 'calc(50% + 10px) 0, 0 28px'
 const rule = 'rgba(0,0,0,0.07)'
@@ -105,12 +107,13 @@ export function emailFrame(options: EmailFrameOptions, body: string): string {
   return `<!doctype html>
 <html lang="${escapeHtml(language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${escapeHtml(title)}</title>
 <style>
+${interArrows}
 ${plain ? `@media screen and (max-width:700px) {.ds-email-page {width:100% !important;max-width:480px !important;}.ds-email-outer {padding:40px 20px !important;}}` : responsiveStyles}
 ${plain ? `@media (prefers-color-scheme:dark) {.ds-email-paper {background-color:#171717 !important;}.ds-email-type {color:#eeeeee !important;}}` : darkStyles}
 ${fontUrl ? `@font-face { font-family:'GT-America-Standard-Regular'; src:url('${escapeHtml(fontUrl)}') format('woff2'); font-weight:400; font-style:normal; mso-font-alt:Arial; }` : ''}
 ${brandStyles}
 </style>
-<!--[if mso]><style>body,table,td,a,p {font-family:Arial,Helvetica,sans-serif !important;}</style><![endif]-->
+<!--[if mso]><style>body,table,td,a,p {font-family:'Inter Arrows',Arial,Helvetica,sans-serif !important;}</style><![endif]-->
 </head>
 <body class="ds-email-type" style="margin:0;padding:0;background-color:#ffffff;${emailType};-webkit-text-size-adjust:100%">
 ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${escapeHtml(preheader)}</div>` : ''}

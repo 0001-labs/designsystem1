@@ -179,7 +179,7 @@ public struct DS1TokenField<Tokens: View>: View {
     public var body: some View {
         DS1Flow(spacing: scale.half) {
             tokens
-            TextField(placeholder, text: $text)
+            TextField(placeholder, text: $text, prompt: Text(DS1Font.attributed(placeholder, scale: scale)))
                 .focused($focused)
                 .font(DS1Font.font(.regular, size: scale.type))
                 .tracking(scale.tracking)

@@ -23,7 +23,7 @@ export interface SocialOptions {
 }
 
 export const socialStyles = css`
-  .social { position:relative; height:100%; display:flex; flex-direction:column; padding:var(--ds-app-chrome-inset-top,62px) 0 34px; overflow:hidden; font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif; -webkit-font-smoothing:antialiased; }
+  .social { position:relative; height:100%; display:flex; flex-direction:column; padding:var(--ds-app-chrome-inset-top,62px) 0 34px; overflow:hidden; font-family:"Inter Arrows", -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif; -webkit-font-smoothing:antialiased; }
   .social::after { content:''; position:absolute; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px; border-radius:3px; background:currentColor; }
   .social button { width:40px; height:40px; border-radius:20px; color:inherit; }
   .social svg { width:24px; height:24px; stroke-width:1.75; }

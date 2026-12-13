@@ -6,7 +6,6 @@ let generation = 0;
 
 const ownerMarked = () => /(?:^|;\s*)ds1-owner=1(?:;|$)/.test(document.cookie);
 export const isOwner = () => owner;
-export const expectsOwner = () => settled ? owner : ownerMarked();
 
 function publish(next: boolean) {
   if (settled && next === owner) return;

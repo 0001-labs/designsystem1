@@ -9,13 +9,13 @@
     background:
       repeating-conic-gradient(from 0deg at 18% 52%, #ffdd47 0deg 6deg, var(--ds-yellow) 6deg 12deg);
     color: var(--cobalt);
-    font-family: 'Avenir Next', 'Trebuchet MS', sans-serif;
+    font-family: "Inter Arrows", 'Avenir Next', 'Trebuchet MS', sans-serif;
     font-weight: 600;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
   .cereal h1, .cereal h2, .cereal p { margin: 0; }
-  .cereal :is(h1, h2) { font-family: 'Lilita One', 'Phosphate', Impact, sans-serif; font-weight: normal; }
+  .cereal :is(h1, h2) { font-family: "Inter Arrows", 'Lilita One', 'Phosphate', Impact, sans-serif; font-weight: normal; }
 
   .cereal-head { grid-column: 2 / span var(--maze-w); grid-row: 2 / span 5; }
   .cereal-head h1 {
@@ -122,7 +122,7 @@
   .cereal-proof svg { width: calc(6 * var(--u)); height: calc(3 * var(--u)); fill: var(--cobalt); }
   :root[data-tall] .cereal-proof { display: grid; }
   :root[data-narrow] .cereal-proof { display: none; }
-  .cereal-token b { font-family: 'Lilita One', Impact, sans-serif; font-weight: normal; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); display: block; }
+  .cereal-token b { font-family: "Inter Arrows", 'Lilita One', Impact, sans-serif; font-weight: normal; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); display: block; }
 
   :root[data-narrow] .cereal { padding-bottom: calc(3 * var(--u)); background: var(--ds-yellow); }
   :root[data-narrow] .cereal > * { grid-column: 2 / -2 !important; grid-row: auto !important; }

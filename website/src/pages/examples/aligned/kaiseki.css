@@ -6,7 +6,7 @@
     --momiji: #b3261e;
     color: var(--ink);
     background: var(--paper);
-    font-family: 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', serif;
+    font-family: "Inter Arrows", 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', serif;
     font-size: calc(16px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -62,7 +62,7 @@
   .num { grid-column: 4 / span 1; grid-row: 1; color: var(--momiji); font-size: calc(16px * var(--ds-sf)); }
   .course h2 { grid-column: 3 / span 2; grid-row: 2; margin: 0; font-size: calc(32px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: calc(8px * var(--ds-sf)); font-weight: 600; }
   .dish { grid-column: 1 / span 2; grid-row: 2; margin: 0; justify-self: end; max-block-size: 100%; overflow: hidden; }
-  .en { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-inline: calc(var(--u) / 2); font-family: 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(12px * var(--ds-sf)); line-height: calc(var(--u) * 0.8); color: var(--wash); overflow: hidden; }
+  .en { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-inline: calc(var(--u) / 2); font-family: "Inter Arrows", 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(12px * var(--ds-sf)); line-height: calc(var(--u) * 0.8); color: var(--wash); overflow: hidden; }
   .en b { display: block; font-style: italic; font-weight: normal; color: var(--ink); font-size: calc(14px * var(--ds-sf)); line-height: var(--u); margin-block-end: calc(var(--u) * 0.2); }
 
   /* The leaf and the colophon to the left. */
@@ -70,7 +70,7 @@
   .leaf polygon { fill: var(--momiji); }
   .leaf .stem { fill: none; stroke: var(--momiji); stroke-width: 1.6; stroke-linecap: round; }
   .leaf .veins path { fill: none; stroke: rgb(232 225 208 / 0.35); stroke-width: 0.6; }
-  .colophon { grid-column: 4 / span 14; grid-row: -16 / -3; align-self: end; font-family: 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(14px * var(--ds-sf)); color: var(--ink); }
+  .colophon { grid-column: 4 / span 14; grid-row: -16 / -3; align-self: end; font-family: "Inter Arrows", 'Hoefler Text', 'Hiragino Mincho ProN', serif; font-size: calc(14px * var(--ds-sf)); color: var(--ink); }
   .colophon h3 { margin: 0 0 var(--u); font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: normal; font-style: italic; }
   .colophon p { margin: 0 0 var(--u); }
   .colophon .small { color: var(--wash); font-size: calc(12px * var(--ds-sf)); margin: 0; }

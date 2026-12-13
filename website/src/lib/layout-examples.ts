@@ -75,7 +75,7 @@ export const LAYOUT_EXAMPLES: Record<string, LayoutExample> = {
     name: 'Sidebar',
     use: 'An app with places to go: navigation stays on the left while the work changes on the right.',
     height: 420,
-    html: `<ds-page layout="sidebar" divided fill>
+    html: `<ds-view layout="sidebar" divided fill>
   <ds-sidebar slot="nav" label="Workspace"></ds-sidebar>
   <ds-row slot="header" fill>
     <ds-text literal strong>Atlas</ds-text>
@@ -94,14 +94,14 @@ export const LAYOUT_EXAMPLES: Record<string, LayoutExample> = {
     <ds-row fill><ds-text literal>Review with the team</ds-text><ds-badge>Next</ds-badge></ds-row>
     <ds-row fill><ds-text literal>Publish</ds-text><ds-badge>Next</ds-badge></ds-row>
   </ds-list>
-</ds-page>`,
+</ds-view>`,
     script: sidebarScript,
   },
   split: {
     name: 'List and detail',
     use: 'Many things of one kind: pick one from the list and read it in full beside it.',
     height: 420,
-    html: `<ds-page layout="split" divided fill>
+    html: `<ds-view layout="split" divided fill>
   <div slot="nav">
     <ds-input aria-label="Search messages" type="search" placeholder="Search"></ds-input>
     <ds-gap unit></ds-gap>
@@ -127,13 +127,13 @@ export const LAYOUT_EXAMPLES: Record<string, LayoutExample> = {
   <ds-text literal wrap>The first selection is in the shared folder. I kept the ones with daylight on the table and dropped the dark corners.</ds-text>
   <ds-gap unit></ds-gap>
   <ds-text literal wrap>Pick your three favourites by Friday and I will send them for retouching.</ds-text>
-</ds-page>`,
+</ds-view>`,
   },
   inspector: {
     name: 'Inspector',
     use: 'Making something: pages on the left, the work in the middle, its settings on the right.',
     height: 460,
-    html: `<ds-page layout="inspector" divided fill>
+    html: `<ds-view layout="inspector" divided fill>
   <ds-sidebar slot="nav" label="Pages"></ds-sidebar>
   <ds-row slot="header" fill>
     <ds-text literal strong>Home page</ds-text>
@@ -151,7 +151,7 @@ export const LAYOUT_EXAMPLES: Record<string, LayoutExample> = {
     <ds-row fill><ds-text literal>Show in menu</ds-text><ds-switch><button type="button" role="switch" aria-label="Show in menu" aria-checked="true"></button></ds-switch></ds-row>
     <ds-row fill><ds-text literal>Language</ds-text><ds-cycle type="language" compact></ds-cycle></ds-row>
   </ds-form>
-</ds-page>`,
+</ds-view>`,
     script: `const sidebar = document.querySelector('ds-sidebar');
 let selected = 'home';
 function render() {
@@ -167,7 +167,7 @@ document.querySelectorAll('ds-switch button').forEach(button => button.addEventL
     name: 'Column',
     use: 'Something read or filled in from top to bottom: settings, an article, a long form.',
     height: 500,
-    html: `<ds-page layout="column" fill>
+    html: `<ds-view layout="column" fill>
   <div slot="header">
     <ds-row><ds-text literal strong>Settings</ds-text></ds-row>
     <ds-row><ds-text literal tone="muted">Changes apply to this device until you save them.</ds-text></ds-row>
@@ -187,7 +187,7 @@ document.querySelectorAll('ds-switch button').forEach(button => button.addEventL
     <ds-button secondary>Cancel</ds-button>
     <ds-button primary>Save changes</ds-button>
   </ds-row>
-</ds-page>`,
+</ds-view>`,
     script: `document.querySelectorAll('ds-switch button').forEach(button => button.addEventListener('click', () => {
   button.setAttribute('aria-checked', String(button.getAttribute('aria-checked') !== 'true'));
 }));`,
@@ -196,14 +196,14 @@ document.querySelectorAll('ds-switch button').forEach(button => button.addEventL
     name: 'Centred',
     use: 'One task and nothing else on the screen: signing in, confirming, a single question.',
     height: 380,
-    html: `<ds-page layout="centered" fill>
+    html: `<ds-view layout="centered" fill>
   <ds-row slot="header"><ds-text literal strong>Sign in</ds-text></ds-row>
   <ds-form>
     <ds-input label="Email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></ds-input>
     <ds-button primary>Send me a code</ds-button>
   </ds-form>
   <ds-text literal slot="footer" wrap tone="muted">We email you a six-digit code. This example sends nothing.</ds-text>
-</ds-page>`,
+</ds-view>`,
     script: `const form = document.querySelector('ds-form');
 const note = document.querySelector('ds-text[slot="footer"]');
 form.querySelector('ds-button').addEventListener('click', () => form.submit());
@@ -216,7 +216,7 @@ form.addEventListener('form-invalid', () => { note.text = 'Enter your email addr
     name: 'Tiles',
     use: 'An overview of many numbers at once: each tile is twelve squares wide and the row fills up.',
     height: 560,
-    html: `<ds-page layout="tiles" fill>
+    html: `<ds-view layout="tiles" fill>
   <ds-row slot="header" fill>
     <ds-text literal strong>This week</ds-text>
     <ds-button split aria-label="Period" options="day:Day,week:Week,month:Month" value="week"></ds-button>
@@ -240,7 +240,7 @@ form.addEventListener('form-invalid', () => { note.text = 'Enter your email addr
     <ds-row><ds-text literal>Projects</ds-text></ds-row>
     <ds-table></ds-table>
   </section>
-</ds-page>`,
+</ds-view>`,
     script: chartScript,
   },
 };

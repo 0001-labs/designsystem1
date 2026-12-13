@@ -39,7 +39,8 @@ export class Bento extends LitElement {
   }
 
   protected updated() {
-    if (this.columns) this.style.setProperty("--ds-bento-columns", String(this.columns));
+    const columns = Math.round(this.columns ?? 0);
+    if (columns > 0) this.style.setProperty("--ds-bento-columns", String(columns));
     else this.style.removeProperty("--ds-bento-columns");
     this.place();
   }

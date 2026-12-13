@@ -5,7 +5,7 @@
     --star: #fbf8ec;
     background: #0a1c42;
     color: #e8e3d2;
-    font-family: 'Hoefler Text', Baskerville, Georgia, serif;
+    font-family: "Inter Arrows", 'Hoefler Text', Baskerville, Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -39,12 +39,12 @@
 
   .atlas-panel { grid-column: -15 / -2; grid-row: 3 / -3; display: grid; grid-template-rows: auto auto auto auto 1fr auto; align-content: start; overflow: hidden; }
   .atlas-plate-no { font-variant: small-caps; letter-spacing: 0.06em; color: var(--brass); font-size: calc(16px * var(--ds-sf)); }
-  .atlas .atlas-panel h1 { font: italic calc(30px * var(--ds-sf)) / calc(2 * var(--u)) 'Hoefler Text', Didot, serif; margin-top: var(--u); }
+  .atlas .atlas-panel h1 { font: italic calc(30px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Hoefler Text', Didot, serif; margin-top: var(--u); }
   .atlas .atlas-note { margin-top: var(--u); font-size: calc(13px * var(--ds-sf)); color: #b9bfd3; }
   .atlas .atlas-legend { margin-top: calc(2 * var(--u)); }
   .atlas-legend figcaption { font-style: italic; color: var(--brass); }
   .atlas-legend svg { display: block; width: calc(12 * var(--u)); height: calc(7 * var(--u)); margin-top: var(--u); }
-  .atlas-legend text { font-size: 0.62px; fill: #e8e3d2; font-family: 'Hoefler Text', Georgia, serif; }
+  .atlas-legend text { font-size: 0.62px; fill: #e8e3d2; font-family: "Inter Arrows", 'Hoefler Text', Georgia, serif; }
   .atlas-readout { margin-top: calc(2 * var(--u)); border-top: 1px solid rgba(220, 199, 145, 0.5); padding-top: calc(var(--u) - 1px); align-self: start; }
   .atlas-readout p { font-size: calc(13px * var(--ds-sf)); color: #b9bfd3; }
   .atlas-readout .atlas-starname { font-size: calc(20px * var(--ds-sf)); color: var(--star); font-style: italic; }

@@ -37,9 +37,9 @@
 
 :host([squares]) {
   --ds-bento-reach: calc(var(--ds-bento-unit) / 4);
-  width: calc(var(--ds-bento-columns, 48) * var(--ds-bento-unit));
+  width: min(100%, calc(var(--ds-bento-columns, 48) * var(--ds-bento-unit)));
   max-width: none;
-  grid-template-columns: repeat(var(--ds-bento-columns, 48), var(--ds-bento-unit));
+  grid-template-columns: repeat(var(--ds-bento-columns, 48), minmax(0, var(--ds-bento-unit)));
   grid-auto-rows: var(--ds-bento-unit);
   grid-auto-flow: row;
   gap: 0;

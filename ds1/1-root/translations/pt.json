@@ -134,6 +134,22 @@
     "Week": "Semana",
     "Month": "Mês",
     "Swimlane": "Raias",
-    "View": "Vista"
+    "View": "Vista",
+    "Expand {label}": "Expandir {label}",
+    "Collapse {label}": "Recolher {label}",
+    "At least {value}": "No mínimo {value}",
+    "At most {value}": "No máximo {value}",
+    "Close toast": "Fechar notificação",
+    "No items": "Nenhum item",
+    "Show sidebar": "Mostrar barra lateral",
+    "Hide sidebar": "Ocultar barra lateral",
+    "No date": "Sem data",
+    "Previous week": "Semana anterior",
+    "Next week": "Semana seguinte",
+    "Previous day": "Dia anterior",
+    "Next day": "Dia seguinte",
+    "Automatic width": "Largura automática",
+    "Resize {label} column": "Redimensionar a coluna {label}",
+    "{width} pixels": "{width} píxeis"
   }
 }

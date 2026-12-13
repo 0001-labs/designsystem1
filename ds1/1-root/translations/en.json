@@ -134,6 +134,22 @@
     "Week": "Week",
     "Month": "Month",
     "Swimlane": "Swimlane",
-    "View": "View"
+    "View": "View",
+    "Expand {label}": "Expand {label}",
+    "Collapse {label}": "Collapse {label}",
+    "At least {value}": "At least {value}",
+    "At most {value}": "At most {value}",
+    "Close toast": "Close toast",
+    "No items": "No items",
+    "Show sidebar": "Show sidebar",
+    "Hide sidebar": "Hide sidebar",
+    "No date": "No date",
+    "Previous week": "Previous week",
+    "Next week": "Next week",
+    "Previous day": "Previous day",
+    "Next day": "Next day",
+    "Automatic width": "Automatic width",
+    "Resize {label} column": "Resize {label} column",
+    "{width} pixels": "{width} pixels"
   }
 }

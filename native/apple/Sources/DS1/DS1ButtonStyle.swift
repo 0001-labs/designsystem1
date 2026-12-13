@@ -44,6 +44,16 @@ public struct DS1ButtonStyle: ButtonStyle {
     }
 }
 
+struct DS1TextButton: View {
+    @Environment(\.ds1Scale) private var scale
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Text(DS1Font.attributed(title, scale: scale)) }
+    }
+}
+
 public struct DS1ButtonLabel: View {
     public enum Side: Sendable { case leading, trailing }
 
@@ -60,7 +70,7 @@ public struct DS1ButtonLabel: View {
     public var body: some View {
         HStack(spacing: 0) {
             if side == .leading { glyph }
-            Text(text)
+            Text(DS1Font.attributed(text, scale: scale))
             if side == .trailing { glyph }
         }
     }

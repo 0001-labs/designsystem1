@@ -40,13 +40,13 @@ The rows' fills and the current row's weight are the shared row tokens (`--ds-ro
 
 ## Narrow
 
-`narrow` is the navigation for an application's few places beside its work: eight squares wide instead of twelve, every row hugging its words. The pointer's fill and the current row's fill wrap the label, its count and its disclosure, 4px either side, rather than running across the column, so a short list of places reads as words on the paper. Rows stay one square apart and half a square further in per level, with the same keyboard and events as the wider navigation. Use it in `ds-page`'s navigation area with `--ds-page-nav` set to eight squares, so the work starts two squares after it:
+`narrow` is the navigation for an application's few places beside its work: eight squares wide instead of twelve, every row hugging its words. The pointer's fill and the current row's fill wrap the label, its count and its disclosure, 4px either side, rather than running across the column, so a short list of places reads as words on the paper. Rows stay one square apart and half a square further in per level, with the same keyboard and events as the wider navigation. Use it in `ds-view`'s navigation area with `--ds-page-nav` set to eight squares, so the work starts two squares after it:
 
 ```html
-<ds-page layout="sidebar" divided fill drawer style="--ds-page-nav: calc(8 * var(--ds-unit))">
+<ds-view layout="sidebar" divided fill drawer style="--ds-page-nav: calc(8 * var(--ds-unit))">
   <ds-sidebar slot="nav" narrow label="Application"></ds-sidebar>
   <main>…</main>
-</ds-page>
+</ds-view>
 ```
 
 A place that has things of its own (documents, apps) can list them as deeper rows under its own row.
@@ -55,13 +55,13 @@ A place that has things of its own (documents, apps) can list them as deeper row
 
 <ComponentExample example="cms-sidebar" />
 
-Use `variant="cms"` for a workspace with its identity at the top, destinations in the scrollable middle, and supporting links and the signed-in account pinned below. The sidebar sits beside the workspace from edge to edge. `ds-page[sidebar-rail]` leaves a small vertical rail for reopening the sidebar and uses the page drawer on a narrow screen.
+Use `variant="cms"` for a workspace with its identity at the top, destinations in the scrollable middle, and supporting links and the signed-in account pinned below. The sidebar sits beside the workspace from edge to edge. `ds-view[sidebar-rail]` leaves a small vertical rail for reopening the sidebar and uses the page drawer on a narrow screen.
 
 Place the workspace link in `header`, navigation links and disclosure groups in the default slot, site links in `footer`, and the account link in `account`. The slots accept native links, buttons and `details`. The host owns the destination, access rules and persisted state.
 
 Load `@0001-labs/design-system-1/ds1/3-unit/styles/cms-sidebar.css` for the slotted content. Mark links with `data-sidebar-row`, their labels with `data-sidebar-label`, an account initial with `data-sidebar-avatar`, and thumbnail links with `data-sidebar-site`. The current destination uses `aria-current="page"`.
 
-The sidebar opens and closes with a button that retains focus. Synchronize `ds-page[sidebar-collapsed]` with the sidebar's `collapsed` property using the bubbling `sidebar-collapse` event, whose detail is `{ collapsed }`. Omit `collapsed` when drawing the open sidebar in the narrow-screen drawer. Set `expand-label` and `collapse-label` when translating the button.
+The sidebar opens and closes with a button that retains focus. Synchronize `ds-view[sidebar-collapsed]` with the sidebar's `collapsed` property using the bubbling `sidebar-collapse` event, whose detail is `{ collapsed }`. Omit `collapsed` when drawing the open sidebar in the narrow-screen drawer. Set `expand-label` and `collapse-label` when translating the button.
 
 For a workspace that exposes a bar when the sidebar is closed, place the bar in the page's `header` slot. Hide the sidebar and reveal the header on desktop when collapsed. In narrow layouts, add `sidebar-topbar` to position the drawer button next to the header. Move focus to the header's open button on collapse and use `focusToggle()` on the sidebar after reopening.
 

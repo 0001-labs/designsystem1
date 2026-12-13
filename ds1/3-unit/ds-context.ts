@@ -6,6 +6,7 @@ import { Menu, type MenuAnchor, type MenuCloseReason } from "./ds-menu";
 
 const ROW = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]';
 const REFUSED = 1400;
+const refusals = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
 export class Context extends Menu {
   static properties = {
@@ -69,7 +70,8 @@ export class Context extends Menu {
 
   refuse(row: HTMLElement) {
     row.setAttribute("data-ds-refused", "");
-    setTimeout(() => row.removeAttribute("data-ds-refused"), REFUSED);
+    clearTimeout(refusals.get(row));
+    refusals.set(row, setTimeout(() => row.removeAttribute("data-ds-refused"), REFUSED));
   }
 
   openOver(anchor: MenuAnchor) {

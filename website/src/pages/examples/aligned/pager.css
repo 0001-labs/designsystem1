@@ -44,7 +44,7 @@
     align-self: end;
     z-index: 1;
     color: rgba(255, 255, 255, 0.82);
-    font-family: Futura, 'Avenir Next', sans-serif;
+    font-family: "Inter Arrows", Futura, 'Avenir Next', sans-serif;
     font-style: italic;
     font-size: calc(15px * var(--ds-sf));
     letter-spacing: 0.02em;
@@ -93,7 +93,7 @@
     background: linear-gradient(180deg, #4b3a5e, #2e2140);
     box-shadow: 0 calc(var(--u) * 0.15) 0 #170f22, inset 0 1px 0 rgba(255, 255, 255, 0.25);
     color: #e9e2f3;
-    font-family: Futura, 'Avenir Next', sans-serif;
+    font-family: "Inter Arrows", Futura, 'Avenir Next', sans-serif;
     font-size: calc(12px * var(--ds-sf));
     letter-spacing: 0.04em;
     cursor: pointer;

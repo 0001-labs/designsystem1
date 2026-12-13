@@ -10,7 +10,7 @@
   let pebbles: Stone[] = [];
   let rake: Stone | null = null;
   let seed = 7;
-  let family = 'Menlo, monospace';
+  let family = '"Inter Arrows", Menlo, monospace';
   let glyph = { scaleX: 1, scaleY: 1, ascent: 0 };
 
   const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -78,7 +78,7 @@
   // block's height to its height, so strokes meet their neighbours edge to edge.
   function measureGlyph() {
     const size = 100;
-    ctx.font = `${size}px ${family}`;
+    ctx.font = `${size}px "Inter Arrows", ${family}`;
     const m = ctx.measureText('█');
     const advance = ctx.measureText('─').width || size * 0.6;
     const height = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || size * 1.2;
@@ -93,7 +93,7 @@
     canvas.style.height = `${rows * unit}px`;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `100px ${family}`;
+    ctx.font = `100px "Inter Arrows", ${family}`;
     ctx.textBaseline = 'alphabetic';
     for (let cy = 0; cy < rows; cy++) {
       for (let cx = 0; cx < cols; cx++) {

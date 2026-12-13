@@ -89,6 +89,7 @@ export class Card extends LitElement {
     if (event instanceof KeyboardEvent) {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
+      if (event.repeat) return;
     }
     this.dispatchEvent(new CustomEvent("ds-card-press", { bubbles: true, composed: true }));
   }

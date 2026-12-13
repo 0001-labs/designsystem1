@@ -241,8 +241,9 @@ export class GridChart {
   }
 
   private font(size: number): string {
-    const family = getComputedStyle(this.canvas).getPropertyValue("--ds-chart-font").trim() || getComputedStyle(this.canvas).getPropertyValue("--ds-typeface-regular").trim() || '"Inter Arrows", sans-serif';
-    return `${(size * this.options.unit) / 20}px ${family}`;
+    const style = getComputedStyle(this.canvas);
+    const family = style.getPropertyValue("--ds-chart-font").trim() || style.getPropertyValue("--ds-typeface-regular").trim() || "sans-serif";
+    return `${(size * this.options.unit) / 20}px "Inter Arrows", ${family}`;
   }
 
   private scale(min: number, max: number) {

@@ -9,20 +9,6 @@ const source = resolve(__dirname, "ds1");
 const outDir = "dist";
 const sheetPrefix = "ds1-sheet:";
 
-const leanMaps = {
-  name: "ds1-lean-maps",
-  generateBundle(_options: unknown, bundle: Record<string, { type: string; fileName: string; source?: string | Uint8Array; map?: { sourcesContent?: unknown } | null }>) {
-    for (const file of Object.values(bundle)) {
-      if (file.type === "chunk" && file.map) delete file.map.sourcesContent;
-      if (file.type === "asset" && file.fileName.endsWith(".map") && typeof file.source === "string") {
-        const map = JSON.parse(file.source);
-        delete map.sourcesContent;
-        file.source = JSON.stringify(map);
-      }
-    }
-  },
-};
-
 const plainSheets = {
   name: "ds1-plain-sheets",
   enforce: "pre" as const,
@@ -46,13 +32,12 @@ const plainSheets = {
 };
 
 const modules = defineConfig({
-  plugins: [plainSheets, leanMaps],
+  plugins: [plainSheets],
   build: {
     outDir,
     emptyOutDir: false,
     lib: { entry: Object.fromEntries(publicModuleFiles(source).map((file: string) => [file.replace(/\.(ts|js)$/, ""), resolve(source, file)])), formats: ["es"] },
     minify: false,
-    sourcemap: true,
     target: "es2020",
     rolldownOptions: {
       external: [/^lit(\/|$)/, /^@lit-labs\//],
@@ -62,7 +47,12 @@ const modules = defineConfig({
 });
 
 export default isModules ? modules : defineConfig({
-  plugins: [leanMaps],
+  plugins: [{
+    name: "ds1-core-only",
+    moduleParsed({ id }) {
+      if (id.replaceAll("\\", "/").includes("/ds1/extensions/")) throw new Error(`Extension imported by core: ${id}`);
+    },
+  }],
   build: {
     outDir: "dist",
     emptyOutDir: false,
@@ -73,7 +63,6 @@ export default isModules ? modules : defineConfig({
       fileName: () => (isFeedback ? "feedback.js" : "design-system-1.bundle.js"),
     },
     minify: "esbuild",
-    sourcemap: true,
     ...(isFeedback ? { rollupOptions: { output: { codeSplitting: false } } } : {}),
     target: "es2020",
   },

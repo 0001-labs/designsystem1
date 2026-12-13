@@ -9,7 +9,7 @@
     background:
       repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
       var(--ground);
-    font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+    font-family: "Inter Arrows", "Iowan Old Style", "Palatino", Georgia, serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -29,7 +29,7 @@
   .gr-board:focus-visible { box-shadow: 0 var(--u) 0 #8f5f22, 0 0 0 2px var(--gold); }
   .gr-board svg { display: block; width: 100%; height: 100%; }
   .gr-board text, .gr-diagram text {
-    font-family: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", sans-serif;
+    font-family: "Inter Arrows", "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", sans-serif;
     font-weight: 600;
     text-anchor: middle;
     dominant-baseline: central;
@@ -39,11 +39,11 @@
 
   .gorec > :is(.gr-head, .gr-players, .gr-controls, .gr-comments, .gr-diagram) { grid-column: var(--gr-col, 42) / -2; }
   .gr-head { grid-row: 2 / span 6; }
-  .gr-cup { margin: 0; font-family: "Hiragino Mincho ProN", serif; font-size: calc(14px * var(--ds-sf)); letter-spacing: .1em; color: var(--gold); }
+  .gr-cup { margin: 0; font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-size: calc(14px * var(--ds-sf)); letter-spacing: .1em; color: var(--gold); }
   .gr-cup-en { margin: 0; color: var(--quiet); }
   .gr-head h1 {
     margin: var(--u) 0 0;
-    font-family: "Hiragino Mincho ProN", "Iowan Old Style", serif;
+    font-family: "Inter Arrows", "Hiragino Mincho ProN", "Iowan Old Style", serif;
     font-weight: 600;
     font-size: calc(46px * var(--ds-sf));
     line-height: calc(3 * var(--u));
@@ -104,7 +104,7 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-family: "Avenir Next Condensed", "Avenir Next", sans-serif;
+    font-family: "Inter Arrows", "Avenir Next Condensed", "Avenir Next", sans-serif;
     font-weight: 600;
     font-size: calc(11px * var(--ds-sf));
     line-height: 1;

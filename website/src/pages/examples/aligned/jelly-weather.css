@@ -3,7 +3,7 @@
     --pin: calc(var(--u) / 5);
     background: repeating-linear-gradient(#e9e9e9 0 calc(var(--pin) / 2), #f7f7f7 calc(var(--pin) / 2) var(--pin));
     color: #1b1b1b;
-    font-family: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif;
+    font-family: "Inter Arrows", 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif;
     font-size: calc(12px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -138,9 +138,9 @@
   .jw-baro .b-bezel { fill: #c9ccd0; stroke: #737980; stroke-width: 0.08; }
   .jw-baro .b-face { fill: #fbfaf5; stroke: #8e949b; stroke-width: 0.06; }
   .jw-baro .b-ticks line { stroke: #2b2b2b; stroke-width: 0.05; }
-  .jw-baro .b-words text { font: 0.62px 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #233446; }
-  .jw-baro .b-read { font: 1.25px 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #233446; }
-  .jw-baro .b-unit { font: 0.55px 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #6b7783; }
+  .jw-baro .b-words text { font: 0.62px "Inter Arrows", 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #233446; }
+  .jw-baro .b-read { font: 1.25px "Inter Arrows", 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #233446; }
+  .jw-baro .b-unit { font: 0.55px "Inter Arrows", 'Lucida Grande', Verdana, sans-serif; text-anchor: middle; fill: #6b7783; }
   .jw-baro .b-needle { transform-origin: 9px 9px; transition: transform 0.9s cubic-bezier(0.3, 1.5, 0.5, 1); fill: #c0261b; }
   .jw-baro .b-gloss { fill: url(#jw-gloss); opacity: 0.55; pointer-events: none; }
   .jw-umbrella {

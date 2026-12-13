@@ -28,7 +28,7 @@
   .family-heading span, .family-detail { color: var(--ds1-docs-header-text-secondary); }
   .specimen-tools { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--square) / 2); margin-top: var(--square); }
   .specimen-size-cycle { width: calc(4 * var(--square)); }
-  .dot-specimen, .alphabet, .alphabet div { font-family: 'Inter Arrows', 'Olivetti Dot', sans-serif; font-weight: 400; letter-spacing: 0; }
+  .dot-specimen, .alphabet, .alphabet div, .face-dot { font-family: 'Inter Arrows', 'Olivetti Dot', sans-serif; font-weight: 400; letter-spacing: 0; }
   .dot-specimen {
     --specimen-size: 40px;
     font-size: calc(var(--specimen-size) * var(--ds-sf)); line-height: 1.5;
@@ -43,9 +43,15 @@
   .pending { color: var(--ds1-docs-header-text-secondary); }
   .system-family { margin-top: calc(2 * var(--square)); }
   .system-specimen { font-size: calc(2 * var(--square)); line-height: calc(3 * var(--square)); overflow-wrap: anywhere; }
+  .face-regular { font-family: var(--ds-typeface-regular); }
+  .face-medium { font-family: var(--ds-typeface-medium); }
+  .face-compressed { font-family: var(--ds-typeface-compressed); }
+  .face-canon { font-family: var(--ds-typeface-canon); }
   .face-mono { font-family: var(--ds-typeface-mono); }
-  .font-catalog [data-font-editor]:focus { outline: none; }
-  .font-catalog :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: calc(4px * var(--ds-sf)); }
+  .face-regular-jp { font-family: var(--ds-typeface-regular-jp); }
+  .face-regular-zh-hans { font-family: var(--ds-typeface-regular-zh-hans); }
+  .face-regular-zh-hant { font-family: var(--ds-typeface-regular-zh-hant); }
+  .font-catalog :is(a, button, [contenteditable]):focus-visible { outline: 2px solid currentColor; outline-offset: calc(4px * var(--ds-sf)); }
   @media (max-width: 50rem) {
     .development-details > div { grid-template-columns: 1fr; margin-bottom: var(--square); }
   }

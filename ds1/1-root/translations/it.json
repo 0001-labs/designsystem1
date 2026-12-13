@@ -134,6 +134,22 @@
     "Week": "Settimana",
     "Month": "Mese",
     "Swimlane": "Corsie",
-    "View": "Vista"
+    "View": "Vista",
+    "Expand {label}": "Espandi {label}",
+    "Collapse {label}": "Comprimi {label}",
+    "At least {value}": "Almeno {value}",
+    "At most {value}": "Al massimo {value}",
+    "Close toast": "Chiudi notifica",
+    "No items": "Nessun elemento",
+    "Show sidebar": "Mostra barra laterale",
+    "Hide sidebar": "Nascondi barra laterale",
+    "No date": "Nessuna data",
+    "Previous week": "Settimana precedente",
+    "Next week": "Settimana successiva",
+    "Previous day": "Giorno precedente",
+    "Next day": "Giorno successivo",
+    "Automatic width": "Larghezza automatica",
+    "Resize {label} column": "Ridimensiona la colonna {label}",
+    "{width} pixels": "{width} pixel"
   }
 }

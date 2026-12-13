@@ -207,7 +207,7 @@ export function paintFaultLines(root: ParentNode, layer: SVGSVGElement): void {
     const box = grid.element.getBoundingClientRect();
     const label = mark('text', { 'data-fault-gap': '', x: Math.max(4,box.left), y: Math.max(16,Math.min(height-4,box.top+16)),
       fill: faultInk, stroke: 'var(--ds-background-color, white)', 'stroke-width': 3, 'paint-order': 'stroke',
-      'font-family': 'var(--ds-typeface-regular, sans-serif)', 'font-size': 12 });
+      'font-family': '"Inter Arrows", var(--ds-typeface-regular, sans-serif)', 'font-size': 12 });
     const gaps = grid.gaps.map(gap => Math.round(gap)).join('/');
     const expected = reference.gaps.map(gap => Math.round(gap)).join('/');
     label.textContent = `Gap ${gaps || '—'}px · reference ${expected || '—'}px` +

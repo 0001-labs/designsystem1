@@ -1,4 +1,5 @@
 import { attachOverlay, type Drawer } from "./attach-overlay";
+import { componentIds } from "./component-ids";
 
 const started = new WeakMap<Element, Drawer>();
 
@@ -23,6 +24,7 @@ export function markCurrentLink(links: Iterable<HTMLAnchorElement>, location: { 
 export function startHeaders(root: ParentNode = document): Drawer[] {
   const drawers: Drawer[] = [];
   for (const header of root.querySelectorAll<HTMLElement>(".ds-header")) {
+    header.dataset.id1 ??= componentIds["ds-header"];
     const nav = header.querySelector<HTMLElement>(":scope > .ds-header__nav");
     if (nav) markCurrentLink(nav.querySelectorAll<HTMLAnchorElement>("a[href]"));
     if (started.has(header)) continue;

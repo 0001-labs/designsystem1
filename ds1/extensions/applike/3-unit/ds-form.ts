@@ -2,6 +2,7 @@ import { define } from "../../../1-root/define";
 
 import { LitElement, html, css } from "lit";
 import { getText as translate } from "../../../1-root/words";
+import { isComposing } from "../../../1-root/keys";
 
 export interface FormData {
   [key: string]: string | number | boolean | null;
@@ -283,7 +284,7 @@ export class Form extends LitElement {
   };
 
   private _handleKeydown = (e: KeyboardEvent): void => {
-    if (e.key !== "Enter" || e.shiftKey || e.defaultPrevented) return;
+    if (e.key !== "Enter" || e.shiftKey || e.defaultPrevented || isComposing(e)) return;
     const origin = e.composedPath()[0];
     if (!(origin instanceof HTMLInputElement) || origin.form || IMPLICIT_SUBMIT_SKIPS.has(origin.type)) return;
     e.preventDefault();

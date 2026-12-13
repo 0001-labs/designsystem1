@@ -19,8 +19,9 @@ distinct names. DS1 owns the face, focus ring, disabled state and scale.
 The standard control is one square in each direction. `choice` presents the
 same native radio as a labelled choice, four squares wide and one high.
 `compact` makes it one square wide. `preview` adds a two-row preview above the
-label; put product artwork in the `preview` slot. Always give the native input
-an accessible name; the decorative face is hidden from assistive technology.
+label; put product artwork in the `preview` slot. A choice's `label` names the
+native input when it has no name of its own; the decorative face is hidden from
+assistive technology.
 
 ```html
 <ds-radio choice preview label="Grid">

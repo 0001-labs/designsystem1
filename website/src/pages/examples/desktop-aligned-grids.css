@@ -22,7 +22,7 @@
   .picture[data-bleed='bottom'], .picture[data-bleed='both'] { margin-block-end: calc(-1 * var(--bottom) * var(--u)); }
 
   .words { display: flex; flex-direction: column; gap: var(--u); overflow: hidden; }
-  .words h2 { margin: 0; font-family: var(--ds-typeface-medium, inherit); font-weight: inherit; font-size: var(--ds-type-size-display); line-height: calc(2 * var(--u)); }
+  .words h2 { margin: 0; font-family: "Inter Arrows", var(--ds-typeface-medium, sans-serif); font-weight: inherit; font-size: var(--ds-type-size-display); line-height: calc(2 * var(--u)); }
   .words p { margin: 0; max-width: calc(16 * var(--u)); }
   .words .small { font-size: var(--ds-type-size-small); color: var(--ds-title-color); }
   .words.accent { background: var(--accent); color: var(--ds-black, #000); padding: var(--u); }

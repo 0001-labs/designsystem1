@@ -120,8 +120,7 @@ public struct DS1Bars: View {
     }
 
     private func small(_ text: String, tone: DS1Color) -> some View {
-        Text(text)
-            .font(DS1Font.font(.regular, size: scale.small))
+        Text(DS1Font.attributed(text, size: scale.small, tracking: 0))
             .monospacedDigit()
             .lineLimit(1)
             .fixedSize()

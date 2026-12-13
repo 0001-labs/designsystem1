@@ -64,8 +64,8 @@
         <g transform="translate(${f(cx)} ${f(top)})">
           <path d="M${-cw / 2 + 1} 0H${cw / 2 - 1}A1 1 0 0 0 ${cw / 2} 1V${ch - 1}A1 1 0 0 0 ${cw / 2 - 1} ${ch}H${-cw / 2 + 1}A1 1 0 0 0 ${-cw / 2} ${ch - 1}V1A1 1 0 0 0 ${-cw / 2 + 1} 0Z" fill="#a3261e" stroke="#d9b45e" stroke-width="0.14"/>
           <path d="M${-cw / 2 + 1.4} 0.5H${cw / 2 - 1.4}A0.9 0.9 0 0 0 ${cw / 2 - 0.5} 1.4V${ch - 1.4}A0.9 0.9 0 0 0 ${cw / 2 - 1.4} ${ch - 0.5}H${-cw / 2 + 1.4}A0.9 0.9 0 0 0 ${-cw / 2 + 0.5} ${ch - 1.4}V1.4A0.9 0.9 0 0 0 ${-cw / 2 + 1.4} 0.5Z" fill="none" stroke="#d9b45e" stroke-width="0.05"/>
-          <text y="2.4" text-anchor="middle" font-size="0.62" fill="#ecd08a" font-family="Copperplate, 'Copperplate Gothic Light', serif" letter-spacing="0.08">HOLLIS &amp; VANE</text>
-          <text y="4.6" text-anchor="middle" font-size="1.5" fill="#f3dc9a" font-family="'Bodoni 72', Didot, serif" font-style="italic">No. ${tea.no}</text>
+          <text y="2.4" text-anchor="middle" font-size="0.62" fill="#ecd08a" font-family="'Inter Arrows', Copperplate, 'Copperplate Gothic Light', serif" letter-spacing="0.08">HOLLIS &amp; VANE</text>
+          <text y="4.6" text-anchor="middle" font-size="1.5" fill="#f3dc9a" font-family="'Inter Arrows', 'Bodoni 72', Didot, serif" font-style="italic">No. ${tea.no}</text>
           <g transform="translate(0 ${f(ch / 2 - 0.4)})" fill="none" stroke="#f3dc9a" stroke-width="0.08">
             <path d="M0 2.2V-1.6"/>
             <path d="M0 0.4C-1.6 0 -2.4 -0.9 -2.2 -2C-1 -1.8 -0.2 -1 0 0.4Z" fill="#14503a"/>
@@ -73,9 +73,9 @@
             <path d="M0 -1.4C-0.5 -2 -0.4 -2.8 0 -3.2C0.4 -2.8 0.5 -2 0 -1.4Z" fill="#14503a"/>
             <path d="M-2.2 -2L0 0.4M2.4 -1.1L0 1.2" stroke-width="0.04"/>
           </g>
-          <text y="${f(ch - 4.2)}" text-anchor="middle" font-size="1.7" fill="#f6e2a6" font-family="'Bodoni 72', Didot, serif">${tea.name}</text>
-          <text y="${f(ch - 2.6)}" text-anchor="middle" font-size="0.95" fill="#ecd08a" font-family="'Bodoni 72', Didot, serif" font-style="italic">${tea.second}</text>
-          <text y="${f(ch - 1.2)}" text-anchor="middle" font-size="0.5" fill="#ecd08a" font-family="Copperplate, serif" letter-spacing="0.06">${tea.water} FOR ${tea.steep.toUpperCase()}</text>
+          <text y="${f(ch - 4.2)}" text-anchor="middle" font-size="1.7" fill="#f6e2a6" font-family="'Inter Arrows', 'Bodoni 72', Didot, serif">${tea.name}</text>
+          <text y="${f(ch - 2.6)}" text-anchor="middle" font-size="0.95" fill="#ecd08a" font-family="'Inter Arrows', 'Bodoni 72', Didot, serif" font-style="italic">${tea.second}</text>
+          <text y="${f(ch - 1.2)}" text-anchor="middle" font-size="0.5" fill="#ecd08a" font-family="'Inter Arrows', Copperplate, serif" letter-spacing="0.06">${tea.water} FOR ${tea.steep.toUpperCase()}</text>
         </g>
         <rect x="0" y="0" width="${w}" height="${h}" fill="url(#tt-round)"/>
       </g>

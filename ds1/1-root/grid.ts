@@ -7,7 +7,7 @@ let canTouchToggle: (() => boolean) | undefined;
 
 function scrollRegions(root: ParentNode, found: HTMLElement[] = []): HTMLElement[] {
   root.querySelectorAll<HTMLElement>('[data-ds-grid-scroll]').forEach(element => found.push(element));
-  root.querySelectorAll<HTMLElement>('ds-app, ds-page').forEach(host => { if (host.shadowRoot) scrollRegions(host.shadowRoot, found); });
+  root.querySelectorAll<HTMLElement>('ds-app, ds-view, ds-page').forEach(host => { if (host.shadowRoot) scrollRegions(host.shadowRoot, found); });
   return found;
 }
 

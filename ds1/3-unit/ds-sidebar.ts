@@ -2,6 +2,7 @@ import { LitElement, html, nothing, unsafeCSS } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { define } from "../1-root/define";
+import { getText } from "../1-root/words";
 import { CutFades } from "../1-root/cut-fade";
 import "../1-root/tooltips";
 import "../2-core/ds-button";
@@ -210,7 +211,7 @@ export class Sidebar extends LitElement {
   private renderDisclosure(item: SidebarItem) {
     return item.expanded !== undefined ? html`
             <ds-button control="slotted" icon class="disclosure" ?disabled=${item.disabled}>
-              <button type="button" aria-label=${`${item.expanded ? "Collapse" : "Expand"} ${item.label}`}
+              <button type="button" aria-label=${getText(item.expanded ? "Collapse {label}" : "Expand {label}", { label: item.label })}
                 aria-expanded=${item.expanded} @click=${() => this.toggle(item)}>
                 <ds-icon type=${(item.expanded ? this.collapseIcon : this.expandIcon) || "right"} aria-hidden="true" ?data-open=${item.expanded && !this.collapseIcon}></ds-icon>
               </button>
@@ -227,7 +228,7 @@ export class Sidebar extends LitElement {
   }
 
   private renderCms() {
-    const label = this.collapsed ? this.expandLabel : this.collapseLabel;
+    const label = getText(this.collapsed ? this.expandLabel : this.collapseLabel);
     return html`
       <div class="cms-heading" part="heading">
         <div class="cms-title" ?hidden=${this.collapsed}><slot name="header"></slot></div>
@@ -272,7 +273,7 @@ export class Sidebar extends LitElement {
             aria-label=${`${item.action.label}: ${item.label}`}
             @click=${() => { if (!item.disabled && !item.action?.disabled) this.request("action", { id: item.id, action: item.action!.id }); }}>${item.action.icon ? html`<ds-icon type=${item.action.icon} aria-hidden="true"></ds-icon>` : item.action.label}</button></ds-button>` : nothing}
         </ds-row>${item.afterSlot ? html`<slot name=${item.afterSlot}></slot>` : nothing}`)}
-      ${this.items.length ? nothing : html`<p class="empty" role="status">${this.empty}</p>`}
+      ${this.items.length ? nothing : html`<p class="empty" role="status">${getText(this.empty)}</p>`}
     </nav><slot name="footer"></slot>`;
   }
 }

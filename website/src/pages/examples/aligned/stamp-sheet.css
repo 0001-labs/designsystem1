@@ -5,7 +5,7 @@
     --ink-text: #1d2328;
     background: var(--ground);
     color: var(--ink-text);
-    font-family: 'Gill Sans', 'Gill Sans MT', Optima, sans-serif;
+    font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', Optima, sans-serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -93,7 +93,7 @@
 
   /* The cancellation over the heron, struck a little crooked as cancellations are. */
   .cancel { position: absolute; left: calc(14 * var(--u)); top: calc(4 * var(--u)); width: calc(16 * var(--u)); height: calc(10 * var(--u)); transform: rotate(-9deg); pointer-events: none; z-index: 3; fill: none; stroke: #1b1d2a; stroke-width: 2; opacity: 0.78; mix-blend-mode: multiply; }
-  .cancel text { stroke: none; fill: #1b1d2a; font-family: 'Gill Sans', sans-serif; }
+  .cancel text { stroke: none; fill: #1b1d2a; font-family: "Inter Arrows", 'Gill Sans', sans-serif; }
   .cancel .ring { font-size: 10px; letter-spacing: 2px; }
   .cancel .day { font-size: 11px; }
   .cancel .hour { font-size: 8px; }

@@ -6,7 +6,7 @@
   #page :is(h1, p) { margin: 0; }
 
   .words { position: relative; display: flex; flex-direction: column; gap: var(--u); max-width: calc(53 * var(--u)); }
-  h1 { font-family: var(--ds-typeface-medium, inherit); font-size: var(--ds-type-size-display); font-weight: inherit; line-height: calc(2 * var(--u)); }
+  h1 { font-family: "Inter Arrows", var(--ds-typeface-medium, sans-serif); font-size: var(--ds-type-size-display); font-weight: inherit; line-height: calc(2 * var(--u)); }
   .lead, .phone { max-width: calc(32 * var(--u)); }
   .phone { display: none; }
   .switches { display: flex; flex-direction: column; }

@@ -1,5 +1,8 @@
 import SwiftUI
 
+public typealias DS1ViewLayoutKind = DS1PageLayoutKind
+public typealias DS1ViewLayout<Nav: View, Main: View, Aside: View> = DS1PageLayout<Nav, Main, Aside>
+
 public enum DS1PageLayoutKind: Sendable { case sidebar, split, inspector, column, centered, tiles }
 
 public struct DS1PageLayout<Nav: View, Main: View, Aside: View>: View {

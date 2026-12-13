@@ -8,7 +8,7 @@ export function connectDocumentationEditor() {
   let editor: DocsEditor | undefined;
   let opening = false;
   let owner = false;
-  const toc = document.querySelector('ds-table-of-contents');
+  const toc = document.querySelector('.docs-toc');
   const originalContents = toc ? [...toc.childNodes].map(node => node.cloneNode(true)) : [];
   let currentContents: Node[] = [];
   const show = () => {

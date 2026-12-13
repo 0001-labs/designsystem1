@@ -82,11 +82,11 @@ export const IMPLEMENTATION_COLUMNS: ComponentColumn[] = [
   ...directoryColumns,
   ...["button", "split", "checkbox", "radio", "switch", "text", "badge", "token", "avatar", "icon", "input", "file-picker", "color", "swatch", "select", "textarea", "composer", "tooltip", "cycle", "date", "language", "gap", "banner", "empty", "message", "kbd", "stat", "meter", "steps", "progress", "card", "pagedots", "chart", "toast", "toggle", "loading", "spacing-handle"].map(id => ({ id, name: id, group: "Core" })),
   ...["token-field", "avatar-group", "calendar", "calendar-large", "date-picker", "matrix", "bento", "carousel", "slide", "row", "list", "tabs", "menu", "context", "accordion", "form", "table", "sidebar", "navigation", "unit-card"].map(id => ({ id, name: id, group: "Unit" })),
-  ...["overlay", "dialog", "drawer", "panel", "container", "layout", "grid", "page", "header", "footer", "document"].map(id => ({ id, name: id, group: "Page" })),
+  ...["overlay", "dialog", "drawer", "panel", "container", "layout", "grid", "page", "header", "footer", "document"].map(id => ({ id, name: id, group: "View" })),
 ].filter((column, index, columns) => columns.findIndex(other => other.id === column.id) === index);
 const FAMILY: Record<string, string> = {
   split: "button", toggle: "switch", textarea: "input", language: "cycle", banner: "message", toast: "message",
-  meter: "progress", steps: "progress", pagedots: "progress", slide: "carousel", layout: "page",
+  meter: "progress", steps: "progress", pagedots: "progress", slide: "carousel", layout: "view", page: "view",
   dialog: "overlay", drawer: "overlay", menu: "select", "date-picker": "calendar", "calendar-large": "calendar",
 };
 const RETIRED = new Set(["date"]);
@@ -96,7 +96,7 @@ export const COMPONENT_COLUMNS: ComponentColumn[] = IMPLEMENTATION_COLUMNS.filte
   const layer = ALL_LAYERS.find(layer => layer.number > 1 && layer.entries.some(entry => entry.tag === `ds-${column.id}` || (column.id === "unit-card" ? entry.href === "/3-unit/card/" : !entry.tag && entry.href.split("/").filter(Boolean).at(-1) === column.id)));
   const entry = layer?.entries.find(entry => entry.tag === `ds-${column.id}` || (column.id === "unit-card" ? entry.href === "/3-unit/card/" : !entry.tag && entry.href.split("/").filter(Boolean).at(-1) === column.id));
   return { id: column.id, name: directoryColumns.find(c => c.id === column.id)?.name ?? entry?.name ?? specialistNames[column.id] ?? column.id[0]!.toUpperCase() + column.id.slice(1), group: layer?.name ?? column.group };
-}).sort((a, b) => ["Root", "Core", "Unit", "Page"].indexOf(a.group) - ["Root", "Core", "Unit", "Page"].indexOf(b.group) || a.name.localeCompare(b.name));
+}).sort((a, b) => ["Root", "Core", "Unit", "View"].indexOf(a.group) - ["Root", "Core", "Unit", "View"].indexOf(b.group) || a.name.localeCompare(b.name));
 
 export function catalogueApp(app: AdoptionApp): AdoptionApp {
   if (app.status !== "scanned") return app;

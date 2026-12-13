@@ -38,9 +38,9 @@
   .motel-scene .red { fill: #ffd9d4; stroke: var(--red); }
   .motel-scene .yellow { stroke: #ffd36a; }
   .motel-scene .tube { fill: none; stroke: var(--cyan); stroke-width: 0.13; filter: url(#motel-glow); }
-  .motel-scene .script { font-family: SignPainter, 'Snell Roundhand', 'Brush Script MT', cursive; stroke-width: 0.1; }
-  .motel-scene .block { font-family: Futura, 'Avenir Next', sans-serif; font-weight: 600; }
-  .motel-scene .no { font-family: Futura, 'Avenir Next', sans-serif; font-weight: 600; fill: none; stroke: #5a3a3d; stroke-width: 0.07; }
+  .motel-scene .script { font-family: "Inter Arrows", SignPainter, 'Snell Roundhand', 'Brush Script MT', cursive; stroke-width: 0.1; }
+  .motel-scene .block { font-family: "Inter Arrows", Futura, 'Avenir Next', sans-serif; font-weight: 600; }
+  .motel-scene .no { font-family: "Inter Arrows", Futura, 'Avenir Next', sans-serif; font-weight: 600; fill: none; stroke: #5a3a3d; stroke-width: 0.07; }
 
   .motel[data-full] .motel-scene .no { fill: #ffd9d4; stroke: var(--red); filter: url(#motel-glow); }
   .motel-scene .vac { animation: motel-catch 2.2s steps(1, end) 0.7s both; }

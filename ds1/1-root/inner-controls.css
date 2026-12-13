@@ -104,6 +104,8 @@
   padding-inline: var(--ds-unit);
   background: color-mix(in srgb, var(--ds-notice-mark) 40%, transparent);
   --ds-notice-ink: var(--ds-text-color);
+  --ds-link-color: var(--ds-notice-ink);
+  --ds-link-visited-color: var(--ds-notice-ink);
 }
 
 .ds-notice--banner .ds-notice__mark {

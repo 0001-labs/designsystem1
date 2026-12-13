@@ -5,7 +5,7 @@
     --soft: #6a6862;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--ds-typeface-canon), 'Hiragino Mincho ProN', Georgia, serif;
+    font-family: "Inter Arrows", var(--ds-typeface-canon), 'Hiragino Mincho ProN', Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -13,14 +13,14 @@
   .wada button:focus-visible { outline: calc(2px * var(--ds-sf)) solid var(--ink); outline-offset: calc(2px * var(--ds-sf)); }
 
   .title { grid-column: 3 / span 12; grid-row: 3 / span 12; }
-  .title h1 { margin: 0; font-family: 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: calc(56px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.06em; }
+  .title h1 { margin: 0; font-family: "Inter Arrows", 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: calc(56px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.06em; }
   .title p { margin: 0; }
   .title .en { font-size: calc(20px * var(--ds-sf)); line-height: calc(1.5 * var(--u)); margin-top: var(--u); font-style: italic; }
   .title .after { margin-top: var(--u); color: var(--soft); font-size: calc(13px * var(--ds-sf)); }
 
   .volumes { grid-column: 3 / span 12; grid-row: 17 / span 9; display: grid; grid-auto-rows: calc(3 * var(--u)); }
   .volumes button { display: grid; grid-template-columns: calc(3 * var(--u)) 1fr auto; align-items: center; border-top: 1px solid #d6d4cd; }
-  .volumes button span { font-family: 'Hiragino Mincho ProN', serif; font-size: calc(18px * var(--ds-sf)); }
+  .volumes button span { font-family: "Inter Arrows", 'Hiragino Mincho ProN', serif; font-size: calc(18px * var(--ds-sf)); }
   .volumes small { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
   .volumes button[aria-current='true'] { font-style: italic; }
   .volumes button[aria-current='true'] span { color: #b5332a; }

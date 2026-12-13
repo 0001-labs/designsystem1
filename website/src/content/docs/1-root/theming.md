@@ -61,7 +61,7 @@ Document type uses `--ds-typeface-regular`, `--ds-typeface-mono`, `--ds-type-siz
 
 ### Spacing
 
-Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/#configure-the-stylesheet) for document setup and scaling.
+Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` is half a square. Component surfaces use their resolved `--ds-unit`. Keep rows, padding and gaps on this grid instead of introducing a separate spacing scale. See [Root overview](/#use-the-foundations) for document setup and scaling.
 
 <span id="dark-mode-support"></span>
 ## Dark mode

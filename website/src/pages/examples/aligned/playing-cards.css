@@ -8,7 +8,7 @@
     --blue: #26458f;
     --ds-yellow: #e9b631;
     color: var(--gold);
-    font-family: 'Big Caslon', 'Hoefler Text', Georgia, serif;
+    font-family: "Inter Arrows", 'Big Caslon', 'Hoefler Text', Georgia, serif;
     font-size: calc(16px * var(--ds-sf));
     line-height: var(--u);
     background:
@@ -17,8 +17,8 @@
   }
   .pc-defs { position: absolute; }
 
-  .pc-title { grid-column: var(--pcx, 3) / span 40; grid-row: 1 / span 2; align-self: end; margin: 0; font: italic calc(20px * var(--ds-sf)) / calc(2 * var(--u)) 'Snell Roundhand', 'Apple Chancery', serif; font-weight: 700; }
-  .pc-title span { font: calc(14px * var(--ds-sf)) / var(--u) 'Big Caslon', Georgia, serif; font-style: normal; opacity: 0.8; margin-left: calc(var(--u) / 2); }
+  .pc-title { grid-column: var(--pcx, 3) / span 40; grid-row: 1 / span 2; align-self: end; margin: 0; font: italic calc(20px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', serif; font-weight: 700; }
+  .pc-title span { font: calc(14px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Big Caslon', Georgia, serif; font-style: normal; opacity: 0.8; margin-left: calc(var(--u) / 2); }
   .pc-house { grid-column: var(--pcx, 3) / span 40; grid-row: -2 / span 1; margin: 0; font-size: calc(13px * var(--ds-sf)); opacity: 0.75; }
 
   .pc-table {
@@ -61,7 +61,7 @@
     color: var(--ink);
     fill: var(--ink);
     box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 calc(2px * var(--ds-sf)) calc(5px * var(--ds-sf)) rgb(0 20 10 / 0.35);
-    font-family: 'Bodoni 72', Didot, 'Big Caslon', Georgia, serif;
+    font-family: "Inter Arrows", 'Bodoni 72', Didot, 'Big Caslon', Georgia, serif;
   }
   .pc-card.pc-h, .pc-card.pc-d { color: var(--red); fill: var(--red); }
   .pc-rank { grid-column: 1; grid-row: 1; text-align: center; font-weight: 700; font-size: calc(15px * var(--k) * var(--ds-sf)); line-height: calc(var(--k) * var(--u)); letter-spacing: -0.1em; text-indent: -0.1em; }
@@ -115,8 +115,8 @@
 
   .pc-print { grid-column: var(--pcg, 21) / span 41; grid-row: -12 / span 9; width: 100%; height: 100%; overflow: visible; }
   .pc-rule { fill: none; stroke: var(--gold); stroke-width: 0.06; opacity: 0.6; }
-  .pc-arc-a { font-family: Copperplate, 'Copperplate Gothic Light', 'Big Caslon', serif; font-size: 0.62px; letter-spacing: 0.04em; fill: var(--gold); }
-  .pc-arc-b { font-family: 'Snell Roundhand', 'Apple Chancery', serif; font-size: 1.15px; font-weight: 700; fill: var(--gold); }
+  .pc-arc-a { font-family: "Inter Arrows", Copperplate, 'Copperplate Gothic Light', 'Big Caslon', serif; font-size: 0.62px; letter-spacing: 0.04em; fill: var(--gold); }
+  .pc-arc-b { font-family: "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', serif; font-size: 1.15px; font-weight: 700; fill: var(--gold); }
 
   :root[data-narrow] .pc-title, :root[data-narrow] .pc-house { grid-column: 2 / -2; grid-row: auto; }
   :root[data-narrow] .pc-title span { display: block; margin: 0; }

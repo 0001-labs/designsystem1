@@ -82,7 +82,7 @@ export class Select extends Menu {
     if (select && this.listed) {
       select.setAttribute("aria-haspopup", "listbox");
       select.setAttribute("aria-expanded", String(this.listOpen));
-      select.setAttribute("aria-controls", this.listId);
+      select.removeAttribute("aria-controls");
     } else if (select) {
       for (const name of ["aria-haspopup", "aria-expanded", "aria-controls"]) select.removeAttribute(name);
     }

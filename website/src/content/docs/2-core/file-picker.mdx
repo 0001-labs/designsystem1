@@ -21,11 +21,11 @@ or two squares with `compact`.
 `area` fills its container as an eight-square-high upload target, or four
 squares with `compact`. It uses the shared secondary face and wraps its label.
 Use it for a larger native drop target rather than drawing a product-owned well.
-Put decorative content in the `content` slot. Keep an accessible name on the
-native input. The composed button is inert and hidden from assistive technology
-so there is one control and one tab stop.
+Put decorative content in the `content` slot. `label` names the native input
+when it has no name of its own (`aria-label` or a `<label>`). The composed button
+is inert and hidden from assistive technology so there is one control and one tab stop.
 
-In React, register the element in the browser before hydration. The `label` attribute supplies the visible copy; the native input keeps its own accessible name, attributes and event handlers, and `className` and `style` on the host place the picker.
+In React, register the element in the browser before hydration. The `label` attribute supplies the visible copy and, unless the input has its own, its name; the native input keeps its attributes and event handlers, and `className` and `style` on the host place the picker.
 
 ```tsx
 <ds-file-picker label="Attach files" secondary>

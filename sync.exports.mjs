@@ -8,12 +8,10 @@ import { applePackage } from './scripts/native-apple.mjs';
 import { libraryPin, pinnedFiles, pinnedLibrary } from './scripts/library-pin.mjs';
 
 const rootStyles = ['one.css', 'grid.css', 'text.css', 'component-tokens.css', 'component-metrics.css', 'component-appearance.css', 'fonts.css', 'palette.css', 'page-navigation.css'];
-const importsText = ['one.css', 'controls.css'];
-const oneImports = ['fonts.css', 'palette.css', 'page-navigation.css'];
-const controlSheets = ['table.css', 'empty.css', 'notice.css', 'overlay.css', 'header.css', 'footer.css', 'document.css', 'bento.css', 'carousel.css', 'card.css', 'figures.css', 'progress.css', 'row.css', 'context.css', 'native-controls.css'];
+const arrowAssets = ['Inter-Arrows.woff2', 'Inter-LICENSE.md'];
 const writingSheets = { prose: 'prose.css', cjk: 'cjk.css', material: 'material.css' };
 const askedSheets = options => Object.entries(writingSheets).filter(([flag]) => options[flag]).map(([, file]) => file);
-const rootFonts = ['GT-America-Standard-Regular.woff2', 'GT-America-Standard-Medium.woff2', 'GT-America-Compressed-Regular.woff2', 'GT-Canon-M-Standard-Medium-Trial.woff2', 'Inter-Arrows.woff2', 'Iosevka-Regular.woff2', 'Inter-LICENSE.md', 'Iosevka-LICENSE.md'];
+const rootFonts = ['GT-America-Standard-Regular.woff2', 'GT-America-Standard-Medium.woff2', 'GT-America-Compressed-Regular.woff2', 'GT-Canon-M-Standard-Medium-Trial.woff2', ...arrowAssets, 'Iosevka-Regular.woff2', 'Iosevka-LICENSE.md'];
 const rootModules = {
   grid: ['grid.ts', 'constraints/layout-inspector.ts', 'constraints/grid-fit.ts', 'constraints/constraint-panel.ts', 'constraints/constraint-shortcut.ts', 'constraints/constraint-site.ts', 'constraints/constraints.ts', 'constraints/fault-lines.ts', 'constraints/button-label.ts', 'constraints/tag-label.ts', 'constraints/text-contrast.ts', 'constraints/word-wrap.ts', 'constraints/window-shape.ts', 'scaling.ts', 'constraints/contrast-watch.ts', 'constraints/contrast-selectors.ts', 'failures.ts'],
   'grid-fit': ['constraints/grid-fit.ts'],
@@ -114,12 +112,14 @@ export default {
         const styles = [...(options.styles ?? rootStyles), ...askedSheets(options)];
         for (const file of styles) {
           if (file !== 'inter-arrows.css' && !rootStyles.includes(file) && !Object.values(writingSheets).includes(file)) throw new Error(`Unknown root stylesheet: ${file}`);
-          files[file] = read(`ds1/1-root/${file}`);
         }
-        if (options.nativeControls) for (const file of [...controlSheets, 'controls.css']) files[file] = read(`ds1/1-root/${file}`);
-        if (Object.keys(files).some(file => importsText.includes(file))) files['text.css'] = read('ds1/1-root/text.css');
-        if (files['one.css']) for (const file of oneImports) files[file] ??= read(`ds1/1-root/${file}`);
-        if (options.fonts !== false) for (const font of rootFonts) files[`fonts/${font}`] = read(`ds1/1-root/fonts/${font}`);
+        if (options.nativeControls) styles.push('controls.css');
+        for (const sheet of styles) {
+          if (files[sheet]) continue;
+          for (const [path, content] of moduleGraph(read, `1-root/${sheet}`)) files[posix.relative('1-root', path)] = content;
+        }
+        const fonts = options.fonts !== false ? rootFonts : files['inter-arrows.css'] ? arrowAssets : [];
+        for (const font of fonts) files[`fonts/${font}`] = read(`ds1/1-root/fonts/${font}`);
         for (const name of options.modules ?? []) {
           if (!Object.hasOwn(rootModules, name)) throw new Error(`Unknown page script: ${name}`);
           for (const file of rootModules[name]) files[posix.join(options.scriptsTo ?? '.', '1-root', file)] = read(`ds1/1-root/${file}`);
@@ -148,10 +148,11 @@ export default {
       },
     },
     components: {
-      files({ source, options, git }) {
+      files({ source, options, git, read }) {
         if (!Array.isArray(options.components) || !options.components.length) throw new Error('Name the components to copy: "components": ["button", …]');
         if (options.react !== undefined) throw new Error('The React adapters are gone: remove "react" and use the ds-* elements in React');
         const { components, files } = componentGraph(join(source, 'ds1'), options.components, { nativeControls: options.nativeControls === true });
+        for (const asset of arrowAssets) files.set(`1-root/fonts/${asset}`, read(`ds1/1-root/fonts/${asset}`));
         const hashes = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)).map(([file, content]) => [file, createHash('sha256').update(content).digest('hex')]));
         const tracked = [...files.keys()].filter(file => file !== 'components.ts').map(file => `ds1/${file}`);
         const commit = git(['log', '-1', '--format=%H', '--', ...tracked]) || git(['rev-parse', 'HEAD']);
@@ -168,8 +169,10 @@ export default {
     },
     email: {
       files({ read, options }) {
+        const email = options.email ?? 'shared/design-system-1/email.ts';
         return {
-          [options.email ?? 'shared/design-system-1/email.ts']: read('ds1/extensions/mailkit/index.ts'),
+          [email]: read('ds1/extensions/mailkit/index.ts'),
+          [posix.join(posix.dirname(email), 'inter-arrows.ts')]: read('ds1/extensions/mailkit/inter-arrows.ts'),
           [options.font ?? 'public/fonts/GT-America-Standard-Regular.woff2']: read('ds1/1-root/fonts/GT-America-Standard-Regular.woff2'),
         };
       },

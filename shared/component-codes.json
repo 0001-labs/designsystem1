@@ -406,7 +406,7 @@
   {
     "id": "component:/4-page/page/",
     "code": "PAGE",
-    "label": "Page",
+    "label": "View",
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/page/",

@@ -15,7 +15,7 @@ export default async function BridgeDisplay(ctx: Ctx<any>) {
     { id: 'K-22', kind: 'unknown', name: 'Drive wake, faint', bearing: 256, range: 0.92, closing: '+0.7' },
     { id: 'K-25', kind: 'friend', name: 'Survey skiff Wren', bearing: 309, range: 0.55, closing: '−1.1' },
     { id: 'K-30', kind: 'unknown', name: 'Debris field', bearing: 344, range: 0.74, closing: '+0.2' },
-  ];
+  ] as const;
   const SHIELDS = [
     { name: 'Fore', level: 13 },
     { name: 'Starboard', level: 9 },

@@ -1,0 +1,110 @@
+import { always, eventually, now } from "@antithesishq/bombadil";
+import { extract } from "@antithesishq/bombadil/browser";
+
+const BROKEN = /(^|[^\w-])(NaN|undefined|\[object Object\])($|[^\w-])/;
+const NAMED = ["aria-label", "aria-valuetext", "aria-valuenow", "title", "alt", "placeholder"];
+const NUMBERS = ["aria-valuenow", "aria-valuemin", "aria-valuemax"];
+const REFERENCES = ["aria-controls", "aria-labelledby", "aria-describedby", "aria-activedescendant", "aria-owns"];
+const LIMIT = 6;
+const CONTROLS = "input:not([type=hidden]), select, textarea, button, [role=button], [role=checkbox], [role=radio], [role=switch], [role=tab], [role=menuitem], [role=option], [role=slider], [role=spinbutton], [role=combobox], [role=textbox]";
+
+type Root = Document | ShadowRoot;
+
+const shadows = (root: Root): ShadowRoot[] => [...root.querySelectorAll("*")].flatMap(element => element.shadowRoot ? [element.shadowRoot, ...shadows(element.shadowRoot)] : []);
+const documents = (document: Document): Document[] => [document, ...[...document.querySelectorAll("iframe")].flatMap(frame => {
+  try { return frame.contentDocument?.body ? documents(frame.contentDocument) : []; } catch { return []; }
+})];
+const where = (element: Element) => {
+  const root = element.getRootNode();
+  const host = root.nodeType === 11 && (root as ShadowRoot).host ? (root as ShadowRoot).host.localName + " " : "";
+  const page = element.ownerDocument.defaultView?.frameElement ? element.ownerDocument.location.pathname + " " : "";
+  return `${page}${host}${element.localName}${element.id ? "#" + element.id : ""}`;
+};
+const shown = (element: Element) => {
+  for (let at: Element | null = element; at; at = at.parentElement ?? ((at.getRootNode() as ShadowRoot).host ?? null)) {
+    const style = at.ownerDocument.defaultView!.getComputedStyle(at);
+    if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return false;
+  }
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.height > 0;
+};
+const spoken = (node: Node): string => {
+  if (node.nodeType === 3) return node.textContent ?? "";
+  if (node.nodeType !== 1 && node.nodeType !== 11) return "";
+  if (node.nodeType === 1) {
+    const element = node as Element;
+    if (element.getAttribute("aria-hidden") === "true") return "";
+    if (element.getAttribute("aria-label")?.trim()) return element.getAttribute("aria-label")!;
+    if (element.localName === "slot") {
+      const assigned = (element as HTMLSlotElement).assignedNodes({ flatten: true });
+      return (assigned.length ? assigned : [...element.childNodes]).map(spoken).join("");
+    }
+    if (element.shadowRoot) return spoken(element.shadowRoot);
+  }
+  return [...node.childNodes].map(spoken).join("");
+};
+const deepest = (root: Document | ShadowRoot): Element | null => {
+  const active = root.activeElement;
+  if (!active) return null;
+  if (active.shadowRoot?.activeElement) return deepest(active.shadowRoot) ?? active;
+  if (active.localName === "iframe") {
+    try { const inner = (active as HTMLIFrameElement).contentDocument; if (inner?.activeElement && inner.activeElement !== inner.body) return deepest(inner); } catch { return active; }
+  }
+  return active;
+};
+
+const papercuts = extract(state => {
+  const pages = documents(state.document);
+  const components = pages.flatMap(document => shadows(document).filter(root => root.host.localName.startsWith("ds-")));
+  const words: string[] = [];
+  for (const root of components) {
+    const walker = root.ownerDocument.createTreeWalker(root, 4);
+    for (let node = walker.nextNode(); node && words.length < LIMIT; node = walker.nextNode()) {
+      const text = node.textContent?.trim() ?? "";
+      if (BROKEN.test(text) && node.parentElement && shown(node.parentElement)) words.push(`${where(node.parentElement)}: "${text.slice(0, 60)}"`);
+    }
+  }
+  const named = [...components, ...pages].flatMap(root => [...root.querySelectorAll(NAMED.map(name => `[${name}]`).join(","))]);
+  for (const element of named) for (const name of NAMED) {
+    const value = element.getAttribute(name);
+    if (value !== null && BROKEN.test(value) && words.length < LIMIT) words.push(`${where(element)} ${name}="${value.slice(0, 60)}"`);
+  }
+  const numbers = [...components, ...pages].flatMap(root => [...root.querySelectorAll(NUMBERS.map(name => `[${name}]`).join(","))]).flatMap(element => {
+    const [value, min, max] = NUMBERS.map(name => element.getAttribute(name));
+    const bad = [value, min, max].some(text => text !== null && !Number.isFinite(Number(text)))
+      || (value !== null && min !== null && Number(value) < Number(min)) || (value !== null && max !== null && Number(value) > Number(max));
+    return bad ? [`${where(element)} aria-valuenow="${value}" min="${min}" max="${max}"`] : [];
+  }).slice(0, LIMIT);
+  const references = [...components, ...pages].flatMap(root => [...root.querySelectorAll(REFERENCES.map(name => `[${name}]`).join(","))].flatMap(element => REFERENCES.flatMap(name => {
+    const ids = (element.getAttribute(name) ?? "").split(/\s+/).filter(Boolean);
+    const scope = element.getRootNode() as Root;
+    const missing = ids.filter(id => !scope.getElementById?.(id) && !(scope as ShadowRoot).querySelector?.(`#${CSS.escape(id)}`));
+    return missing.length ? [`${where(element)} ${name}="${missing.join(" ")}" names nothing in its root`] : [];
+  }))).slice(0, LIMIT);
+  const unnamed = [...components, ...pages].flatMap(root => [...root.querySelectorAll(CONTROLS)]).filter(element => {
+    if ((element as HTMLButtonElement).disabled || element.closest("[inert], [aria-hidden=true]") || !shown(element)) return false;
+    if (element.getAttribute("aria-label")?.trim() || element.getAttribute("aria-labelledby") || element.getAttribute("title")?.trim()) return false;
+    if ((element as HTMLInputElement).labels?.length) return false;
+    const type = element.getAttribute("type");
+    if (element.localName === "input" && ["submit", "reset", "button"].includes(type ?? "")) return !(element as HTMLInputElement).value;
+    if (element.localName === "input" || element.localName === "select" || element.localName === "textarea") return !element.getAttribute("placeholder")?.trim();
+    return !spoken(element).trim() && !element.querySelector("img[alt]:not([alt=''])");
+  }).slice(0, LIMIT).map(where);
+  const focus = deepest(state.document);
+  const lost = focus && focus !== state.document.body && focus !== state.document.documentElement && focus.localName !== "iframe" && !shown(focus);
+  return {
+    no_broken_words: words,
+    aria_numbers_are_numbers: numbers,
+    aria_references_resolve: references,
+    focus_stays_visible: lost ? [where(focus)] : [],
+    controls_have_names: unnamed,
+  };
+});
+
+const holds = (failing: () => boolean, seconds: number) => always(now(failing).implies(eventually(() => !failing()).within(seconds, "seconds")));
+
+export const no_broken_words = holds(() => papercuts.current.no_broken_words.length > 0, 3);
+export const aria_numbers_are_numbers = holds(() => papercuts.current.aria_numbers_are_numbers.length > 0, 3);
+export const aria_references_resolve = holds(() => papercuts.current.aria_references_resolve.length > 0, 3);
+export const controls_have_names = holds(() => papercuts.current.controls_have_names.length > 0, 3);
+export const focus_stays_visible = holds(() => papercuts.current.focus_stays_visible.length > 0, 3);

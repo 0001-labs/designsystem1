@@ -6,12 +6,12 @@
     --beak: #f26a21;
     --paper: #fdfdfb;
     color: var(--navy);
-    font-family: 'Iowan Old Style', Charter, Georgia, serif;
+    font-family: "Inter Arrows", 'Iowan Old Style', Charter, Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
     background: var(--sea);
   }
-  .air h1, .air h2, .air b, .air-head, .air-list, .air-card { font-family: Futura, 'Trebuchet MS', sans-serif; }
+  .air h1, .air h2, .air b, .air-head, .air-list, .air-card { font-family: "Inter Arrows", Futura, 'Trebuchet MS', sans-serif; }
 
   .air-head { grid-column: 2 / -2; grid-row: 2 / span 2; display: grid; grid-template-columns: 1fr auto calc(4 * var(--u)); align-items: start; border-bottom: 2px solid var(--navy); }
   .air-head p { margin: 0; }
@@ -33,7 +33,7 @@
   .air-map.choosing .air-arc.on { opacity: 1; stroke: var(--navy); stroke-width: 0.18; }
   .air-hub circle { fill: var(--beak); }
   .air-hub .inner { fill: var(--navy); }
-  .air-hub text, .air-city text { font: 700 0.7px Futura, 'Trebuchet MS', sans-serif; fill: var(--navy); }
+  .air-hub text, .air-city text { font: 700 0.7px "Inter Arrows", Futura, 'Trebuchet MS', sans-serif; fill: var(--navy); }
   .air-hub text { font-size: 0.9px; }
   .air-city { cursor: pointer; outline: none; }
   .air-city .hit { fill: transparent; }
@@ -74,7 +74,7 @@
   .air-seat.exit { fill: var(--beak); }
   .air-seat:hover, .air-seat:focus-visible { stroke: #fff; stroke-width: 0.12; }
   .air-seat.picked { fill: #ffe14d; }
-  .air-row { font: 700 0.5px Futura, sans-serif; fill: #8ea6c4; }
+  .air-row { font: 700 0.5px "Inter Arrows", Futura, sans-serif; fill: #8ea6c4; }
   .air-prop { fill: #c9d3dc; }
   .air-galley { fill: #2d4c78; }
   .air-seat-note { margin: var(--u) 0 0; font-size: calc(12px * var(--ds-sf)); max-width: calc(22 * var(--u)); min-height: calc(2 * var(--u)); }

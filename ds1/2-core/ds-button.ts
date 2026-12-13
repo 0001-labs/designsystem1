@@ -69,6 +69,7 @@ export class Button extends Control {
   declare plain: boolean;
   declare private _fieldsetDisabled: boolean;
   private splitRole = false;
+  private splitName = false;
   get splitDisabled(): boolean { return this.disabled || this._fieldsetDisabled; }
   private splitLanguageChanged = () => { if (this.split) this.requestUpdate(); };
 
@@ -149,6 +150,9 @@ export class Button extends Control {
   private syncSplitRole() {
     if (this.split && !this.hasAttribute("role")) { this.setAttribute("role", "group"); this.splitRole = true; }
     else if (!this.split && this.splitRole) { this.removeAttribute("role"); this.splitRole = false; this.syncControl(); }
+    const name = this.splitRole && this.label ? this.label : "";
+    if (name && (this.splitName || !this.hasAttribute("aria-label"))) { this.setAttribute("aria-label", name); this.splitName = true; }
+    else if (!name && this.splitName) { this.removeAttribute("aria-label"); this.splitName = false; }
   }
 
   private choiceContrast?: ChoiceContrast;
@@ -175,6 +179,17 @@ export class Button extends Control {
     if (this.control === "slotted") this.querySelector<HTMLElement>(":scope > :is(button, a)")?.focus(options);
     else if (this.hostControl) super.focus(options);
     else this.shadowRoot?.querySelector<HTMLElement>('[part="control"]')?.focus(options);
+  }
+
+  static get observedAttributes() { return [...super.observedAttributes, "aria-label"]; }
+
+  attributeChangedCallback(name: string, old: string | null, value: string | null) {
+    super.attributeChangedCallback(name, old, value);
+    if (name === "aria-label" && old !== value) this.requestUpdate();
+  }
+
+  private get controlName(): string | undefined {
+    return this.label || (this.splitName ? "" : this.getAttribute("aria-label")) || undefined;
   }
 
   connectedCallback() {
@@ -225,7 +240,7 @@ export class Button extends Control {
         rel=${ifDefined(disabled || !rel ? undefined : rel)}
         role=${ifDefined(disabled ? "link" : undefined)}
         aria-disabled=${ifDefined(disabled ? "true" : undefined)}
-        aria-label=${ifDefined(this.label || undefined)}
+        aria-label=${ifDefined(this.controlName)}
         @click=${this._handleClick}
       >${content}</a>`;
     }
@@ -237,7 +252,7 @@ export class Button extends Control {
         ?primary=${this.primary}
         ?secondary=${this.secondary}
         ?disabled=${this.splitDisabled}
-        aria-label=${ifDefined(this.label || undefined)}
+        aria-label=${ifDefined(this.controlName)}
         @click=${this._handleClick}
       >
         ${content}

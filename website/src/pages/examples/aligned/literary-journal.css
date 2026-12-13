@@ -7,7 +7,7 @@
       linear-gradient(90deg, rgba(60, 55, 45, 0.13), rgba(60, 55, 45, 0.04) calc(var(--u) * 0.6), transparent calc(var(--u) * 1.5)),
       #fbfbf9;
     color: var(--ink);
-    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-family: "Inter Arrows", 'Iowan Old Style', Palatino, Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
     font-variant-numeric: oldstyle-nums proportional-nums;

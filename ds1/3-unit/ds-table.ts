@@ -135,7 +135,11 @@ export class DsTable extends LitElement {
       this.table?.style.removeProperty('width'); this.table?.style.removeProperty('table-layout');
       this.renderRoot.querySelectorAll<HTMLElement>('col').forEach(col => col.style.removeProperty('width'));
     }
-    if (changed.has("data") && this.settle) this.place(false);
+    if (changed.has("data") && this.settle) {
+      if (this.grip === this.settle.from) this.grip = this.settle.to;
+      this.status = words("Row {from} moved to {to}", { from: this.settle.from + 1, to: this.settle.to + 1 });
+      this.place(false);
+    }
     if (this.grip >= this.data.length) this.grip = Math.max(0, this.data.length - 1);
   }
 
@@ -361,8 +365,6 @@ export class DsTable extends LitElement {
     const event = new CustomEvent<TableMoveDetail>("table-move", { detail: { from, to }, bubbles: true, composed: true, cancelable: true });
     const accepted = this.dispatchEvent(event);
     if (accepted && this.settle) this.data = moveRow(this.data, from, to);
-    if (this.grip === from) this.grip = to;
-    this.status = words("Row {from} moved to {to}", { from: from + 1, to: to + 1 });
     this.requestUpdate();
   }
 

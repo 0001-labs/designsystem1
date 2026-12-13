@@ -39,26 +39,48 @@ export class Tooltip extends LitElement {
       this.focused = false;
       this._visible = this.hovered;
     });
-    this.addEventListener("keydown", event => {
-      if (event.key === "Escape") this._visible = false;
-    });
   }
 
   static styles = unsafeCSS(styles);
 
   private languageChanged = () => this.requestUpdate();
 
+  private following = false;
+
+  private follow = () => {
+    if (this._visible) this.place();
+  };
+
+  private track(on: boolean) {
+    if (on === this.following) return;
+    this.following = on;
+    if (on) {
+      window.addEventListener("scroll", this.follow, { capture: true, passive: true });
+      window.addEventListener("resize", this.follow);
+    } else {
+      window.removeEventListener("scroll", this.follow, { capture: true });
+      window.removeEventListener("resize", this.follow);
+    }
+  }
+
+  private escape = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && this._visible) this._visible = false;
+  };
+
   connectedCallback(): void {
     super.connectedCallback();
     this.requestUpdate();
     window.addEventListener("language-changed", this.languageChanged);
     window.addEventListener("translations-loaded", this.languageChanged);
+    document.addEventListener("keydown", this.escape);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener("language-changed", this.languageChanged);
     window.removeEventListener("translations-loaded", this.languageChanged);
+    document.removeEventListener("keydown", this.escape);
+    this.track(false);
     this.releaseDescription();
     this.hovered = this.focused = this._visible = false;
   }
@@ -100,6 +122,7 @@ export class Tooltip extends LitElement {
   updated(): void {
     this.describe();
     const bubble = this.shadowRoot?.querySelector<HTMLElement>(".bubble");
+    this.track(this._visible);
     if (this._visible) this.place();
     else if (bubble && open(bubble)) bubble.hidePopover();
   }

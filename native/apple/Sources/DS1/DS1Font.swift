@@ -12,27 +12,29 @@ public enum DS1Font {
         case figures = "OlivettiDot-Regular"
     }
 
-    public static let registered: Set<String> = {
+    private static let descriptors: [String: CTFontDescriptor] = {
         guard let folder = Bundle.module.url(forResource: "Fonts", withExtension: nil),
               let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        else { return [] }
-        var names = Set<String>()
+        else { return [:] }
+        var names = [String: CTFontDescriptor]()
         for file in files where file.pathExtension == "woff2" || file.pathExtension == "ttf" || file.pathExtension == "otf" {
             guard let data = try? Data(contentsOf: file) as CFData,
                   let descriptors = CTFontManagerCreateFontDescriptorsFromData(data) as? [CTFontDescriptor]
             else { continue }
             CTFontManagerRegisterFontsForURL(file as CFURL, .process, nil)
             for d in descriptors {
-                if let name = CTFontDescriptorCopyAttribute(d, kCTFontNameAttribute) as? String { names.insert(name) }
+                if let name = CTFontDescriptorCopyAttribute(d, kCTFontNameAttribute) as? String { names[name] = d }
             }
         }
         return names
     }()
 
+    public static let registered = Set(descriptors.keys)
+
     public static func isAvailable(_ face: Face) -> Bool { registered.contains(face.rawValue) }
 
     public static func ctFont(_ face: Face, size: CGFloat) -> CTFont {
-        guard isAvailable(face) else {
+        guard let descriptor = descriptors[face.rawValue] else {
             #if canImport(UIKit)
             let system = face == .mono ? UIFont.monospacedSystemFont(ofSize: size, weight: .regular) : UIFont.systemFont(ofSize: size, weight: face == .medium ? .medium : .regular)
             #else
@@ -40,6 +42,7 @@ public enum DS1Font {
             #endif
             return system as CTFont
         }
+        if face == .arrows { return CTFontCreateWithFontDescriptor(descriptor, size, nil) }
         var attributes: [CFString: Any] = [kCTFontNameAttribute: face.rawValue]
         if face == .regular || face == .medium || face == .compressed {
             attributes[kCTFontFeatureSettingsAttribute] = [[kCTFontOpenTypeFeatureTag: "ss05", kCTFontOpenTypeFeatureValue: 1]]

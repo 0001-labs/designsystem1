@@ -6,7 +6,7 @@
     --ink: #2b2a28;
     background: #3a2718;
     color: var(--ink);
-    font-family: 'American Typewriter', 'Courier New', monospace;
+    font-family: "Inter Arrows", 'American Typewriter', 'Courier New', monospace;
   }
   .mineral p { margin: 0; }
   .mineral-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }

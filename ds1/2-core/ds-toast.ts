@@ -11,6 +11,7 @@ import {
   listenForToasts,
 } from "../1-root/toast-queue";
 import type { ToastButton, ToastData, ToastId, ToastPosition, ToastSignal as Signal } from "../1-root/toast-queue";
+import { getText } from "../1-root/words";
 import "./ds-icon";
 import styles from "./styles/ds-toast.css?inline";
 
@@ -152,13 +153,19 @@ export class Toaster extends LitElement {
     }
   };
 
+  private returnFocus?: HTMLElement;
+
   private hotkey = (event: KeyboardEvent) => {
     const list = this.renderRoot.querySelector("ol");
     if (event.altKey && event.code === "KeyT" && this.live.length) {
+      const active = document.activeElement;
+      if (!this._focused) this.returnFocus = active instanceof HTMLElement && active !== document.body ? active : undefined;
       this._focused = true;
       list?.focus();
     } else if (event.key === "Escape" && this._focused) {
       this._focused = false;
+      this.returnFocus?.focus();
+      this.returnFocus = undefined;
     }
   };
 
@@ -260,7 +267,7 @@ export class Toaster extends LitElement {
     return html`<li
       class="toast"
       role="status"
-      tabindex="0"
+      tabindex=${item.index < this.visibleToasts && !item.removed ? "0" : "-1"}
       aria-live=${data.important ? "assertive" : "polite"}
       aria-atomic="true"
       data-type=${data.type}
@@ -283,7 +290,7 @@ export class Toaster extends LitElement {
         </div>
         ${data.cancel ? this.renderButton(item, data.cancel, "cancel") : nothing}
         ${data.action ? this.renderButton(item, data.action, "action") : nothing}
-        ${closeButton ? html`<button class="close" type="button" aria-label=${this.closeLabel} @click=${() => this.removeToast(data.id)}><ds-icon type="close"></ds-icon></button>` : nothing}
+        ${closeButton ? html`<button class="close" type="button" aria-label=${getText(this.closeLabel) || this.closeLabel} @click=${() => this.removeToast(data.id)}><ds-icon type="close"></ds-icon></button>` : nothing}
       </div>
     </li>`;
   }
@@ -299,7 +306,7 @@ export class Toaster extends LitElement {
     const frontHeight = live.length ? this.heights.get(live[0]!.data.id) ?? 0 : 0;
     const gaps = Math.max(0, live.length - 1);
     const [y, x] = this.position.split("-") as ["top" | "bottom", "left" | "center" | "right"];
-    return html`<section aria-label=${`${this.label} alt+T`} aria-live="polite" aria-relevant="additions text" aria-atomic="false">
+    return html`<section aria-label=${`${getText(this.label) || this.label} alt+T`} aria-live="polite" aria-relevant="additions text" aria-atomic="false">
       <ol
         popover=${this.contained ? nothing : "manual"}
         tabindex="-1"

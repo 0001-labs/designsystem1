@@ -18,8 +18,8 @@
 }
 
 :host([type="language"]) button:lang(ja) {
-  --ds-typeface-regular: var(--ds-typeface-regular-jp, sans-serif);
+  --ds-typeface-regular: "Inter Arrows", var(--ds-typeface-regular-jp, sans-serif);
 }
 :host([type="language"]) button:lang(zh) {
-  --ds-typeface-regular: var(--ds-typeface-regular-zh, sans-serif);
+  --ds-typeface-regular: "Inter Arrows", var(--ds-typeface-regular-zh, sans-serif);
 }

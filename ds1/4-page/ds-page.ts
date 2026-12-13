@@ -10,9 +10,14 @@ import inner from "../1-root/inner-controls.css?inline";
 import styles from "./styles/ds-page.css?inline";
 
 const MAIN = "main, [role='main']";
+const columnSquares = (squares: number) => Math.max(4, Math.min(24, Math.round(squares || 12)));
+const splitShare = (share: number) => Math.max(0.1, Math.min(0.9, Number.isFinite(share) ? share : 0.5));
 
-export type PageLayout = "sidebar" | "split" | "inspector" | "column" | "centered" | "tiles";
-export const PAGE_LAYOUTS: readonly PageLayout[] = ["sidebar", "split", "inspector", "column", "centered", "tiles"];
+export type ViewLayout = "sidebar" | "split" | "inspector" | "column" | "centered" | "tiles";
+export const VIEW_LAYOUTS: readonly ViewLayout[] = ["sidebar", "split", "inspector", "column", "centered", "tiles"];
+
+export type PageLayout = ViewLayout;
+export const PAGE_LAYOUTS = VIEW_LAYOUTS;
 
 export class Page extends LitElement {
   static properties = {
@@ -38,7 +43,7 @@ export class Page extends LitElement {
   declare navWidth: number;
   declare resizeKey: string | undefined;
   declare split: number;
-  declare layout: PageLayout;
+  declare layout: ViewLayout;
   declare divided: boolean;
   declare measure: number | undefined;
   declare fill: boolean;
@@ -76,7 +81,7 @@ export class Page extends LitElement {
   private readonly syncLandmark = () => {
     const slot = this.renderRoot?.querySelector?.<HTMLSlotElement>("slot:not([name])");
     const given = slot?.assignedElements({ flatten: true }).some(element => element.matches(MAIN) || !!element.querySelector(MAIN));
-    const inside = !!this.parentElement?.closest(`${MAIN}, ds-page`);
+    const inside = !!this.parentElement?.closest(`${MAIN}, ds-view, ds-page`);
     this.landmark = !given && !inside;
   };
 
@@ -240,14 +245,14 @@ export class Page extends LitElement {
   private resizer(area: "nav" | "aside" = "nav") {
     if (!this.resizable || !["sidebar", "split", "inspector"].includes(this.layout)) return undefined;
     const column = this.layout !== "split";
-    return html`<div class="resize resize-${area}" data-resize=${area} part=${area === "aside" ? "resize-aside" : "resize"} role="separator" tabindex="0" aria-label=${area === "aside" ? "Resize inspector" : column ? "Resize sidebar" : "Resize columns"} aria-orientation="vertical" aria-valuemin=${column ? 4 : 0} aria-valuemax=${column ? 24 : 100} aria-valuenow=${column ? (area === "aside" ? this.asideWidth : this.navWidth) : Math.round(this.split * 100)} @pointerdown=${this.startResize} @pointermove=${this.resizePointer} @pointerup=${this.endResize} @pointercancel=${this.endResize} @lostpointercapture=${this.endResize} @keydown=${this.resizeKeyboard} @dblclick=${() => this.resetResize(area)}></div>`;
+    return html`<div class="resize resize-${area}" data-resize=${area} part=${area === "aside" ? "resize-aside" : "resize"} role="separator" tabindex="0" aria-label=${area === "aside" ? "Resize inspector" : column ? "Resize sidebar" : "Resize columns"} aria-orientation="vertical" aria-valuemin=${column ? 4 : 0} aria-valuemax=${column ? 24 : 100} aria-valuenow=${column ? columnSquares(area === "aside" ? this.asideWidth : this.navWidth) : Math.round(splitShare(this.split) * 100)} @pointerdown=${this.startResize} @pointermove=${this.resizePointer} @pointerup=${this.endResize} @pointercancel=${this.endResize} @lostpointercapture=${this.endResize} @keydown=${this.resizeKeyboard} @dblclick=${() => this.resetResize(area)}></div>`;
   }
 
   render() {
     const label = getText(this.drawerLabel || "Menu") || this.drawerLabel || "Menu";
     const close = getText("Close") || "Close";
     return html`
-      <div class="page" part="page" ?data-toggle-outside=${!!this.drawerToggle} style=${ifDefined([measureStyle(this.measure), this.resizable && this.layout !== "split" ? `--ds-page-nav: var(--ds-page-resize-width, calc(${Math.max(4, Math.min(24, Math.round(this.navWidth || 12)))} * var(--ds-unit)))` : undefined, this.resizable && this.layout === "inspector" ? `--ds-page-aside: var(--ds-page-resize-aside, calc(${Math.max(4, Math.min(24, Math.round(this.asideWidth || 12)))} * var(--ds-unit)))` : undefined, this.resizable ? `--ds-page-split: ${Math.max(0.1, Math.min(0.9, Number.isFinite(this.split) ? this.split : 0.5))}` : undefined].filter(Boolean).join("; ") || undefined)}>
+      <div class="page" part="page" ?data-toggle-outside=${!!this.drawerToggle} style=${ifDefined([measureStyle(this.measure), this.resizable && this.layout !== "split" ? `--ds-page-nav: var(--ds-page-resize-width, calc(${columnSquares(this.navWidth)} * var(--ds-unit)))` : undefined, this.resizable && this.layout === "inspector" ? `--ds-page-aside: var(--ds-page-resize-aside, calc(${columnSquares(this.asideWidth)} * var(--ds-unit)))` : undefined, this.resizable ? `--ds-page-split: ${splitShare(this.split)}` : undefined].filter(Boolean).join("; ") || undefined)}>
         <div class="bar" part="bar" ?hidden=${!this.drawer || !!this.drawerToggle}>
           <button class="ds-button ds-button--icon ds-overlay__toggle" part="drawer-toggle" type="button" aria-label=${label} aria-controls="drawer" aria-expanded="false">
             ${this.drawer && !this.drawerToggle ? html`<ds-icon type="menu" size="large" aria-hidden="true"></ds-icon><ds-icon type="close" size="large" aria-hidden="true"></ds-icon>` : nothing}
@@ -293,10 +298,14 @@ function empty(node: Node): boolean {
   return node.nodeType !== Node.ELEMENT_NODE || (node as Element).hasAttribute("hidden");
 }
 
+export class View extends Page {}
+
+define("ds-view", View);
 define("ds-page", Page);
 
 declare global {
   interface HTMLElementTagNameMap {
+    "ds-view": View;
     "ds-page": Page;
   }
 }

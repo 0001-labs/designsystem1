@@ -44,9 +44,9 @@ extension DS1Font {
 
         enum Kind { case text, arrow, figure, digit }
         var pieces: [(Character, Kind, CGFloat)] = string.map { character in
-            let scalar = character.unicodeScalars.count == 1 ? character.unicodeScalars.first : nil
-            if let scalar, arrowCharacters.contains(scalar) { return (character, .arrow, tracking) }
-            if figures, let scalar, figureCharacters.contains(scalar) {
+            let scalars = character.unicodeScalars
+            if let first = scalars.first, arrowCharacters.contains(first) { return (character, .arrow, tracking) }
+            if figures, scalars.count == 1, let scalar = scalars.first, figureCharacters.contains(scalar) {
                 return (character, cells && CharacterSet.decimalDigits.contains(scalar) ? .digit : .figure, tracking)
             }
             return (character, .text, tracking)

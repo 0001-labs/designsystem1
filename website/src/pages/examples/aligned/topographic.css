@@ -5,7 +5,7 @@
     --blue: #2f83c5;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+    font-family: "Inter Arrows", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -16,9 +16,9 @@
   .tp-place { font-size: 0.5px; fill: var(--ink); }
   .tp-spot { font-size: 0.4px; fill: var(--ink); }
   .tp-fell { font-size: 0.62px; letter-spacing: 0.12px; text-anchor: middle; fill: #5a3a1c; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 0.16px; }
-  .tp-water { font-family: "Hoefler Text", "Baskerville", Georgia, serif; font-style: italic; font-size: 0.72px; text-anchor: middle; fill: #1f6aa5; letter-spacing: 0.06px; }
-  .tp-woodname { font-family: "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.5px; text-anchor: middle; fill: #2d6324; paint-order: stroke; stroke: #e2efd4; stroke-width: 0.14px; }
-  .tp-beck { font-family: "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.42px; fill: #1f6aa5; paint-order: stroke; stroke: var(--paper); stroke-width: 0.12px; }
+  .tp-water { font-family: "Inter Arrows", "Hoefler Text", "Baskerville", Georgia, serif; font-style: italic; font-size: 0.72px; text-anchor: middle; fill: #1f6aa5; letter-spacing: 0.06px; }
+  .tp-woodname { font-family: "Inter Arrows", "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.5px; text-anchor: middle; fill: #2d6324; paint-order: stroke; stroke: #e2efd4; stroke-width: 0.14px; }
+  .tp-beck { font-family: "Inter Arrows", "Hoefler Text", Georgia, serif; font-style: italic; font-size: 0.42px; fill: #1f6aa5; paint-order: stroke; stroke: var(--paper); stroke-width: 0.12px; }
 
   .tp-panel { grid-column: -14 / -2; grid-row: 2 / -2; display: grid; grid-template-rows: auto auto auto auto auto auto 1fr; align-content: start; }
   .tp-sheet { margin: 0; font-size: calc(54px * var(--ds-sf)); line-height: calc(3 * var(--u)); font-weight: 600; letter-spacing: -0.02em; }

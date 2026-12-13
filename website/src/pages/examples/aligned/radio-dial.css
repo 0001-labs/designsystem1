@@ -2,7 +2,7 @@
   .radio {
     --walnut: #4a2816;
     --gilt: #d9b56a;
-    --dial-sans: 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular);
+    --dial-sans: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular);
     background: radial-gradient(ellipse at 50% 25%, #2c1f17, #17110e 70%);
     color: #ead9b8;
     font-family: var(--dial-sans);
@@ -66,7 +66,7 @@
     left: 50%;
     bottom: calc(4 * var(--u));
     transform: translateX(-50%);
-    font: calc(30px * var(--ds-sf)) / calc(2 * var(--u)) 'Snell Roundhand', 'Apple Chancery', 'Zapfino', cursive;
+    font: calc(30px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', 'Zapfino', cursive;
     color: var(--gilt);
     background: var(--walnut);
     padding-inline: var(--u);
@@ -81,7 +81,7 @@
   .rd-eye { width: calc(5 * var(--u)); height: calc(5 * var(--u)); filter: drop-shadow(0 0 calc(var(--u) / 2) rgb(80 255 120 / 0.45)); }
   .rd-freq { font-size: calc(13px * var(--ds-sf)); color: var(--gilt); font-variant-numeric: tabular-nums; }
   .rd-now { min-height: 0; overflow: hidden; }
-  .rd-now h2 { font: italic calc(26px * var(--ds-sf)) / calc(2 * var(--u)) 'Bodoni 72', Didot, 'Bodoni MT', Georgia, serif; color: #f6e7c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rd-now h2 { font: italic calc(26px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Bodoni 72', Didot, 'Bodoni MT', Georgia, serif; color: #f6e7c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rd-now p { max-width: 30em; color: #e2cfa8; font-size: calc(15px * var(--ds-sf)); }
   .rd-knobs { display: grid; grid-template-columns: repeat(3, calc(5 * var(--u))); column-gap: calc(2 * var(--u)); }
   .rd-knobs figure { display: grid; grid-template-rows: calc(4 * var(--u)) var(--u); justify-items: center; }

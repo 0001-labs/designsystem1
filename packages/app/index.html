@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppLike</title><link rel="stylesheet" href="/extensions/applike/preview/app.css"><script type="module" src="/extensions/applike/preview/app.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppLike</title><link rel="stylesheet" href="/resources/one.css"><link rel="stylesheet" href="/extensions/applike/preview/app.css"><script type="module" src="/extensions/applike/preview/app.js"></script>
 <script>document.documentElement.dataset.component = new URLSearchParams(location.search).get('component') || location.hash.slice(1) || 'loading-indicator';</script>
 <style>
 body{margin:0;background:var(--ds1-docs-content-bg);color:var(--ds-text-color);font-family:var(--ds-typeface-regular)}
@@ -7,9 +7,6 @@ main{box-sizing:border-box;width:100%;max-width:calc(40 * var(--ds-unit));paddin
 article{display:none}
 html[data-component="indexeddb"] [data-component="indexeddb"],html[data-component="spacing-handle"] [data-component="spacing-handle"],html[data-component="loading-indicator"] [data-component="loading-indicator"]{display:block}
 .preview{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--ds-unit);padding-block:var(--ds-unit)}
-.preview p{display:flex;align-items:flex-end;gap:calc(var(--ds-unit) / 2);margin:0}
-.example-view-toggle{display:flex;gap:calc(4px * var(--ds-sf,1))}
-[data-example-preview][hidden],[data-example-source][hidden]{display:none}
 @media(max-width:768px){main{padding:var(--ds-unit)}}
 </style></head><body><main data-ds-surface>
 <article class="sl-markdown-content" data-component="indexeddb" data-ds-prose>
@@ -63,7 +60,7 @@ html[data-component="indexeddb"] [data-component="indexeddb"],html[data-componen
 <p>Adjust a spacing value by dragging or using the arrow keys. The application owns preview, commit and undo.</p>
 <p>A public control in the <strong>AppLike</strong> extension, built for editors. It holds no product state: placement, undo snapshots and the surrounding document belong to the consumer. The value comes in through <code>options</code>, and changes go out through callbacks.</p>
 <div class="preview" data-ds-not-prose><ds-spacing-handle label="Spacing"></ds-spacing-handle></div>
-<h2>Use it</h2><pre><code>import '@0001-labs/app/spacing-handle';
+<h2>Use it</h2><pre><code>import '@0001-labs/design-system-1/extensions/applike/2-core/ds-spacing-handle';
 
 handle.options = {
   value: 20, min: 0, max: 100, step: 10,
@@ -123,12 +120,6 @@ handle.options = {
 <tr><td><code>--ds-handle-label-paper</code></td><td>Token</td><td>The tag’s fill.</td></tr>
 </tbody></table>
 <p>It has no slots, parts or events. <code>bindSpacingHandle(target, () =&gt; options)</code> gives any element of your own the same pointer and keyboard behaviour, and returns a function that removes it, cancelling a drag in progress. Style that element with the class <code>ds-spacing-control</code> from <code>ds-spacing-handle.css</code>.</p>
-<h2>React</h2>
-<p>Sync 1's components export copies the React adapter with <code>spacing-handle</code> (<code>react/spacing-handle.ts</code>), unless the product asks for <code>"react": false</code>.</p>
-<pre><code>import { SpacingHandle } from './design/react/spacing-handle';
-
-&lt;SpacingHandle label="Gap above the title" value={gap} step={10} onCommit={save} /&gt;</code></pre>
-<p>It takes the options as props, reading the latest on each event, plus <code>label</code>, <code>valueText</code> for <code>aria-valuetext</code>, <code>className</code>, <code>style</code> and <code>onDoubleClick</code>. Children replace the value tag. It renders a native target and brings its styles with it, so it works before hydration, and it stops its clicks from bubbling up.</p>
 </article>
 <article class="sl-markdown-content" data-component="loading-indicator" data-ds-prose>
 <h1 id="_top" class="ds-text ds-text--display">Loading indicator</h1>
@@ -137,7 +128,7 @@ handle.options = {
 <div class="preview" data-ds-not-prose><ds-loading label="Loading preview"></ds-loading><ds-loading label="Loading preview" variant="spinner"></ds-loading></div>
 <h2>Colour</h2><p>A gradient indicator in the shared palette on a neutral track.</p><div class="preview" data-ds-not-prose><ds-loading gradient label="Loading preview"></ds-loading><ds-loading gradient variant="spinner" label="Loading preview"></ds-loading></div>
 <p>By default it takes <code>currentColor</code>, on a track of the same colour at low strength, so it follows the words around it and preserves a surrounding brand. <code>gradient</code> is opt-in. <code>--ds-loading-fill</code> changes a bar’s fill.</p>
-<h2>Use it</h2><pre><code>import '@0001-labs/app/loading';
+<h2>Use it</h2><pre><code>import '@0001-labs/design-system-1/extensions/applike/2-core/ds-loading';
 
 &lt;ds-loading label="Loading document"&gt;&lt;/ds-loading&gt;
 &lt;ds-loading variant="spinner"&gt;&lt;/ds-loading&gt;
@@ -166,11 +157,5 @@ handle.options = {
 <tr><td><code>--ds-loading-size</code></td><td>Token</td><td>A spinner’s size.</td></tr>
 </tbody></table>
 <p>It has no slots, parts or events. The module also exports <code>LOADING_LABEL</code>, <code>LOADING_CONTROLS</code> and <code>inLoadingControl(element)</code>. Add <code>hidden</code> to hide it.</p>
-<h2>React</h2>
-<p>Sync 1's components export copies the React adapter with <code>loading</code> (<code>react/loading.ts</code>), unless the product asks for <code>"react": false</code>.</p>
-<pre><code>import { LoadingIndicator } from './design/react/loading';
-
-&lt;LoadingIndicator label="Opening document" variant="spinner" /&gt;</code></pre>
-<p>It takes <code>label</code>, <code>variant</code>, <code>gradient</code>, <code>decorative</code>, <code>className</code> and <code>style</code>. It renders plain markup with its own styles and no DOM runtime, so it shows before hydration. Its spinner takes one control high from a surrounding button or field in the same document.</p>
 </article>
 </main></body></html>

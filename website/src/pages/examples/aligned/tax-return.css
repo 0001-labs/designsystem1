@@ -13,7 +13,7 @@
     line-height: var(--u);
   }
   .taxr .hand {
-    font-family: "Bradley Hand", "Noteworthy", "Marker Felt", cursive;
+    font-family: "Inter Arrows", "Bradley Hand", "Noteworthy", "Marker Felt", cursive;
     font-weight: 700;
     color: var(--ink);
     font-style: normal;
@@ -128,7 +128,7 @@
     outline: 1px solid var(--line);
     outline-offset: -1px;
     padding-left: calc(var(--u) * 3);
-    font-family: "Snell Roundhand", "Apple Chancery", cursive;
+    font-family: "Inter Arrows", "Snell Roundhand", "Apple Chancery", cursive;
     font-size: calc(38px * var(--ds-sf));
     line-height: calc(3 * var(--u));
     color: var(--ink);
@@ -162,7 +162,7 @@
     border: 2px solid #c0392b;
     border-radius: 4px;
     color: #c0392b;
-    font-family: "Courier New", Courier, monospace;
+    font-family: "Inter Arrows", "Courier New", Courier, monospace;
     font-weight: 700;
     font-size: calc(11px * var(--ds-sf));
     line-height: calc(16px * var(--ds-sf));
@@ -186,7 +186,7 @@
   }
   .tx-official-head { grid-row: 1 / span 2; align-self: center; font-family: var(--ds-typeface-medium); }
   .tx-official-box { grid-row: 1 / span 2; display: flex; gap: calc(var(--u) / 2); align-items: center; }
-  .tx-pencil { grid-row: 1 / span 2; align-self: center; font-family: "Noteworthy", "Chalkboard SE", cursive; font-size: calc(14px * var(--ds-sf)); color: #6b6b6b; transform: rotate(-1deg); line-height: var(--u); }
+  .tx-pencil { grid-row: 1 / span 2; align-self: center; font-family: "Inter Arrows", "Noteworthy", "Chalkboard SE", cursive; font-size: calc(14px * var(--ds-sf)); color: #6b6b6b; transform: rotate(-1deg); line-height: var(--u); }
   .tx-foot { grid-column: 2 / span 40; grid-row: -2; margin: 0; color: var(--line); }
 
   /* Narrow: one column, each comb its own row beneath its label. */

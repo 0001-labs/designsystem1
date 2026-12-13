@@ -37,7 +37,7 @@
   let paint: { text: string; x: number; y: number; size: number; align?: CanvasTextAlign }[] = [];
   let rules: [number, number, number, number][] = [];
   let band = { y: 0, x0: 0, x1: 0, offset: 0 };
-  let paintFace = 'sans-serif';
+  let paintFace = '"Inter Arrows", Impact, sans-serif';
   const sprites: Record<string, HTMLCanvasElement> = {};
   let timer = 0;
 
@@ -175,7 +175,7 @@
     ctx.fillStyle = '#efe6cc';
     ctx.textBaseline = 'middle';
     paint.forEach(p => {
-      ctx.font = `${p.size * (unit / 20) * ratio}px ${paintFace}`;
+      ctx.font = `${p.size * (unit / 20) * ratio}px "Inter Arrows", ${paintFace}`;
       ctx.textAlign = p.align ?? 'left';
       ctx.fillText(p.text, p.x * unit * ratio, p.y * unit * ratio);
     });
@@ -191,7 +191,7 @@
     const probe = document.createElement('span');
     probe.style.fontFamily = 'var(--ds-typeface-compressed)';
     document.body.append(probe);
-    paintFace = getComputedStyle(probe).fontFamily || 'Impact, sans-serif';
+    paintFace = getComputedStyle(probe).fontFamily || paintFace;
     probe.remove();
     try { await document.fonts.load(`20px ${paintFace}`, 'Halloran'); } catch { /* painted in the fallback */ }
     onSquares(squares => {

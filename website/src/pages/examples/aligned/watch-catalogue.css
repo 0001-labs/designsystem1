@@ -6,7 +6,7 @@
     --rose: #d8a37f;
     background: var(--ground);
     color: var(--ivory);
-    font-family: Didot, 'Bodoni 72', 'Times New Roman', serif;
+    font-family: "Inter Arrows", Didot, 'Bodoni 72', 'Times New Roman', serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -19,10 +19,10 @@
   .watch .ink-line { stroke: #4a2a20; fill: none; }
   .watch .sub-ring { fill: none; stroke: #4a2a20; stroke-width: 0.05; }
   .watch .snail { fill: none; stroke: #b9735b; stroke-opacity: 0.35; stroke-width: 0.03; }
-  .watch .num { font: 1.1px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
-  .watch .num-small { font: 0.7px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
-  .watch .maker-mark { font: 0.75px Didot, 'Bodoni 72', serif; letter-spacing: 0.12px; fill: #3a1f18; text-anchor: middle; }
-  .watch .dial-line { font: italic 0.7px Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .num { font: 1.1px "Inter Arrows", Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .num-small { font: 0.7px "Inter Arrows", Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
+  .watch .maker-mark { font: 0.75px "Inter Arrows", Didot, 'Bodoni 72', serif; letter-spacing: 0.12px; fill: #3a1f18; text-anchor: middle; }
+  .watch .dial-line { font: italic 0.7px "Inter Arrows", Didot, 'Bodoni 72', serif; fill: #4a2a20; text-anchor: middle; }
   .watch .hand { fill: url(#blued); stroke: #0f1d45; stroke-width: 0.03; }
   .watch .needle { stroke: #23408f; stroke-width: 0.1; stroke-linecap: round; }
   .watch .pin { fill: #1c3478; stroke: #0f1d45; stroke-width: 0.03; }

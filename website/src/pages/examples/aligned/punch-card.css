@@ -6,7 +6,7 @@
     --light: #fff4c7;
     --stripe: #4f8a63;
     color: #d9e1e6;
-    font-family: 'Hoefler Text', 'Iowan Old Style', Georgia, serif;
+    font-family: "Inter Arrows", 'Hoefler Text', 'Iowan Old Style', Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
     background:
@@ -57,7 +57,7 @@
   .pc-printed { font: 0.55px var(--ds-typeface-compressed); fill: var(--print); letter-spacing: 0.08px; }
   .pc-right { text-anchor: end; }
   .pc-zone { font: 0.36px var(--ds-typeface-compressed); fill: var(--print); text-anchor: middle; opacity: 0.6; }
-  .pc-char { font: 700 0.46px 'Andale Mono', Menlo, monospace; fill: #1b1712; text-anchor: middle; }
+  .pc-char { font: 700 0.46px "Inter Arrows", 'Andale Mono', Menlo, monospace; fill: #1b1712; text-anchor: middle; }
   .pc-hole { fill: var(--steel); transition: fill 0.6s; }
   .pc-paper { transition: fill 0.6s; }
   .pc-lit .pc-paper { fill: #b79a5e; }
@@ -90,10 +90,10 @@
     cursor: pointer;
   }
   .pc-lamp:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
-  .pc-read { grid-column: 1; grid-row: 1; margin: 0 0 var(--u); font-family: 'Andale Mono', Menlo, monospace; font-size: calc(12px * var(--ds-sf)); color: var(--light); }
+  .pc-read { grid-column: 1; grid-row: 1; margin: 0 0 var(--u); font-family: "Inter Arrows", 'Andale Mono', Menlo, monospace; font-size: calc(12px * var(--ds-sf)); color: var(--light); }
   .pc-zones { margin: 0; font-size: calc(13px * var(--ds-sf)); }
   .pc-zones div { display: grid; grid-template-columns: calc(4 * var(--u)) 1fr; }
-  .pc-zones dt { font-family: 'Andale Mono', Menlo, monospace; font-size: calc(12px * var(--ds-sf)); color: #fff; }
+  .pc-zones dt { font-family: "Inter Arrows", 'Andale Mono', Menlo, monospace; font-size: calc(12px * var(--ds-sf)); color: #fff; }
   .pc-zones dd { margin: 0; opacity: 0.8; }
   .pc-punch { display: grid; grid-template-rows: auto calc(2 * var(--u)); align-content: start; }
   .pc-punch label { font-size: calc(13px * var(--ds-sf)); opacity: 0.8; }
@@ -107,7 +107,7 @@
     border-radius: 0;
     background: var(--manila);
     color: #1b1712;
-    font: 700 calc(14px * var(--ds-sf)) / calc(2 * var(--u)) 'Andale Mono', Menlo, monospace;
+    font: 700 calc(14px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Andale Mono', Menlo, monospace;
     text-transform: uppercase;
   }
   .pc-field input::placeholder { color: #8f8263; }

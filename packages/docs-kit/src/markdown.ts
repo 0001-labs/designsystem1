@@ -87,7 +87,7 @@ function rehypeCode() {
           ...(title ? [{ type: 'element', tagName: 'figcaption', properties: { className: ['header'] }, children: [{ type: 'element', tagName: 'span', properties: { className: ['title'] }, children: [{ type: 'text', value: title }] }] }]
             : /^(?:sh|bash|shell|zsh|shellscript|powershell|ps1|console)$/.test(lang) ? [{ type: 'element', tagName: 'figcaption', properties: { className: ['sr-only'] }, children: [{ type: 'text', value: 'Terminal window' }] }] : []),
           pre,
-          { type: 'element', tagName: 'button', properties: { type: 'button', className: ['code-copy'], dataCode: source, title: 'Copy to clipboard', ariaLabel: 'Copy to clipboard' }, children: [] }] }],
+          { type: 'element', tagName: 'button', properties: { type: 'button', className: ['code-copy'], title: 'Copy to clipboard', ariaLabel: 'Copy to clipboard' }, children: [] }] }],
       });
     }
   };

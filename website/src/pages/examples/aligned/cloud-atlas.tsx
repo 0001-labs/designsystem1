@@ -29,5 +29,5 @@ export default async function CloudAtlas(ctx: Ctx<any>) {
         <section>{" "}<h2><span lang="fr">{etage.fr}</span></h2>{" "}<ul>{" "}{GENERA.filter(g => g.etage === etage.key).map(g => (
               <li><button type="button" class="ca-row" data-key={g.key}><b>{g.ab}</b><i>{g.name}</i><span>{g.heights}</span></button></li>
             ))}{" "}</ul>{" "}</section>
-      ))}{" "}<div class="ca-note" aria-live="polite"><p class="ca-note-name" id="note-name"></p><p id="note"></p></div>{" "}</aside>{" "}<p class="ca-foot">Atlas of clouds for the use of observers, Société des Nuages, Paris. Drawn from photographs; the heights are those of temperate latitudes.</p>{" "}</main>{" "}</AlignedStudy>{" "}<script type="application/json" id="ca-genera" set:html={JSON.stringify(GENERA)} set:html={""} />{" "}</>;
+      ))}{" "}<div class="ca-note" aria-live="polite"><p class="ca-note-name" id="note-name"></p><p id="note"></p></div>{" "}</aside>{" "}<p class="ca-foot">Atlas of clouds for the use of observers, Société des Nuages, Paris. Drawn from photographs; the heights are those of temperate latitudes.</p>{" "}</main>{" "}</AlignedStudy>{" "}<script type="application/json" id="ca-genera" set:html={JSON.stringify(GENERA).replaceAll('<', '\\u003c')} />{" "}</>;
 }

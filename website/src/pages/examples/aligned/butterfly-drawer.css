@@ -3,7 +3,7 @@
     --wood: #5a2f1b;
     --foam: #f1eee6;
     color: #2b2620;
-    font-family: 'Iowan Old Style', Palatino, var(--ds-typeface-canon), serif;
+    font-family: "Inter Arrows", 'Iowan Old Style', Palatino, var(--ds-typeface-canon), serif;
     font-size: calc(12px * var(--ds-sf));
     line-height: var(--u);
     background: var(--wood);

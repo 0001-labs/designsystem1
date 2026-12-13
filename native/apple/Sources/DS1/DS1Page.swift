@@ -1,5 +1,7 @@
 import SwiftUI
 
+public typealias DS1View<Content: View> = DS1Page<Content>
+
 public struct DS1Page<Content: View>: View {
     let measure: CGFloat
     let grid: Bool

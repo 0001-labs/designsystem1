@@ -134,6 +134,22 @@
     "Week": "주",
     "Month": "월",
     "Swimlane": "스윔레인",
-    "View": "보기"
+    "View": "보기",
+    "Expand {label}": "{label} 펼치기",
+    "Collapse {label}": "{label} 접기",
+    "At least {value}": "{value} 이상",
+    "At most {value}": "{value} 이하",
+    "Close toast": "알림 닫기",
+    "No items": "항목 없음",
+    "Show sidebar": "사이드바 표시",
+    "Hide sidebar": "사이드바 숨기기",
+    "No date": "날짜 없음",
+    "Previous week": "이전 주",
+    "Next week": "다음 주",
+    "Previous day": "이전 날",
+    "Next day": "다음 날",
+    "Automatic width": "자동 너비",
+    "Resize {label} column": "{label} 열 너비 조정",
+    "{width} pixels": "{width}픽셀"
   }
 }

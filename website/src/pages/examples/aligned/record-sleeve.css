@@ -65,7 +65,7 @@
   .tracks li::before { content: counter(t) '.'; width: var(--u); flex: none; }
   .tracks li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tracks time { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .notes { columns: 2; column-gap: var(--u); font: calc(12px * var(--ds-sf)) / calc(var(--u) * 0.8) 'Times New Roman', Times, serif; color: #262a4a; overflow: hidden; text-align: justify; hyphens: auto; }
+  .notes { columns: 2; column-gap: var(--u); font: calc(12px * var(--ds-sf)) / calc(var(--u) * 0.8) "Inter Arrows", 'Times New Roman', Times, serif; color: #262a4a; overflow: hidden; text-align: justify; hyphens: auto; }
   .notes p { margin: 0 0 calc(var(--u) * 0.8); }
   .notes .sign { font-style: italic; text-align: right; }
   .players { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--u); font-size: calc(12px * var(--ds-sf)); border-top: calc(var(--u) / 4) solid var(--ds-yellow); padding-top: calc(var(--u) * 0.75); }

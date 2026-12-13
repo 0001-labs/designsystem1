@@ -18,7 +18,7 @@
     box-sizing: border-box;
     background: var(--page);
     color: var(--text);
-    font-family: Verdana, Geneva, var(--ds-typeface-regular);
+    font-family: "Inter Arrows", Verdana, Geneva, var(--ds-typeface-regular);
     font-size: calc(12px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -44,7 +44,7 @@
     color: #fff;
   }
   .forum .pb-logo { position: relative; display: block; height: calc(4 * var(--u)); color: #fff; text-decoration: none; }
-  .pb-word, .pb-reflection { position: absolute; left: 0; font: bold calc(34px * var(--ds-sf)) / calc(2 * var(--u)) 'Trebuchet MS', var(--ds-typeface-medium); letter-spacing: -0.02em; white-space: nowrap; }
+  .pb-word, .pb-reflection { position: absolute; left: 0; font: bold calc(34px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Trebuchet MS', var(--ds-typeface-medium); letter-spacing: -0.02em; white-space: nowrap; }
   .pb-word { top: 0; text-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
   .pb-reflection {
     top: calc(2 * var(--u));
@@ -69,7 +69,7 @@
   .pb-bar ul { display: flex; column-gap: var(--u); list-style: none; padding: 0; }
   .pb-crumbs { font-weight: bold; }
   .pb-crumbs span { color: var(--muted); font-weight: normal; }
-  .pb-title { font: bold calc(20px * var(--ds-sf)) / calc(2 * var(--u)) 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
+  .pb-title { font: bold calc(20px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
 
   .pb-tools { display: flex; align-items: center; column-gap: var(--u); height: var(--u); }
   .forum .pb-button { display: block; height: var(--u); padding-inline: calc(var(--u) / 2); background: linear-gradient(#fff, #e3ebf1); box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; font-weight: bold; color: var(--deep); }
@@ -100,7 +100,7 @@
   .pb-card dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .pb-body header { display: grid; grid-template-columns: 1fr auto; padding-bottom: var(--u); margin-bottom: var(--u); box-shadow: inset 0 -1px 0 #fff; }
-  .pb-body h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) 'Trebuchet MS', var(--ds-typeface-medium); grid-column: 1; }
+  .pb-body h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Trebuchet MS', var(--ds-typeface-medium); grid-column: 1; }
   .pb-body header p { grid-column: 1; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
   .pb-quote-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; height: var(--u); padding-inline: calc(var(--u) / 2); box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; background: #fff; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
   .pb-content { max-width: 46em; font-size: calc(13px * var(--ds-sf)); }
@@ -108,13 +108,13 @@
   .pb-content blockquote { margin-bottom: var(--u); padding: var(--u); background: var(--quote); box-shadow: inset 0 0 0 1px #d8d8c4; border-radius: 3px; font-size: calc(12px * var(--ds-sf)); }
   .pb-content blockquote blockquote { background: #f8f8ef; }
   .pb-content cite { display: block; font-style: normal; font-weight: bold; }
-  .pb-content pre { padding: var(--u); background: #fafafa; box-shadow: inset 0 0 0 1px var(--rule); font: calc(12px * var(--ds-sf)) / var(--u) 'Courier New', monospace; overflow-x: auto; }
+  .pb-content pre { padding: var(--u); background: #fafafa; box-shadow: inset 0 0 0 1px var(--rule); font: calc(12px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Courier New', monospace; overflow-x: auto; }
   .pb-edited { margin-top: var(--u); color: var(--muted); font-size: calc(11px * var(--ds-sf)); font-style: italic; }
   .pb-sig { margin-top: var(--u); padding-top: var(--u); box-shadow: inset 0 1px 0 var(--rule); width: calc(20 * var(--u)); max-width: 100%; color: var(--muted); font-size: calc(11px * var(--ds-sf)); }
 
   .pb-reply { display: grid; row-gap: var(--u); padding: var(--u); background: var(--row); border-radius: calc(var(--u) / 2); }
-  .pb-reply h2, .pb-online-box h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
-  .pb-reply textarea { all: unset; height: calc(4 * var(--u)); background: #fff; box-shadow: inset 0 0 0 1px #9fb4c6; padding: 0 calc(var(--u) / 4); font: calc(12px * var(--ds-sf)) / var(--u) Verdana, Geneva, sans-serif; white-space: pre-wrap; box-sizing: border-box; }
+  .pb-reply h2, .pb-online-box h2 { font: bold calc(13px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Trebuchet MS', var(--ds-typeface-medium); color: var(--deep); }
+  .pb-reply textarea { all: unset; height: calc(4 * var(--u)); background: #fff; box-shadow: inset 0 0 0 1px #9fb4c6; padding: 0 calc(var(--u) / 4); font: calc(12px * var(--ds-sf)) / var(--u) "Inter Arrows", Verdana, Geneva, sans-serif; white-space: pre-wrap; box-sizing: border-box; }
   .pb-reply button { all: unset; justify-self: start; height: var(--u); padding-inline: calc(var(--u) / 2); background: #e3ebf1; box-shadow: inset 0 0 0 1px #9fb4c6; border-radius: 4px; color: var(--muted); }
   .pb-online-box { color: var(--muted); }
   .pb-foot { color: var(--muted); font-size: calc(11px * var(--ds-sf)); text-align: center; }

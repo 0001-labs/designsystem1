@@ -1,6 +1,7 @@
 import { render } from 'lit';
 import type { ReactiveControllerHost } from 'lit';
 import { TableColumns } from './table-columns';
+import { getText } from '../1-root/words';
 
 function headings(table: HTMLTableElement): HTMLTableCellElement[] {
   const rows = table.tHead ? Array.from(table.tHead.querySelectorAll<HTMLTableRowElement>(':scope > tr')) : table.rows.length ? [table.rows[0]!] : [];
@@ -27,10 +28,12 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
   viewport.classList.add('ds-table-scroll'); viewport.setAttribute('data-ds-table-viewport', '');
   table.setAttribute('data-ds-column-resize', '');
   let group = table.querySelector<HTMLTableColElement>(':scope > colgroup');
+  const ownGroup = !group;
   if (!group) { group = document.createElement('colgroup'); table.prepend(group); }
+  const added: HTMLTableColElement[] = [];
   const columns = cells.map((_, index) => {
     let col = group!.children[index] as HTMLTableColElement | undefined;
-    if (!col) { col = document.createElement('col'); group!.append(col); }
+    if (!col) { col = document.createElement('col'); group!.append(col); added.push(col); }
     return col;
   });
   const handles: HTMLElement[] = [];
@@ -40,7 +43,7 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
       handles.forEach((handle, index) => {
         const width = Math.round(sizing.widths[index] ?? 0);
         handle.setAttribute('aria-valuenow', String(width));
-        handle.setAttribute('aria-valuetext', width ? `${width} pixels` : 'Automatic width');
+        handle.setAttribute('aria-valuetext', width ? getText('{width} pixels', { width }) : getText('Automatic width'));
       });
     },
     dispatchEvent: event => table.dispatchEvent(event),
@@ -70,6 +73,10 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
     disconnect() {
       sizing.hostDisconnected(); handles.forEach(handle => handle.remove());
       table.removeAttribute('data-ds-column-resize');
+      table.style.removeProperty('table-layout'); table.style.removeProperty('width');
+      columns.forEach(col => col.style.removeProperty('width'));
+      if (ownGroup) group!.remove(); else added.forEach(col => col.remove());
+      if (ownViewport && !viewport.contains(table)) viewport.remove();
     },
   };
 }

@@ -34,7 +34,7 @@ export function createLayoutInspector() {
       padding: 0 4px;
       background: var(--tint);
       color: #2a2530;
-      font: 400 12px/16px var(--font-regular, var(--ds-typeface-regular, sans-serif));
+      font: 400 12px/16px "Inter Arrows", var(--font-regular, var(--ds-typeface-regular, sans-serif));
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }

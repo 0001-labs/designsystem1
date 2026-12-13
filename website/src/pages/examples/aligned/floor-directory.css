@@ -7,7 +7,7 @@
     --shu: #d33a22;
     color: var(--ink);
     background: var(--paper);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--ds-typeface-regular-jp);
+    font-family: "Inter Arrows", "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--ds-typeface-regular-jp);
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -15,12 +15,12 @@
 
   /* The name down the left: five characters three squares each, and the branch beside it. */
   .name { grid-column: 3 / span 5; grid-row: 3 / span 18; margin: 0; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: var(--u); font-weight: normal; }
-  .name .jp { writing-mode: vertical-rl; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600; font-size: calc(60px * var(--ds-sf)); line-height: calc(3 * var(--u)); width: calc(3 * var(--u)); letter-spacing: 0; }
-  .name .sub { writing-mode: vertical-rl; font-family: "Hiragino Mincho ProN", serif; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); width: var(--u); color: var(--soft); letter-spacing: 0.25em; padding-top: calc(4 * var(--u)); }
+  .name .jp { writing-mode: vertical-rl; font-family: "Inter Arrows", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600; font-size: calc(60px * var(--ds-sf)); line-height: calc(3 * var(--u)); width: calc(3 * var(--u)); letter-spacing: 0; }
+  .name .sub { writing-mode: vertical-rl; font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); width: var(--u); color: var(--soft); letter-spacing: 0.25em; padding-top: calc(4 * var(--u)); }
 
   .seal { grid-column: 2 / span 5; grid-row: 20 / span 5; width: 100%; height: 100%; color: var(--shu); transform: rotate(-7deg); mix-blend-mode: multiply; }
-  .seal-big { font-family: "Hiragino Mincho ProN", serif; font-weight: 700; font-size: 22px; fill: currentColor; letter-spacing: -1px; }
-  .seal-small { font-family: "Hiragino Mincho ProN", serif; font-weight: 700; font-size: 12px; fill: currentColor; letter-spacing: 2px; }
+  .seal-big { font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-weight: 700; font-size: 22px; fill: currentColor; letter-spacing: -1px; }
+  .seal-small { font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-weight: 700; font-size: 12px; fill: currentColor; letter-spacing: 2px; }
 
   .head { grid-column: 13 / -2; grid-row: 2 / span 3; display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid var(--ink); }
   .head p { margin: 0 0 var(--u); }
@@ -30,9 +30,9 @@
   /* The fair: a red board on the hall's wall, at the top of the gap above the floors. */
   .event { grid-column: 13 / span 30; grid-row: 6 / span 5; display: grid; grid-template-columns: 1fr calc(5 * var(--u)); grid-template-rows: calc(3 * var(--u)) calc(2 * var(--u)); background: var(--shu); color: #fff; padding: 0 var(--u); }
   .event p { margin: 0; }
-  .event-jp { font-family: "Hiragino Mincho ProN", serif; font-weight: 600; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.08em; }
+  .event-jp { font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-weight: 600; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.08em; }
   .event-en { grid-row: 2; font-size: calc(12px * var(--ds-sf)); line-height: var(--u); }
-  .event-tag { grid-column: 2; grid-row: 1 / span 2; writing-mode: vertical-rl; justify-self: end; font-family: "Hiragino Mincho ProN", serif; font-size: calc(20px * var(--ds-sf)); line-height: var(--u); padding-top: var(--u); border-left: 1px solid #fff8; padding-left: calc(var(--u) / 2); }
+  .event-tag { grid-column: 2; grid-row: 1 / span 2; writing-mode: vertical-rl; justify-self: end; font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-size: calc(20px * var(--ds-sf)); line-height: var(--u); padding-top: var(--u); border-left: 1px solid #fff8; padding-left: calc(var(--u) / 2); }
 
   /* Thirteen floors, two squares each, standing on the third row from the foot. */
   .dir, .shaft { grid-row: span 26 / -3; }
@@ -41,7 +41,7 @@
   .floor:first-child { border-top: 0; }
   .floor .tab { display: grid; place-items: center; background: var(--tone); color: #fff; font: calc(22px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-medium); letter-spacing: -0.01em; margin-top: -1px; }
   .floor .cat { display: grid; padding-left: var(--u); }
-  .floor .cat b { font-family: "Hiragino Mincho ProN", serif; font-weight: 600; font-size: calc(16px * var(--ds-sf)); }
+  .floor .cat b { font-family: "Inter Arrows", "Hiragino Mincho ProN", serif; font-weight: 600; font-size: calc(16px * var(--ds-sf)); }
   .floor .cat i { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
   .floor .items { display: flex; gap: 0 calc(2 * var(--u)); overflow: hidden; }
   .floor .item { display: grid; white-space: nowrap; }
@@ -51,7 +51,7 @@
   .floor .marks span { height: var(--u); min-width: var(--u); padding: 0 calc(var(--u) / 5); box-sizing: border-box; border: 1px solid var(--ink); font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) - 2px); text-align: center; font-family: var(--ds-typeface-medium); }
   .floor:hover, .floor:focus-visible { background: color-mix(in srgb, var(--tone) 14%, var(--paper)); }
   .floor:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
-  .floor.here .cat b::after { content: '現在地'; margin-left: calc(var(--u) / 2); padding: 0 calc(var(--u) / 4); background: var(--shu); color: #fff; font-family: "Hiragino Sans", sans-serif; font-size: calc(10px * var(--ds-sf)); font-weight: 600; vertical-align: 2px; }
+  .floor.here .cat b::after { content: '現在地'; margin-left: calc(var(--u) / 2); padding: 0 calc(var(--u) / 4); background: var(--shu); color: #fff; font-family: "Inter Arrows", "Hiragino Sans", sans-serif; font-size: calc(10px * var(--ds-sf)); font-weight: 600; vertical-align: 2px; }
 
   /* The shaft: two rails and the car, two squares high, riding between them. */
   .shaft { grid-column: 9 / span 3; position: relative; border-inline: 2px solid var(--ink); background: repeating-linear-gradient(to bottom, transparent 0 calc(2 * var(--u) - 1px), var(--rule) calc(2 * var(--u) - 1px) calc(2 * var(--u))); }
@@ -65,7 +65,7 @@
   .legend { grid-column: 13 / -2; grid-row: span 2 / -30; margin: 0; display: flex; gap: calc(2 * var(--u)); align-items: center; }
   .legend div { display: flex; gap: calc(var(--u) / 2); align-items: center; }
   .legend dt { height: var(--u); min-width: var(--u); padding: 0 calc(var(--u) / 5); box-sizing: border-box; border: 1px solid var(--ink); font-size: calc(10px * var(--ds-sf)); line-height: calc(var(--u) - 2px); text-align: center; font-family: var(--ds-typeface-medium); }
-  .legend dt[lang='ja'] { font-family: "Hiragino Sans", sans-serif; }
+  .legend dt[lang='ja'] { font-family: "Inter Arrows", "Hiragino Sans", sans-serif; }
   .legend dd { margin: 0; color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
   .here-note { grid-column: 13 / span 40; grid-row: -2; margin: 0; display: flex; gap: var(--u); color: var(--soft); font-size: calc(12px * var(--ds-sf)); white-space: nowrap; overflow: hidden; }
   .here-note b { color: var(--shu); font-weight: 600; }

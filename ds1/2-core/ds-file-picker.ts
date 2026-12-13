@@ -24,6 +24,7 @@ export class FilePicker extends LitElement {
   declare primary: boolean;
   declare secondary: boolean;
   private controlDisabled = false;
+  private named = false;
   private observer = new MutationObserver(() => this.syncDisabled());
   constructor() {
     super();
@@ -36,9 +37,18 @@ export class FilePicker extends LitElement {
     const control = this.control();
     this.toggleAttribute("data-menu-item", control?.getAttribute("role") === "menuitem");
     this.controlDisabled = !control || control.matches(":disabled");
+    this.name(control);
     this.toggleAttribute("data-disabled", this.controlDisabled);
     if (this.controlDisabled) this.clearDrag();
     this.requestUpdate();
+  }
+  private name(control: HTMLInputElement | null) {
+    if (!control) return;
+    if (this.label && (this.named || !control.hasAttribute("aria-label") && !control.labels?.length)) { control.setAttribute("aria-label", this.label); this.named = true; }
+    else if (!this.label && this.named) { control.removeAttribute("aria-label"); this.named = false; }
+  }
+  protected updated(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("label")) this.name(this.control());
   }
   private showDrag = (event: DragEvent) => {
     const control = this.control();

@@ -6,7 +6,7 @@
     --cell: calc(4 * var(--u));
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Big Caslon', 'Hoefler Text', Baskerville, var(--ds-typeface-canon), serif;
+    font-family: "Inter Arrows", 'Big Caslon', 'Hoefler Text', Baskerville, var(--ds-typeface-canon), serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -33,7 +33,7 @@
   .cp-ranks { top: 0; left: calc(-1 * var(--u)); height: calc(8 * var(--cell)); grid-template-rows: repeat(8, 1fr); align-items: center; width: calc(var(--u) / 2); text-align: center; }
   .cp-piece {
     position: absolute; width: var(--cell); height: var(--cell); display: grid; place-items: center;
-    font-family: 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif; font-size: calc(var(--cell) * 0.86); line-height: 1;
+    font-family: "Inter Arrows", 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif; font-size: calc(var(--cell) * 0.86); line-height: 1;
     transition: left 420ms cubic-bezier(0.3, 0.7, 0.2, 1), top 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
     z-index: 1;
   }

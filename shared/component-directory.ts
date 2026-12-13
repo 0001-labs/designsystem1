@@ -83,7 +83,7 @@ export const ALL_LAYERS: DirectoryLayer[] = [
   },
   {
     number: 4,
-    name: 'Page',
+    name: 'View',
     color: 'pink',
     summary: 'Where units stand on the grid.',
     entries: [
@@ -91,7 +91,7 @@ export const ALL_LAYERS: DirectoryLayer[] = [
       { name: 'Container', href: '/extensions/applike/container/', tag: 'ds-container' },
       { name: 'Grid', href: '/extensions/applike/grid/', tag: 'ds-grid' },
       { name: 'Overlay', href: '/4-page/overlay/', tag: 'ds-overlay' },
-      { name: 'Page', href: '/4-page/page/', tag: 'ds-page' },
+      { name: 'View', href: '/4-page/page/', tag: 'ds-view' },
       { name: 'Panel', href: '/extensions/applike/panel/', tag: 'ds-panel' },
     ],
   },

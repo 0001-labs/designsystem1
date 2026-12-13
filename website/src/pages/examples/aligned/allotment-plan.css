@@ -4,7 +4,7 @@
     --line: #c4e0e3;
     --line4: #94c6cd;
     --biro: #1d3c8f;
-    --hand: Noteworthy, 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive;
+    --hand: "Inter Arrows", Noteworthy, 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive;
     color: var(--biro);
     font-family: var(--hand);
     font-size: calc(15px * var(--ds-sf));
@@ -21,11 +21,11 @@
 
   .al-head { grid-column: 3 / span 34; grid-row: 1 / span 4; display: grid; grid-template-rows: calc(3 * var(--u)) var(--u); align-self: end; }
   .al-head h1 { font: calc(44px * var(--ds-sf)) / calc(3 * var(--u)) var(--hand); color: var(--biro); align-self: end; letter-spacing: -0.01em; }
-  .al-head p { font-family: 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); font-size: calc(14px * var(--ds-sf)); color: #3c5476; }
+  .al-head p { font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); font-size: calc(14px * var(--ds-sf)); color: #3c5476; }
 
   .al-plan { grid-column: 3 / span 36; grid-row: 6 / span 33; display: grid; grid-template-rows: calc(32 * var(--u)) var(--u); }
   .al-plan svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .al-scale { font-family: 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); font-size: calc(13px * var(--ds-sf)); color: #3c5476; }
+  .al-scale { font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); font-size: calc(13px * var(--ds-sf)); color: #3c5476; }
   .al-g { stroke: transparent; stroke-width: 0.03; }
   .al-g4 { stroke: transparent; stroke-width: 0.05; }
   .al-edge { fill: none; stroke: var(--biro); stroke-width: 0.16; }
@@ -54,7 +54,7 @@
   .al-rot { display: grid; grid-template-columns: calc(3 * var(--u)) repeat(4, 1fr); margin-block: calc(var(--u) / 2) var(--u); max-width: calc(23 * var(--u)); font-size: calc(13px * var(--ds-sf)); }
   .al-rot [role='row'] { display: contents; }
   .al-rot span { height: var(--u); }
-  .al-rot [role='columnheader'] { font-family: 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); color: #3c5476; }
+  .al-rot [role='columnheader'] { font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', var(--ds-typeface-regular); color: #3c5476; }
   .al-rot [role='cell'] { color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); border-inline-end: 2px solid var(--paper); padding-inline-start: calc(var(--u) / 4); }
   .al-rotation p { max-width: 30em; }
 

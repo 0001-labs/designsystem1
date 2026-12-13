@@ -4,7 +4,7 @@
    * two-square inset, and every line of words one square.
    */
   .showcase { --u: var(--site-unit, 20px); --ink: var(--ds-text-color); width: calc(round(down, calc(100% - var(--u)), calc(3 * var(--u))) + var(--u)); color: var(--ink); margin-block: var(--u) calc(3 * var(--u)); }
-  .showcase ds-icon { display:inline-flex; width:var(--ds-control-height,16px); height:var(--ds-control-height,16px); vertical-align:bottom; }
+  .showcase .preview-icon { display:inline-flex; width:var(--ds-control-height,16px); height:var(--ds-control-height,16px); vertical-align:bottom; }
   .showcase * { box-sizing: border-box; }
   .intro { display:grid; grid-template-columns:minmax(0,1fr) calc(9 * var(--u)); align-items:start; gap:calc(2 * var(--u)); padding:calc(2 * var(--u)); min-height:calc(12 * var(--u)); background:var(--layer-accent); color:var(--ds-black); border-radius:var(--ds-corner-size,4px); overflow:hidden; }
   .intro h2 { color:inherit; font-size:var(--ds-type-size-display,20px); line-height:calc(2 * var(--u)); margin:0 0 var(--u); border:0; }
@@ -17,8 +17,8 @@
   [data-layer="2"] .layer-art i { border-radius:50%; }
   [data-layer="3"] .layer-art i { width:calc(2 * var(--u)); }
   [data-layer="4"] .layer-art i { height:var(--u); }
-  /* Design system 1's Bento places the tiles, half a square apart. */
-  .bento { margin-top:calc(var(--u) / 2); --ds-bento-row:auto; }
+  .bento { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-auto-flow:dense; gap:calc(var(--u) / 2); margin-top:calc(var(--u) / 2); }
+  .tile[data-span="2"] { grid-column:span 2; }
   .tile { display:flex; flex-direction:column; min-width:0; text-decoration:none; color:inherit; border-radius:var(--ds-corner-size,4px); background:var(--ds-fill); overflow:hidden; }
   .tile:hover { background:var(--ds-fill-hover); }
   .tile:focus-visible, .directory a:focus-visible { outline:2px solid var(--ds-focus-ring); outline-offset:2px; }
@@ -120,5 +120,5 @@
   .screen-document aside, .screen-container aside, .screen-document .screen-cards { display:none; }
   .screen-container .screen-main { flex:none; width:calc(12 * var(--u)); margin-inline:calc(4 * var(--u)); background:color-mix(in srgb,var(--layer-accent) 30%,var(--ds-paper)); }
 
-  @media(max-width:900px) { .showcase { width:calc(round(down, calc(100% - var(--u)), calc(2 * var(--u))) + var(--u)); } .bento { grid-template-columns:repeat(2, minmax(0, 1fr)); } .tile.wide { grid-column:span 2; } .intro { grid-template-columns:minmax(0,1fr); } .layer-art { display:none; } }
-  @media(max-width:540px) { .showcase { width:round(down, 100%, var(--u)); } .intro { padding:var(--u); } .bento { grid-template-columns:100%; } .tile.wide { grid-column:auto; } }
+  @media(max-width:900px) { .showcase { width:calc(round(down, calc(100% - var(--u)), calc(2 * var(--u))) + var(--u)); } .bento { grid-template-columns:repeat(2, minmax(0, 1fr)); } .intro { grid-template-columns:minmax(0,1fr); } .layer-art { display:none; } }
+  @media(max-width:540px) { .showcase { width:round(down, 100%, var(--u)); } .intro { padding:var(--u); } .bento { grid-template-columns:100%; } .tile[data-span="2"] { grid-column:auto; } }

@@ -31,7 +31,7 @@
     const li = document.createElement('li');
     const who = document.createElement('span');
     who.className = 'lc-who lc-fresh';
-    who.style.fontFamily = "'Bradley Hand', 'Noteworthy', cursive";
+    who.style.fontFamily = "'Inter Arrows', 'Bradley Hand', 'Noteworthy', cursive";
     who.textContent = name;
     li.append(stamp(stampText, used === 1 ? -1 : 1.5), who);
     rows.append(li);

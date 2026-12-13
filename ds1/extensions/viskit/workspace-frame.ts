@@ -14,7 +14,7 @@ export const workspaceFrameStyles = css`
   :host([kind=codex][appearance=dark]) { --ws-side:#171717; --ws-main:#212121; --ws-ink:#ececec; --ws-muted:#9b9b9b; --ws-line:#303030; --ws-field:#2a2a2a; --ws-selected:#2f2f2f; --ws-accent:#ececec; }
   :host([kind=figma]) { --ws-top:#f5f5f5; --ws-side:#fff; --ws-main:#fff; --ws-canvas:#f5f5f5; --ws-ink:#000000e6; --ws-muted:#00000080; --ws-line:#e6e6e6; --ws-field:#f5f5f5; --ws-selected:#e5f4ff; --ws-accent:#0d99ff; }
   :host([kind=figma][appearance=dark]) { --ws-top:#1e1e1e; --ws-side:#2c2c2c; --ws-main:#2c2c2c; --ws-canvas:#1e1e1e; --ws-ink:#ffffffe6; --ws-muted:#ffffff8c; --ws-line:#444; --ws-field:#383838; --ws-selected:#0d99ff33; }
-  .ws { display:grid; height:100%; min-height:0; overflow:hidden; background:var(--ws-main); color:var(--ws-ink); font:13px/18px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  .ws { display:grid; height:100%; min-height:0; overflow:hidden; background:var(--ws-main); color:var(--ws-ink); font:13px/18px "Inter Arrows", -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
   .ws > * { min-width:0; min-height:0; overflow:hidden; }
   .ws-side, .ws-main, .ws-pane { display:flex; flex-direction:column; }
   .ws-side { background:var(--ws-side); }

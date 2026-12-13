@@ -30,7 +30,7 @@
   function compose() {
     b.clearRect(0, 0, 160, 160);
     b.fillStyle = '#000';
-    b.font = '8px Silkscreen';
+    b.font = '8px "Inter Arrows", Silkscreen';
     b.textBaseline = 'top';
     const text = (s: string, x: number, y: number, clear = false) => {
       b.globalCompositeOperation = clear ? 'destination-out' : 'source-over';

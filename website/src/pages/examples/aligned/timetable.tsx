@@ -51,12 +51,13 @@ export default async function Timetable(ctx: Ctx<any>) {
     { no: 3115, kind: 'R', dep: '11.22' },
     { no: 1411, kind: 'IC', dep: '11.15', notes: ['R', 'cup'] },
     { no: 2313, kind: 'RE', dep: '11.44' },
-  ].sort((a, b) => a.dep.localeCompare(b.dep));
+  ];
+  TRAINS.sort((a, b) => a.dep.localeCompare(b.dep));
   const minutes = (hhmm: string) => { const [h, m] = hhmm.split('.').map(Number); return h * 60 + m; };
   const clock = (time: number) => { const t = Math.round(time); return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}.${String(t % 60).padStart(2, '0')}`; };
-  const ROWS: Row[] = STATIONS.flatMap((s, i) => s.arr
-    ? [{ name: s.name, kind: 'arr' as const, station: i, mark: s.mark, major: s.major, first: true }, { name: '', kind: 'dep' as const, station: i, major: s.major }]
-    : [{ name: s.name, kind: i === STATIONS.length - 1 ? 'arr' as const : 'dep' as const, station: i, mark: s.mark, major: s.major, first: true }]);
+  const ROWS = STATIONS.flatMap<Row>((s, i) => s.arr
+    ? [{ name: s.name, kind: 'arr', station: i, mark: s.mark, major: s.major, first: true }, { name: '', kind: 'dep', station: i, major: s.major }]
+    : [{ name: s.name, kind: i === STATIONS.length - 1 ? 'arr' : 'dep', station: i, mark: s.mark, major: s.major, first: true }]);
   function cell(train: Train, row: Row) {
     const from = train.from ?? 0;
     const to = train.to ?? STATIONS.length - 1;

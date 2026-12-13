@@ -30,7 +30,7 @@
   .dm-top { grid-column: var(--dmx, 9) / span 55; grid-row: 4 / span 9; display: grid; grid-template-columns: repeat(55, var(--u)); grid-template-rows: repeat(9, var(--u)); color: #e9e6df; }
   .dm-top p { margin: 0; }
   .dm-brand { grid-column: 1 / span 14; grid-row: 1 / span 4; }
-  .dm-brand h1 { margin: 0; font: italic 700 calc(30px * var(--ds-sf)) / calc(2 * var(--u)) Futura, 'Avenir Next', sans-serif; letter-spacing: -0.01em; color: #fff; }
+  .dm-brand h1 { margin: 0; font: italic 700 calc(30px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", Futura, 'Avenir Next', sans-serif; letter-spacing: -0.01em; color: #fff; }
   .dm-model { font-size: calc(16px * var(--ds-sf)); color: var(--red); }
   .dm-tag { font-family: var(--ds-typeface-regular); font-size: calc(11px * var(--ds-sf)); color: #a9a6a0; }
 
@@ -57,7 +57,7 @@
   .dm-cap { position: absolute; inset: calc(var(--u) / 2); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f1f1ef, #b9bcbf 55%, #7d8186); box-shadow: 0 calc(3px * var(--ds-sf)) calc(5px * var(--ds-sf)) rgb(0 0 0 / 0.6); transform: rotate(var(--turn, 0deg)); }
   .dm-cap i { position: absolute; left: calc(50% - 1.5px); top: calc(var(--u) / 4); width: 3px; height: calc(var(--u) * 0.8); background: var(--ink); border-radius: 2px; }
 
-  .dm-start { all: unset; grid-column: 43 / span 6; grid-row: 2 / span 4; cursor: pointer; display: grid; grid-template-rows: var(--u) 1fr; justify-items: center; padding-top: calc(var(--u) / 2); box-sizing: border-box; border-radius: calc(var(--u) / 4); background: linear-gradient(180deg, #f05b3c, #c83a22); color: #fff; font: 700 calc(18px * var(--ds-sf)) / calc(2 * var(--u)) Futura, 'Avenir Next', sans-serif; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 2px 0 #000; }
+  .dm-start { all: unset; grid-column: 43 / span 6; grid-row: 2 / span 4; cursor: pointer; display: grid; grid-template-rows: var(--u) 1fr; justify-items: center; padding-top: calc(var(--u) / 2); box-sizing: border-box; border-radius: calc(var(--u) / 4); background: linear-gradient(180deg, #f05b3c, #c83a22); color: #fff; font: 700 calc(18px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", Futura, 'Avenir Next', sans-serif; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 2px 0 #000; }
   .dm-start:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.3); }
   .dm-lamp { width: calc(var(--u) / 2); height: calc(var(--u) / 2); align-self: center; border-radius: 50%; background: #5a1a10; box-shadow: inset 0 1px 2px #000; }
   .dm-start[aria-pressed='true'] .dm-lamp { background: #ffe9a8; box-shadow: 0 0 calc(8px * var(--ds-sf)) #ffd36a; }

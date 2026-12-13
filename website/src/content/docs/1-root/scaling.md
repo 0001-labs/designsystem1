@@ -178,7 +178,7 @@ On a phone the content then stands a little past the column's edges, by `--ds-pa
 }
 ```
 
-The bleed is multiplied by `--ds-sf` like every other measure, so it is 5.36px on a 375px phone. [Page](/4-page/page/) takes the same `--ds-page-bleed`: its padding is a square less the bleed, and its column grows by the bleed on each side.
+The bleed is multiplied by `--ds-sf` like every other measure, so it is 5.36px on a 375px phone. [View](/4-page/page/) takes the same `--ds-page-bleed`: its padding is a square less the bleed, and its column grows by the bleed on each side.
 
 ## Copying it
 

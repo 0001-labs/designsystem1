@@ -134,6 +134,22 @@
     "Week": "Vecka",
     "Month": "Månad",
     "Swimlane": "Banor",
-    "View": "Vy"
+    "View": "Vy",
+    "Expand {label}": "Expandera {label}",
+    "Collapse {label}": "Fäll ihop {label}",
+    "At least {value}": "Minst {value}",
+    "At most {value}": "Högst {value}",
+    "Close toast": "Stäng avisering",
+    "No items": "Inga objekt",
+    "Show sidebar": "Visa sidofält",
+    "Hide sidebar": "Dölj sidofält",
+    "No date": "Inget datum",
+    "Previous week": "Föregående vecka",
+    "Next week": "Nästa vecka",
+    "Previous day": "Föregående dag",
+    "Next day": "Nästa dag",
+    "Automatic width": "Automatisk bredd",
+    "Resize {label} column": "Ändra bredd på kolumnen {label}",
+    "{width} pixels": "{width} pixlar"
   }
 }

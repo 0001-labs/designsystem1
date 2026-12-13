@@ -47,7 +47,7 @@
   box-sizing: border-box;
   min-width: var(--ds-control-height);
   padding: 0 0 0 calc(4px * var(--ds-sf, 1));
-  color: var(--ds-number-lead-color, var(--ds-title-color));
+  color: var(--ds-number-lead-color, var(--ds-input-placeholder-color));
   --ds-icon-color: currentColor;
   cursor: ew-resize;
   touch-action: none;
@@ -64,7 +64,7 @@
   white-space: nowrap;
 }
 
-:host(:hover:not([disabled]):not([readonly])) .lead,
+:host(:hover:not(:disabled):not([readonly])) .lead,
 .face.scrubbing .lead {
   color: var(--ds-number-color, var(--ds-input-color));
 }
@@ -92,20 +92,23 @@ input::selection {
 .unit {
   flex: none;
   padding-inline-end: calc(4px * var(--ds-sf, 1));
-  color: var(--ds-number-lead-color, var(--ds-title-color));
+  color: var(--ds-number-lead-color, var(--ds-input-placeholder-color));
   white-space: nowrap;
 }
 
-:host([disabled]) .face {
+:host([disabled]) .face,
+:host(:disabled) .face {
   opacity: 0.5;
 }
 
 :host([disabled]) .lead,
+:host(:disabled) .lead,
 :host([readonly]) .lead {
   cursor: default;
 }
 
-:host([disabled]) input {
+:host([disabled]) input,
+:host(:disabled) input {
   cursor: not-allowed;
 }
 

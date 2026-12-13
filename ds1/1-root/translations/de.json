@@ -134,6 +134,22 @@
     "Week": "Woche",
     "Month": "Monat",
     "Swimlane": "Bahnen",
-    "View": "Ansicht"
+    "View": "Ansicht",
+    "Expand {label}": "{label} aufklappen",
+    "Collapse {label}": "{label} zuklappen",
+    "At least {value}": "Mindestens {value}",
+    "At most {value}": "Höchstens {value}",
+    "Close toast": "Mitteilung schließen",
+    "No items": "Keine Einträge",
+    "Show sidebar": "Seitenleiste einblenden",
+    "Hide sidebar": "Seitenleiste ausblenden",
+    "No date": "Kein Datum",
+    "Previous week": "Vorherige Woche",
+    "Next week": "Nächste Woche",
+    "Previous day": "Vorheriger Tag",
+    "Next day": "Nächster Tag",
+    "Automatic width": "Automatische Breite",
+    "Resize {label} column": "Breite der Spalte {label} ändern",
+    "{width} pixels": "{width} Pixel"
   }
 }

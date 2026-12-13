@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "moduleDetection": "force",
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
@@ -19,6 +22,6 @@
       "@ds1/*": ["../ds1/*"]
     }
   },
-  "include": ["**/*"],
+  "include": ["src", "docs.config.ts", "../ds1/vite-env.d.ts"],
   "exclude": ["dist"]
 }

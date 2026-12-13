@@ -14,8 +14,8 @@
 
   .sk-head { grid-column: 3 / span 16; grid-row: 3 / span 12; }
   .sk-date { color: var(--sk-quiet); }
-  .sk h1 { margin-top: var(--u); font: calc(44px * var(--ds-sf)) / calc(3 * var(--u)) 'Iowan Old Style', 'Palatino', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
-  .sk .sk-dek { margin-top: var(--u); font: calc(16px * var(--ds-sf)) / var(--u) 'Iowan Old Style', 'Palatino', Georgia, serif; max-width: calc(16 * var(--u)); }
+  .sk h1 { margin-top: var(--u); font: calc(44px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", 'Iowan Old Style', 'Palatino', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .sk .sk-dek { margin-top: var(--u); font: calc(16px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Iowan Old Style', 'Palatino', Georgia, serif; max-width: calc(16 * var(--u)); }
 
   .sk-notes { grid-column: 3 / span 16; grid-row: 16 / -2; align-self: end; }
   .sk-notes h2 { font: calc(14px * var(--ds-sf)) / var(--u) var(--ds-typeface-medium); }

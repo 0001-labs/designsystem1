@@ -5,7 +5,7 @@ description: Design system 1 in Swift, generated from the same sources as the CS
 
 Design system 1 comes as a Swift package for iPhone, iPad and Mac as well as the stylesheet. It carries the same colours, type, square, scale, icons and words as the web, and offers the same pieces under the same names, so a screen built from Design system 1 matches the web.
 
-**Status: first version.** The package builds on its own, and apps copy it with Sync 1. It is not published to a package registry yet. Android support is [coming soon](/extensions/native/android/).
+**Status: first version.** The npm package includes the Swift package in `native/apple`, with Inter Arrows and Iosevka bundled for offline use. Android support is [coming soon](/extensions/native/android/).
 
 ## One source, two outputs
 
@@ -23,12 +23,18 @@ The stylesheet stays the reference, and nothing in the native package is typed b
 
 - **The square.** One square is 20 points on Apple platforms, the same as 20 CSS pixels. Rows, items and headers are one square high; widths and gaps are whole squares or half a square.
 - **The scale.** On a computer every measure is multiplied by 1. On a phone or tablet it is multiplied by the screen width over 280, between 0.75 and 2, rounded to three decimals, exactly as `--ds-sf` does on the web.
-- **Type.** 14 text on 16 lines, 10 small and 13 headings, with −0.3 letter spacing. Arrows are always Inter; figures can be Olivetti Dot, each digit in a cell of one width. Type stays on the grid rather than following the system text size.
+- **Type.** 14 text on 16 lines, 10 small and 13 headings, with −0.3 letter spacing. Inter draws the [supported arrows](/1-root/fonts/#inter-arrows). Figures can be Olivetti Dot, each digit in a square of the same width. Type stays on the grid rather than following the system text size.
 - **Lines and corners.** 1-point lines on the grid. Rows and items stay square; pictures, buttons and fields round their corners by 4, and an app may change that corner for its whole interface.
 - **The paper.** Pages, page layouts, panels, dialogs, menus and fields stand on one paper, `--ds-paper` on the web. An app that wants another paper sets it once at its root: `.ds1Paper(DS1Color.white)` in SwiftUI. Everything inside follows it, as everything on a web page follows `--ds-paper`.
 - **Light and dark.** Colours switch with the appearance, inks turn over, and pastels become their dim versions. The theme a person chooses (light, dark or system) is saved on the device.
 - **Words.** The shared words in every language, looked up as the web does: the language, its primary subtag, its relatives, then English. A product registers its own words on top.
 - **Motion.** Only position, scale and opacity animate, and every animation stands still when the system asks for reduced motion.
+
+## Arrows in SwiftUI
+
+Use `DS1LineText("26.2% → 5.5%")` or `Text(DS1Font.attributed(label, scale: scale, face: .compressed))`. All four text styles assign the bundled Inter face to the arrows at the surrounding point size. The original string stays intact.
+
+A SwiftUI `.font` modifier applies one face to the whole view. A button style cannot read a caller’s label to change individual characters. Use attributed text for custom labels. Field prompts use attributed text, but a live `Binding<String>` cannot hold font runs. Per-character fonts during editing require an attributed editor that preserves the selection. System menus may also discard label styling.
 
 ## The pieces
 
@@ -58,7 +64,7 @@ Every public piece of the web library has a native counterpart with the same nam
 | `ds-context` | the system's context menu (`.contextMenu`) |
 | `ds-accordion`, `ds-list`, `ds-panel` | `DS1Accordion`, `DS1List`, `DS1Panel` |
 | `ds-sidebar`, `ds-table`, `ds-token-field` | `DS1Sidebar`, `DS1Table`, `DS1TokenField` |
-| `ds-page` and its layouts, tiles | `DS1Page`, `DS1PageLayout`, `DS1Tiles` |
+| `ds-view` and its layouts, tiles | `DS1View`, `DS1ViewLayout`, `DS1Tiles` |
 | `ds-row`, `ds-grid` | `DS1Row`, `DS1Rule`, `DS1PaperGrid` |
 | `format.ts`, `pricing.ts`, `copyText` | `DS1Format`, `DS1Pricing`, `DS1Clipboard` |
 | `ds-bars` | `DS1Bars`, `DS1BarItem` |

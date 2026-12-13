@@ -57,7 +57,7 @@ The links are the page's own `<a href>` elements, in the page, so they render wi
 
 ## The screen overlay
 
-`attachOverlay()` from `1-root/attach-overlay.ts` is the mechanism the header and [`ds-page drawer`](/4-page/page/#a-drawer-on-a-narrow-page) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
+`attachOverlay()` from `1-root/attach-overlay.ts` is the mechanism the header and [`ds-view drawer`](/4-page/page/#a-drawer-on-a-narrow-page) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
 
 ```js
 import { attachOverlay } from "/ds1/1-root/attach-overlay.ts";
@@ -77,4 +77,4 @@ import "@0001-labs/design-system-1/ds1/4-page/ds-header";
 </ds-header>
 ```
 
-[Footer](/4-page/footer/) · [Page](/4-page/page/) · [Overlay](/4-page/overlay/)
+[Footer](/4-page/footer/) · [View](/4-page/page/) · [Overlay](/4-page/overlay/)

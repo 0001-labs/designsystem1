@@ -5,7 +5,7 @@
     --wash: #a2541f;
     color: var(--ink);
     background: radial-gradient(90% 80% at 45% 45%, #ebeadd, var(--stock) 60%, #d9d7c5);
-    font-family: Baskerville, 'Big Caslon', 'Times New Roman', serif;
+    font-family: "Inter Arrows", Baskerville, 'Big Caslon', 'Times New Roman', serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -23,7 +23,7 @@
   .pl-ghost { fill: none; stroke: var(--ink); opacity: 0.22; }
   .pl-stand { fill: url(#pl-level); stroke: var(--ink); }
   .pl-leaders line { stroke: var(--ink); }
-  .pl-numbers text { fill: var(--ink); font-family: Baskerville, 'Big Caslon', serif; font-style: italic; text-anchor: middle; }
+  .pl-numbers text { fill: var(--ink); font-family: "Inter Arrows", Baskerville, 'Big Caslon', serif; font-style: italic; text-anchor: middle; }
   .pl-bone.pl-on .pl-p { fill: #e9c9a6; }
   .pl-bone.pl-on .pl-o { fill: var(--wash); stroke: var(--wash); }
   .pl-leaders line.pl-on { stroke: var(--wash); stroke-width: 0.06; }

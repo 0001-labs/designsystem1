@@ -70,7 +70,7 @@ export class Accordion extends LitElement {
   render() {
     if (this.control === "slotted") return html`<div class="header"><slot name="trigger" @slotchange=${this.syncFrame}></slot><slot name="actions"></slot></div><slot name="details" @slotchange=${this.syncFrame}></slot>`;
     return html`
-      <details ?open=${this.open}>
+      <details ?open=${this.open} @toggle=${(event: Event) => { this.open = (event.target as HTMLDetailsElement).open; }}>
         <summary part="summary">
           <span class="summaryRow" part="row">
             <slot class="summaryText" name="summary"><ds-text .text=${this.summary} ?literal=${this.literal}></ds-text></slot>

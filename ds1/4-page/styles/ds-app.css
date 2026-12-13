@@ -49,24 +49,6 @@
   text-decoration: none;
 }
 
-.switch {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  align-self: stretch;
-  min-width: 0;
-}
-.apps {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline-start: 0;
-  z-index: 1;
-}
-.apps[hidden] { display: none; }
-.apps .ds-menu__item { cursor: pointer; text-decoration: none; }
-.apps .ds-menu__item[aria-current="page"] { background: var(--ds-fill); }
-
 .bar-content {
   display: flex;
   flex: 1 1 auto;
@@ -97,12 +79,12 @@
   gap: var(--ds-unit);
 }
 
-ds-page::part(drawer) {
+ds-view::part(drawer) {
   padding-block-start: calc(var(--ds-app-top) + (var(--ds-app-bar) - var(--ds-row-height)) / 2);
   row-gap: calc((var(--ds-app-bar) - var(--ds-row-height)) / 2);
 }
 
-ds-page {
+ds-view {
   --ds-page-nav-top: calc(-1 * var(--ds-unit));
   min-width: 0;
   min-height: 0;
@@ -121,7 +103,7 @@ ds-page {
   position: sticky;
   inset-block-start: 0;
 }
-:host([flow]) ds-page {
+:host([flow]) ds-view {
   height: auto;
   overflow: visible;
 }

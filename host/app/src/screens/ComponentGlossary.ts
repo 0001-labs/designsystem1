@@ -43,7 +43,7 @@ export class ComponentGlossary extends AppElement {
         </div>
         <p role="status">${matches.length} of ${layerCodes.length} ${selected.name} components</p>
         <table class="ds-table"><thead><tr><th scope="col">ID-1</th><th scope="col">Component</th></tr></thead>
-          <tbody>${repeat(matches, entry => entry.id, entry => html`<tr><td style="font-family: var(--ds-typeface-mono, var(--typeface-mono))">${entry.id1}</td><td><a href=${entry.url}>${entry.label}</a></td></tr>`)}</tbody>
+          <tbody>${repeat(matches, entry => entry.id, entry => html`<tr><td style="font-family: 'Inter Arrows', var(--ds-typeface-mono)">${entry.id1}</td><td><a href=${entry.url}>${entry.label}</a></td></tr>`)}</tbody>
         </table>
       </section>
     </section>`;

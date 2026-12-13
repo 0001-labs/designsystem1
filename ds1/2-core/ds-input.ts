@@ -464,12 +464,12 @@ export class Input extends LitElement {
 
   protected _handleFocus(): void {
     this._focused = true;
-    this.dispatchEvent(new CustomEvent("input-focus", { bubbles: true }));
+    this.dispatchEvent(new CustomEvent("input-focus", { bubbles: true, composed: true }));
   }
 
   protected _handleBlur(): void {
     this._focused = false;
-    this.dispatchEvent(new CustomEvent("input-blur", { bubbles: true }));
+    this.dispatchEvent(new CustomEvent("input-blur", { bubbles: true, composed: true }));
   }
 
   renderNow(): void { this.performUpdate(); }

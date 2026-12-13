@@ -7,7 +7,7 @@
     --blue: #1d43a0;
     color: var(--ink);
     background: var(--paper);
-    font-family: Futura, "Futura PT", "Century Gothic", var(--ds-typeface-medium);
+    font-family: "Inter Arrows", Futura, "Futura PT", "Century Gothic", var(--ds-typeface-medium);
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }

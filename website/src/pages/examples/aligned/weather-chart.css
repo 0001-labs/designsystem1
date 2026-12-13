@@ -4,7 +4,7 @@
     --cold: #1f4fd1;
     --warm: #d62d2d;
     --occluded: #8a3fb8;
-    font-family: 'Avenir Next', var(--ds-typeface-regular), sans-serif;
+    font-family: "Inter Arrows", 'Avenir Next', var(--ds-typeface-regular), sans-serif;
     color: var(--ink);
     background: #e9f0f3;
   }
@@ -15,8 +15,8 @@
   .wx-map .land { fill: #f4f1e4; stroke: #9aa39a; stroke-width: 0.06; }
   .wx-map .graticule { stroke: #a9bcc6; stroke-width: 0.03; stroke-dasharray: 0.2 0.2; fill: none; }
   .wx-map .lat { font-size: 0.5px; fill: #7f939e; font-family: var(--ds-typeface-mono); }
-  .wx-map .sea-name { font-family: 'Hoefler Text', Georgia, serif; font-style: italic; font-size: 0.9px; fill: #7f9cab; letter-spacing: 0.25px; }
-  .wx-map .land-name { font-family: 'Hoefler Text', Georgia, serif; font-size: 0.8px; fill: #9e9a86; letter-spacing: 0.4px; text-anchor: middle; }
+  .wx-map .sea-name { font-family: "Inter Arrows", 'Hoefler Text', Georgia, serif; font-style: italic; font-size: 0.9px; fill: #7f9cab; letter-spacing: 0.25px; }
+  .wx-map .land-name { font-family: "Inter Arrows", 'Hoefler Text', Georgia, serif; font-size: 0.8px; fill: #9e9a86; letter-spacing: 0.4px; text-anchor: middle; }
   .wx-map .isobar { fill: none; stroke: var(--ink); stroke-width: 0.05; stroke-linejoin: round; }
   .wx-map .iso-label.on-land { stroke: #f4f1e4; }
   .wx-map .iso-label { font-size: 0.55px; font-family: var(--ds-typeface-mono); fill: var(--ink); stroke: #e9f0f3; stroke-width: 0.25; paint-order: stroke; }
@@ -67,7 +67,7 @@
   .wx-fronts { width: calc(6 * var(--u)); height: calc(3 * var(--u)); }
   .wx-front-names { list-style: none; padding: 0; }
   .wx-model { grid-column: 1 / -1; width: calc(12 * var(--u)); height: calc(5 * var(--u)); overflow: visible; }
-  .wx-model .key-label { font-size: 0.5px; fill: #5c6870; font-family: 'Avenir Next', sans-serif; }
+  .wx-model .key-label { font-size: 0.5px; fill: #5c6870; font-family: "Inter Arrows", 'Avenir Next', sans-serif; }
   .wx-note { grid-column: 1 / -1; font-size: calc(11px * var(--ds-sf)); color: #5c6870; display: none; }
 
   @media (max-height: 780px) { :root:not([data-narrow]) .wx-summary { display: none; } }

@@ -7,7 +7,7 @@
     background:
       repeating-linear-gradient(135deg, transparent 0 calc(3 * var(--u)), rgb(255 255 255 / 0.14) calc(3 * var(--u)) calc(3 * var(--u) + 2px)),
       var(--sea);
-    font-family: 'Gill Sans', 'Gill Sans MT', Seravek, Calibri, sans-serif;
+    font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', Seravek, Calibri, sans-serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -17,13 +17,13 @@
   .it-title p { margin: 0; max-width: calc(17 * var(--u)); font-size: calc(17px * var(--ds-sf)); line-height: var(--u); }
 
   .it-map { width: 100%; height: 100%; overflow: visible; }
-  .it-map .it-street { font: 600 0.34px 'Gill Sans', 'Gill Sans MT', sans-serif; fill: #847e6c; letter-spacing: 0.02px; }
+  .it-map .it-street { font: 600 0.34px "Inter Arrows", 'Gill Sans', 'Gill Sans MT', sans-serif; fill: #847e6c; letter-spacing: 0.02px; }
   .it-map .it-b, .it-map .it-tree { transition: filter 0.2s; }
   .it-map.it-dim .it-b:not(.it-on), .it-map.it-dim .it-tree { filter: saturate(0.1) brightness(1.12) contrast(0.7); }
   .it-map .it-pin { cursor: default; }
   .it-map .it-pin circle { fill: #fff; stroke: var(--ink); stroke-width: 0.1; }
   .it-map .it-pin path { fill: var(--ink); }
-  .it-map .it-pin text { font: 600 0.78px 'Gill Sans', 'Gill Sans MT', sans-serif; text-anchor: middle; fill: var(--ink); }
+  .it-map .it-pin text { font: 600 0.78px "Inter Arrows", 'Gill Sans', 'Gill Sans MT', sans-serif; text-anchor: middle; fill: var(--ink); }
   .it-map .it-pin.it-on circle { fill: #e2ae2f; }
   .it-map.it-dim .it-pin:not(.it-on) { opacity: 0.4; }
   .it-map .it-route { fill: none; stroke: var(--ink); stroke-width: 0.1; stroke-dasharray: 0.4 0.4; }
@@ -55,7 +55,7 @@
 
   .it-foot { grid-column: 3 / span 14; grid-row: -11 / span 9; display: grid; grid-template-rows: calc(4 * var(--u)) var(--u) calc(2 * var(--u)); row-gap: var(--u); align-content: end; z-index: 1; }
   .it-compass { width: calc(6 * var(--u)); height: calc(4 * var(--u)); }
-  .it-compass text { font: 600 0.9px 'Gill Sans', sans-serif; fill: var(--ink); }
+  .it-compass text { font: 600 0.9px "Inter Arrows", 'Gill Sans', sans-serif; fill: var(--ink); }
   .it-scale { margin: 0; display: grid; grid-template-columns: calc(4 * var(--u)) auto; column-gap: calc(var(--u) / 2); font-size: calc(13px * var(--ds-sf)); }
   .it-scale span { align-self: center; height: calc(var(--u) / 4); background: linear-gradient(90deg, var(--ink) 50%, #fff 50%); box-shadow: 0 0 0 1px var(--ink); }
   .it-credit { margin: 0; font-size: calc(13px * var(--ds-sf)); color: #34506a; }

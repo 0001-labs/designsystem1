@@ -10,7 +10,7 @@
     --wl-top: 9;
     --wl-high: 28;
     color: var(--gold-pale);
-    font-family: Didot, 'Bodoni 72', var(--ds-typeface-canon), serif;
+    font-family: "Inter Arrows", Didot, 'Bodoni 72', var(--ds-typeface-canon), serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
     background:
@@ -47,21 +47,21 @@
     box-shadow: inset 0 0 0 calc(0.5 * var(--u) + 5px) var(--paper), inset 0 0 0 calc(0.5 * var(--u) + 6px) var(--gold);
     overflow: hidden;
   }
-  .wl-grand { margin: 0; align-self: center; font-family: 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(26px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #8a6a2a; }
+  .wl-grand { margin: 0; align-self: center; font-family: "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(26px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #8a6a2a; }
   .wl-engraving { width: calc(20 * var(--u)); height: calc(11 * var(--u)); max-width: 100%; overflow: visible; }
-  .wl-label h1 { margin: 0; font-family: Copperplate, 'Copperplate Gothic Light', serif; font-weight: normal; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.04em; white-space: nowrap; }
-  .wl-aoc { margin: 0; font-family: Copperplate, serif; font-size: calc(12px * var(--ds-sf)); letter-spacing: 0.08em; color: #8a6a2a; }
+  .wl-label h1 { margin: 0; font-family: "Inter Arrows", Copperplate, 'Copperplate Gothic Light', serif; font-weight: normal; font-size: calc(40px * var(--ds-sf)); line-height: calc(3 * var(--u)); letter-spacing: 0.04em; white-space: nowrap; }
+  .wl-aoc { margin: 0; font-family: "Inter Arrows", Copperplate, serif; font-size: calc(12px * var(--ds-sf)); letter-spacing: 0.08em; color: #8a6a2a; }
   .wl-cru { margin: 0; font-style: italic; font-size: calc(14px * var(--ds-sf)); }
-  .wl-year { margin: 0; font-family: Didot, 'Bodoni 72', serif; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: #7a1424; }
+  .wl-year { margin: 0; font-family: "Inter Arrows", Didot, 'Bodoni 72', serif; font-size: calc(48px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: #7a1424; }
   .wl-bottled { margin: 0; text-align: center; font-size: calc(11px * var(--ds-sf)); line-height: var(--u); font-style: italic; }
-  .wl-measure { display: flex; justify-content: space-between; width: 100%; margin: 0; padding-inline: var(--u); box-sizing: border-box; font-family: Copperplate, serif; font-size: calc(12px * var(--ds-sf)); }
+  .wl-measure { display: flex; justify-content: space-between; width: 100%; margin: 0; padding-inline: var(--u); box-sizing: border-box; font-family: "Inter Arrows", Copperplate, serif; font-size: calc(12px * var(--ds-sf)); }
 
   .wl-notes, .wl-chart { z-index: 1; }
-  .wl :is(.wl-notes, .wl-chart) h2 { margin: 0 0 var(--u); font-family: Copperplate, serif; font-weight: normal; font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: 0.06em; color: var(--gold); }
+  .wl :is(.wl-notes, .wl-chart) h2 { margin: 0 0 var(--u); font-family: "Inter Arrows", Copperplate, serif; font-weight: normal; font-size: calc(24px * var(--ds-sf)); line-height: calc(2 * var(--u)); letter-spacing: 0.06em; color: var(--gold); }
   .wl-notes { grid-column: 3 / span var(--wl-notes); grid-row: var(--wl-top) / span var(--wl-high); align-self: center; }
   .wl-notes dl { margin: 0; }
   .wl-notes div { margin-bottom: var(--u); }
-  .wl-notes dt { font-family: 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(20px * var(--ds-sf)); color: var(--gold); }
+  .wl-notes dt { font-family: "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', cursive; font-size: calc(20px * var(--ds-sf)); color: var(--gold); }
   .wl-notes dd { margin: 0; font-size: calc(14px * var(--ds-sf)); color: var(--gold-pale); }
 
   .wl-chart { grid-column: -26 / -2; grid-row: var(--wl-top) / span var(--wl-high); align-self: center; }

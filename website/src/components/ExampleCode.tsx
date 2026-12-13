@@ -1,15 +1,17 @@
 /** @jsxImportSource @0001-labs/docs-kit */
-import { type Ctx } from '@0001-labs/docs-kit/jsx-runtime';
-import { assets } from '@0001-labs/docs-kit';
-interface Props { html: string; script?: string; }
+import { assets, type Ctx } from '@0001-labs/docs-kit';
 
-const files = assets(import.meta.url, { styles: ["../styles/example-code.css"], scripts: ["./ExampleCode.client.ts"] });
+const files = assets(import.meta.url, { styles: ['../styles/example-code.css'] });
 
-export default async function ExampleCode(ctx: Ctx<any>) {
+export default function ExampleCode(ctx: Ctx<{ html: string; script?: string }>) {
   ctx.use(files);
   const { html, script } = ctx.props;
-  const blocks = [{ id: 'html', label: 'Copy HTML', text: html }, ...(script ? [{ id: 'script', label: 'Copy JavaScript', text: script }] : [])];
-  return <><div class="example-code-source" data-example-code>{" "}<div>{" "}{blocks.map(block => (
-        <div class="example-code-block">{" "}<ds-button control="slotted"><button type="button" data-copy={block.id}>{block.label}</button></ds-button>{" "}<div class="example-code-editor" data-code-editor aria-label={block.id === 'html' ? 'HTML source' : 'JavaScript source'}></div>{" "}<pre><code data-source={block.id}>{block.text}</code></pre>{" "}</div>
-      ))}{" "}</div>{" "}</div>{" "}</>;
+  const blocks = [{ label: 'Copy HTML', text: html }, ...(script ? [{ label: 'Copy JavaScript', text: script }] : [])];
+  return <details class="example-code-source" data-example-source>
+    <summary>Code</summary>
+    {blocks.map(block => <div class="example-code-block">
+      <button type="button" data-copy-example>{block.label}</button>
+      <pre><code>{block.text}</code></pre>
+    </div>)}
+  </details>;
 }

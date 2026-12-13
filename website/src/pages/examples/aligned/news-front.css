@@ -21,8 +21,8 @@
   .nf-util-end a:first-child { color: var(--blue); font-family: var(--ds-typeface-medium); }
 
   .nf-mast { grid-column: 2 / -2; grid-row: 2 / span 3; display: flex; align-items: end; gap: calc(2 * var(--u)); }
-  .nf-mast h1 { font: 700 calc(46px * var(--ds-sf)) / calc(3 * var(--u)) Superclarendon, Rockwell, Georgia, serif; letter-spacing: -0.02em; color: var(--blue); white-space: nowrap; margin: 0; }
-  .nf-mast p { font-family: Charter, Georgia, serif; font-style: italic; color: var(--soft); max-width: calc(18 * var(--u)); padding-bottom: 0; }
+  .nf-mast h1 { font: 700 calc(46px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", Superclarendon, Rockwell, Georgia, serif; letter-spacing: -0.02em; color: var(--blue); white-space: nowrap; margin: 0; }
+  .nf-mast p { font-family: "Inter Arrows", Charter, Georgia, serif; font-style: italic; color: var(--soft); max-width: calc(18 * var(--u)); padding-bottom: 0; }
 
   /* The ticker: a cobalt row, the live label in yellow, the news moving left. */
   .nf-ticker { grid-column: 2 / -2; grid-row: 5 / span 2; display: grid; grid-template-columns: calc(4 * var(--u)) 1fr; background: var(--blue); color: #fff; overflow: hidden; }
@@ -56,8 +56,8 @@
   :root[data-nf-tight] .nf-lead h2 { font-size: calc(26px * var(--ds-sf)); }
   .nf-kicker { color: var(--blue); font-family: var(--ds-typeface-medium); font-size: calc(12px * var(--ds-sf)); }
   .nf-opinion { color: #b3261e; }
-  .nf-lead h2 { font: 700 calc(32px * var(--ds-sf)) / calc(2 * var(--u)) Charter, Georgia, serif; letter-spacing: -0.015em; }
-  .nf-stand { margin-top: var(--u) !important; font-family: Charter, Georgia, serif; font-size: calc(15px * var(--ds-sf)); color: #30343b; }
+  .nf-lead h2 { font: 700 calc(32px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", Charter, Georgia, serif; letter-spacing: -0.015em; }
+  .nf-stand { margin-top: var(--u) !important; font-family: "Inter Arrows", Charter, Georgia, serif; font-size: calc(15px * var(--ds-sf)); color: #30343b; }
   .nf-by { margin-top: var(--u) !important; color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
   .nf-by a { color: var(--blue); }
 
@@ -65,13 +65,13 @@
   .nf-second { padding-bottom: var(--u); }
   .nf-second + .nf-second { border-top: 1px solid var(--rule); }
   .nf-second img { display: block; width: 100%; height: calc(7 * var(--u)); object-fit: cover; margin-bottom: var(--u); }
-  .nf-second h3 { font: 700 calc(17px * var(--ds-sf)) / var(--u) Charter, Georgia, serif; }
+  .nf-second h3 { font: 700 calc(17px * var(--ds-sf)) / var(--u) "Inter Arrows", Charter, Georgia, serif; }
   .nf-meta { color: var(--soft); font-size: calc(12px * var(--ds-sf)); }
 
   .nf-more { grid-column: 1 / -1; grid-row: 27 / -1; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--u); border-top: 2px solid var(--ink); padding-top: calc(var(--u) - 2px); overflow: hidden; }
-  .nf-more h4 { font: 700 calc(14px * var(--ds-sf)) / var(--u) Charter, Georgia, serif; }
+  .nf-more h4 { font: 700 calc(14px * var(--ds-sf)) / var(--u) "Inter Arrows", Charter, Georgia, serif; }
   .nf-more p:not(.nf-kicker) + h4 { margin-top: var(--u); }
-  .nf-letter { font-family: Charter, Georgia, serif; font-style: italic; }
+  .nf-letter { font-family: "Inter Arrows", Charter, Georgia, serif; font-style: italic; }
   .nf-more .nf-meta + .nf-kicker { margin-top: var(--u); }
 
   /* The side: weather, most read, bins, planning. */
@@ -91,7 +91,7 @@
   .nf-side h2 { font: calc(18px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-medium); border-bottom: 2px solid var(--ink); box-sizing: border-box; }
   .nf-most { margin-top: var(--u); }
   .nf-most ol { list-style: none; counter-reset: most; }
-  .nf-most li { counter-increment: most; display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; padding-block: calc(var(--u) / 2); border-bottom: 1px solid var(--rule); font-family: Charter, Georgia, serif; font-size: calc(14px * var(--ds-sf)); }
+  .nf-most li { counter-increment: most; display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; padding-block: calc(var(--u) / 2); border-bottom: 1px solid var(--rule); font-family: "Inter Arrows", Charter, Georgia, serif; font-size: calc(14px * var(--ds-sf)); }
   .nf-most li { padding-block: 0; min-height: calc(3 * var(--u)); align-content: center; box-sizing: border-box; }
   .nf-most li::before { content: counter(most); font: calc(24px * var(--ds-sf)) / var(--u) var(--ds-typeface-compressed); color: var(--blue); }
   .nf-bins { margin-top: var(--u); padding: var(--u); background: #e9f6ea; box-shadow: inset 4px 0 0 #2f8a3b; }

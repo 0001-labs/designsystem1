@@ -1,23 +1,12 @@
+import './example-preferences';
 import { mountShowcase } from "./showcase-runtime";
 import { mountChartExample } from './chart-example';
 import { fillSheetExample } from './sheet-example';
-import { TABLE_DATA, TABLE_FOOTER, calendarEvents, mountCmsSidebarExample } from './examples';
+import { TABLE_DATA, TABLE_FOOTER, calendarEvents, mountCmsSidebarExample } from './example-data';
 import { loadDocElements } from './doc-elements';
 import type { DsTable } from '../../../ds1/3-unit/ds-table';
 import type { SidebarItem } from '../../../ds1/3-unit/ds-sidebar';
 
-const preferences = new Map<string, string>();
-Object.defineProperty(window, 'localStorage', {
-  value: {
-    get length() { return preferences.size; },
-    key: (index: number) => [...preferences.keys()][index] ?? null,
-    getItem: (key: string) => preferences.get(String(key)) ?? null,
-    setItem: (key: string, value: string) => { preferences.set(String(key), String(value)); },
-    removeItem: (key: string) => { preferences.delete(String(key)); },
-    clear: () => { preferences.clear(); },
-  } satisfies Storage,
-});
-window.DS_ONE_I18N = { autoLoad: false, persist: false };
 await import('../../../ds1/1-root/device');
 const followDocumentScale = () => {
   if (parent === window) return;
@@ -111,9 +100,9 @@ sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.ad
   else toast('Event created', { description: 'Monday at 9:00' });
 }));
 
-const cmsSidebarPage = sample.querySelector<HTMLElementTagNameMap['ds-page']>('ds-page[sidebar-rail]');
+const cmsSidebarPage = sample.querySelector<HTMLElementTagNameMap['ds-view']>('ds-view[sidebar-rail]');
 if (cmsSidebarPage) mountCmsSidebarExample(cmsSidebarPage);
-const sidebar = sample.querySelector('ds-sidebar:not([variant="cms"])');
+const sidebar = sample.querySelector<HTMLElementTagNameMap['ds-sidebar']>('ds-sidebar:not([variant="cms"])');
 if (sidebar && !sidebar.hasAttribute("data-showcase-props")) {
   let expanded = true;
   let selected = 'overview';

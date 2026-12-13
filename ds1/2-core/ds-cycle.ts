@@ -293,7 +293,7 @@ export class Cycle extends LitElement {
     if (this.type === "shape") this.setupInitialValue();
   };
 
-  getValueDisplay(value: string): string | any {
+  getValueDisplay(value: string): string {
     if (this.type === "language") {
       return nativeLanguageName(value);
     } else if (this.type === "shape") {
@@ -328,7 +328,7 @@ export class Cycle extends LitElement {
       "--ds-pink": "Pink",
     };
 
-    return colorMap[colorVar] || colorVar.replace("--", "").replace("-", " ");
+    return colorMap[colorVar] || colorVar.replace(/^--(ds-)?/, "").replaceAll("-", " ");
   }
 
   getColorName(colorVar: string): string {
@@ -351,7 +351,7 @@ export class Cycle extends LitElement {
       }
     }
 
-    return colorVar.replace("--", "").replace("-", " ");
+    return translationText || colorVar.replace(/^--(ds-)?/, "").replaceAll("-", " ");
   }
 
   willUpdate(changed: Map<PropertyKey, unknown>) {
@@ -379,7 +379,8 @@ export class Cycle extends LitElement {
 
   accessibleLabel(): string {
     if (this.label) return `${translate(this.label)}: ${this.valueText()}`;
-    return this.type === "language" ? `${translate("Language")}: ${this.valueText()}` : "";
+    const named = ({ language: "Language", theme: "Theme", shape: "Shape" } as Record<string, string>)[this.type];
+    return named ? `${translate(named)}: ${this.valueText()}` : "";
   }
 
   private renderLanguagePicker() {

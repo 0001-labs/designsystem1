@@ -134,6 +134,22 @@
     "Week": "週",
     "Month": "月",
     "Swimlane": "スイムレーン",
-    "View": "表示"
+    "View": "表示",
+    "Expand {label}": "{label}を展開",
+    "Collapse {label}": "{label}を折りたたむ",
+    "At least {value}": "{value}以上",
+    "At most {value}": "{value}以下",
+    "Close toast": "通知を閉じる",
+    "No items": "項目がありません",
+    "Show sidebar": "サイドバーを表示",
+    "Hide sidebar": "サイドバーを隠す",
+    "No date": "日付なし",
+    "Previous week": "前の週",
+    "Next week": "次の週",
+    "Previous day": "前の日",
+    "Next day": "次の日",
+    "Automatic width": "自動幅",
+    "Resize {label} column": "{label}列の幅を変更",
+    "{width} pixels": "{width}ピクセル"
   }
 }

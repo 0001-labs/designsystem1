@@ -1,6 +1,6 @@
 # App
 
-Examples for the open-source AppLike extension. This workspace package is not published to npm and is excluded from the public DS1 package and bundle.
+The AppLike guide shows code in HTML and loads only the selected example. It stays outside the public package.
 
 `vp run app-controls:build` builds the guide that opens at https://designsystem1.com/extensions/applike/preview/?component=loading-indicator.
 

@@ -39,8 +39,10 @@ export class ChartElement extends LitElement {
   }
   protected initialize(): void {}
   refreshTheme(): void { this.requestUpdate(); }
-  protected updated(_changed: PropertyValues): void {
+  protected willUpdate(_changed: PropertyValues): void {
     if (!Number.isFinite(this.unit) || this.unit <= 0) this.unit = 20;
+  }
+  protected updated(_changed: PropertyValues): void {
     this.style.setProperty("--ds-chart-unit", `${this.unit}px`);
   }
 }
@@ -453,8 +455,9 @@ export class GridRange extends ChartElement {
   render() {
     const span = Math.max(1e-9, this.max - this.min);
     const x = (v: number) => Math.round(((v - this.min) / span) * (this.width - 1));
-    const left = x(this.from);
-    const right = x(this.to);
+    if (this.width <= 0) return html`<span class="range-track"></span>`;
+    const left = x(Math.min(this.from, this.to));
+    const right = x(Math.max(this.from, this.to));
     return html`<span class="range-track"></span>
       <span class="range-fill" style="transform: translateX(${left}px); width: ${Math.max(1, right - left + 1)}px"></span>
       ${this.marks.map(

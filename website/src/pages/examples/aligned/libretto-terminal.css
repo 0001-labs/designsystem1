@@ -8,7 +8,7 @@
     --band: #23262e;
     color: var(--amber);
     background: #000;
-    font-family: Menlo, var(--ds-typeface-mono);
+    font-family: "Inter Arrows", Menlo, var(--ds-typeface-mono);
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
     font-variant-numeric: tabular-nums;
@@ -25,7 +25,7 @@
   .clock { color: var(--ds-white); }
 
   .pane { overflow: hidden; display: block; }
-  .pane h2 { display: flex; gap: calc(var(--u) / 2); height: var(--u); background: var(--band); color: var(--ds-white); font: 700 calc(13px * var(--ds-sf)) / var(--u) Menlo, var(--ds-typeface-mono); white-space: nowrap; overflow: hidden; padding-right: calc(var(--u) / 2); }
+  .pane h2 { display: flex; gap: calc(var(--u) / 2); height: var(--u); background: var(--band); color: var(--ds-white); font: 700 calc(13px * var(--ds-sf)) / var(--u) "Inter Arrows", Menlo, var(--ds-typeface-mono); white-space: nowrap; overflow: hidden; padding-right: calc(var(--u) / 2); }
   .pane h2 b { background: #fff; color: #000; padding: 0 calc(var(--u) / 3); }
   .pane h2 span { color: var(--dim); font-weight: 400; }
 
@@ -67,7 +67,7 @@
   .chart svg { width: 100%; display: block; overflow: visible; margin-left: calc(var(--u) / 2); }
   .chart .grid { stroke: #2a2c33; stroke-width: 0.05; stroke-dasharray: 0.15 0.15; }
   .chart .act { stroke: #3c3f49; stroke-width: 0.04; }
-  .chart .axis { fill: var(--dim); font: 0.55px Menlo, monospace; }
+  .chart .axis { fill: var(--dim); font: 0.55px "Inter Arrows", Menlo, monospace; }
   .chart path.up { stroke: var(--green); stroke-width: 0.08; } .chart rect.up { fill: var(--green); }
   .chart path.dn { stroke: var(--red); stroke-width: 0.08; } .chart rect.dn { fill: var(--red); }
 

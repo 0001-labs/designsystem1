@@ -3,7 +3,7 @@
     --navy: #0f3157;
     --floor: #dfe3dc;
     color: #1e2329;
-    font-family: 'Avenir Next', Avenir, var(--ds-typeface-regular), sans-serif;
+    font-family: "Inter Arrows", 'Avenir Next', Avenir, var(--ds-typeface-regular), sans-serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
     background: var(--floor);
@@ -23,7 +23,7 @@
   .hl-fleck { y: 9px; }
 
   .hl-line path { fill: none; stroke: var(--c); stroke-width: 0.78; stroke-linejoin: round; transition: opacity 0.25s ease; }
-  .hl-line text { fill: var(--k); font: 600 0.5px 'Avenir Next', Avenir, sans-serif; letter-spacing: 0.02px; transition: opacity 0.25s ease; }
+  .hl-line text { fill: var(--k); font: 600 0.5px "Inter Arrows", 'Avenir Next', Avenir, sans-serif; letter-spacing: 0.02px; transition: opacity 0.25s ease; }
   .hl[data-drawing] .hl-line path { stroke-dasharray: var(--len) var(--len); stroke-dashoffset: var(--len); animation: hl-paint var(--run) cubic-bezier(0.5, 0, 0.2, 1) var(--delay) forwards; }
   .hl[data-drawing] .hl-line text { opacity: 0; animation: hl-show 0.4s ease calc(var(--delay) + var(--run)) forwards; }
   @keyframes hl-paint { to { stroke-dashoffset: 0; } }

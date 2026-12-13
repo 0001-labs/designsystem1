@@ -134,6 +134,22 @@
     "Week": "Uge",
     "Month": "Måned",
     "Swimlane": "Baner",
-    "View": "Visning"
+    "View": "Visning",
+    "Expand {label}": "Fold {label} ud",
+    "Collapse {label}": "Fold {label} sammen",
+    "At least {value}": "Mindst {value}",
+    "At most {value}": "Højst {value}",
+    "Close toast": "Luk notifikation",
+    "No items": "Ingen elementer",
+    "Show sidebar": "Vis sidepanel",
+    "Hide sidebar": "Skjul sidepanel",
+    "No date": "Ingen dato",
+    "Previous week": "Forrige uge",
+    "Next week": "Næste uge",
+    "Previous day": "Forrige dag",
+    "Next day": "Næste dag",
+    "Automatic width": "Automatisk bredde",
+    "Resize {label} column": "Tilpas bredden på kolonnen {label}",
+    "{width} pixels": "{width} pixels"
   }
 }

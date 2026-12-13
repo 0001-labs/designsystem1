@@ -8,7 +8,7 @@
     --tint: #f0eef3;
     background: #fcfcfa;
     color: var(--ink);
-    font-family: Charter, 'Iowan Old Style', Georgia, serif;
+    font-family: "Inter Arrows", Charter, 'Iowan Old Style', Georgia, serif;
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -58,7 +58,7 @@
   .sci-graphical .bread { fill: var(--green); }
   .sci-graphical text { font-family: var(--ds-typeface-regular); font-size: 0.6px; fill: var(--ink); }
   .sci-graphical .time { fill: var(--grey); font-variant-numeric: tabular-nums; }
-  .sci-graphical .rain-label { fill: var(--green); font-style: italic; font-family: Charter, Georgia, serif; }
+  .sci-graphical .rain-label { fill: var(--green); font-style: italic; font-family: "Inter Arrows", Charter, Georgia, serif; }
 
   .sci-col { overflow: hidden; }
   .sci-col p { text-align: justify; hyphens: auto; text-indent: 1.5em; }

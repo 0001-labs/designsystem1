@@ -1,5 +1,5 @@
 ---
-title: Page
+title: View
 description: Layout structures that arrange units into a complete screen.
 next:
   label: Container
@@ -11,7 +11,7 @@ import LayerShowcase from "../../../components/LayerShowcase";
 <LayerShowcase number={4} />
 
 
-Page is the composition layer for the whole screen. It establishes regions, containment and alignment so content and controls share the same grid. It does not decide an application’s data model or access rules.
+A view is one app screen. It establishes regions, containment and alignment so content and controls share the same grid. It does not decide an application’s data model or access rules.
 
 ## Choose a layout structure
 
@@ -19,10 +19,10 @@ Page is the composition layer for the whole screen. It establishes regions, cont
 | --- | --- |
 | [Container](/extensions/applike/container/) | Bound and align a region of content. |
 | [Grid](/extensions/applike/grid/) | Place content using shared units and columns. |
-| [Overlay](/4-page/overlay/) | Everything over the page: a modal, a sheet, a drawer, a popover or the whole screen. |
-| [Page](/4-page/page/) | A standard page: navigation, content and supporting areas in six layouts. |
+| [Overlay](/4-page/overlay/) | Everything over the view: a modal, a sheet, a drawer, a popover or the whole screen. |
+| [View](/4-page/page/) | A standard view: navigation, content and supporting areas in six layouts. |
 
-A page can contain navigation, a working area and supporting content. Give each region a clear purpose, and let its contents determine which [Units](/3-unit/overview/) and [Core components](/2-core/overview/) belong there.
+A view can contain navigation, a working area and supporting content. Give each region a clear purpose, and let its contents determine which [Units](/3-unit/overview/) and [Core components](/2-core/overview/) belong there.
 
 ## Follow the foundation
 
@@ -30,4 +30,4 @@ Use [Root’s](/) scale, spacing, type and theme. Reflow regions for narrower sc
 
 ## Keep application behavior outside the layout
 
-The application owns routing, loading, permissions and persistence. A Page composition arranges what may be shown; it does not authorize access. Public documentation, authenticated libraries and private workspaces can share components while keeping their data and routes separate.
+The application owns routing, loading, permissions and persistence. A view arranges the content the app provides. Public documentation, authenticated libraries and private workspaces can share components while keeping their data and routes separate.

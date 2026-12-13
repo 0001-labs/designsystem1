@@ -49,8 +49,12 @@ export function stepPlaces(step: number): number {
   return text.includes(".") ? text.split(".")[1].length : 0;
 }
 
+export function wholePlaces(places: number): number {
+  return Math.min(100, Math.max(0, Math.round(places) || 0));
+}
+
 export function formatNumberValue(value: number, places: number): string {
-  const fixed = value.toFixed(places);
+  const fixed = value.toFixed(wholePlaces(places));
   const trimmed = fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
   return trimmed === "-0" ? "0" : trimmed.replace("-", "−");
 }

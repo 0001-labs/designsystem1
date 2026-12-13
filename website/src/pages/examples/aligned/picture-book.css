@@ -5,7 +5,7 @@
     --ink: #24203a;
     background: var(--table) radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 0 calc(var(--u) * 0.15), transparent calc(var(--u) * 0.15 + 0.5px)) 0 0 / calc(2 * var(--u)) calc(2 * var(--u));
     color: var(--ink);
-    font-family: Fredoka, 'Arial Rounded MT Bold', 'Avenir Next', sans-serif;
+    font-family: "Inter Arrows", Fredoka, 'Arial Rounded MT Bold', 'Avenir Next', sans-serif;
   }
 
   .book { position: relative; grid-column: 3 / -3; grid-row: 3 / -4; perspective: calc(200 * var(--u)); }

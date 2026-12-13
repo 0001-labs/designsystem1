@@ -2,7 +2,7 @@
 .system-actions { display: flex; align-items: center; gap: var(--ds-unit); }
 .system-content { display: flex; flex-direction: column; gap: var(--ds-unit); min-width: 0; }
 .system-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--ds-unit) / 2); }
-.system-line code { font-family: var(--typeface-mono); font-size: calc(13px * var(--sf, 1)); }
+.system-line code { font-family: "Inter Arrows", var(--ds-typeface-mono); font-size: calc(13px * var(--sf, 1)); }
 .system-examples { --ds-bento-columns: 3; }
 .system-examples ds-card { min-width: 0; }
 .system-examples ds-card > .system-line:first-child { justify-content: space-between; }

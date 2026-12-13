@@ -44,7 +44,7 @@ export function initTooltips(): void {
       max-width: 320px; min-height: 16px; box-sizing: border-box; padding: 0 2.5px; border-radius: 4px;
       background: var(--ds-tooltip-background, light-dark(#000, #fff));
       color: var(--ds-tooltip-color, light-dark(#fff, #000));
-      font-family: var(--ds-typeface-regular, var(--font-regular, system-ui)), sans-serif;
+      font-family: "Inter Arrows", var(--ds-typeface-regular, var(--font-regular, system-ui)), sans-serif;
       font-size: 14px; font-weight: 400; line-height: 16px; letter-spacing: 0; white-space: nowrap;
     }
     [data-ds-tooltip].is-wide { white-space: normal; }

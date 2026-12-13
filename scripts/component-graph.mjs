@@ -42,7 +42,7 @@ export function componentGraph(ds1, names, { nativeControls = false } = {}) {
 
   const entries = components.map(name => {
     if (!/^[a-z][a-z-]*$/.test(name)) throw new Error(`Invalid component: ${name}`);
-    const file = ['2-core', '3-unit', '4-page'].map(layer => `${layer}/ds-${name}.ts`).find(file => exists(join(source, file)));
+    const file = ['2-core', '3-unit', '4-page'].map(layer => `${layer}/ds-${name === 'view' ? 'page' : name}.ts`).find(file => exists(join(source, file)));
     if (!file && REMOVED.includes(name)) throw new Error(`Component ${name} was removed from Design system 1: drop it from sync.json`);
     if (!file && RENAMED[name]) throw new Error(`Component ${name} is now ${RENAMED[name]}: rename it in sync.json`);
     if (!file) throw new Error(`Unknown component: ${name}`);

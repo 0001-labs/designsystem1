@@ -1,5 +1,7 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { Script } from 'node:vm';
+import { inspectPage } from '../packages/docs-kit/src/inspect';
 import { gzipSync } from 'node:zlib';
 import { createSourceFile, isExportDeclaration, isImportDeclaration, isStringLiteral, ScriptTarget } from 'typescript';
 import { docRefusal, fromEditable, renderDoc, toEditable, type DocPage } from '../shared/doc-pages';
@@ -19,34 +21,85 @@ const pages = walk(built).filter(file => !file.endsWith('pages.json')).map(file 
 const failures: string[] = [];
 const fail = (page: string, why: string) => failures.push(`${page.padEnd(36)} ${why}`);
 
-for (const path of ['/', '/1-root/shape/', '/2-core/button/']) {
-  const dist = join(root, 'website/dist');
-  const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
-  const visited = new Set<string>();
-  const bytes = { css: 0, js: 0 };
-  const add = (url: URL) => {
-    if (url.origin !== 'https://designsystem1.com' || visited.has(url.pathname)) return;
-    const kind = /\.(css|js)$/.exec(url.pathname)?.[1] as keyof typeof bytes | undefined;
-    if (!kind || !url.pathname.startsWith('/assets/')) return;
-    visited.add(url.pathname);
-    const file = readFileSync(join(dist, url.pathname));
-    bytes[kind] += gzipSync(file).byteLength;
-    if (kind !== 'js') return;
+const dist = join(root, 'website/dist');
+const cache = new Map<string, { bytes: number; imports: URL[] }>();
+function asset(url: URL) {
+  const cached = cache.get(url.pathname);
+  if (cached) return cached;
+  const file = readFileSync(join(dist, url.pathname));
+  const imports: URL[] = [];
+  if (url.pathname.endsWith('.js')) {
     const source = createSourceFile(url.pathname, file.toString(), ScriptTarget.Latest);
     for (const statement of source.statements) {
       if (!isImportDeclaration(statement) && !isExportDeclaration(statement)) continue;
       const specifier = statement.moduleSpecifier;
-      if (specifier && isStringLiteral(specifier)) add(new URL(specifier.text, url));
+      if (specifier && isStringLiteral(specifier)) imports.push(new URL(specifier.text, url));
     }
-  };
-  for (const match of html.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="(\/assets\/[^"]+)"/g)) {
-    add(new URL(match[1]!, 'https://designsystem1.com'));
   }
+  const result = { bytes: gzipSync(file).byteLength, imports };
+  cache.set(url.pathname, result);
+  return result;
+}
+
+function startup(assets: string[], scripts: string[]) {
+  const visited = new Set<string>();
+  let css = 0, js = scripts.length ? gzipSync(scripts.join('\n')).length : 0;
+  function add(url: URL) {
+    if (url.origin !== 'https://designsystem1.com' || visited.has(url.pathname)) return;
+    if (!/^\/assets\/.*\.(css|js)$/.test(url.pathname)) return;
+    visited.add(url.pathname);
+    const { bytes, imports } = asset(url);
+    if (url.pathname.endsWith('.js')) js += bytes;
+    else css += bytes;
+    imports.forEach(add);
+  }
+  assets.forEach(href => add(new URL(href, 'https://designsystem1.com')));
+  return { css, js, visited };
+}
+
+const play = inspectPage(readFileSync(join(dist, 'play/index.html'), 'utf8'));
+const editor = startup(play.assets, play.scripts);
+if (!editor.js || editor.js > 270_000) fail('/play/', `startup JavaScript is ${editor.js} gzip bytes (budget 270,000)`);
+
+const sizes: number[] = [];
+const checkedLinks = new Set<string>();
+for (const path of [...pages.map(page => page.path), '/architecture/']) {
+  const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
+  const page = inspectPage(html);
+  if (!page.title || !page.article) fail(path, 'missing title or article in HTML');
+  const links = new Set(page.sidebar);
+  const missing = pages.filter(doc => !links.has(doc.path));
+  if (missing.length) fail(path, `missing sidebar links: ${missing.map(doc => doc.path).join(', ')}`);
+  if (links.size !== page.sidebar.length) fail(path, 'duplicate sidebar links');
+  if (page.closedSections) fail(path, 'sidebar sections must start open in HTML');
+  for (const link of page.sidebar) {
+    if (!link.startsWith('/') || checkedLinks.has(link)) continue;
+    checkedLinks.add(link);
+    if (!existsSync(join(dist, link, 'index.html'))) fail(path, `broken sidebar link ${link}`);
+  }
+  for (const link of page.contents) {
+    if (!page.ids.has(decodeURIComponent(link.slice(1)))) fail(path, `missing section ${link}`);
+  }
+  if (page.source < page.examples) fail(path, 'example code unavailable without scripts');
+
+  const { css, js, visited } = startup(page.assets, page.scripts);
+  sizes.push(js);
+  const interactive = /^\/(start-here\/examples|extensions\/(viskit|flair))\//.test(path);
+  const budget = interactive ? 85_000 : 18_000;
   const styles = [...visited].filter(file => file.endsWith('.css'));
   if (styles.length > 1) fail(path, `startup links ${styles.length} built stylesheets (budget 1)`);
-  if (visited.size > 30) fail(path, `startup loads ${visited.size} scripts and stylesheets (budget 30)`);
-  if (bytes.css > 81_000) fail(path, `startup CSS is ${bytes.css} gzip bytes (budget 81,000)`);
-  if (bytes.js > 200_000) fail(path, `startup JavaScript is ${bytes.js} gzip bytes (budget 200,000)`);
+  if (visited.size > (interactive ? 30 : 16)) fail(path, `startup loads ${visited.size} scripts and stylesheets`);
+  if (css > 35_000) fail(path, `startup CSS is ${css} gzip bytes (budget 35,000)`);
+  if (js > budget) fail(path, `startup JavaScript is ${js} gzip bytes (budget ${budget})`);
+}
+sizes.sort((a, b) => a - b);
+console.log(`docs-audit: ${sizes.length} HTML pages, median startup JS ${sizes[Math.floor(sizes.length / 2)]} gzip bytes`);
+
+const layouts = join(dist, 'examples/layouts');
+for (const name of readdirSync(layouts)) {
+  const html = readFileSync(join(layouts, name, 'index.html'), 'utf8');
+  if (!/<main id="sample"[^>]*>\s*</.test(html) || /<main id="sample"[^>]*>\s*<\/main>/.test(html)) fail(name, 'empty layout HTML');
+  for (const code of inspectPage(html).scripts) new Script(code, { filename: name });
 }
 
 for (const page of pages) {

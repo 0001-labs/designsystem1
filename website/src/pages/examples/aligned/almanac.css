@@ -6,7 +6,7 @@
     --rule: color-mix(in srgb, var(--ink) 55%, transparent);
     color: var(--ink);
     background: var(--paper);
-    font-family: 'Big Caslon', Baskerville, 'Hoefler Text', Georgia, serif;
+    font-family: "Inter Arrows", 'Big Caslon', Baskerville, 'Hoefler Text', Georgia, serif;
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
     font-variant-numeric: oldstyle-nums;
@@ -17,7 +17,7 @@
   .sun { grid-column: 2 / span 5; grid-row: 2 / span 5; }
   .moon { grid-column: -7 / span 5; grid-row: 2 / span 5; }
   .masthead { grid-column: 8 / -8; grid-row: 2 / span 5; text-align: center; border-block: calc(3px * var(--ds-sf)) double var(--ink); display: grid; align-content: center; box-sizing: border-box; }
-  .masthead h1 { margin: 0; font: calc(46px * var(--ds-sf)) / calc(3 * var(--u)) 'Big Caslon', Baskerville, serif; letter-spacing: 0.01em; }
+  .masthead h1 { margin: 0; font: calc(46px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", 'Big Caslon', Baskerville, serif; letter-spacing: 0.01em; }
   .masthead p { margin: 0; font-style: italic; font-size: calc(13px * var(--ds-sf)); padding-inline: var(--u); }
 
   .month { grid-column: 2 / span 30; grid-row: 7 / span 33; }

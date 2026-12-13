@@ -1,4 +1,4 @@
-import { cpSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { publicFontSheet, studioFont } from './public-fonts.mjs';
 
@@ -14,6 +14,10 @@ mkdirSync(directory);
 for (const file of ['ds1.js', 'ds1.css', 'ds1', 'dist', 'README.md', 'LICENSE', '.npmignore']) {
   cpSync(file, join(directory, file), { recursive: true, filter: path => !studioFont.test(path) });
 }
+
+const chunks = readdirSync(join(directory, 'dist')).filter(name => /^icons-extra-[\w-]+\.js$/.test(name));
+if (chunks.length !== 1) throw new Error('Build a single deferred icon chunk before packing.');
+writeFileSync(join(directory, 'dist/2-core/generated/icons-extra.js'), `export { icons } from "../../${chunks[0]}";\n`);
 
 const fontSheet = join(directory, 'ds1/1-root/fonts.css');
 writeFileSync(fontSheet, publicFontSheet(readFileSync(fontSheet, 'utf8')));

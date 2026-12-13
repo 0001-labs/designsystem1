@@ -177,10 +177,18 @@ export class Message extends LitElement {
     const event = new CustomEvent<MessageDismissDetail>(this.dismissEvent, {
       bubbles: true, composed: true, cancelable: true, detail: { tone: this.resolvedTone },
     });
-    if (this.medium === "app" && !this.preview) closeAppBanner(this.app);
     if (!this.dispatchEvent(event)) return false;
+    if (this.medium === "app" && !this.preview) closeAppBanner(this.app);
+    const next = this.matches(":focus-within") ? this.neighbour() : undefined;
     this.hidden = true;
+    next?.focus();
     return true;
+  }
+
+  private neighbour(): HTMLElement | undefined {
+    const reachable = Array.from(this.ownerDocument.body.querySelectorAll<HTMLElement>("*")).filter(element =>
+      !this.contains(element) && (element.tabIndex >= 0 || element.shadowRoot?.delegatesFocus) && !element.closest("[inert], [hidden]") && element.getClientRects().length > 0);
+    return reachable.find(element => this.compareDocumentPosition(element) & this.DOCUMENT_POSITION_FOLLOWING) ?? reachable.reverse().find(element => this.compareDocumentPosition(element) & this.DOCUMENT_POSITION_PRECEDING);
   }
 
   private openApp(event: MouseEvent) {
@@ -200,7 +208,7 @@ export class Message extends LitElement {
       <div class="ds-notice__title" part="title"><slot name="heading" @slotchange=${changed}>${heading}</slot></div>
       <div class="ds-notice__text" part="text"><slot @slotchange=${changed}></slot>${hasSlottedContent(this, "") ? nothing : text}</div>
       <a class="ds-button ds-button--primary ds-notice__open" part="open" href=${appStoreUrl(this.app) || this.open || nothing} @click=${(event: MouseEvent) => this.openApp(event)}>${getText("Open") || "Open"}</a>
-      <button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${getText("Close") || "Close"} @click=${() => this.dismiss()}>
+      <button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${this.words(this.closeLabel || "Close")} @click=${() => this.dismiss()}>
         <ds-icon type="close" aria-hidden="true"></ds-icon>
       </button>
     </div>`;
@@ -225,7 +233,7 @@ export class Message extends LitElement {
       <div class="ds-notice__text" part="text" ?hidden=${!hasText}><slot @slotchange=${changed}></slot>${slottedText ? nothing : text}</div>
       <div class="ds-notice__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${changed}></slot></div>
       ${this.dismissible
-        ? html`<button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${getText("Close") || "Close"} @click=${() => this.dismiss()}>
+        ? html`<button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${this.words(this.closeLabel || "Close")} @click=${() => this.dismiss()}>
             <ds-icon type="close" aria-hidden="true"></ds-icon>
           </button>`
         : nothing}

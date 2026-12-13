@@ -134,6 +134,22 @@
     "Week": "Viikko",
     "Month": "Kuukausi",
     "Swimlane": "Kaistat",
-    "View": "Näkymä"
+    "View": "Näkymä",
+    "Expand {label}": "Laajenna {label}",
+    "Collapse {label}": "Tiivistä {label}",
+    "At least {value}": "Vähintään {value}",
+    "At most {value}": "Enintään {value}",
+    "Close toast": "Sulje ilmoitus",
+    "No items": "Ei kohteita",
+    "Show sidebar": "Näytä sivupalkki",
+    "Hide sidebar": "Piilota sivupalkki",
+    "No date": "Ei päivämäärää",
+    "Previous week": "Edellinen viikko",
+    "Next week": "Seuraava viikko",
+    "Previous day": "Edellinen päivä",
+    "Next day": "Seuraava päivä",
+    "Automatic width": "Automaattinen leveys",
+    "Resize {label} column": "Muuta sarakkeen {label} leveyttä",
+    "{width} pixels": "{width} pikseliä"
   }
 }

@@ -4,31 +4,45 @@ const SHARED_FILES: Readonly<Record<string, string>> = { "ds-spark": "ds-chart",
 const loaders = new Map<string, () => Promise<unknown>>(
   Object.entries(modules).map(([path, load]) => [path.slice(path.lastIndexOf("/") + 1, -3), load]),
 );
-const asked = new Set<string>();
+const pending = new Map<string, Promise<unknown>>();
+const observed = new WeakSet<ParentNode>();
 
 export const autoloadedTags = (): string[] => [...loaders.keys(), ...Object.keys(SHARED_FILES)].sort();
 
 export function loadComponent(tag: string): Promise<unknown> | undefined {
-  if (asked.has(tag) || customElements.get(tag)) return undefined;
-  const load = loaders.get(SHARED_FILES[tag] ?? tag);
+  if (customElements.get(tag)) return undefined;
+  const key = SHARED_FILES[tag] ?? tag;
+  const load = loaders.get(key);
   if (!load) return undefined;
-  asked.add(tag);
-  return load().catch((error: unknown) => {
-    asked.delete(tag);
-    throw error;
-  });
+  let request = pending.get(key);
+  if (!request) {
+    request = load().finally(() => pending.delete(key));
+    pending.set(key, request);
+  }
+  return request;
 }
 
-function scan(root: ParentNode): Promise<unknown>[] {
-  const found = [...root.querySelectorAll(":not(:defined)")];
-  if (root instanceof Element && !customElements.get(root.localName)) found.push(root);
-  return found.flatMap(element => loadComponent(element.localName) ?? []);
+function scan(roots: Iterable<ParentNode>) {
+  const requests = new Set<Promise<unknown>>();
+  function add(element: Element) {
+    const request = loadComponent(element.localName);
+    if (request) requests.add(request);
+  }
+  for (const root of roots) {
+    if (root instanceof Element) add(root);
+    root.querySelectorAll(":not(:defined)").forEach(add);
+  }
+  return Promise.allSettled(requests);
 }
 
 export function autoloadComponents(root: Document | Element = document): Promise<unknown> {
-  const started = scan(root);
-  new MutationObserver(records => {
-    for (const record of records) for (const node of record.addedNodes) if (node instanceof Element) scan(node);
-  }).observe(root, { childList: true, subtree: true });
-  return Promise.allSettled(started);
+  if (!observed.has(root)) {
+    new MutationObserver(records => {
+      const added = new Set<Element>();
+      for (const record of records) for (const node of record.addedNodes) if (node instanceof Element) added.add(node);
+      if (added.size) void scan(added);
+    }).observe(root, { childList: true, subtree: true });
+    observed.add(root);
+  }
+  return scan([root]);
 }

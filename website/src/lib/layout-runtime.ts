@@ -1,47 +1,34 @@
-import { LAYOUT_EXAMPLES } from './layout-examples';
+import './example-preferences';
+import { loadComponents } from './doc-elements';
+import type { GridLineChart } from '../../../ds1/2-core/ds-chart';
 
-const preferences = new Map<string, string>();
-Object.defineProperty(window, 'localStorage', {
-  value: {
-    get length() { return preferences.size; },
-    key: (index: number) => [...preferences.keys()][index] ?? null,
-    getItem: (key: string) => preferences.get(String(key)) ?? null,
-    setItem: (key: string, value: string) => { preferences.set(String(key), String(value)); },
-    removeItem: (key: string) => { preferences.delete(String(key)); },
-    clear: () => { preferences.clear(); },
-  } satisfies Storage,
-});
-window.DS_ONE_I18N = { autoLoad: false, persist: false };
-await import('../../../ds1/index');
-await import('../../../ds1/extensions/applike/index');
 const { startScaling } = await import('../../../ds1/1-root/scaling');
 const { setScalingConfig } = await import('../../../ds1/1-root/device');
 setScalingConfig({ desktop: 'aligned' });
-document.documentElement.style.setProperty('--ds-sf', 'var(--ds-sf)');
 const { configureI18n, setLanguage } = await import('../../../ds1/1-root/i18n');
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true, ...(document.documentElement.lang === 'en' ? {} : { langTarget: false as const }) });
 setLanguage('en');
 
 type Layer = 2 | 3 | 4;
-const NAMES: Record<Layer, string> = { 2: 'Core', 3: 'Unit', 4: 'Page' };
+const NAMES: Record<Layer, string> = { 2: 'Core', 3: 'Unit', 4: 'View' };
 const layers: Record<string, Layer> = JSON.parse(document.body.dataset.layers!);
-const example = LAYOUT_EXAMPLES[document.body.dataset.layout!];
 const sample = document.querySelector<HTMLElement>('#sample')!;
 const overlay = document.querySelector<HTMLElement>('#layers')!;
-sample.innerHTML = example.html;
-if (example.script) new Function(example.script)();
+await loadComponents(Object.keys(layers));
+document.dispatchEvent(new Event('layout-ready'));
 
-const page = sample.querySelector('ds-page');
+const page = sample.querySelector('ds-view');
 let showing = false;
 let stopScaling: (() => void) | undefined;
 
-const placed = () => [...sample.querySelectorAll<HTMLElement>('*')].filter(element => layers[element.localName]);
+const selector = Object.keys(layers).join(',');
 
 function draw() {
   overlay.replaceChildren();
-  if (!showing) return;
+  if (!showing || !selector) return;
   const scrollX = window.scrollX, scrollY = window.scrollY;
-  for (const element of placed()) {
+  const marks = document.createDocumentFragment();
+  for (const element of sample.querySelectorAll<HTMLElement>(selector)) {
     const layer = layers[element.localName];
     if (layer === 4) continue;
     const box = element.getBoundingClientRect();
@@ -55,12 +42,16 @@ function draw() {
       label.textContent = element.localName;
       mark.append(label);
     }
-    overlay.append(mark);
+    marks.append(mark);
   }
+  overlay.append(marks);
 }
 
 let frame = 0;
-const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+const redraw = () => {
+  if (!showing || frame) return;
+  frame = requestAnimationFrame(() => { frame = 0; draw(); });
+};
 new ResizeObserver(redraw).observe(document.documentElement);
 new MutationObserver(redraw).observe(sample, { subtree: true, childList: true, attributes: true });
 sample.addEventListener('scroll', redraw, { capture: true, passive: true });
@@ -70,15 +61,15 @@ function describe(target: EventTarget[]): string {
   const chain = target.filter((node): node is HTMLElement => node instanceof HTMLElement && node.getRootNode() === document && Boolean(layers[node.localName]));
   if (!chain.length) return '';
   const [first, ...rest] = chain;
-  const parts = [`${first.localName} is ${layers[first.localName] === 3 ? 'a Unit' : layers[first.localName] === 2 ? 'a Core piece' : 'the Page'}`];
+  const parts = [`${first.localName} is ${layers[first.localName] === 3 ? 'a Unit' : layers[first.localName] === 2 ? 'a Core piece' : 'the View'}`];
   for (const element of rest) {
     if (layers[element.localName] === 4) continue;
     parts.push(`in ${element.localName} (${NAMES[layers[element.localName]]})`);
   }
   if (page && first !== page) {
-    const top = chain.findLast(element => element.parentElement === page) ?? first.closest('ds-page > *');
+    const top = chain.findLast(element => element.parentElement === page) ?? first.closest('ds-view > *');
     const area = top?.getAttribute('slot') || 'main';
-    parts.push(`in the ${area} area of ds-page`);
+    parts.push(`in the ${area} area of ds-view`);
   }
   return `${parts.join(', ')}.`;
 }
@@ -100,15 +91,16 @@ window.addEventListener('message', event => {
     document.documentElement.classList.toggle('dark-theme', dark);
     document.documentElement.classList.toggle('light-theme', !dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    document.querySelectorAll('ds-chart').forEach(chart => chart.refreshTheme());
+    document.querySelectorAll<GridLineChart>('ds-chart').forEach(chart => chart.refreshTheme());
   }
   if (event.data?.type === 'ds1-layout-layers') {
     stopScaling?.();
     stopScaling = undefined;
     setScalingConfig({ desktop: event.data.phone ? undefined : 'aligned' });
     if (event.data.phone) stopScaling = startScaling({ surface: sample, mode: 'fluid' });
-    else for (const property of ['--ds-sf', '--ds-sf']) sample.style.removeProperty(property);
+    else sample.style.removeProperty('--ds-sf');
     showing = Boolean(event.data.on);
+    if (!showing) overlay.replaceChildren();
     page?.toggleAttribute('view', showing);
     redraw();
   }

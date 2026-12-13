@@ -1,7 +1,7 @@
 import type { Finding } from './constraints';
 import { sheetsOf } from './field-focus';
 
-const MOVES = new Set(['transform', 'translate', 'scale', 'rotate', 'opacity', 'none', 'display', 'overlay', 'visibility', 'content-visibility']);
+const MOVES = new Set(['transform', 'translate', 'scale', 'rotate', 'opacity', 'none', 'display', 'overlay', 'visibility', 'content-visibility', 'initial', 'unset', 'revert', 'revert-layer']);
 const TIME = /^-?[\d.]+m?s$/;
 const EASING = /^(?:ease(?:-in|-out|-in-out)?|linear|step-start|step-end|cubic-bezier\(.*\)|steps\(.*\)|linear\(.*\)|allow-discrete|normal|initial|inherit|unset|revert|var\(.*\))$/;
 
@@ -10,6 +10,7 @@ export function heavyMotion(properties: string[]): string[] {
 }
 
 export function transitioned(shorthand: string): string[] {
+  if (MOVES.has(shorthand.trim().toLowerCase())) return [];
   return shorthand.split(/,(?![^(]*\))/).map(part => part.trim().split(/\s+(?![^(]*\))/).find(word => !TIME.test(word) && !EASING.test(word)) ?? 'all');
 }
 

@@ -33,7 +33,7 @@ export class DsDeviceBezel extends LitElement {
     .home::after { content:''; width:134px; height:5px; border-radius:9px; background:#000; }
     :host([appearance=dark]) .home::after { background:#fff; }
     ds-app-chrome { flex:none; } ::slotted(iframe) { display:block; width:100%; height:100%; border:0; }
-    .missing { padding:20px; border:1px solid currentColor; font:14px/20px sans-serif; }
+    .missing { padding:20px; border:1px solid currentColor; font:14px/20px "Inter Arrows", sans-serif; }
   `;
   connectedCallback(){super.connectedCallback();this.observer=new ResizeObserver(entries=>{this.measuredWidth=entries[0].contentRect.width;});this.observer.observe(this);}
   disconnectedCallback(){this.observer?.disconnect();super.disconnectedCallback();}

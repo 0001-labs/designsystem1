@@ -59,7 +59,7 @@
     return `<path d="${d}" fill="${colour}"/>`;
   }
 
-  const notes = (pts: [number, number, number][]) => pts.map(([x, y, s]) => `<text x="${x}" y="${y}" font-size="${s}" fill="${INK}" font-family="Bangers, sans-serif">♪</text>`).join('');
+  const notes = (pts: [number, number, number][]) => pts.map(([x, y, s]) => `<text x="${x}" y="${y}" font-size="${s}" fill="${INK}" font-family="'Inter Arrows', Bangers, sans-serif">♪</text>`).join('');
 
   const SCENES: Record<string, (box: Box) => string> = {
     '1': box => {

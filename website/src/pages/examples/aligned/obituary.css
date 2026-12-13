@@ -12,12 +12,12 @@
   .obit :is(h1, h2, h3, p, figure) { margin: 0; }
 
   .obit-folio { grid-column: 3 / -3; grid-row: 2; display: flex; justify-content: space-between; font-size: calc(11px * var(--ds-sf)); border-bottom: 1px solid var(--ink); font-variant-numeric: oldstyle-nums; }
-  .obit-section { grid-column: 3 / span 30; grid-row: 3 / span 3; font: calc(64px * var(--ds-sf)) / calc(3 * var(--u)) 'Bodoni 72', Didot, 'Bodoni MT', serif; letter-spacing: -0.01em; }
+  .obit-section { grid-column: 3 / span 30; grid-row: 3 / span 3; font: calc(64px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", 'Bodoni 72', Didot, 'Bodoni MT', serif; letter-spacing: -0.01em; }
   .obit-desk { grid-column: -16 / -3; grid-row: 4 / span 2; font-style: italic; font-size: calc(12px * var(--ds-sf)); color: var(--soft); align-self: end; }
   .obit-rule { grid-column: 3 / -3; grid-row: 6; border-top: 3px solid var(--ink); }
   .obit-rule::after { content: ''; display: block; margin-top: 2px; border-top: 1px solid var(--ink); }
 
-  .obit-head { grid-column: 3 / -17; grid-row: 7 / span 4; font: calc(46px * var(--ds-sf)) / calc(2 * var(--u)) 'Bodoni 72', Didot, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .obit-head { grid-column: 3 / -17; grid-row: 7 / span 4; font: calc(46px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Bodoni 72', Didot, serif; letter-spacing: -0.01em; text-wrap: balance; }
   .obit-deck { grid-column: 3 / -17; grid-row: 12 / span 2; font-style: italic; font-size: calc(15px * var(--ds-sf)); color: var(--soft); text-wrap: pretty; }
 
   .obit-left { grid-column: 3 / span 15; grid-row: 14 / -3; overflow: hidden; --plate: calc((var(--down) - 28) * var(--u)); }
@@ -41,17 +41,17 @@
     position: absolute;
     left: calc(var(--u) * 0.6);
     top: calc(var(--u) * 1);
-    font: calc(var(--plate) * 0.62) / 1 'Hoefler Text', 'Big Caslon', Georgia, serif;
+    font: calc(var(--plate) * 0.62) / 1 "Inter Arrows", 'Hoefler Text', 'Big Caslon', Georgia, serif;
     letter-spacing: -0.03em;
     color: #1a1918;
     filter: contrast(1.2);
   }
-  .obit-abc { position: absolute; left: 0; right: 0; bottom: var(--u); padding-inline: calc(var(--u) / 2); font: italic calc(15px * var(--ds-sf)) / var(--u) 'Hoefler Text', Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: clip; color: #1a1918; }
+  .obit-abc { position: absolute; left: 0; right: 0; bottom: var(--u); padding-inline: calc(var(--u) / 2); font: italic calc(15px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Hoefler Text', Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: clip; color: #1a1918; }
   .obit-portrait figcaption { padding-top: var(--u); font-size: calc(12px * var(--ds-sf)); font-style: italic; }
   .obit-portrait figcaption span { display: block; font-style: normal; font-size: calc(10px * var(--ds-sf)); color: var(--soft); }
 
   .obit-funeral { margin-top: var(--u); border-top: 1px solid var(--ink); padding-top: calc(var(--u) - 1px); }
-  .obit h3 { font: calc(17px * var(--ds-sf)) / var(--u) 'Bodoni 72', Didot, serif; font-weight: 700; }
+  .obit h3 { font: calc(17px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Bodoni 72', Didot, serif; font-weight: 700; }
   .obit-funeral p { font-size: calc(12px * var(--ds-sf)); text-align: justify; hyphens: auto; }
 
   .obit-body {
@@ -67,12 +67,12 @@
     font-variant-numeric: oldstyle-nums;
   }
   .obit-body p + p { text-indent: var(--u); }
-  .obit-drop { float: left; font: calc(50px * var(--ds-sf)) / calc(2 * var(--u)) 'Bodoni 72', Didot, serif; height: calc(2 * var(--u)); margin: 2px calc(var(--u) / 4) 0 0; }
+  .obit-drop { float: left; font: calc(50px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Bodoni 72', Didot, serif; height: calc(2 * var(--u)); margin: 2px calc(var(--u) / 4) 0 0; }
   .obit-sc { font-variant: small-caps; letter-spacing: 0.03em; }
   .obit-lede .obit-sc { font-weight: 700; }
   .obit-body .obit-dates, .obit-body .obit-survivors { text-indent: 0; margin-top: var(--u); }
   .obit-dates b { font-weight: 700; }
-  .obit-onum { font-variant-numeric: oldstyle-nums; font-family: 'Hoefler Text', Georgia, serif; }
+  .obit-onum { font-variant-numeric: oldstyle-nums; font-family: "Inter Arrows", 'Hoefler Text', Georgia, serif; }
   .obit-continued { grid-column: 19 / -17; grid-row: -3; text-align: right; font-style: italic; font-size: calc(12px * var(--ds-sf)); border-top: 1px solid var(--ink); }
 
   .obit-elsewhere { grid-column: -16 / -3; grid-row: 7 / -3; border-left: 1px solid var(--ink); padding-left: calc(var(--u) - 1px); overflow: hidden; }

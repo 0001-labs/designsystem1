@@ -42,7 +42,7 @@ export function createConstraintPanel() {
       box-sizing: border-box;
       background: var(--danger);
       color: #fff;
-      font: 400 12px/16px var(--ds-typeface-regular, sans-serif);
+      font: 400 12px/16px "Inter Arrows", var(--ds-typeface-regular, sans-serif);
       font-variant-numeric: tabular-nums;
       text-align: center;
     }
@@ -60,11 +60,11 @@ export function createConstraintPanel() {
       background: var(--paper);
       box-shadow: -1px 0 0 var(--line);
       color: var(--ink);
-      font: 400 14px/var(--u) var(--ds-typeface-regular, sans-serif);
+      font: 400 14px/var(--u) "Inter Arrows", var(--ds-typeface-regular, sans-serif);
       pointer-events: auto;
     }
     header { display: flex; align-items: flex-end; gap: var(--u); height: var(--u); margin-bottom: var(--u); }
-    header strong { flex: 1; font-weight: 400; font-family: var(--ds-typeface-medium, inherit); }
+    header strong { flex: 1; font-weight: 400; font-family: "Inter Arrows", var(--ds-typeface-medium, sans-serif); }
     button {
       all: unset;
       height: var(--u);
@@ -83,7 +83,7 @@ export function createConstraintPanel() {
     [data-status] { color: var(--muted); margin-bottom: calc(var(--u) / 2); }
     section { margin-top: var(--u); }
     section[hidden] { display: none; }
-    h3 { margin: 0; height: var(--u); font: inherit; font-family: var(--ds-typeface-medium, inherit); border-bottom: 1px solid var(--line); }
+    h3 { margin: 0; height: var(--u); font: inherit; font-family: "Inter Arrows", var(--ds-typeface-medium, sans-serif); border-bottom: 1px solid var(--line); }
     li.rule-row > div { padding-block: calc(var(--u) / 2); }
     li.page-row > a { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--u) / 2); padding-block: 0; min-height: var(--u); }
     li.page-row .page { text-decoration: none; }

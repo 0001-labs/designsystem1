@@ -200,7 +200,7 @@
 
     // Heights on the index contours, read uphill, with a paper halo; never two near each other.
     const placed: number[][] = [];
-    ctx.font = `0.42px "Gill Sans", "Gill Sans MT", sans-serif`;
+    ctx.font = `0.42px "Inter Arrows", "Gill Sans", "Gill Sans MT", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const level of Object.keys(segments).map(Number).filter(l => l % 50 === 0)) {

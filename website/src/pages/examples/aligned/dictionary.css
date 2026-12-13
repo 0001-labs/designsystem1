@@ -5,7 +5,7 @@
     --rule: #b9b8ae;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Iowan Old Style', 'Palatino', Georgia, serif;
+    font-family: "Inter Arrows", 'Iowan Old Style', 'Palatino', Georgia, serif;
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -41,7 +41,7 @@
   .dict-entry b { font-family: var(--ds-typeface-medium); font-weight: normal; font-size: calc(12.5px * var(--ds-sf)); letter-spacing: -0.005em; }
   .dict-entry b.big { font-size: calc(17px * var(--ds-sf)); }
   .dict-entry sup { font-family: var(--ds-typeface-medium); font-size: 0.6em; line-height: 0; }
-  .dict .ipa { font-family: 'Iowan Old Style', 'Charter', serif; letter-spacing: 0.01em; }
+  .dict .ipa { font-family: "Inter Arrows", 'Iowan Old Style', 'Charter', serif; letter-spacing: 0.01em; }
   .dict .sc { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-style: normal; }
   .dict .ety { color: #4b4a46; }
 
@@ -85,7 +85,7 @@
   .dict-thumbs li.dict-here { margin-left: 0; background: var(--ink); color: var(--paper); font-size: calc(22px * var(--ds-sf)); text-align: left; padding-left: calc(var(--u) * 0.75); }
 
   .dict-key { grid-column: 3 / -16; grid-row: -3 / span 1; border-top: 1px solid var(--rule); font-size: calc(11px * var(--ds-sf)); color: #4b4a46; white-space: nowrap; overflow: hidden; }
-  .dict-key span { font-family: 'Iowan Old Style', serif; color: var(--ink); margin-left: 0.6em; }
+  .dict-key span { font-family: "Inter Arrows", 'Iowan Old Style', serif; color: var(--ink); margin-left: 0.6em; }
   .dict-key span:first-child { margin-left: 0; }
 
   :root[data-narrow] .dict { padding-bottom: calc(3 * var(--u)); }

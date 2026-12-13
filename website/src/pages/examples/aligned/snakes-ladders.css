@@ -5,7 +5,7 @@
     --paper: #fbfaf4;
     --gold: #f6b81f;
     color: var(--paper);
-    font-family: 'Avenir Next', Avenir, var(--ds-typeface-regular);
+    font-family: "Inter Arrows", 'Avenir Next', Avenir, var(--ds-typeface-regular);
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
     background:
@@ -25,7 +25,7 @@
     position: relative;
     background: var(--tint, var(--paper));
     color: #fff;
-    font-family: Superclarendon, Rockwell, Georgia, serif;
+    font-family: "Inter Arrows", Superclarendon, Rockwell, Georgia, serif;
     font-size: calc(var(--cell) * 4px * var(--ds-sf) + 2px);
     line-height: 1;
   }
@@ -37,7 +37,7 @@
     position: absolute;
     inset: auto 0 10% 0;
     text-align: center;
-    font-family: 'Avenir Next', Avenir, sans-serif;
+    font-family: "Inter Arrows", 'Avenir Next', Avenir, sans-serif;
     font-weight: 700;
     font-size: calc(var(--cell) * 2.5px * var(--ds-sf) + 2px);
   }
@@ -85,7 +85,7 @@
   }
   .sl-head h1 {
     margin: 0;
-    font-family: Superclarendon, Rockwell, Georgia, serif;
+    font-family: "Inter Arrows", Superclarendon, Rockwell, Georgia, serif;
     font-size: calc(56px * var(--ds-sf));
     line-height: calc(3 * var(--u));
     font-weight: 700;
@@ -133,7 +133,7 @@
   .sl-scores { margin: var(--u) 0 0; }
   .sl-scores div { display: grid; grid-template-columns: 1fr calc(4 * var(--u)); height: calc(2 * var(--u)); align-items: center; border-bottom: 1px solid rgb(255 255 255 / 0.25); }
   .sl-scores dt { display: flex; align-items: center; gap: calc(var(--u) / 2); }
-  .sl-scores dd { margin: 0; text-align: right; font-family: Superclarendon, Rockwell, Georgia, serif; font-size: calc(20px * var(--ds-sf)); font-variant-numeric: tabular-nums; }
+  .sl-scores dd { margin: 0; text-align: right; font-family: "Inter Arrows", Superclarendon, Rockwell, Georgia, serif; font-size: calc(20px * var(--ds-sf)); font-variant-numeric: tabular-nums; }
   .sl-dot { width: calc(var(--u) * 0.7); height: calc(var(--u) * 0.7); border-radius: 50%; outline: 2px solid var(--ink); }
   .sl-dot-you { background: #ffd400; }
   .sl-dot-gary { background: #e4e4e4; }
@@ -150,9 +150,9 @@
   }
 
   .sl-how { margin: var(--u) 0 0; padding: 0 0 0 calc(1.5 * var(--u)); font-size: calc(12px * var(--ds-sf)); max-width: calc(24 * var(--u)); }
-  .sl-how li::marker { font-family: Superclarendon, Rockwell, Georgia, serif; font-weight: 700; color: var(--gold); }
+  .sl-how li::marker { font-family: "Inter Arrows", Superclarendon, Rockwell, Georgia, serif; font-weight: 700; color: var(--gold); }
   .sl-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--u); align-content: end; font-size: calc(12px * var(--ds-sf)); }
-  .sl-rules h2 { margin: var(--u) 0 0; font-family: Superclarendon, Rockwell, Georgia, serif; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); font-weight: 700; color: var(--gold); }
+  .sl-rules h2 { margin: var(--u) 0 0; font-family: "Inter Arrows", Superclarendon, Rockwell, Georgia, serif; font-size: calc(16px * var(--ds-sf)); line-height: var(--u); font-weight: 700; color: var(--gold); }
   .sl-rules section:last-child h2 { color: #ff8a7a; }
   .sl-rules ul { margin: 0; padding: 0; list-style: none; }
   .sl-rules li { display: grid; grid-template-columns: calc(1.5 * var(--u)) 1fr calc(1.5 * var(--u)); gap: 0 calc(var(--u) / 4); }

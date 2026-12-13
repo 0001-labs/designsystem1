@@ -158,8 +158,8 @@
   }
   .face { top: var(--u); font-size: var(--ds-type-size-default, 14px); }
   .face-name { top: calc(2 * var(--u)); line-height: 1; padding-top: calc(7 * var(--p)); }
-  .face--drawn { font-family: GT-Canon-M-Standard-Medium, serif; }
-  .face--adjusted { font-family: 'GT Canon on the sixteen', serif; }
+  .face--drawn { font-family: "Inter Arrows", GT-Canon-M-Standard-Medium, serif; }
+  .face--adjusted { font-family: "Inter Arrows", 'GT Canon on the sixteen', serif; }
 
   .visually-hidden {
     position: absolute;

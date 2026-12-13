@@ -4,10 +4,10 @@
   .sheet { grid-column: 3 / span var(--sheet-w); grid-row: 3 / span var(--sheet-h); position: relative; margin: 0; box-shadow: 0 calc(1px * var(--ds-sf)) 0 #c3c8bd, 0 0 0 1px #cfd3c8; cursor: crosshair; }
   .drawing { display: block; width: 100%; height: 100%; }
   .drawing text, .loupe text { fill: #2a261c; }
-  .drawing .hand, .loupe .hand { font-family: Noteworthy, 'Bradley Hand', 'Marker Felt', cursive; fill: #2f3a6b; }
-  .drawing .type, .loupe .type, .drawing .head, .loupe .head { font-family: 'American Typewriter', 'Courier New', monospace; }
+  .drawing .hand, .loupe .hand { font-family: "Inter Arrows", Noteworthy, 'Bradley Hand', 'Marker Felt', cursive; fill: #2f3a6b; }
+  .drawing .type, .loupe .type, .drawing .head, .loupe .head { font-family: "Inter Arrows", 'American Typewriter', 'Courier New', monospace; }
   .drawing .head, .loupe .head { font-size: 0.42px; letter-spacing: 0.04em; }
-  .drawing .name, .loupe .name { font-family: 'Hoefler Text', Baskerville, Georgia, serif; font-style: italic; }
+  .drawing .name, .loupe .name { font-family: "Inter Arrows", 'Hoefler Text', Baskerville, Georgia, serif; font-style: italic; }
   .drawing .mono, .loupe .mono { font-family: var(--ds-typeface-mono); }
   .drawing .stamp, .loupe .stamp { font-family: var(--ds-typeface-compressed); fill: #b8322a; }
 
@@ -19,7 +19,7 @@
   .record { grid-row: 3 / -3; display: grid; grid-template-columns: repeat(auto-fill, var(--u)); grid-auto-rows: min-content; align-content: start; max-width: calc(34 * var(--u)); }
   .record > * { grid-column: 1 / -1; margin: 0; }
   .house { color: var(--muted); }
-  .record h1 { margin-top: var(--u); font: normal calc(44px * var(--ds-sf)) / calc(3 * var(--u)) 'Hoefler Text', Baskerville, Georgia, serif; }
+  .record h1 { margin-top: var(--u); font: normal calc(44px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", 'Hoefler Text', Baskerville, Georgia, serif; }
   .record h1 i { font-style: italic; }
   .record h1 span { font-size: calc(20px * var(--ds-sf)); color: var(--muted); }
   .common { margin-bottom: var(--u); font-family: var(--ds-typeface-medium); }
@@ -27,7 +27,7 @@
   .fields div { display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; border-bottom: 1px solid #c9cec2; min-height: calc(var(--u) - 1px); }
   .fields dt { color: var(--muted); }
   .fields dd { margin: 0; }
-  .notes { font-family: Noteworthy, 'Bradley Hand', cursive; font-size: calc(15px * var(--ds-sf)); color: #2f3a6b; margin-bottom: calc(2 * var(--u)); max-width: calc(28 * var(--u)); }
+  .notes { font-family: "Inter Arrows", Noteworthy, 'Bradley Hand', cursive; font-size: calc(15px * var(--ds-sf)); color: #2f3a6b; margin-bottom: calc(2 * var(--u)); max-width: calc(28 * var(--u)); }
   .others { display: flex; gap: var(--u); margin-bottom: var(--u); }
   .others button { all: unset; cursor: pointer; display: grid; grid-template-rows: calc(10 * var(--u)) var(--u); width: calc(7 * var(--u)); }
   .others svg { width: 100%; height: 100%; box-shadow: 0 0 0 1px #c3c8bd; }

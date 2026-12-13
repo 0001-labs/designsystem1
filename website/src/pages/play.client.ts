@@ -1,5 +1,9 @@
-      import '../../../ds1/index';
-      import '../../../ds1/extensions/applike/index';
+      import '../../../ds1/1-root/device';
+      import '../../../ds1/1-root/i18n';
+      import '../../../ds1/2-core/ds-button';
+      import '../../../ds1/2-core/ds-icon';
+      import '../../../ds1/2-core/ds-text';
+      import '../../../ds1/3-unit/ds-select';
       import { confirm } from '../../../ds1/1-root/feedback';
       import { copyText } from '../../../ds1/1-root/copy-text';
       import { onChoice } from '../lib/example-controls';
@@ -91,7 +95,7 @@
       let pending: HTMLIFrameElement | null = null;
       async function drawn(preview: HTMLIFrameElement) {
         const page = preview.contentWindow;
-        const tags = [...new Set([...(preview.contentDocument?.querySelectorAll('*') ?? [])].map(element => element.localName).filter(name => name.includes('-')))];
+        const tags = [...new Set([...(preview.contentDocument?.querySelectorAll(':not(:defined)') ?? [])].map(element => element.localName).filter(name => name.includes('-')))];
         if (!page) return;
         await Promise.race([Promise.all(tags.map(tag => page.customElements.whenDefined(tag))), new Promise(done => setTimeout(done, 2000))]);
         // A frame out of sight gets no animation frames: a moment for the components to draw.

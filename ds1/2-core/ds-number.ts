@@ -1,7 +1,9 @@
 import { LitElement, html, nothing, unsafeCSS, type PropertyDeclarations, type PropertyValues } from "lit";
 import { live } from "lit/directives/live.js";
 import { define } from "../1-root/define";
-import { formatNumberValue, readNumberExpression, stepPlaces } from "./number-expression";
+import { getText } from "../1-root/words";
+import { isComposing } from "../1-root/keys";
+import { formatNumberValue, readNumberExpression, stepPlaces, wholePlaces } from "./number-expression";
 import "./ds-icon";
 import styles from "./styles/ds-number.css?inline";
 
@@ -31,6 +33,7 @@ export class NumberField extends LitElement {
     _text: { state: true },
     _editing: { state: true },
     _scrubbing: { state: true },
+    _fieldsetDisabled: { state: true },
   };
 
   declare value: number;
@@ -52,6 +55,7 @@ export class NumberField extends LitElement {
   declare _text: string;
   declare _editing: boolean;
   declare _scrubbing: boolean;
+  declare _fieldsetDisabled: boolean;
 
   private internals = typeof this.attachInternals === "function" ? this.attachInternals() : null;
   private drag: { id: number; at: number; from: number; moved: boolean; rest: number; vertical: boolean } | null = null;
@@ -71,10 +75,13 @@ export class NumberField extends LitElement {
     this._text = "";
     this._editing = false;
     this._scrubbing = false;
+    this._fieldsetDisabled = false;
   }
 
+  formDisabledCallback(disabled: boolean) { this._fieldsetDisabled = disabled; }
+
   get decimals(): number {
-    return this.places ?? stepPlaces(this.step || 1);
+    return wholePlaces(this.places ?? stepPlaces(this.step || 1));
   }
 
   focus(options?: FocusOptions) {
@@ -86,7 +93,7 @@ export class NumberField extends LitElement {
   }
 
   private get locked(): boolean {
-    return this.disabled || this.readonly;
+    return this.disabled || this._fieldsetDisabled || this.readonly;
   }
 
   private clamp(value: number): number {
@@ -132,7 +139,7 @@ export class NumberField extends LitElement {
   };
 
   private onKeydown = (event: KeyboardEvent) => {
-    if (this.locked) return;
+    if (this.locked || isComposing(event)) return;
     if (event.key === "Enter") {
       event.preventDefault();
       this.commitText();
@@ -237,7 +244,7 @@ export class NumberField extends LitElement {
 
   protected updated(changed: PropertyValues<this>) {
     if (changed.has("width")) this.style.setProperty("--ds-number-squares", String(Math.max(1, Math.round(this.width || 4))));
-    if (changed.has("value") || changed.has("disabled")) this.internals?.setFormValue(this.disabled ? null : String(this.value));
+    if (changed.has("value") || changed.has("disabled")) this.internals?.setFormValue(this.disabled || !Number.isFinite(this.value) ? null : String(this.value));
     this.validate();
   }
 
@@ -245,7 +252,7 @@ export class NumberField extends LitElement {
     if (!this.internals?.setValidity) return;
     const low = this.min !== undefined && this.value < this.min;
     const high = this.max !== undefined && this.value > this.max;
-    const message = low ? `At least ${formatNumberValue(this.min!, this.decimals)}` : high ? `At most ${formatNumberValue(this.max!, this.decimals)}` : "";
+    const message = low ? getText("At least {value}", { value: formatNumberValue(this.min!, this.decimals) }) : high ? getText("At most {value}", { value: formatNumberValue(this.max!, this.decimals) }) : "";
     if (low || high) this.internals.setValidity({ rangeUnderflow: low, rangeOverflow: high }, message, this.input ?? undefined);
     else this.internals.setValidity({});
   }
@@ -298,12 +305,12 @@ export class NumberField extends LitElement {
         spellcheck="false"
         role="spinbutton"
         aria-label=${this.ariaLabel || this.label || nothing}
-        aria-valuenow=${this.value}
+        aria-valuenow=${Number.isFinite(this.value) ? this.value : nothing}
         aria-valuemin=${this.min ?? nothing}
         aria-valuemax=${this.max ?? nothing}
         aria-valuetext=${valueText}
         .value=${live(this._editing ? this._text : this.written)}
-        ?disabled=${this.disabled}
+        ?disabled=${this.disabled || this._fieldsetDisabled}
         ?readonly=${this.readonly}
         @focus=${this.onFocus}
         @blur=${this.onBlur}

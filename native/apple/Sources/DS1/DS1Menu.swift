@@ -28,9 +28,9 @@ public struct DS1Select<Value: Hashable>: View {
         let current = options.first { $0.value == selection }
         let ink: DS1Color = chip && primary ? .onAccent : chip ? .text : .inputText
         Menu {
-            Picker(label ?? "", selection: $selection) {
-                ForEach(options) { option in Text(option.label).tag(option.value) }
-            }
+            Picker(selection: $selection) {
+                ForEach(options) { option in Text(DS1Font.attributed(option.label, scale: scale)).tag(option.value) }
+            } label: { Text(DS1Font.attributed(label ?? "", scale: scale)) }
             .pickerStyle(.inline)
         } label: {
             HStack(spacing: scale(4)) {

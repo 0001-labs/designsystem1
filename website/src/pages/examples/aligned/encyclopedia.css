@@ -3,7 +3,7 @@
     --ink: #23201a;
     --paper: #e9e2cc;
     color: var(--ink);
-    font-family: 'Hoefler Text', Baskerville, 'Iowan Old Style', Georgia, serif;
+    font-family: "Inter Arrows", 'Hoefler Text', Baskerville, 'Iowan Old Style', Georgia, serif;
     font-size: calc(13px * var(--ds-sf));
     line-height: var(--u);
     background: radial-gradient(120% 90% at 50% 40%, #5a221d, #3d1714 70%, #2c0f0d);

@@ -666,6 +666,13 @@
     "shapes": 3
   },
   {
+    "key": "fingerprint",
+    "name": "Fingerprint",
+    "source": "Library",
+    "url": "/icons/library/fingerprint.svg",
+    "shapes": 5
+  },
+  {
     "key": "firefox",
     "name": "Firefox",
     "source": "Library",

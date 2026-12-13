@@ -6,7 +6,7 @@
     --red: #a3261e;
     color: var(--pale);
     background: radial-gradient(70% 90% at 30% 50%, #165039, var(--green) 70%);
-    font-family: 'Bodoni 72', Didot, 'Times New Roman', serif;
+    font-family: "Inter Arrows", 'Bodoni 72', Didot, 'Times New Roman', serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -43,13 +43,13 @@
     background-clip: text;
     color: transparent;
   }
-  .tt-trade { margin: 0; font-family: Copperplate, 'Copperplate Gothic Light', serif; font-size: calc(13px * var(--ds-sf)); letter-spacing: 0.08em; color: var(--gold); }
+  .tt-trade { margin: 0; font-family: "Inter Arrows", Copperplate, 'Copperplate Gothic Light', serif; font-size: calc(13px * var(--ds-sf)); letter-spacing: 0.08em; color: var(--gold); }
 
   .tt-guide { grid-column: var(--tt-right) / -5; grid-row: 10 / -7; overflow: hidden; }
   .tt-guide h2 { margin: 0 0 var(--u); font-weight: 400; font-size: calc(22px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #f3dc9a; border-bottom: 1px solid var(--gold); box-sizing: border-box; height: calc(2 * var(--u)); }
   .tt-table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums; }
   .tt-table th, .tt-table td { padding: 0; text-align: left; font-weight: 400; vertical-align: top; }
-  .tt-table thead th { height: var(--u); font-family: Copperplate, serif; font-size: calc(11px * var(--ds-sf)); letter-spacing: 0.08em; color: var(--gold); }
+  .tt-table thead th { height: var(--u); font-family: "Inter Arrows", Copperplate, serif; font-size: calc(11px * var(--ds-sf)); letter-spacing: 0.08em; color: var(--gold); }
   .tt-table thead th:first-child { width: 50%; }
   .tt-table tbody tr { height: calc(2 * var(--u)); }
   .tt-table tbody td { line-height: var(--u); white-space: nowrap; color: var(--pale); }
@@ -68,7 +68,7 @@
   .tt-table tr > :first-child { padding-left: calc(var(--u) / 2); }
 
   .tt-rule { grid-column: var(--tt-right) / -5; grid-row: -7 / span 2; margin: 0; font-style: italic; font-size: calc(14px * var(--ds-sf)); color: #cdb983; }
-  .tt-net { grid-column: var(--tt-right) / -5; grid-row: -5; margin: 0; font-family: Copperplate, serif; font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.1em; color: #a58f55; }
+  .tt-net { grid-column: var(--tt-right) / -5; grid-row: -5; margin: 0; font-family: "Inter Arrows", Copperplate, serif; font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.1em; color: #a58f55; }
 
   :root[data-narrow] .tt-band, :root[data-narrow] .tt-corner, :root[data-narrow] .tt-medals { display: none; }
   :root[data-narrow] .tea-tin > :is(.tt-head, .tt-guide, .tt-rule, .tt-net) { grid-column: 2 / -2; }

@@ -6,14 +6,13 @@ import overlay from "../1-root/overlay.css?inline";
 import inner from "../1-root/inner-controls.css?inline";
 import "../2-core/ds-icon";
 import { startAppScale, type AppGridAnchor } from "./app-scale";
-import type { PageLayout } from "./ds-page";
+import type { ViewLayout } from "./ds-page";
 import "./ds-page";
+import "./ds-app-switch";
+import type { AppLink } from "./ds-app-switch";
 import styles from "./styles/ds-app.css?inline";
 
-export interface AppLink {
-  name: string;
-  href: string;
-}
+export type { AppLink } from "./ds-app-switch";
 
 export class App extends LitElement {
   static properties = {
@@ -29,7 +28,6 @@ export class App extends LitElement {
     flush: { type: Boolean, reflect: true },
     flow: { type: Boolean, reflect: true },
     apps: { type: Array },
-    appsOpen: { state: true },
     hasNav: { state: true },
     hasActions: { state: true },
     narrow: { state: true },
@@ -37,7 +35,7 @@ export class App extends LitElement {
 
   declare name: string;
   declare home: string;
-  declare layout: PageLayout;
+  declare layout: ViewLayout;
   declare navWidth: number;
   declare asideWidth: number;
   declare resizeKey: string | undefined;
@@ -47,7 +45,6 @@ export class App extends LitElement {
   declare flush: boolean;
   declare flow: boolean;
   declare apps: AppLink[];
-  private declare appsOpen: boolean;
   private declare hasNav: boolean;
   private declare hasActions: boolean;
   private declare narrow: boolean;
@@ -65,7 +62,6 @@ export class App extends LitElement {
     this.flush = false;
     this.flow = false;
     this.apps = [];
-    this.appsOpen = false;
     this.hasNav = false;
     this.hasActions = false;
     this.narrow = false;
@@ -104,22 +100,26 @@ export class App extends LitElement {
     super.disconnectedCallback();
   }
 
+  get view() {
+    return this.renderRoot?.querySelector("ds-view") ?? null;
+  }
+
   get page() {
-    return this.renderRoot?.querySelector("ds-page") ?? null;
+    return this.view;
   }
 
   protected async getUpdateComplete(): Promise<boolean> {
     const done = await super.getUpdateComplete();
-    await this.page?.updateComplete;
+    await this.view?.updateComplete;
     return done;
   }
 
-  openDrawer(): void { this.page?.openDrawer(); }
-  closeDrawer(): void { this.page?.closeDrawer(); }
+  openDrawer(): void { this.view?.openDrawer(); }
+  closeDrawer(): void { this.view?.closeDrawer(); }
 
   scrollToStart(): void {
     if (this.flow) { window.scrollTo({ top: 0, left: 0 }); return; }
-    const page = this.page;
+    const page = this.view;
     page?.scrollTo({ top: 0, left: 0 });
     page?.shadowRoot?.querySelector('[part="main"]')?.scrollTo({ top: 0, left: 0 });
   }
@@ -132,56 +132,8 @@ export class App extends LitElement {
 
   protected firstUpdated() {
     this.syncSlots();
-    const page = this.page;
+    const page = this.view;
     if (page) page.drawerToggle = this.renderRoot.querySelector<HTMLElement>('[part="menu"]');
-  }
-
-  private appsTimer = 0;
-  private touched = false;
-  private openApps = () => { clearTimeout(this.appsTimer); this.appsOpen = true; };
-  private closeApps = (later = false) => {
-    clearTimeout(this.appsTimer);
-    if (later) this.appsTimer = window.setTimeout(() => { this.appsOpen = false; }, 150);
-    else this.appsOpen = false;
-  };
-
-  private switcher() {
-    const here = typeof location === "undefined" ? "" : location.origin;
-    const label = getText("Apps") || "Apps";
-    return html`<div
-      class="switch"
-      part="switch"
-      @pointerenter=${(event: PointerEvent) => { if (event.pointerType !== "touch") this.openApps(); }}
-      @pointerleave=${(event: PointerEvent) => { if (event.pointerType !== "touch") this.closeApps(true); }}
-      @focusin=${this.openApps}
-      @focusout=${(event: FocusEvent) => { if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) this.closeApps(); }}
-      @keydown=${(event: KeyboardEvent) => {
-        if (event.key !== "Escape" || !this.appsOpen) return;
-        event.preventDefault();
-        this.closeApps();
-        this.renderRoot.querySelector<HTMLElement>('[part="brand"]')?.focus();
-      }}
-    >
-      <a
-        class="ds-button brand"
-        part="brand"
-        href=${this.home}
-        aria-expanded=${this.appsOpen ? "true" : "false"}
-        aria-controls="apps"
-        @pointerdown=${(event: PointerEvent) => { this.touched = event.pointerType === "touch"; }}
-        @click=${(event: MouseEvent) => {
-          if (!this.touched || this.appsOpen) return;
-          event.preventDefault();
-          this.openApps();
-        }}
-      >${this.name}</a>
-      <nav class="ds-menu apps" part="apps" id="apps" aria-label=${label} ?hidden=${!this.appsOpen}>
-        ${this.apps.map(app => {
-          const current = sameOrigin(app.href, here);
-          return html`<a class="ds-menu__item" href=${app.href} aria-current=${current ? "page" : nothing}>${app.name}</a>`;
-        })}
-      </nav>
-    </div>`;
   }
 
   render() {
@@ -189,14 +141,14 @@ export class App extends LitElement {
     const menuShown = this.hasNav || (this.narrow && this.hasActions);
     return html`
       <header class="bar" part="bar">
-        <slot name="brand">${this.apps.length ? this.switcher() : html`<a class="ds-button brand" part="brand" href=${this.home}>${this.name}</a>`}</slot>
+        <slot name="brand">${this.apps.length ? html`<ds-app-switch exportparts="switch, brand, apps" name=${this.name} home=${this.home} .apps=${this.apps}></ds-app-switch>` : html`<a class="ds-button brand" part="brand" href=${this.home}>${this.name}</a>`}</slot>
         <div class="bar-content"><slot name="bar"></slot></div>
         ${this.narrow ? nothing : html`<div class="actions" part="actions"><slot name="actions" @slotchange=${this.syncSlots}></slot></div>`}
         <button class="ds-button ds-button--icon ds-overlay__toggle menu" part="menu" type="button" aria-label=${menu} aria-expanded="false" ?hidden=${!menuShown}>
           ${menuShown ? html`<ds-icon type="menu" size="large" aria-hidden="true"></ds-icon><ds-icon type="close" size="large" aria-hidden="true"></ds-icon>` : nothing}
         </button>
       </header>
-      <ds-page
+      <ds-view
         part="page"
         exportparts="nav, header, main, aside, footer, drawer, resize, resize-aside"
         layout=${this.layout}
@@ -216,13 +168,9 @@ export class App extends LitElement {
         <slot></slot>
         <slot name="aside" slot="aside"></slot>
         <slot name="footer" slot="footer"></slot>
-      </ds-page>
+      </ds-view>
     `;
   }
-}
-
-function sameOrigin(href: string, origin: string): boolean {
-  try { return new URL(href, origin || undefined).origin === origin; } catch { return false; }
 }
 
 define("ds-app", App);

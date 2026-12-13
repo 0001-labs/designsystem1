@@ -4,7 +4,7 @@
     --sun: #ffcc1f;
     color: var(--ink);
     background: var(--sun);
-    font-family: 'Gill Sans', 'Gill Sans MT', Seravek, Calibri, sans-serif;
+    font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', Seravek, Calibri, sans-serif;
     font-size: calc(16px * var(--ds-sf));
     line-height: var(--u);
   }

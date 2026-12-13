@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="light-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ds1-live" content="off">
+<link rel="stylesheet" href="/one.css">
+<script>localStorage.setItem("ds-one:theme", new URL(location.href).searchParams.get("appearance") || "light");</script>
+<title>Papercuts</title>
+<style>body { margin: 20px; display: grid; gap: 20px; } section { display: grid; gap: 10px; }</style>
+</head>
+<body>
+<main>
+<h1>Papercuts</h1>
+
+<section id="numbers">
+  <ds-number id="negative-places" label="Negative places" places="-1" value="3.5"></ds-number>
+  <ds-number id="many-places" label="Many places" places="200" value="1"></ds-number>
+  <ds-number id="not-a-number" label="Not a number" value="abc" min="0" max="10"></ds-number>
+</section>
+
+<section id="dates">
+  <ds-calendar id="odd-length" picker length="mid" value="2026-03-15"></ds-calendar>
+  <div style="background: var(--ds-fill)"><ds-calendar id="weeks" week-numbers value="2026-10-03"></ds-calendar></div>
+  <ds-calendar id="bounded" min="2026-03-01" max="2026-10-31" value="2026-03-15"></ds-calendar>
+</section>
+
+<section id="layouts">
+  <ds-bento id="negative-columns" columns="-2"><div>One</div><div>Two</div><div>Three</div></ds-bento>
+  <div style="width: 200px"><ds-bento id="squares" squares columns="32"><div data-place="0 0 15 7">Tile</div></ds-bento></div>
+  <ds-range id="backwards" min="0" max="10" from="8" to="2" style="display: block; width: 200px"></ds-range>
+  <ds-page id="wide-nav" resizable layout="sidebar" nav-width="30" style="height: 200px"><nav slot="nav">Nav</nav><main>Main</main></ds-page>
+</section>
+
+<section id="choices">
+  <ds-select id="listed"><select aria-label="Paper"><option>Natural</option><option>Bright white</option></select></ds-select>
+  <ds-button id="split" split label="View" options="List,Grid"></ds-button>
+  <ds-button id="iconic" icon aria-label="Play"><ds-icon type="play" aria-hidden="true"></ds-icon></ds-button>
+  <ds-number id="labelled" label="X" value="21"></ds-number>
+  <ds-number id="composing" label="Count" value="5"></ds-number>
+  <fieldset disabled><ds-number id="fenced" label="Fenced" value="3"></ds-number></fieldset>
+  <ds-file-picker id="picker" label="Choose artwork"><input type="file"></ds-file-picker>
+  <ds-radio id="matte" choice label="Matte"><input type="radio" name="finish" value="matte"></ds-radio>
+  <ds-accordion id="accordion" summary="Details" open><p>Inside</p></ds-accordion>
+  <ds-cycle id="cycle" type="accent-color"></ds-cycle>
+  <ds-cycle id="theme" type="theme"></ds-cycle>
+</section>
+
+<section id="messages">
+  <ds-message id="note" dismissible close-label="Hide note" text="A note"></ds-message>
+  <ds-message id="passing" dismissible text="Passing note"></ds-message>
+  <button id="after-passing" type="button">After the note</button>
+  <div style="position: relative; height: 20px; --ds-link-color: rgb(158, 158, 255)"><ds-message id="banner" medium="banner" tone="success" text="Saved" literal><a id="banner-link" slot="actions" class="ds-link" href="#banner">Browse</a></ds-message></div>
+  <ds-tooltip text="Tip"><ds-button id="tipped" label="Hover me">Hover me</ds-button></ds-tooltip>
+  <ds-table-of-contents id="contents"></ds-table-of-contents>
+  <div id="native-tables"><table class="ds-table" id="native"><thead><tr><th>Name</th><th>Size</th></tr></thead><tbody><tr><td>One</td><td>1</td></tr></tbody></table></div>
+  <ds-table id="vetoed" sheet reorderable label="Vetoed"></ds-table>
+  <ds-table id="moved" sheet reorderable label="Moved"></ds-table>
+</section>
+
+<section id="moved">
+  <div id="from">
+    <ds-header id="header"><a href="#numbers">Numbers</a></ds-header>
+    <ds-carousel id="carousel" loop><div>A</div><div>B</div><div>C</div></ds-carousel>
+  </div>
+  <div id="to"></div>
+</section>
+
+<ds-toast visible-toasts="1"></ds-toast>
+</main>
+<script type="module">
+  import { toast, watchTableColumns } from "/ds1.js";
+  const weeks = document.getElementById("weeks");
+  weeks.events = [{ title: "Review", start: "2026-10-03", time: "10:00", color: "var(--ds-zenith-blue)" }];
+  const contents = document.getElementById("contents");
+  contents.items = null;
+  await customElements.whenDefined("ds-carousel");
+  await new Promise(done => setTimeout(done, 300));
+  const to = document.getElementById("to");
+  to.append(document.getElementById("header"), document.getElementById("carousel"));
+  for (const title of ["First", "Second", "Third"]) toast(title);
+  for (const id of ["vetoed", "moved"]) {
+    const table = document.getElementById(id);
+    table.columns = ["Name"];
+    table.data = [{ Name: "One" }, { Name: "Two" }, { Name: "Three" }];
+    await table.updateComplete;
+  }
+  document.getElementById("vetoed").addEventListener("table-move", event => event.preventDefault());
+  for (const id of ["vetoed", "moved"]) {
+    const table = document.getElementById(id);
+    table.commit(0, 1);
+    await table.updateComplete;
+    document.body.dataset[id] = table.shadowRoot.querySelector("[role=status]")?.textContent ?? "";
+  }
+  const native = document.getElementById("native");
+  const stop = watchTableColumns(document.getElementById("native-tables"));
+  await new Promise(done => requestAnimationFrame(done));
+  stop();
+  document.body.dataset.nativeLeft = [native.style.width && "a fixed width", native.querySelector("colgroup") && "a colgroup", native.hasAttribute("data-ds-column-resize") && "the resize mark"].filter(Boolean).join(", ");
+  const composing = document.getElementById("composing");
+  await composing.updateComplete;
+  const field = composing.shadowRoot.querySelector("input");
+  field.focus();
+  field.value = "12";
+  field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, composed: true, cancelable: true }));
+  await composing.updateComplete;
+  document.body.dataset.composedValue = String(composing.value);
+  field.blur();
+  const passing = document.getElementById("passing");
+  await passing.updateComplete;
+  passing.shadowRoot.querySelector("button").focus();
+  passing.shadowRoot.querySelector("button").click();
+  document.body.dataset.focusAfterDismiss = document.activeElement?.id || document.activeElement?.localName || "";
+  document.body.dataset.ready = "";
+</script>
+</body>
+</html>

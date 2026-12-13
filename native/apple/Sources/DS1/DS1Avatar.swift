@@ -39,7 +39,7 @@ public struct DS1Avatar: View {
             } else {
                 let count = max(1, initial.count)
                 let type = count > 1 ? min(size == .large ? 14 : 10, (size.points - 2) / CGFloat(count)) : size.initial
-                Text(initial).font(DS1Font.font(.regular, size: scale(type))).foregroundStyle(letters).lineLimit(1)
+                Text(DS1Font.attributed(initial, size: scale(type), tracking: 0)).foregroundStyle(letters).lineLimit(1)
             }
             if outlined { shape.stroke(ink ?? letters, lineWidth: 1) }
         }

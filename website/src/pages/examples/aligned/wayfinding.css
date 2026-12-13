@@ -6,7 +6,7 @@
     --sign: 6;
     color: var(--ds-white);
     background: var(--wall);
-    font-family: "Avenir Next", Avenir, var(--ds-typeface-regular);
+    font-family: "Inter Arrows", "Avenir Next", Avenir, var(--ds-typeface-regular);
     font-size: calc(16px * var(--ds-sf));
     line-height: var(--u);
   }

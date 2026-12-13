@@ -12,7 +12,7 @@ public struct DS1Cycle<Value: Equatable>: View {
     }
 
     public var body: some View {
-        Button(label(value)) {
+        DS1TextButton(title: label(value)) {
             guard let i = values.firstIndex(of: value), !values.isEmpty else { return }
             onChange(values[(i + 1) % values.count])
         }
@@ -37,7 +37,7 @@ public struct DS1LanguageCycle: View {
 
     public var body: some View {
         let name = words.language.nativeLabel
-        Button(name) { DS1Preferences.shared.saveLanguage(words.next()) }
+        DS1TextButton(title: name) { DS1Preferences.shared.saveLanguage(words.next()) }
             .buttonStyle(.ds1(primary ? .primary : .secondary))
             .environment(\.locale, Locale(identifier: words.language.code))
             .accessibilityLabel("\(words.text("Language")): \(name)")

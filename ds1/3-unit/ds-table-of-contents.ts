@@ -71,7 +71,7 @@ export class TableOfContents extends LitElement {
   }
   refresh() {
     if (!this.isConnected) return;
-    this.links = this.items.length ? [...this.renderRoot.querySelectorAll<HTMLAnchorElement>('a')]
+    this.links = this.items?.length ? [...this.renderRoot.querySelectorAll<HTMLAnchorElement>('a')]
       : [...this.querySelectorAll<HTMLAnchorElement>('a[href]')];
     this.sections = this.links.flatMap(link => {
       const heading = this.destination(link);
@@ -147,7 +147,7 @@ export class TableOfContents extends LitElement {
     return html`<nav aria-label=${label} part="navigation">
       <div class="title"><ds-text literal strong role="heading" aria-level="2" part="title">${label}</ds-text></div>
       <div class="links" part="links"><slot @slotchange=${() => this.refresh()}>
-        ${this.items.map(item => html`<a href=${item.href} data-depth=${item.depth ?? 0} aria-current=${this.current === item.href ? 'location' : nothing} part="link">${item.label}</a>`)}
+        ${(this.items ?? []).map(item => html`<a href=${item.href} data-depth=${item.depth ?? 0} aria-current=${this.current === item.href ? 'location' : nothing} part="link">${item.label}</a>`)}
       </slot></div>
     </nav>`;
   }

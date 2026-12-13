@@ -13,7 +13,7 @@ Install the package for a project with a build step, or to host a pinned copy of
 npm install @0001-labs/design-system-1
 ```
 
-For interactive components, see the [component catalogue](/2-core/overview/#component-overview) and each component's import/API documentation. The package is another distribution channel, and it may lag the current documentation release; check that a component exists in the installed version. CSS-only pages do not need that package or its JavaScript bundle.
+For interactive components, see the [component catalogue](/2-core/overview/#choose-a-piece) and each component's import/API documentation. The package is another distribution channel, and it may lag the current documentation release; check that a component exists in the installed version. CSS-only pages do not need that package or its JavaScript bundle.
 
 ## Use it with a bundler
 

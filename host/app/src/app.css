@@ -19,7 +19,7 @@ body {
   overflow: hidden;
   background: var(--workbench-panel);
   color: var(--workbench-ink);
-  font-family: var(--typeface-regular), Arial, sans-serif;
+  font-family: "Inter Arrows", var(--ds-typeface-regular), Arial, sans-serif;
 }
 
 button:not([data-preview-component]),
@@ -76,7 +76,7 @@ button:not([data-preview-component]) {
   place-items: center;
   background: var(--workbench-ink);
   color: #fff;
-  font-family: var(--typeface-mono), monospace;
+  font-family: "Inter Arrows", var(--ds-typeface-mono), monospace;
   font-size: 8px;
   letter-spacing: -0.05em;
 }
@@ -307,7 +307,7 @@ ds-sidebar.component-tree {
 .story-heading span {
   color: var(--workbench-muted);
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
   text-transform: uppercase;
 }
@@ -349,7 +349,7 @@ ds-sidebar.component-tree {
 
 .instance-frame__label {
   color: #b0b0b0;
-  font: 9px Inter, Arial, sans-serif;
+  font: 9px "Inter Arrows", Inter, Arial, sans-serif;
 }
 
 .component-selection {
@@ -518,7 +518,7 @@ body.spacing-resize-y * {
 .gap-control code {
   color: var(--workbench-ink);
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
 }
 
@@ -536,7 +536,7 @@ body.spacing-resize-y * {
 .story-frame-footer code {
   color: var(--workbench-ink);
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
 }
 
@@ -625,7 +625,7 @@ body.spacing-resize-y * {
 .copy-example-status code {
   color: var(--workbench-ink);
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
   text-transform: capitalize;
 }
@@ -647,7 +647,7 @@ body.spacing-resize-y * {
   border: 1px dashed #1d1d1d;
   background: #fff;
   color: #171717;
-  font: 9px/1 Arial, Helvetica, sans-serif;
+  font: 9px/1 "Inter Arrows", Arial, Helvetica, sans-serif;
 }
 
 .box-model[data-hover="margin"],
@@ -954,7 +954,7 @@ body.box-value-scrubbing * {
   inset-inline-start: 50%;
   transform: translateX(-50%);
   color: #797979;
-  font: 9px Inter, Arial, sans-serif;
+  font: 9px "Inter Arrows", Inter, Arial, sans-serif;
   text-align: center;
   white-space: nowrap;
   opacity: 0;
@@ -1030,7 +1030,7 @@ body.box-value-scrubbing * {
   padding: 7px;
   background: #e8e8e5;
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1101,7 +1101,7 @@ body.box-value-scrubbing * {
 .export-dialog > header span {
   color: var(--workbench-muted);
   font:
-    8px var(--typeface-mono),
+    8px "Inter Arrows", var(--ds-typeface-mono),
     monospace;
   text-transform: uppercase;
 }
@@ -1140,7 +1140,7 @@ body.box-value-scrubbing * {
   background: #202020;
   color: #ececec;
   font:
-    9px/1.55 var(--typeface-mono),
+    9px/1.55 "Inter Arrows", var(--ds-typeface-mono),
     monospace;
 }
 

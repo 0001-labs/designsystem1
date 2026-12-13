@@ -91,7 +91,7 @@
   function word(text: string, x: number, y: number, size: number, room: number, fill: string, face: string, extra = '') {
     const guess = text.length * size * (face.includes('Impact') ? 0.55 : face.includes('Copperplate') || face.includes('Superclarendon') || face.includes('Rockwell') ? 0.86 : 0.74);
     const fit = guess > room ? ` textLength="${room.toFixed(1)}" lengthAdjust="spacingAndGlyphs"` : '';
-    return `<text x="${x}" y="${y}" font-size="${size.toFixed(1)}" fill="${fill}" font-family="${face.replace(/"/g, "'")}" text-anchor="middle" font-weight="700"${fit}${extra}>${esc(text)}</text>`;
+    return `<text x="${x}" y="${y}" font-size="${size.toFixed(1)}" fill="${fill}" font-family="'Inter Arrows', ${face.replace(/"/g, "'")}" text-anchor="middle" font-weight="700"${fit}${extra}>${esc(text)}</text>`;
   }
 
   function art(label: Label, index: number, w: number, h: number) {
@@ -127,7 +127,7 @@
         <circle cx="${W / 2}" cy="${H / 2}" r="${r}" fill="${second}" />
         <circle cx="${W / 2}" cy="${H / 2}" r="${r - 2.5}" fill="none" stroke="${ink === second ? paper : ink}" stroke-width="0.8" />
         <path id="${id}" d="M ${W / 2 - r + 7} ${H / 2} A ${r - 7} ${r - 7} 0 0 1 ${W / 2 + r - 7} ${H / 2}" fill="none" />
-        <text font-size="${arcSize.toFixed(1)}" font-weight="700" font-family="${face.replace(/"/g, "'")}" fill="${ink === second ? paper : ink}"><textPath href="#${id}" startOffset="50%" text-anchor="middle"${label.brand.length * arcSize * 0.86 > arc ? ` textLength="${arc.toFixed(1)}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(label.brand)}</textPath></text>
+        <text font-size="${arcSize.toFixed(1)}" font-weight="700" font-family="'Inter Arrows', ${face.replace(/"/g, "'")}" fill="${ink === second ? paper : ink}"><textPath href="#${id}" startOffset="50%" text-anchor="middle"${label.brand.length * arcSize * 0.86 > arc ? ` textLength="${arc.toFixed(1)}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(label.brand)}</textPath></text>
         ${place(r * 0.9, W / 2, H / 2 + r * 0.22, ink === second ? paper : ink, second)}
         ${star(r * 0.5 + 4, H / 2, 2.6).replace('<polygon', `<polygon fill="${onGround}"`)}${star(W - r * 0.5 - 4, H / 2, 2.6).replace('<polygon', `<polygon fill="${onGround}"`)}`;
     } else if (style === 'rays') {

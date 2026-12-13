@@ -6,9 +6,9 @@
     --type: #2b2b2e;
     --red: #c8102e;
     --ink: #2639c4;
-    --serif: Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif;
-    --typewriter: 'American Typewriter', 'Courier New', monospace;
-    --hand: 'Bradley Hand', 'Segoe Print', 'Noteworthy', cursive;
+    --serif: "Inter Arrows", Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif;
+    --typewriter: "Inter Arrows", 'American Typewriter', 'Courier New', monospace;
+    --hand: "Inter Arrows", 'Bradley Hand', 'Segoe Print', 'Noteworthy', cursive;
     background:
       radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%),
       repeating-linear-gradient(115deg, rgb(0 0 0 / 0.04) 0 2px, transparent 2px 7px),
@@ -104,7 +104,7 @@
   .rc-clubs li { display: grid; grid-template-columns: calc(6 * var(--u)) 1fr; height: var(--u); white-space: nowrap; overflow: hidden; }
   .rc-slip { margin-top: var(--u); padding-top: var(--u); border-top: 1px dashed var(--print); position: relative; }
   .rc-slip::before { content: '✂'; position: absolute; top: calc(var(--u) / -2 - 1px); left: calc(var(--u) * -1.5); line-height: var(--u); font-size: calc(14px * var(--ds-sf)); background: var(--card); padding-inline: 2px; }
-  .rc-parent { padding-right: calc(2 * var(--u)); font: calc(15px * var(--ds-sf)) / var(--u) 'Snell Roundhand', 'Apple Chancery', var(--hand); color: #1d1d1f; }
+  .rc-parent { padding-right: calc(2 * var(--u)); font: calc(15px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Snell Roundhand', 'Apple Chancery', var(--hand); color: #1d1d1f; }
 
   :root[data-narrow] .report { padding-block: var(--u) calc(2 * var(--u)); }
   :root[data-narrow] .rc-card { grid-column: 1 / -1; grid-row: auto; }

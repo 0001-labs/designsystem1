@@ -26,7 +26,7 @@
     padding: calc(2 * var(--u)) var(--u) calc(2 * var(--u));
     background: var(--paper);
     color: var(--print);
-    font-family: Menlo, 'Andale Mono', 'Courier New', monospace;
+    font-family: "Inter Arrows", Menlo, 'Andale Mono', 'Courier New', monospace;
     font-size: calc(12px * var(--ds-sf));
     line-height: var(--u);
     box-shadow: 0 calc(2px * var(--ds-sf)) calc(8px * var(--ds-sf)) rgb(0 0 0 / 0.35);

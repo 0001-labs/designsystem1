@@ -7,14 +7,14 @@
     color: #e9dcc0;
     background: var(--paper);
     background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px calc(var(--u) / 4));
-    font-family: Baskerville, 'Big Caslon', Georgia, serif;
+    font-family: "Inter Arrows", Baskerville, 'Big Caslon', Georgia, serif;
     font-size: calc(14px * var(--ds-sf));
     line-height: var(--u);
   }
   .cb :is(h1, p, table) { margin: 0; }
 
   .cb-house { grid-column: 50 / -2; grid-row: 3 / span 4; }
-  .cb-house h1 { font-family: Didot, 'Bodoni 72', serif; font-weight: 400; font-size: calc(44px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: var(--gold); letter-spacing: 0.01em; }
+  .cb-house h1 { font-family: "Inter Arrows", Didot, 'Bodoni 72', serif; font-weight: 400; font-size: calc(44px * var(--ds-sf)); line-height: calc(3 * var(--u)); color: var(--gold); letter-spacing: 0.01em; }
   .cb-since { font-style: italic; }
   .cb-story { grid-column: 50 / -2; grid-row: 3 / span 10; max-width: calc(26 * var(--u)); }
 
@@ -43,7 +43,7 @@
     background: linear-gradient(140deg, #4f2819, #3a1c11);
     box-shadow: -2px -2px 0 rgb(255 225 200 / 0.12), 2px 2px 0 rgb(0 0 0 / 0.4), -6px -6px 10px rgb(255 220 190 / 0.05), 6px 6px 12px rgb(0 0 0 / 0.35);
   }
-  .cb-mark { position: absolute; inset: 0; display: grid; place-items: center; font: italic calc(var(--p) * 5.5px * var(--ds-sf)) / 1 Didot, 'Bodoni 72', serif; color: #3a1c11; text-shadow: -1px -1px 0 rgb(0 0 0 / 0.5), 1px 1px 0 rgb(255 220 190 / 0.16); }
+  .cb-mark { position: absolute; inset: 0; display: grid; place-items: center; font: italic calc(var(--p) * 5.5px * var(--ds-sf)) / 1 "Inter Arrows", Didot, 'Bodoni 72', serif; color: #3a1c11; text-shadow: -1px -1px 0 rgb(0 0 0 / 0.5), 1px 1px 0 rgb(255 220 190 / 0.16); }
   .cb-piece:hover:not(:disabled) { filter: brightness(1.12); }
   .cb-piece:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; z-index: 1; }
   .cb-piece:disabled { cursor: default; }
@@ -62,8 +62,8 @@
     padding: var(--u);
     overflow: hidden;
   }
-  .cb-sleeve-house { font-family: Didot, 'Bodoni 72', serif; font-size: calc(26px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--gold); }
-  .cb-sleeve-kind { font-family: Didot, 'Bodoni 72', serif; font-style: italic; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #f3e8cf; }
+  .cb-sleeve-house { font-family: "Inter Arrows", Didot, 'Bodoni 72', serif; font-size: calc(26px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: var(--gold); }
+  .cb-sleeve-kind { font-family: "Inter Arrows", Didot, 'Bodoni 72', serif; font-style: italic; font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); color: #f3e8cf; }
   .cb-sleeve-origin, .cb-sleeve-weight { font-size: calc(12px * var(--ds-sf)); color: var(--gold); }
   .cb-table.slid .cb-sleeve { transform: translateX(calc(var(--slide) * var(--u) + 40vw)); }
   @media (prefers-reduced-motion: reduce) { .cb-sleeve, .cb-piece { transition: none; } }
@@ -73,7 +73,7 @@
   .cb-rewrap[hidden] { display: none; }
   .cb-rewrap:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
-  .cb-back { grid-column: 50 / -2; grid-row: -22 / -3; display: grid; grid-auto-rows: min-content; align-content: start; row-gap: var(--u); padding: var(--u); background: #f7f3ea; color: #1b1612; font-family: 'Gill Sans', 'Gill Sans MT', sans-serif; font-size: calc(12px * var(--ds-sf)); max-width: calc(26 * var(--u)); box-sizing: border-box; overflow: hidden; }
+  .cb-back { grid-column: 50 / -2; grid-row: -22 / -3; display: grid; grid-auto-rows: min-content; align-content: start; row-gap: var(--u); padding: var(--u); background: #f7f3ea; color: #1b1612; font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', sans-serif; font-size: calc(12px * var(--ds-sf)); max-width: calc(26 * var(--u)); box-sizing: border-box; overflow: hidden; }
   .cb-ingredients b { font-weight: 600; margin-right: 0.3em; }
   .cb-nutrition { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   .cb-nutrition caption { text-align: left; font-weight: 600; height: var(--u); }
@@ -86,7 +86,7 @@
   .cb-bars { display: flex; }
   .cb-bars i { display: block; width: calc(var(--w) * var(--u) / 12); background: #1b1612; }
   .cb-bars i.gap { background: transparent; }
-  .cb-digits { font-family: Menlo, monospace; font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.12em; }
+  .cb-digits { font-family: "Inter Arrows", Menlo, monospace; font-size: calc(10px * var(--ds-sf)); letter-spacing: 0.12em; }
   .cb-dates { text-align: right; }
   .cb-keep { font-style: italic; }
 

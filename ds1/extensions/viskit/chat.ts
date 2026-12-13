@@ -2,7 +2,7 @@ import { css, html, nothing, type TemplateResult } from 'lit';
 import { glyph, ico } from './workspace-glyphs';
 
 export const chatStyles = css`
-  .ws-claude-chat { --ch-serif:Georgia,'Times New Roman',Times,serif; --ch-ease:cubic-bezier(.165,.84,.44,1); font:435 14px/21px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+  .ws-claude-chat { --ch-serif:"Inter Arrows", Georgia,'Times New Roman',Times,serif; --ch-ease:cubic-bezier(.165,.84,.44,1); font:435 14px/21px "Inter Arrows", system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
   .ws-claude-chat svg { width:20px; height:20px; flex:none; stroke-width:1.2; }
   .ws-claude-chat .ico { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:8px; color:var(--ws-ink); }
   .ws-claude-chat :where(p) { margin:0; }

@@ -267,7 +267,7 @@
 }
 .weekday-name { color: var(--_ds-choice-ink, var(--ds-title-color)); }
 .weekday-name[data-today] { color: var(--_ds-choice-ink, var(--ds-calendar-today)); }
-.week-number { font-family: "Inter Arrows", var(--ds-calendar-week-typeface, var(--ds-typeface-compressed)); }
+.week-number { color: var(--ds-text-color-muted); font-family: "Inter Arrows", var(--ds-calendar-week-typeface, var(--ds-typeface-compressed)); }
 .day.outside .date-line { justify-content: flex-start; }
 
 :host([compact]) .date-line { justify-content: center; padding: 0; }
@@ -347,7 +347,7 @@
   width: calc(var(--ds-calendar-event-span) * var(--ds-calendar-day));
 }
 .line { flex: 0 0 auto; height: var(--ds-unit); }
-.event .time { flex: 0 0 auto; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.event .time { flex: 0 0 auto; opacity: 0.75; font-variant-numeric: tabular-nums; }
 .more { color: var(--ds-title-color); cursor: pointer; }
 .more:hover { color: var(--ds-text-color); }
 

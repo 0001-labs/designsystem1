@@ -134,17 +134,17 @@ public struct DS1OverlayHost: View {
                 } footer: {
                     switch request.kind {
                     case .alert:
-                        Button(request.confirm) { dialogs.finish(request, "") }.buttonStyle(.ds1(.primary))
+                        DS1TextButton(title: request.confirm) { dialogs.finish(request, "") }.buttonStyle(.ds1(.primary))
                     case .confirm(let danger):
-                        Button(request.cancel) { dialogs.finish(request, nil) }.buttonStyle(.ds1(.secondary))
+                        DS1TextButton(title: request.cancel) { dialogs.finish(request, nil) }.buttonStyle(.ds1(.secondary))
                         if danger {
                             DS1DangerButton(request.confirm) { dialogs.finish(request, "") }
                         } else {
-                            Button(request.confirm) { dialogs.finish(request, "") }.buttonStyle(.ds1(.primary))
+                            DS1TextButton(title: request.confirm) { dialogs.finish(request, "") }.buttonStyle(.ds1(.primary))
                         }
                     case .prompt:
-                        Button(request.cancel) { dialogs.finish(request, nil) }.buttonStyle(.ds1(.secondary))
-                        Button(request.confirm) { dialogs.finish(request, value) }.buttonStyle(.ds1(.primary))
+                        DS1TextButton(title: request.cancel) { dialogs.finish(request, nil) }.buttonStyle(.ds1(.secondary))
+                        DS1TextButton(title: request.confirm) { dialogs.finish(request, value) }.buttonStyle(.ds1(.primary))
                     }
                 }
             }

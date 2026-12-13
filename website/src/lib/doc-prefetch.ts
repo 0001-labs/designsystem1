@@ -33,14 +33,4 @@ export function prefetchDocLinks() {
   document.addEventListener('pointerout', () => clearTimeout(hover), { passive: true });
   document.addEventListener('focusin', event => warm(linkIn(event)));
   document.addEventListener('pointerdown', event => warm(linkIn(event)), { passive: true });
-  document.addEventListener('ds-page-drawer', async event => {
-    if (!(event as CustomEvent<{ open: boolean }>).detail.open) return;
-    const sidebar = document.querySelector('ds-sidebar#docs-navigation');
-    await sidebar?.updateComplete;
-    const links = Array.from(sidebar?.shadowRoot?.querySelectorAll<HTMLAnchorElement>('a[data-item]') ?? []);
-    const current = links.findIndex(link => link.getAttribute('aria-current') === 'page');
-    if (current < 0) return;
-    warm(links[current + 1]);
-    warm(links[current - 1]);
-  });
 }

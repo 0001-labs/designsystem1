@@ -1,3 +1,4 @@
+import { componentIds } from './component-ids';
 import { noteComponent } from './live';
 
 type StyledElement = HTMLElement & {
@@ -32,6 +33,7 @@ export function define(name: string, element: CustomElementConstructor): void {
   const connected = prototype.connectedCallback as (() => void) | undefined;
   prototype.connectedCallback = function (this: HTMLElement) {
     noteComponent(this.localName);
+    if (!this.hasAttribute('data-id1') && componentIds[this.localName]) this.setAttribute('data-id1', componentIds[this.localName]!);
     connected?.call(this);
   };
   customElements.define(name, element);

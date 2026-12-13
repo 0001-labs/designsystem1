@@ -202,7 +202,7 @@
 .component-editor-css {
   margin: 0;
   overflow: auto;
-  font-family: var(--ds-typeface-mono, var(--typeface-mono));
+  font-family: "Inter Arrows", var(--ds-typeface-mono);
   font-size: calc(13px * var(--ds-sf, 1));
   line-height: var(--editor-unit);
   white-space: pre;

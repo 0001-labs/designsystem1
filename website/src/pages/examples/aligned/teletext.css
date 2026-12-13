@@ -5,7 +5,7 @@
   .tt-page { display: block; width: 100%; height: 100%; z-index: 1; }
   .tt-set { background: #17181b; border-radius: var(--u); box-shadow: inset 0 0 0 1px #2a2b30; }
   :root[data-narrow] .tt-set { display: none; }
-  .tt-page .tt-type { font-family: Monaco, Menlo, 'Andale Mono', monospace; font-size: 1px; font-weight: 700; text-anchor: middle; }
+  .tt-page .tt-type { font-family: "Inter Arrows", Monaco, Menlo, 'Andale Mono', monospace; font-size: 1px; font-weight: 700; text-anchor: middle; }
   .tt-page .tt-conceal { visibility: hidden; }
   .tt-page[data-revealed] .tt-conceal { visibility: visible; }
   .tt-page .tt-key { cursor: pointer; outline: none; }
@@ -25,8 +25,8 @@
     line-height: var(--u);
   }
   .tt-remote > * { grid-column: 2 / span 8; }
-  .tt-brand { grid-row: 2; margin: 0; text-align: center; font-family: Futura, 'Avenir Next', sans-serif; font-style: italic; letter-spacing: 0.08em; color: #8d9098; }
-  .tt-led { grid-row: 3; display: block; background: #120606; color: #ff3826; font: calc(26px * var(--ds-sf)) / calc(2 * var(--u)) 'Andale Mono', Menlo, monospace; text-align: center; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(255, 56, 38, 0.6); }
+  .tt-brand { grid-row: 2; margin: 0; text-align: center; font-family: "Inter Arrows", Futura, 'Avenir Next', sans-serif; font-style: italic; letter-spacing: 0.08em; color: #8d9098; }
+  .tt-led { grid-row: 3; display: block; background: #120606; color: #ff3826; font: calc(26px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Andale Mono', Menlo, monospace; text-align: center; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(255, 56, 38, 0.6); }
   .tt-digits { grid-row: 5; display: grid; grid-template-columns: repeat(3, calc(2 * var(--u))); grid-auto-rows: calc(2 * var(--u)); gap: var(--u); }
   .tt-remote button {
     all: unset;

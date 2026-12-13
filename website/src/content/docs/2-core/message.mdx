@@ -4,7 +4,7 @@ description: A message in the flow of the page, in a tone, with actions and an o
 ---
 import ComponentExample from "../../../components/ComponentExample";
 
-A notice stands where its words apply: the failure beside the form that failed, the warning above the list it is about. It is not positioned and takes no box or shadow. A square mark, one control high and filled in the tone's colour, carries the tone; the words sit on the paper beside it, each line one square, with the actions on the row below.
+A message stands where its words apply: the failure beside the form that failed, the warning above the list it is about. It is not positioned and takes no box or shadow. A square mark, one control high and filled in the tone's colour, carries the tone; the words sit on the paper beside it, each line one square, with the actions on the row below.
 
 Message shows information on an app or page. Set `medium="inline"`, `medium="banner"`, `medium="toast"`, `medium="assistant"` or `medium="app"`. The medium describes how the message reaches a person: inline beside its words, as a banner across the top, as a toast, as an assistant message or as the app row. Tone describes what it means.
 
@@ -25,7 +25,7 @@ Message shows information on an app or page. Set `medium="inline"`, `medium="ban
 </ds-message>
 ```
 
-Say what happened and what to do about it, in plain words. A notice needs a title, a text or both: a one-line message is a `text` alone.
+Say what happened and what to do about it, in plain words. A message needs a title, a text or both: a one-line message is a `text` alone.
 
 | Tone | Mark | Words | Role |
 | --- | --- | --- | --- |
@@ -38,10 +38,10 @@ The element is a live region: it gives itself `role="status"`, or `role="alert"`
 
 ## Dismissing
 
-`dismissible` adds a close button at the end of the first line, labelled with the shared word "Close". Pressing it fires `ds-message-dismiss`, which bubbles and is cancelable: unless a listener cancels it, the notice hides itself. Cancel it to keep the notice, or to remove it from the page's own state. `dismiss()` asks in the same way.
+`dismissible` adds a close button at the end of the first line, labelled with `close-label` (the shared word "Close" by default). Pressing it fires `ds-message-dismiss`, which bubbles and is cancelable: unless a listener cancels it, the message hides itself. Cancel it to keep the message, or to remove it from the page's own state. `dismiss()` asks in the same way. When focus was in the message, it moves to the next control after it, so it never drops to the page.
 
 ```js
-notice.addEventListener("ds-message-dismiss", event => {
+message.addEventListener("ds-message-dismiss", event => {
   event.preventDefault();
   store.dismiss(id);
 });
@@ -49,7 +49,7 @@ notice.addEventListener("ds-message-dismiss", event => {
 
 ## Across the top
 
-`banner` makes the notice a strip one square high across the top of its positioning context: put it in a positioned container, or at the page root. It is filled in the tone's colour, with the mark, the title and the text on one line, the actions at the end of the line and the close button last. It uses absolute positioning and reserves no room in the flow; leave a square for it where words stand under it.
+`banner` makes the message a strip one square high across the top of its positioning context: put it in a positioned container, or at the page root. It is filled in the tone's colour, with the mark, the title and the text on one line, the actions at the end of the line and the close button last. It uses absolute positioning and reserves no room in the flow; leave a square for it where words stand under it.
 
 <ComponentExample example="banner" />
 
@@ -121,7 +121,7 @@ It is three squares high: half a square above and below two squares of content. 
 
 ## Measures
 
-The mark is one control high (16px) in a one-square cell, so the words start one square in; the close button takes a one-square cell at the end of the first line. Each line of the title and the text is one square, and the actions share one row with half a square between them. The notice fills the width it is given. Tones set `--ds-message-mark`, `--ds-message-mark-ink` and `--ds-message-ink`.
+The mark is one control high (16px) in a one-square cell, so the words start one square in; the close button takes a one-square cell at the end of the first line. Each line of the title and the text is one square, and the actions share one row with half a square between them. The message fills the width it is given. Tones set `--ds-message-mark`, `--ds-message-mark-ink` and `--ds-message-ink`.
 
 ## React
 

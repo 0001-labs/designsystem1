@@ -13,7 +13,7 @@
   --docs-code-string: light-dark(var(--ds-palette-sand-800), var(--ds-palette-sand-400));
   --docs-code-number: light-dark(var(--ds-palette-spinel-700), var(--ds-palette-spinel-400));
   --docs-code-comment: light-dark(var(--ds-palette-slate-600), var(--ds-palette-slate-400));
-  --docs-code-mono: Inconsolata, var(--docs-font-mono, ui-monospace), monospace;
+  --docs-code-mono: "Inter Arrows", Inconsolata, var(--docs-font-mono, ui-monospace), monospace;
   --docs-content-width: calc(36 * var(--ds-unit));
   --docs-header-height: calc(2 * var(--ds-unit));
   --docs-pane-height: calc(100dvh - var(--docs-header-height));

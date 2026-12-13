@@ -7,7 +7,7 @@
     --rule: #c8d0dc;
     color: var(--ink);
     background: var(--paper);
-    font-family: 'Avenir Next', 'Avenir', var(--ds-typeface-regular), sans-serif;
+    font-family: "Inter Arrows", 'Avenir Next', 'Avenir', var(--ds-typeface-regular), sans-serif;
     font-size: calc(12px * var(--ds-sf));
     line-height: var(--u);
   }
@@ -18,10 +18,10 @@
   .mark i:first-child { top: calc(var(--u) * 0.5); }
   .mark i:last-child { top: calc(var(--u) * 1.5); left: var(--u); background: #fff; }
   .railway { grid-column: 3; grid-row: 2; margin: 0; font-weight: 600; font-size: calc(13px * var(--ds-sf)); }
-  .livery h1 { grid-column: 3; grid-row: 3; margin: 0; font: 600 calc(30px * var(--ds-sf)) / calc(2 * var(--u)) 'Avenir Next', sans-serif; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .livery h1 { grid-column: 3; grid-row: 3; margin: 0; font: 600 calc(30px * var(--ds-sf)) / calc(2 * var(--u)) "Inter Arrows", 'Avenir Next', sans-serif; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .livery h1 span { font-weight: 400; opacity: 0.75; }
   .table-no { grid-column: 4; grid-row: 2 / span 2; margin: 0; align-self: start; justify-self: end; display: flex; gap: calc(var(--u) / 2); align-items: baseline; text-align: right; }
-  .table-no { color: var(--ds-yellow); font: 700 calc(62px * var(--ds-sf)) / calc(3 * var(--u)) 'Avenir Next', sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .table-no { color: var(--ds-yellow); font: 700 calc(62px * var(--ds-sf)) / calc(3 * var(--u)) "Inter Arrows", 'Avenir Next', sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .table-no span { font-size: calc(13px * var(--ds-sf)); line-height: var(--u); letter-spacing: 0; font-weight: 600; color: #fff; }
   .validity { grid-column: 2 / -2; grid-row: 6 / span 1; margin: 0; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -71,7 +71,7 @@
   .footnotes .k.RE { color: var(--blue); }
   .footnotes .k.R { color: #5a6a86; }
   .connections { grid-column: -25 / -2; grid-row: 30 / span 7; border-top: calc(2px * var(--ds-sf)) solid var(--ds-yellow); padding-top: calc(var(--u) - 2px); }
-  .connections h2 { margin: 0; font: 700 calc(13px * var(--ds-sf)) / var(--u) 'Avenir Next', sans-serif; color: var(--blue); }
+  .connections h2 { margin: 0; font: 700 calc(13px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Avenir Next', sans-serif; color: var(--blue); }
   .connections dl { margin: 0; }
   .connections dt { font-weight: 600; }
   .connections dd { margin: 0; }

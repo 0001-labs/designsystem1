@@ -64,6 +64,9 @@ export default defineSite({
         {
           label: "Root",
           items: [
+            { label: "Overview", slug: "" },
+            { label: "Installation", slug: "getting-started/installation" },
+            { label: "Libraries", slug: "libraries" },
             { label: "Constraints", slug: "1-root/constraints" },
             { label: "Colours", link: "/colours/" },
             { label: "Fonts", slug: "1-root/fonts" },
@@ -83,6 +86,7 @@ export default defineSite({
         {
           label: "Core",
           items: [
+            { label: "Overview", slug: "2-core/overview" },
             { label: "Activity", slug: "2-core/activity" },
             { label: "Avatar", slug: "2-core/avatar" },
             { label: "Button", slug: "2-core/button" },
@@ -105,12 +109,14 @@ export default defineSite({
             { label: "Swatch", slug: "2-core/swatch" },
             { label: "Tag", slug: "2-core/tag" },
             { label: "Text", slug: "2-core/text" },
+            { label: "Toast (compatibility)", slug: "2-core/toast" },
             { label: "Tooltip", slug: "2-core/tooltip" },
           ],
         },
         {
           label: "Unit",
           items: [
+            { label: "Overview", slug: "3-unit/overview" },
             { label: "Accordion", slug: "3-unit/accordion" },
             { label: "Avatar group", slug: "3-unit/avatar-group" },
             { label: "Calendar", slug: "3-unit/calendar" },
@@ -130,9 +136,12 @@ export default defineSite({
         {
           label: "Page",
           items: [
+            { label: "Overview", slug: "4-page/overview" },
             { label: "App frame", slug: "4-page/app" },
+            { label: "App switch", slug: "4-page/app-switch" },
             { label: "Footer", slug: "4-page/footer" },
             { label: "Header", slug: "4-page/header" },
+            { label: "One frame", slug: "4-page/one-frame" },
             { label: "Overlay", slug: "4-page/overlay" },
             { label: "Page", slug: "4-page/page" },
             { label: "Product guides", slug: "4-page/product-guides" },
@@ -142,6 +151,7 @@ export default defineSite({
           label: "Examples",
           items: [
             { label: "Overview", slug: "start-here/examples" },
+            { label: "Component examples", slug: "demo" },
             { label: "Apps and sites", slug: "start-here/examples/apps" },
             { label: "Workbenches", slug: "start-here/examples/workbenches" },
             { label: "Library sites", slug: "start-here/examples/library-sites" },
@@ -154,9 +164,13 @@ export default defineSite({
         {
           label: "Extensions",
           items: [
+            { label: "Overview", slug: "extensions" },
             { label: "Native", slug: "extensions/native" },
+            { label: "iOS", slug: "advanced/ios" },
+            { label: "Android", slug: "extensions/native/android" },
             { label: "MailKit", slug: "extensions/mailkit" },
             { label: "VisKit", slug: "extensions/viskit" },
+            { label: "Device gallery", slug: "extensions/viskit/gallery" },
             { label: "Flair", slug: "extensions/flair" },
             {
               label: "AppLike",

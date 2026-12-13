@@ -49,6 +49,7 @@ export * from "./3-unit/ds-table-of-contents";
 
 export * from "./4-page/ds-page";
 export * from "./4-page/ds-app";
+export * from "./4-page/ds-app-switch";
 export * from "./4-page/app-scale";
 export * from "./4-page/ds-header";
 export * from "./4-page/ds-footer";

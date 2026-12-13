@@ -163,9 +163,6 @@ export class Avatar extends LitElement {
       return;
     }
     if (tries < 60) this.ownerDocument.defaultView!.requestAnimationFrame(() => this.resolveInk(tries + 1));
-    if (tries === 0 && this.ownerDocument.readyState !== "complete") {
-      this.ownerDocument.defaultView?.addEventListener("load", () => this.resolveInk(60), { once: true });
-    }
   }
   render() {
     const src = this.src;

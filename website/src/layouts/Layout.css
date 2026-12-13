@@ -1,27 +1,113 @@
-  html, body { margin: 0; padding: 0; background: var(--ds-paper, var(--ds-background)); color: var(--ds-text-color); }
-  .docs-app .docs-sidebar-shell { padding: 0; }
-  .main-content { height: 100%; min-width: 0; overflow-y: auto; }
-  .main-content--app { padding: 0; overflow: hidden; }
-  .docs-tool { container: tool / inline-size; min-width: 0; }
-  .main-content--tools :is(.docs-container, .content-panel) { max-width: none; }
-  .main-content--tools .right-sidebar-container { display: none; }
-  .docs-app--editor {
-    --shell-paper: light-dark(color-mix(in srgb, var(--ds-zenith-blue) 22%, var(--ds-paper, var(--ds-background))), color-mix(in srgb, var(--ds-zenith-blue) 7%, var(--ds-paper, var(--ds-background))));
-    --shell-ink: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
-  }
-  .docs-app--editor::part(nav),
-  .docs-app--editor::part(drawer) {
-    background-color: var(--shell-paper);
-    background-image: linear-gradient(to right, var(--shell-ink) 1px, transparent 1px), linear-gradient(to bottom, var(--shell-ink) 1px, transparent 1px);
-    background-size: var(--ds-unit) var(--ds-unit);
-    background-position: -0.5px -0.5px;
-    background-attachment: local;
-  }
-  .docs-app--editor::part(nav) { display: flex; flex-direction: column; margin-inline-start: calc(-1 * var(--ds-unit)); padding-inline-start: var(--ds-unit); }
-  .docs-app--editor .docs-navigation { display: flex; flex: 1 0 auto; height: auto; }
-  .docs-app--editor .docs-sidebar-shell { display: flex; flex: 1 0 auto; height: auto; overflow: visible; }
-  .docs-app--editor #docs-navigation {
+:root { --site-unit: var(--ds-unit); --ds-accent-color: var(--ds-apple-green); }
+html, body { background: var(--ds-paper, var(--ds-background)); color: var(--ds-text-color); }
+.docs-reader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: var(--docs-header-height) auto;
+  min-height: 100dvh;
+}
+.docs-reader > header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-unit);
+  padding-inline: var(--ds-unit);
+  border-bottom: 1px solid var(--docs-hairline);
+  position: sticky;
+  top: 0;
+  background: var(--ds-background);
+}
+.site-brand { color: inherit; text-decoration: none; }
+.docs-reader .site-brand { margin-inline-end: auto; }
+.docs-reader .main-pane { grid-column: 2; min-width: 0; }
+.docs-reader :where(h1, h2, h3, h4, h5, h6, [id]) { scroll-margin-top: var(--docs-header-height); }
+.docs-reader > nav {
+  position: sticky;
+  top: var(--docs-header-height);
+  align-self: start;
+  overflow: auto;
+  scrollbar-width: thin;
+  height: var(--docs-pane-height);
+  padding: var(--ds-unit) calc(var(--ds-unit) / 2);
+  resize: horizontal;
+  min-width: calc(8 * var(--ds-unit));
+  max-width: 32vw;
+}
+#docs-navigation:not(ds-sidebar) {
+  width: calc(8 * var(--ds-unit));
+  border-inline-end: 1px solid var(--docs-hairline);
+  font-size: var(--docs-type);
+  line-height: var(--ds-unit);
+}
+.docs-app #docs-navigation { height: 100%; overflow: auto; }
+.docs-reader .docs-toc {
+  width: calc(12 * var(--ds-unit));
+  border-inline-start: 1px solid var(--docs-hairline);
+}
+.docs-reader .docs-toc::before { content: attr(aria-label); font-weight: bold; padding-inline: calc(var(--ds-unit) / 2); }
+:is(#docs-navigation, .docs-toc) :is(a:not([hidden]), summary) {
+  display: block;
+  color: inherit;
+  cursor: pointer;
+  padding-inline: calc(var(--ds-unit) / 2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#docs-navigation summary { display: list-item; }
+#docs-navigation details > :not(summary), .docs-toc [data-depth]:not([data-depth="0"]) { margin-inline-start: calc(var(--ds-unit) / 2); }
+:is(#docs-navigation, .docs-toc) :is(a, summary):hover { background: var(--ds-row-fill-hover); }
+:is(#docs-navigation, .docs-toc) a[aria-current] { background: var(--ds-row-fill-current); font-weight: bold; }
+#docs-navigation a.compact-link, .compact-link { display: none; }
+@media (max-width: 62rem) {
+  .docs-reader { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: var(--docs-header-height) auto 1fr; }
+  .docs-reader .docs-toc {
+    grid-area: 2 / 2;
+    position: static;
+    resize: none;
+    width: auto;
     height: auto;
-    --ds-row-fill-current: color-mix(in srgb, var(--ds-text-color) 14%, transparent);
-    --ds-row-fill-hover: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
+    max-width: none;
+    border: none;
+    border-bottom: 1px solid var(--docs-hairline);
   }
+  .docs-reader .docs-toc a:not([hidden]) { display: inline-block; margin: 0; }
+  .docs-reader > #docs-navigation { grid-row: 2 / 4; }
+  .docs-reader > .main-pane { grid-row: 3; }
+}
+@media (max-width: 40rem) {
+  .docs-reader { display: block; }
+  .docs-reader > header { min-height: var(--docs-header-height); }
+  .docs-reader > #docs-navigation:not(:target) { display: none; }
+  .docs-reader > #docs-navigation:target {
+    position: static;
+    width: auto;
+    max-width: none;
+    height: auto;
+    resize: none;
+    border: none;
+  }
+  .docs-reader .compact-link, .docs-reader #docs-navigation a.compact-link { display: block; }
+}
+.main-content--app { height: 100%; min-width: 0; overflow: hidden; }
+.docs-tool { container: tool / inline-size; min-width: 0; }
+.main-content--tools :is(.docs-container, .content-panel) { max-width: none; }
+.docs-app--editor {
+  --shell-paper: light-dark(color-mix(in srgb, var(--ds-zenith-blue) 22%, var(--ds-paper, var(--ds-background))), color-mix(in srgb, var(--ds-zenith-blue) 7%, var(--ds-paper, var(--ds-background))));
+  --shell-ink: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
+}
+.docs-app--editor::part(nav),
+.docs-app--editor::part(drawer) {
+  background-color: var(--shell-paper);
+  background-image: linear-gradient(to right, var(--shell-ink) 1px, transparent 1px), linear-gradient(to bottom, var(--shell-ink) 1px, transparent 1px);
+  background-size: var(--ds-unit) var(--ds-unit);
+  background-position: -0.5px -0.5px;
+  background-attachment: local;
+}
+.docs-app--editor::part(nav) { display: flex; flex-direction: column; margin-inline-start: calc(-1 * var(--ds-unit)); padding-inline-start: var(--ds-unit); }
+.docs-app--editor .docs-navigation { display: flex; flex: 1 0 auto; height: auto; }
+.docs-app--editor #docs-navigation {
+  height: auto;
+  --ds-row-fill-current: color-mix(in srgb, var(--ds-text-color) 14%, transparent);
+  --ds-row-fill-hover: color-mix(in srgb, var(--ds-text-color) 8%, transparent);
+}
+@media (scripting: none) { .code-block .code-copy { display: none; } }

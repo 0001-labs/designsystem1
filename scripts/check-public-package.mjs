@@ -1,24 +1,40 @@
+import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, mkdirSync, writeFileSync, renameSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, realpathSync, rmSync, mkdirSync, writeFileSync, renameSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { build as viteBuild } from 'vite';
+import { checkBuiltArrows } from './check-arrows.mjs';
 import { publicModules } from './public-modules.mjs';
 execFileSync(process.execPath, ['scripts/fonts/embed-arrows.mjs', '--check'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'scripts/check-autoload.test.mjs'], { stdio: 'inherit' });
 const directory = mkdtempSync(join(tmpdir(), 'ds1-package-'));
 try {
   execFileSync('pnpm', ['pack', '--pack-destination', directory], { stdio: 'pipe' });
   const archive = join(directory, readdirSync(directory).find(file => file.endsWith('.tgz')));
-  const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n');
+  const consumer = join(directory, 'consumer');
+  const scope = join(consumer, 'node_modules/@0001-labs');
+  mkdirSync(scope, { recursive: true });
+  execFileSync('tar', ['-xzf', archive, '-C', scope]);
+  renameSync(join(scope, 'package'), join(scope, 'design-system-1'));
+  const installed = join(scope, 'design-system-1');
+  const files = readdirSync(installed, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => 'package/' + join(entry.parentPath, entry.name).slice(installed.length + 1).replaceAll('\\', '/'));
+  const installedFile = path => join(installed, path.slice('package/'.length));
+  const read = path => readFileSync(installedFile(path), 'utf8');
+  const packed = statSync(archive).size;
+  const unpacked = files.reduce((sum, file) => sum + statSync(installedFile(file)).size, 0);
+  if (files.some(file => file.endsWith('.map'))) throw new Error('The public package already includes source. Omit source maps.');
   for (const file of ['fonts.css', 'component-tokens.css', 'inter-arrows.css', 'fonts/Inter-Arrows.woff2', 'fonts/Inter-LICENSE.md']) {
     if (!files.includes(`package/ds1/1-root/${file}`)) throw new Error(`Missing public typography asset: ${file}`);
   }
   if (files.some(file => /GT-(?:America|Canon).*\.(?:woff2?|ttf|otf)$/i.test(file))) {
     throw new Error('Studio font file in the public package.');
   }
-  const manifest = JSON.parse(execFileSync('tar', ['-xOzf', archive, 'package/package.json'], { encoding: 'utf8' }));
+  const manifest = JSON.parse(read('package/package.json'));
   const runtime = ['@lit-labs/signals', 'lit'];
   for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies', 'devDependencies']) {
     const extra = Object.keys(manifest[field] ?? {}).filter(name => !runtime.includes(name));
@@ -36,16 +52,13 @@ try {
     (file.endsWith('.swift') && file !== focusVision && !file.startsWith(apple)));
   if (stray.length) throw new Error(`Files only Sync 1 or the Mac uses in the public package: ${stray.join(', ')}`);
   if (files.some(file => /\.min\.js$/.test(file))) throw new Error('A second, minified copy of the bundle in the public package.');
-  const unpacked = join(directory, 'unpacked');
-  mkdirSync(unpacked);
-  execFileSync('tar', ['-xzf', archive, '-C', unpacked]);
-  const walk = folder => readdirSync(folder, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)]);
   const convexImport = /(?:from|import\s*\(?)\s*["']convex(?:\/[^"']*)?["']/;
-  for (const file of walk(join(unpacked, 'package')).filter(path => /\.(?:js|mjs|ts|d\.ts)$/.test(path))) {
-    if (convexImport.test(readFileSync(file, 'utf8'))) throw new Error(`The package imports convex: ${file.slice(unpacked.length + 1)}`);
+  for (const file of files.filter(path => /\.(?:m?js|ts|css)$/.test(path))) {
+    const code = read(file);
+    if (convexImport.test(code)) throw new Error(`The package imports convex: ${file}`);
+    if (code.includes('# sourceMappingURL=')) throw new Error(`Dangling source map in ${file}`);
+    if (file.startsWith('package/dist/') && /consistency-editor|private-consistency/.test(code)) throw new Error(`Workspace code bundled in ${file}`);
   }
-  const embedded = walk(join(unpacked, 'package')).filter(path => path.endsWith('.map') && 'sourcesContent' in JSON.parse(readFileSync(path, 'utf8')));
-  if (embedded.length) throw new Error(`Source maps that carry the source again, which ships in ds1/: ${embedded.length}, such as ${embedded[0].slice(unpacked.length + 1)}`);
   for (const [name, target] of Object.entries(manifest.exports)) {
     for (const file of typeof target === 'string' ? [target] : Object.values(target)) {
       const [start, end] = `package/${file.replace(/^\.\//, '')}`.split('*');
@@ -56,35 +69,27 @@ try {
   for (const file of ['applike/index.ts', 'viskit/index.ts', 'mailkit/index.ts', 'flair/index.ts']) {
     if (!files.includes(`package/ds1/extensions/${file}`)) throw new Error(`Missing public extension: ${file}`);
   }
-  const fonts = ['fonts.css', 'component-tokens.css'].map(sheet => execFileSync('tar', ['-xOzf', archive, `package/ds1/1-root/${sheet}`], { encoding: 'utf8' })).join('\n');
+  const fonts = ['fonts.css', 'component-tokens.css'].map(sheet => read(`package/ds1/1-root/${sheet}`)).join('\n');
   if (/url\([^)]*GT-(?:America|Canon)/i.test(fonts)) throw new Error('Studio font URL in the public stylesheet.');
   for (const face of ['GT-America-Standard-Regular', 'GT-America-Standard-Medium', 'GT-America-Compressed-Regular', 'GT-Canon-M-Standard-Medium']) {
-    if (!new RegExp(`"${face}"[^;]*(?:system-ui|var\\(--ds-typeface-)`).test(fonts)) throw new Error(`The public stylesheet must keep "${face}" before system-ui, so the hosted licensed faces apply.`);
+    if (!new RegExp(`"${face}"[^;]*(?:system-ui|serif|var\\(--ds-typeface-)`).test(fonts)) throw new Error(`The public stylesheet must keep "${face}" before its fallback, so the hosted licensed faces apply.`);
   }
   const internal = /(?:packages\/app|\/app\/src|\/website\/|\/convex\/|\/services\/)/;
   const leaked = files.filter(file => internal.test(file) || /adapters\/consistency|packages\/visual-kit|private-consistency|private-assets|bezel-imports/.test(file));
   if (files.some(file => file.endsWith('/one.semantic.css'))) throw new Error('Retired classless stylesheet in public package.');
   if (leaked.length) throw new Error(`Internal App files in public package: ${leaked.join(', ')}`);
-  for (const file of files.filter(file => /bundle.*\.js$/.test(file))) {
-    const source = execFileSync('tar', ['-xOzf', archive, file], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
-    const mapFile = `${file}.map`;
-    if (files.includes(mapFile)) {
-      const map = JSON.parse(execFileSync('tar', ['-xOzf', archive, mapFile], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }));
-      if (map.sources.some(path => /extensions\/(applike|viskit|mailkit|flair)\//.test(path))) throw new Error(`Extension loaded by core bundle: ${file}`);
-    }
-    if (/consistency-editor|private-consistency/.test(source)) throw new Error(`Workspace code bundled in ${file}`);
-  }
   if (!files.includes('package/dist/design-system-1.bundle.js')) throw new Error('Build the public package before checking it.');
-  const consumer = join(directory, 'consumer');
-  const scope = join(consumer, 'node_modules/@0001-labs');
-  mkdirSync(scope, { recursive: true });
-  execFileSync('tar', ['-xzf', archive, '-C', scope]);
-  renameSync(join(scope, 'package'), join(scope, 'design-system-1'));
-  const installed = join(scope, 'design-system-1');
   for (const name of ['lit', '@lit-labs/signals']) {
     mkdirSync(dirname(join(consumer, 'node_modules', name)), { recursive: true });
     symlinkSync(realpathSync(join('node_modules', name)), join(consumer, 'node_modules', name), 'dir');
   }
+
+  const iconModule = 'dist/2-core/generated/icons-extra.js';
+  const chunk = files.find(file => /^package\/dist\/icons-extra-[\w-]+\.js$/.test(file));
+  assert.ok(chunk, 'Missing deferred icon chunk');
+  const { icons } = await import(pathToFileURL(join(installed, iconModule)).href);
+  assert.strictEqual(icons, (await import(pathToFileURL(installedFile(chunk)).href)).icons, 'Two copies of the deferred icon table');
+  assert.deepEqual(icons, (await import(pathToFileURL(resolve(iconModule)).href)).icons, 'Deferred icon data changed in the package');
 
   const modules = publicModules('ds1');
   for (const module of modules) {
@@ -94,7 +99,7 @@ try {
     const region = readFileSync(join(installed, 'dist', `${module}.js`), 'utf8').match(/^\/\/#region (\S+)/m)?.[1];
     if (region && !region.startsWith(`ds1/${module}.`)) throw new Error(`dist/${module}.js holds ${region}, not ds1/${module}`);
   }
-  const compiled = files.filter(file => /^package\/dist\/.+\.(?:js|d\.ts)$/.test(file) && !/bundle|feedback\.js$/.test(file)).map(file => join(installed, file.slice('package/'.length)));
+  const compiled = files.filter(file => /^package\/dist\/.+\.(?:js|d\.ts)$/.test(file) && !/bundle|feedback\.js$/.test(file)).map(installedFile);
   const relativeImport = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*)["'](\.{1,2}\/[^"']+)["']/gm;
   for (const file of compiled) {
     const code = readFileSync(file, 'utf8');
@@ -128,6 +133,11 @@ try {
   })) {
     writeFileSync(join(consumer, `${name}.ts`), imports.map(path => `import '@0001-labs/design-system-1${path ? `/${path}` : ''}';`).join('\n'));
     const result = await build({ absWorkingDir: consumer, entryPoints: [`${name}.ts`], bundle: true, write: false, metafile: true, format: 'esm', outdir: 'out', external: ['lit', 'lit/*', '@lit-labs/signals'], loader: { '.woff': 'file', '.woff2': 'file', '.svg': 'file' } });
+    if (name === 'button') {
+      const subset = readFileSync(join(installed, 'ds1/1-root/fonts/Inter-Arrows.woff2'));
+      checkBuiltArrows(result.outputFiles.find(file => file.path.endsWith('.css')).text, subset);
+      if (!subset.equals(readFileSync(join(installed, 'native/apple/Sources/DS1/Resources/Fonts/Inter-Arrows.woff2')))) throw new Error('Swift and web arrow fonts differ');
+    }
     const inputs = Object.keys(result.metafile.inputs);
     if (name === 'button' && inputs.some(path => /(?:ds1|dist)\/extensions\/|convex/.test(path))) throw new Error('A plain component loads an optional extension.');
     if (name === 'chat' && inputs.some(path => /(?:2-core|3-unit|4-page|modelcontextprotocol|convex)\//.test(path))) throw new Error('The chat adapter loads components or an application SDK.');
@@ -142,6 +152,10 @@ try {
   const viteFiles = (Array.isArray(vite) ? vite : [vite]).flatMap(result => result.output);
   if (!viteFiles.some(file => file.type === 'chunk' && file.code.includes('--ds-button-width'))) throw new Error('Vite consumer lost the button styles');
   if (!viteFiles.some(file => file.type === 'asset' && file.fileName.endsWith('.css') && String(file.source).includes('ds-overlay'))) throw new Error('Vite consumer lost the overlay sheet');
+
+  const browserSheet = await viteBuild({ root: installed, configFile: false, logLevel: 'silent', build: { write: false, rolldownOptions: { input: join(installed, 'ds1.css') } } });
+  const css = browserSheet.output.find(file => file.fileName.endsWith('.css'));
+  checkBuiltArrows(String(css.source), readFileSync(join(installed, 'ds1/1-root/fonts/Inter-Arrows.woff2')));
 
   writeFileSync(join(consumer, 'types.ts'), [
     "import { Button } from '@0001-labs/design-system-1/ds1/2-core/ds-button';",
@@ -159,5 +173,5 @@ try {
   writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM', 'DOM.Iterable'], strict: true, noEmit: true, skipLibCheck: true, types: [] }, files: ['types.ts'] }));
   execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'), '-p', join(consumer, 'tsconfig.json')], { stdio: 'inherit' });
 
-  console.log(`Public package checked: ${files.length} files, ${modules.length} compiled modules; Node, esbuild, Vite and TypeScript consumers pass.`);
+  console.log(`Public package checked: ${packed} bytes packed, ${unpacked} bytes unpacked, ${files.length} files, ${modules.length} compiled modules; Node, esbuild, Vite and TypeScript consumers pass.`);
 } finally { rmSync(directory, { recursive: true, force: true }); }

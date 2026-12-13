@@ -67,9 +67,12 @@ function origin(event: Event): Element | null {
   return first instanceof Element ? first : null;
 }
 
+export function isComposing(event: KeyboardEvent): boolean {
+  return event.isComposing || event.keyCode === 229;
+}
+
 export function isTyping(event: Event): boolean {
-  const keyboard = event as KeyboardEvent;
-  if (keyboard.isComposing || keyboard.keyCode === 229) return true;
+  if (isComposing(event as KeyboardEvent)) return true;
   let element = origin(event);
   while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
   if (!element) return false;

@@ -28,6 +28,7 @@ public struct DS1Field: View {
     }
 
     public var body: some View {
+        let prompt = Text(DS1Font.attributed(placeholder, scale: scale))
         VStack(alignment: .leading, spacing: 0) {
             if let label {
                 (Text(DS1Font.attributed(label, scale: scale)) + Text(required ? " *" : "").foregroundColor(DS1Color.danger.color))
@@ -37,10 +38,10 @@ public struct DS1Field: View {
             HStack(spacing: 0) {
                 Group {
                     if let rows {
-                        TextField(placeholder, text: $text, axis: .vertical)
+                        TextField(placeholder, text: $text, prompt: prompt, axis: .vertical)
                             .lineLimit(autoGrow ? rows ... maxRows : rows ... rows)
                             .lineSpacing(max(0, scale.unit - DS1Font.lineHeight(.regular, size: scale.type)))
-                    } else if secure && !revealed { SecureField(placeholder, text: $text) } else { TextField(placeholder, text: $text) }
+                    } else if secure && !revealed { SecureField(placeholder, text: $text, prompt: prompt) } else { TextField(placeholder, text: $text, prompt: prompt) }
                 }
                 .focused($focused)
                 .font(DS1Font.font(.regular, size: scale.type))

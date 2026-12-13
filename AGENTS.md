@@ -12,9 +12,10 @@ One word for each thing, in code, docs, briefs and replies.
 
 | Word | Means | Never |
 |---|---|---|
+| **view** | one app screen, arranged by `ds-view` | page for an app screen |
 | **message** | anything DS1 tells a person, through `ds-message` | notice, alert, snackbar |
 | **medium** | how a message reaches a person: toast, banner, inline, app | form, kind |
-| **overlay** | a panel above the page, `ds-overlay`, typed drawer, sheet or popover | dialog or modal as a name |
+| **overlay** | a panel above the view, `ds-overlay`, typed drawer, sheet or popover | dialog or modal as a name |
 | **design** | a look on the constraints: colours, fonts and appearance; DS1 is one, a client's another | theme, skin |
 | **constraints** | what every design stands on: grid, scale, alignment, readable text, contrast and the checks | foundation, base |
 | **square** | the 20px measure; a row is one square high | unit, cell, grid step |
@@ -38,19 +39,19 @@ One word for each thing, in code, docs, briefs and replies.
 
 - `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, AppLike, Flair: opt-in, never in the core bundle).
 - `native/apple`: the Swift package (module `DS1`). Apps reference `native/apple` in their exact npm release of `@0001-labs/design-system-1`.
-- `packages/docs-kit`: the documentation kit (TSX on the server, MDX in `website/src/content/docs`), owns the shared docs frame and sidebar. DS1 uses it directly; Aa, Drag and Consistency Docs take the `documentation` export through Sync 1.
+- `packages/docs-kit`: the documentation kit (TSX on the server, MDX in `website/src/content/docs`), renders docs at build time. DS1 ships links, sections and sample code in HTML. JavaScript enhances the page and runs previews. Aa, Drag and Consistency Docs take the `documentation` export through Sync 1.
 - `website/`: source documentation and its build. Public docs at designsystem1.com are editor-owned Consistency site `91PMRH` (wood-whip-black.c9y.site), routed by `Consistency/platform/docs-routes`. Read each live page and preserve its revision before editing; rebuilding this folder does not publish those pages. The host still serves stylesheets and owner surfaces.
 
 
 ## Scripts
 
-DS1 has no test suite. Keep runtime constraint inspection, type checks and package/build validation.
+`vp run check` checks font stacks and runs the arrow tests (`vp run test`). Regenerate the portable face and MailKit copy from the bundled subset with `node scripts/fonts/embed-arrows.mjs`. Keep runtime constraint inspection, type checks and package validation.
 
 **Release immediately.** When a change is done and its checks pass, commit, push and release it at once, without asking. The host Worker deploys the same way ([its brief](host/AGENTS.md)).
 
-- `vp run check`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (with `docs:audit`: every page described, every public component documented, every page saving back through Aa unchanged).
-- `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, no application dependencies.
-- `vp run native:build` builds the Swift package.
+- `vp run check`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (`docs:audit` checks that each sidebar starts expanded and links every public guide, plus page weight, component coverage and editing round trips).
+- `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, shared icons and component loading. It reports package sizes. The package includes source and omits source maps.
+- `vp run native:build` builds the Swift package and tests the bundled glyphs and text styles.
 - `vp run release patch|minor` from a clean `main` (`--dry-run` first): it commits the version and pushes a tag; GitHub Actions publishes through npm trusted publishing. Confirm with `npm view`; `release current` retries a failed push.
 - `vp run publish:source` puts the committed source on GitHub as one commit on top of its `main`: local history stays here, and the licensed fonts and device artwork stay out.
 

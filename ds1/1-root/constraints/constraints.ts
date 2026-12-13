@@ -133,7 +133,7 @@ export const constraints: Constraint[] = [
     code: 'page.fault-lines',
     rule: 'Fault lines keep related card and control grids aligned across the whole page, with matching track edges and gaps. Headings, prose and text tabs in a content column share the leading visible text edge, including labels inside shadow roots and slots, at every checked viewport width.',
     why: 'Compare separate sections in the same alignment family; responsive layouts may change together, while unrelated groups and intentional exceptions remain independent.',
-    components: ['ds-page'],
+    components: ['ds-view', 'ds-page'],
     measures: ['alignment group', 'alignment groups'], count: root => faultLineGrids(root).length + faultLineColumns(root).length, inspect: inspectFaultLines,
   },
   {
@@ -206,7 +206,7 @@ export const constraints: Constraint[] = [
     code: 'motion.transform-opacity',
     rule: 'Motion moves things with transform and fades them with opacity, never by animating size, position, colour or layout.',
     why: 'Only transform and opacity animate without redrawing or reflowing the page, so motion stays smooth on every device; display and visibility may switch as an exit ends.',
-    components: ['ds-page'],
+    components: ['ds-view', 'ds-page'],
     measures: ['animated rule', 'animated rules'],
     count: animatedRules,
     inspect: inspectMotion,
@@ -304,7 +304,7 @@ export const constraints: Constraint[] = [
     code: 'page.window-width',
     rule: 'A page is never wider than its window: nothing reaches past either edge unless something it stands in cuts it off or scrolls it, so a phone never zooms the page out or slides it sideways.',
     why: 'A phone widens a page that is too wide and zooms it out, words and all, so a piece one square too wide spoils every piece on the page; check it at every phone width from 320px up.',
-    components: ['ds-page'],
+    components: ['ds-view', 'ds-page'],
     measures: ['piece', 'pieces'],
     count: root => drawn(root).length,
     inspect(root) {
