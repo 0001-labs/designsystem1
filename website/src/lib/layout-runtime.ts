@@ -2,10 +2,11 @@ import './example-preferences';
 import { loadComponents } from './doc-elements';
 import type { GridLineChart } from '../../../ds1/2-core/ds-chart';
 
-const { startScaling } = await import('../../../ds1/1-root/scaling');
-const { setScalingConfig } = await import('../../../ds1/1-root/device');
+const [{ startScaling, setScalingConfig }, { configureI18n, setLanguage }] = await Promise.all([
+  import('../../../ds1/1-root/device'),
+  import('../../../ds1/1-root/i18n'),
+]);
 setScalingConfig({ desktop: 'aligned' });
-const { configureI18n, setLanguage } = await import('../../../ds1/1-root/i18n');
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true, ...(document.documentElement.lang === 'en' ? {} : { langTarget: false as const }) });
 setLanguage('en');
 

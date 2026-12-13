@@ -68,9 +68,7 @@
 ::slotted(ds-sidebar) { width: 100%; }
 
 .menu { display: none; flex: none; margin-inline-end: calc((var(--ds-unit) - var(--ds-control-height)) / 2); }
-@container (max-width: 599px) {
-  .menu:not([hidden]) { display: inline-flex; }
-}
+:host([data-narrow]) .menu:not([hidden]) { display: inline-flex; }
 :host([data-narrow]) ::slotted([slot="nav"]) { margin-block-end: var(--ds-unit); }
 :host([data-narrow]) ::slotted([slot="actions"]) {
   display: flex;

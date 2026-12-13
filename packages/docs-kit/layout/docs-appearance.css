@@ -219,11 +219,6 @@ body.sidebar-open {
 .docs-navigation, .docs-sidebar { box-sizing: border-box; padding-block-start: calc(var(--ds-unit) / 2); }
 .right-sidebar-panel, .docs-toc { padding: var(--ds-unit) var(--ds-unit) 0; }
 
-.markdown-content table {
-  display: table;
-  width: 100%;
-  overflow: visible;
-}
 .markdown-content :is(th, td) {
   border: 0;
   overflow-wrap: anywhere;
@@ -238,13 +233,6 @@ body.sidebar-open {
   overflow-wrap: normal;
   hyphens: manual;
 }
-.code-block pre {
-  overflow: visible;
-}
-@media (max-width: 600px) {
-  .markdown-content table { table-layout: fixed; }
-}
-html:root { }
 
 .markdown-content .topic-table a { text-decoration: none; }
 
@@ -283,10 +271,10 @@ html:root { }
 [data-ds-prose] > .ds-table-scroll { margin-block: var(--ds-unit); }
 [data-ds-prose] table[data-ds-column-resize] {
   display: table;
+  width: 100%;
   max-width: none;
   overflow: visible;
 }
-[data-ds-prose] table[data-ds-column-resize] :is(th, td) { overflow-wrap: anywhere; }
 
 [data-ds-prose] :is(:not(pre) > code, kbd, samp):not(:where([data-ds-not-prose] *, .not-content *)) {
   line-height: 0;

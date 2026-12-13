@@ -12,7 +12,7 @@ const composition = `<style>
 .example-between > ds-input { width:calc(10 * var(--ds-unit)); max-width:100%; }
 .example-overflow { overflow-x:auto; }
 .example-rule { border-top:1px solid var(--ds-border-color); padding-top:var(--ds-unit); }
-.example-caption { display:flex; justify-content:space-between; gap:var(--ds-unit); }
+.example-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--ds-unit); }
 .example-caption > * { min-width:0; }
 .example-nav { display:flex; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
 .example-brand { flex:none; }
@@ -25,7 +25,7 @@ const composition = `<style>
 .example-shop-intro { display:flex; flex-direction:column; justify-content:space-between; gap:calc(2 * var(--ds-unit)); padding-block:var(--ds-unit); }
 .example-shop-hero ds-image { align-self:start; }
 .example-story { display:grid; grid-template-columns:1fr 2fr; gap:calc(2 * var(--ds-unit)); padding-block:calc(2 * var(--ds-unit)); }
-.example-product { display:grid; gap:calc(var(--ds-unit) / 2); min-width:0; }
+.example-product { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); min-width:0; }
 .example-bag { padding-block:var(--ds-unit); border-block:1px solid var(--ds-border-color); }
 .example-workspace { --ds-page-nav:calc(8 * var(--ds-unit)); --ds-page-gap:calc(2 * var(--ds-unit)); }
 .example-workspace-nav { display:grid; gap:calc(2 * var(--ds-unit)); }
@@ -72,6 +72,9 @@ const composition = `<style>
  .example-item-meta { padding-inline-start:calc(1.5 * var(--ds-unit)); }
  .example-package { padding-block:var(--ds-unit); }
 }
+@media (width < 320px) {
+ .example-grid { grid-template-columns:minmax(0,1fr); }
+}
 </style>`;
 const photo = (name: string, alt: string, ratio = '4 / 3', extra = '') => `<ds-image src="/examples/images/${name}" alt="${alt}" ratio="${ratio}" ${extra}></ds-image>`;
 const text = (words: string, attrs = '') => `<ds-text literal ${attrs}>${words}</ds-text>`;
@@ -87,7 +90,7 @@ export const PRODUCT_EXAMPLES: Record<string, LayoutExample> = {
       <div slot="header" class="example-nav">${text('Room', 'strong size="display" class="example-brand"')}<div class="example-actions"><ds-button href="#collection">Collection</ds-button><ds-button href="#story" class="example-nav-secondary">About Room</ds-button><ds-button id="bag" secondary>Bag · 0</ds-button></div></div>
       <div class="example-stack">
         <section class="example-shop-hero">
-          <div class="example-shop-intro"><div class="example-tight">${text('Furniture, objects & everyday rituals', 'size="small" tone="muted" wrap')}${title('A room is never really finished.')}</div><div class="example-stack example-copy"><div data-ds-prose><p>A chair pulled up. A cup set down. A few things that make a place your own.</p></div><div><ds-button href="#collection" primary>Find your next favourite ${icon('down')}</ds-button></div>${text('The autumn collection', 'size="small" tone="muted"')}</div></div>
+          <div class="example-shop-intro"><div class="example-tight">${text('Furniture, objects & everyday rituals', 'size="small" tone="muted" wrap')}${title('A room is never really finished.')}</div><div class="example-stack example-copy"><div data-ds-prose><p>A chair pulled up. A cup set down. A few things that make a place your own.</p></div><div><ds-button href="#collection" primary>Browse all ${icon('down')}</ds-button></div>${text('The autumn collection', 'size="small" tone="muted"')}</div></div>
           ${photo('room.jpg', 'A cane chair in a room filled with afternoon light', 'var(--hero-ratio, 6 / 5)', 'loading="eager" position="50% 75%"')}
         </section>
         <div class="example-caption">${text('Good things. Kept for years.', 'size="small" tone="muted"')}${text('Made for living', 'size="small" tone="muted"')}</div>

@@ -53,7 +53,7 @@ export const chatStyles = css`
   .ch-box > .ico { grid-area:plus; }
   .ch-entry { grid-area:entry; min-height:47.5px; padding:3.5px 8px 0; font-size:15px; line-height:21px; font-weight:400; white-space:pre-wrap; overflow-wrap:anywhere; }
   .ch-box.line .ch-entry { min-height:0; padding:0 4px; }
-  .ch-entry.empty { color:var(--ws-faint); }
+  .ch-entry.empty { color:var(--ws-muted); }
   .ch-entry.caret::after { content:''; display:inline-block; width:1px; height:18px; margin-left:1px; vertical-align:-3px; background:var(--ws-ink); animation:ch-blink 1s steps(1) infinite; }
   .ch-tools { grid-area:tools; display:flex; align-items:center; justify-content:flex-end; gap:4px; height:28px; }
   .ch-send, .ch-stop { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:8px; animation:ch-pop .18s var(--ch-ease) both; }
@@ -66,7 +66,7 @@ export const chatStyles = css`
   .ws-main[data-empty]::after { content:''; flex:1 1 0px; }
   .ws-main:not([data-empty]) .ch-dock { animation:ch-dock-in .45s var(--ch-ease) both; }
 
-  @keyframes ch-in { from { opacity:0; transform:translateY(6px); } }
+  @keyframes ch-in { from { transform:translateY(6px); } }
   @keyframes ch-dock-in { from { transform:translateY(-6px); opacity:0; } }
   @keyframes ch-pop { from { opacity:0; transform:scale(.8); } }
   @keyframes ch-pulse { 50% { opacity:.55; transform:scale(.82); } }

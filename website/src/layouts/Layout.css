@@ -76,7 +76,7 @@ html, body { background: var(--ds-paper, var(--ds-background)); color: var(--ds-
 }
 @media (max-width: 40rem) {
   .docs-reader { display: block; }
-  .docs-reader > header { min-height: var(--docs-header-height); }
+  .docs-reader > header { flex-wrap: wrap; row-gap: 0; min-height: var(--docs-header-height); }
   .docs-reader > #docs-navigation:not(:target) { display: none; }
   .docs-reader > #docs-navigation:target {
     position: static;

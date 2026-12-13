@@ -92,14 +92,14 @@ export const workspaceStyles = css`
   .ws-field { display:flex; align-items:center; gap:6px; height:24px; padding:0 8px; border-radius:5px; background:var(--ws-field); font-variant-numeric:tabular-nums; }
   .ws-field i { font-style:normal; color:var(--ws-muted); }
   .ws-swatch { width:14px; height:14px; border-radius:3px; background:#fff; box-shadow:inset 0 0 0 1px #0002; }
-  .ws-share { height:24px; padding:0 10px; border-radius:5px; background:#0d99ff; color:#fff; font-weight:500; line-height:24px; }
+  .ws-share { height:24px; padding:0 10px; border-radius:5px; background:var(--ws-accent); color:#fff; font-weight:500; line-height:24px; }
   .ws-frame-name { position:absolute; left:40px; top:20px; color:var(--ws-muted); }
   .ws-handle { position:absolute; width:7px; height:7px; border:1px solid #0d99ff; background:#fff; z-index:1; }
-  .ws-size { position:absolute; left:50%; bottom:64px; translate:-50% 0; padding:0 4px; border-radius:2px; background:#0d99ff; color:#fff; white-space:nowrap; }
+  .ws-size { position:absolute; left:50%; bottom:64px; translate:-50% 0; padding:0 4px; border-radius:2px; background:var(--ws-accent); color:#fff; white-space:nowrap; }
   .ws-size:empty { display:none; }
   .ws-tools { position:absolute; left:50%; bottom:12px; translate:-50% 0; display:flex; align-items:center; gap:2px; height:40px; padding:0 4px; border-radius:12px; background:var(--ws-side); box-shadow:0 2px 8px #0000001f, 0 0 0 1px #0000000d; }
   .ws-tools .ico { width:32px; height:32px; border-radius:8px; color:var(--ws-ink); }
-  .ws-tools .ico.on { background:#0d99ff; color:#fff; }
+  .ws-tools .ico.on { background:var(--ws-accent); color:#fff; }
   .ws-tools hr { width:1px; height:20px; margin:0 4px; border:0; background:var(--ws-line); }
 
   @container (max-width:900px) { .ws-claude .ws-main .ws-bar > .lights, .ws-codex .ws-main .ws-bar > .lights { display:flex; } .ws-title .extra { display:none; } }

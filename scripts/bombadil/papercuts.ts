@@ -36,6 +36,12 @@ const cases = extract(state => {
   if (document.body.dataset.vetoed) failing.push(`ds-table#vetoed announced "${document.body.dataset.vetoed}" for a move the page refused`);
   if (document.body.dataset.moved !== "Row 1 moved to 2") failing.push(`ds-table#moved announced "${document.body.dataset.moved}" after a move`);
   if (document.body.dataset.nativeLeft) failing.push(`table#native keeps ${document.body.dataset.nativeLeft} after its column watch stops`);
+  if (document.body.dataset.fixedEarly) failing.push("table#native locked its width before a column was resized");
+  if (document.body.dataset.overflow !== "320, 1024") failing.push(`expected overflow at 320 and 1024px, found ${document.body.dataset.overflow || "none"}`);
+  const scaled = inner("#scaled", ".page");
+  const main = inner("#scaled", ".main");
+  const nav = inner("#scaled", ".nav");
+  if (!scaled || !main?.clientWidth || !nav || scaled.scrollWidth > scaled.clientWidth + 1 || main.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) failing.push("ds-view#scaled does not stack below 30 squares");
   const squares = one("#squares")?.getBoundingClientRect().width ?? 0;
   if (squares > 200) failing.push(`ds-bento#squares is ${squares}px wide in a 200px measure`);
   const themeName = one("#theme")?.shadowRoot?.querySelector("ds-button")?.shadowRoot?.querySelector("button")?.getAttribute("aria-label") ?? "";

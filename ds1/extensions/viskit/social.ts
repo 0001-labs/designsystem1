@@ -29,7 +29,7 @@ export const socialStyles = css`
   .social svg { width:24px; height:24px; stroke-width:1.75; }
   .social-bar { flex:none; display:flex; align-items:center; gap:4px; padding:0 8px; height:56px; border-bottom:1px solid var(--social-line); }
   .social-scroll { flex:1; min-height:0; overflow:hidden; }
-  .social-avatar { flex:none; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:var(--social-avatar); color:var(--social-quiet); font-weight:600; }
+  .social-avatar { flex:none; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:var(--social-avatar); color:var(--social-ink); font-weight:600; }
   .social-avatar img { width:100%; height:100%; object-fit:cover; }
   .social-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
   .social-text a { color:var(--social-link); text-decoration:none; }

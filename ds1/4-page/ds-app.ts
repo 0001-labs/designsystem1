@@ -69,9 +69,7 @@ export class App extends LitElement {
 
   private readonly relabel = () => this.requestUpdate();
   private readonly measure = () => {
-    const width = this.getBoundingClientRect().width;
-    if (!width) return;
-    this.narrow = width < 600;
+    this.narrow = this.view?.stacked ?? false;
     this.toggleAttribute("data-narrow", this.narrow);
   };
   private resizing: ResizeObserver | null = null;
@@ -82,9 +80,11 @@ export class App extends LitElement {
     window.addEventListener("language-changed", this.relabel);
     window.addEventListener("translations-loaded", this.relabel);
     this.resizing = typeof ResizeObserver === "function" ? new ResizeObserver(this.measure) : null;
-    this.resizing?.observe(this);
     this.slotted?.observe(this, { childList: true, attributes: true, subtree: true, attributeFilter: ["hidden", "slot"] });
-    if (this.hasUpdated) this.syncSlots();
+    if (this.hasUpdated) {
+      this.observeBar();
+      this.syncSlots();
+    }
   }
 
   protected updated(changed: PropertyValues<this>) {
@@ -130,7 +130,12 @@ export class App extends LitElement {
   };
   private readonly slotted = typeof MutationObserver === "function" ? new MutationObserver(this.syncSlots) : null;
 
+  private observeBar() {
+    this.resizing?.observe(this.renderRoot.querySelector(".bar")!, { box: "border-box" });
+  }
+
   protected firstUpdated() {
+    this.observeBar();
     this.syncSlots();
     const page = this.view;
     if (page) page.drawerToggle = this.renderRoot.querySelector<HTMLElement>('[part="menu"]');

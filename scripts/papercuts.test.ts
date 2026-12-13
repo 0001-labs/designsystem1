@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
 
@@ -43,4 +44,28 @@ test("components name their controls with words every language has", async () =>
   for (const word of ["Close toast", "No items", "Show sidebar", "Hide sidebar", "No date", "Previous week", "Next week", "Previous day", "Next day", "Automatic width", "Resize {label} column", "{width} pixels", "Expand {label}", "Collapse {label}", "At least {value}", "At most {value}"]) {
     assert.ok(english.includes(word), `"${word}" is not a shared word`);
   }
+});
+
+test("a sitemap index leads to the site's pages, never another site's pages", async t => {
+  const origin = "https://docs.example";
+  const maps = new Map([
+    ["/sitemap-index.xml", "<sitemapindex><loc>/guides.xml</loc><loc>https://other.example/map.xml</loc></sitemapindex>"],
+    ["/guides.xml", "<urlset><loc>/guide</loc><loc>/guide</loc><loc>https://other.example/</loc></urlset>"],
+  ]);
+  const requested: string[] = [];
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    requested.push(url);
+    return new Response(maps.get(new URL(url).pathname));
+  });
+  assert.deepEqual(await findSitePages({ location: { origin } } as Document), [origin + "/guide"]);
+  assert.deepEqual(requested, [origin + "/sitemap.xml", origin + "/sitemap-index.xml", origin + "/guides.xml"]);
+});
+
+test("a missing viewport measurement cannot pass", async () => {
+  const results = await checkSite({
+    pages: ["/"], widths: [320, 1440], onResult() {},
+    inspect: async () => [{ findings: [], measured: {} }],
+  });
+  assert.equal(results[0]?.error, undefined);
+  assert.ok(results[1]?.error);
 });

@@ -1,8 +1,9 @@
 import { constraints, measureConstraints, type Constraint } from './constraints';
 import { calculateScalingFactor, defaultScalingConfig } from '../scaling';
 
-export const PHONE_WIDTHS = [320, 375, 393, 430];
-export const VIEWPORT_WIDTHS = [...PHONE_WIDTHS, 768, 1024, 1440];
+const LANDSCAPE_PHONE = 568;
+export const PHONE_WIDTHS = [320, 375, 390, 393, 430, LANDSCAPE_PHONE];
+export const VIEWPORT_WIDTHS = [...PHONE_WIDTHS, 599, 600, 768, 959, 960, 1024, 1440, 1920];
 export const PAGES_AT_ONCE = 3;
 
 export type SiteFinding = { code: string; rule: string; message: string; element: string; review?: boolean };
@@ -11,6 +12,7 @@ export type PageResult = PageCheck & { url: string; width: number; error?: strin
 
 export function describeElement(element: Element): string {
   const name = element.localName + (element.id ? `#${element.id}` : '') + Array.from(element.classList, c => `.${c}`).join('');
+  if (element === element.ownerDocument.documentElement) return name;
   const words = (element.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
   return words ? `${name} "${words}"` : name;
 }
@@ -29,13 +31,25 @@ export function sitemapPages(xml: string, origin: string): string[] {
 
 export async function findSitePages(page: Document = document): Promise<string[]> {
   const { origin } = page.location ?? window.location;
-  try {
-    const answer = await fetch(new URL('/sitemap.xml', origin));
-    if (answer.ok) {
-      const pages = sitemapPages(await answer.text(), origin);
-      if (pages.length) return pages;
+  const read = async (url: string) => {
+    try {
+      const answer = await fetch(url);
+      if (answer.ok) return await answer.text();
+    } catch {}
+    return '';
+  };
+  for (const path of ['/sitemap.xml', '/sitemap-index.xml']) {
+    const xml = await read(new URL(path, origin).href);
+    if (!/<(?:sitemapindex|urlset)\b/i.test(xml)) continue;
+    const pages = sitemapPages(xml, origin);
+    if (!pages.length) continue;
+    if (!/<sitemapindex\b/i.test(xml)) return pages;
+    const nested = new Set<string>();
+    for (const url of pages) {
+      for (const page of sitemapPages(await read(url), origin)) nested.add(page);
     }
-  } catch {}
+    if (nested.size) return [...nested];
+  }
   const links = Array.from(page.querySelectorAll<HTMLAnchorElement>('a[href]'), link => new URL(link.href, origin))
     .filter(url => url.origin === origin && !/\.\w+$/.test(url.pathname))
     .map(url => `${url.origin}${url.pathname}`);
@@ -44,17 +58,19 @@ export async function findSitePages(page: Document = document): Promise<string[]
 
 const wait = (ms: number) => new Promise(done => setTimeout(done, ms));
 
-export async function inspectInFrame(host: Element | ShadowRoot, url: string, widths: number[] = VIEWPORT_WIDTHS, height = 844): Promise<PageCheck[]> {
+export async function inspectInFrame(host: Element | ShadowRoot, url: string, widths: number[] = VIEWPORT_WIDTHS, height?: number): Promise<PageCheck[]> {
+  if (!widths.length) return [];
+  const size = (width: number) => height ?? (width === LANDSCAPE_PHONE ? 320 : 844);
   const frame = document.createElement('iframe');
   frame.setAttribute('aria-hidden', 'true');
   frame.tabIndex = -1;
-  frame.style.cssText = `position:absolute;top:0;left:-1000px;width:${widths[0]}px;height:${height}px;border:0;visibility:hidden;pointer-events:none`;
+  frame.style.cssText = `position:absolute;top:0;right:100%;max-width:none;min-width:0;width:${widths[0]}px;height:${size(widths[0]!)}px;border:0;padding:0;visibility:hidden;pointer-events:none`;
   const address = new URL(url);
   address.searchParams.set('ph', 'out');
   try {
     const loaded = new Promise<void>((done, fail) => {
-      frame.addEventListener('load', () => done(), { once: true });
-      setTimeout(() => fail(new Error('did not load in 30 seconds')), 30_000);
+      const timeout = setTimeout(() => fail(new Error('did not load in 30 seconds')), 30_000);
+      frame.addEventListener('load', () => { clearTimeout(timeout); done(); }, { once: true });
     });
     frame.src = address.href;
     host.appendChild(frame);
@@ -66,11 +82,25 @@ export async function inspectInFrame(host: Element | ShadowRoot, url: string, wi
     const checks: PageCheck[] = [];
     for (const width of widths) {
       frame.style.width = `${width}px`;
-      root.style.setProperty('--ds-sf', String(calculateScalingFactor(width, { ...defaultScalingConfig, snap: 'layout' })));
-      root.setAttribute('data-mobile', '');
-      void root.scrollWidth;
-      await wait(80);
+      frame.style.height = `${size(width)}px`;
+      await wait(40);
+      const mobile = width <= LANDSCAPE_PHONE;
+      const scale = root.style.getPropertyValue('--ds-sf');
+      const aligned = root.hasAttribute('data-desktop-aligned');
+      if (mobile) {
+        root.style.setProperty('--ds-sf', String(calculateScalingFactor(width, { ...defaultScalingConfig, snap: 'layout' })));
+        root.removeAttribute('data-desktop-aligned');
+      } else if (root.hasAttribute('data-mobile')) {
+        root.style.setProperty('--ds-sf', '1');
+      }
+      root.toggleAttribute('data-mobile', mobile);
+      await wait(40);
       checks.push(checkPage(page));
+      if (mobile) {
+        root.style.setProperty('--ds-sf', scale);
+        root.toggleAttribute('data-desktop-aligned', aligned);
+        root.removeAttribute('data-mobile');
+      }
     }
     return checks;
   } finally {
@@ -102,11 +132,11 @@ export async function checkSite({ pages, widths = VIEWPORT_WIDTHS, inspect, onRe
   const queue = [...pages];
   const next = async (): Promise<void> => {
     for (let url = queue.shift(); url && !signal?.aborted; url = queue.shift()) {
-      const checks = await inspect(url, widths).catch((error: Error) => error);
+      const checks = await inspect(url, widths).catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
       for (const [index, width] of widths.entries()) {
         const result: PageResult = checks instanceof Error
           ? { url, width, findings: [], measured: {}, error: checks.message }
-          : { url, width, ...(checks[index] ?? { findings: [], measured: {} }) };
+          : { url, width, ...(checks[index] ?? { findings: [], measured: {}, error: 'missing measurement' }) };
         results.push(result);
         if (!signal?.aborted) onResult(result, results.length, total);
       }

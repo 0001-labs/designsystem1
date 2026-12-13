@@ -1,0 +1,10 @@
+<!doctype html>
+<style>
+  body { margin: 0 }
+  pre { overflow-x: auto }
+  @media (max-width: 375px) { [data-mobile] p { white-space: nowrap } }
+  @media (min-width: 900px) { :root:not([data-mobile]) div { --width: 110vw } }
+</style>
+<p>A long line of words must wrap to fit a phone without widening the whole page.</p>
+<div><template shadowrootmode="open"><section style="width: var(--width)">Details</section></template></div>
+<pre><span style="display: block; width: 2000px">Local scroll</span></pre>

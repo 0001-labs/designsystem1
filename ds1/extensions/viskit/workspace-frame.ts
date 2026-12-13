@@ -6,13 +6,13 @@ export const isWorkspace = (kind: string): kind is WorkspaceKind => (WORKSPACE_K
 
 export const workspaceFrameStyles = css`
   :host([kind=figma]), :host([kind=codex]), :host([kind=claude]), :host([kind=claude-chat]) { container-type:inline-size; height:100%; min-height:0; background:transparent; }
-  :host([kind=claude]) { --ws-side:#f8f8f6; --ws-main:#fff; --ws-ink:#1f1e1d; --ws-muted:#73726c; --ws-line:#e8e7e3; --ws-field:#f4f3f0; --ws-selected:#ebeae6; --ws-accent:#d97757; }
+  :host([kind=claude]) { --ws-side:#f8f8f6; --ws-main:#fff; --ws-ink:#1f1e1d; --ws-muted:#6e6e73; --ws-line:#e8e7e3; --ws-field:#f4f3f0; --ws-selected:#ebeae6; --ws-accent:#d97757; }
   :host([kind=claude][appearance=dark]) { --ws-side:#2a2a28; --ws-main:#1f1e1d; --ws-ink:#ebe9e4; --ws-muted:#9c9a93; --ws-line:#363532; --ws-field:#2a2a28; --ws-selected:#3a3936; }
-  :host([kind=claude-chat]) { --ws-side:#fafafa; --ws-main:#fff; --ws-pop:#fff; --ws-ink:#000000e6; --ws-muted:#00000099; --ws-faint:#00000077; --ws-line:#00000014; --ws-edge:#0000001a; --ws-ring:#0000001f; --ws-field:#0b0b0b0d; --ws-selected:#0000001a; --ws-accent:#c6613f; }
-  :host([kind=claude-chat][appearance=dark]) { --ws-side:#1f1f1f; --ws-main:#191919; --ws-pop:#303030; --ws-ink:#ffffffed; --ws-muted:#ffffff91; --ws-faint:#ffffff66; --ws-line:#ffffff0a; --ws-edge:#ffffff0a; --ws-ring:#ffffff0a; --ws-field:#ffffff0d; --ws-selected:#ffffff26; }
+  :host([kind=claude-chat]) { --ws-side:#fafafa; --ws-main:#fff; --ws-pop:#fff; --ws-ink:#000000e6; --ws-muted:#00000099; --ws-line:#00000014; --ws-edge:#0000001a; --ws-ring:#0000001f; --ws-field:#0b0b0b0d; --ws-selected:#0000001a; --ws-accent:#c6613f; }
+  :host([kind=claude-chat][appearance=dark]) { --ws-side:#1f1f1f; --ws-main:#191919; --ws-pop:#303030; --ws-ink:#ffffffed; --ws-muted:#ffffff91; --ws-line:#ffffff0a; --ws-edge:#ffffff0a; --ws-ring:#ffffff0a; --ws-field:#ffffff0d; --ws-selected:#ffffff26; }
   :host([kind=codex]) { --ws-side:#f7f7f8; --ws-main:#fff; --ws-ink:#0d0d0d; --ws-muted:#6e6e73; --ws-line:#ececec; --ws-field:#f4f4f4; --ws-selected:#ebebeb; --ws-accent:#0d0d0d; }
   :host([kind=codex][appearance=dark]) { --ws-side:#171717; --ws-main:#212121; --ws-ink:#ececec; --ws-muted:#9b9b9b; --ws-line:#303030; --ws-field:#2a2a2a; --ws-selected:#2f2f2f; --ws-accent:#ececec; }
-  :host([kind=figma]) { --ws-top:#f5f5f5; --ws-side:#fff; --ws-main:#fff; --ws-canvas:#f5f5f5; --ws-ink:#000000e6; --ws-muted:#00000080; --ws-line:#e6e6e6; --ws-field:#f5f5f5; --ws-selected:#e5f4ff; --ws-accent:#0d99ff; }
+  :host([kind=figma]) { --ws-top:#f5f5f5; --ws-side:#fff; --ws-main:#fff; --ws-canvas:#f5f5f5; --ws-ink:#000000e6; --ws-muted:#00000099; --ws-line:#e6e6e6; --ws-field:#f5f5f5; --ws-selected:#e5f4ff; --ws-accent:#006fc4; }
   :host([kind=figma][appearance=dark]) { --ws-top:#1e1e1e; --ws-side:#2c2c2c; --ws-main:#2c2c2c; --ws-canvas:#1e1e1e; --ws-ink:#ffffffe6; --ws-muted:#ffffff8c; --ws-line:#444; --ws-field:#383838; --ws-selected:#0d99ff33; }
   .ws { display:grid; height:100%; min-height:0; overflow:hidden; background:var(--ws-main); color:var(--ws-ink); font:13px/18px "Inter Arrows", -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
   .ws > * { min-width:0; min-height:0; overflow:hidden; }

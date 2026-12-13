@@ -1,6 +1,6 @@
 .example-code-source { --example-code-unit: calc(20px * var(--ds-sf, 1)); }
   .example-code-block { display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--example-code-unit) / 2); margin-block: calc(var(--example-code-unit) / 2); }
-  .example-code-block pre { background: var(--docs-code-paper); color: var(--docs-code-ink); align-self: stretch; margin: 0; padding: var(--example-code-unit); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; border-radius: 4px; font-family: var(--docs-code-mono); font-size: var(--docs-type); line-height: var(--example-code-unit); }
+  .example-code-block pre { background: var(--docs-code-paper); color: var(--docs-code-ink); align-self: stretch; margin: 0; padding: var(--example-code-unit); white-space: break-spaces; overflow-wrap: anywhere; overflow-x: auto; border-radius: 4px; font-family: var(--docs-code-mono); font-size: var(--docs-type); line-height: var(--example-code-unit); }
 
   .example-code-block pre code { font: inherit; }
   details.example-code-source > summary { cursor: pointer; width: fit-content; }

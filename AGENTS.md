@@ -49,7 +49,7 @@ One word for each thing, in code, docs, briefs and replies.
 
 **Release immediately.** When a change is done and its checks pass, commit, push and release it at once, without asking. The host Worker deploys the same way ([its brief](host/AGENTS.md)).
 
-- `vp run check` and `vp run build` check the library. `vp run docs:dev` previews guides. `vp run docs:build` audits navigation, weight, coverage and round trips. Run `vp run bombadil:ds1` from System against that build.
+- `vp run check` and `vp run build` check the library. `vp run docs:dev` previews guides. `vp run docs:build` audits navigation, weight, coverage and round trips. Run `vp run bombadil:ds1` from System against that build at phone and desktop widths. The scaled view regression lives in `scripts/bombadil/papercuts.html`.
 - `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, shared icons and component loading. It reports package sizes. The package includes source and omits source maps.
 - `vp run native:build` builds the Swift package and tests the bundled glyphs and text styles.
 - `vp run release patch|minor` from a clean `main` (`--dry-run` first): it commits the version and pushes a tag; GitHub Actions publishes through npm trusted publishing. Confirm with `npm view`; `release current` retries a failed push.

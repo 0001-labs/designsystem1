@@ -64,9 +64,6 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
     const handle = fragment.querySelector<HTMLElement>('.ds-table-column-resize')!;
     handles.push(handle); cell.append(handle);
   });
-  const unit = handles[0]?.getBoundingClientRect().width ?? 0;
-  const initial = cells.map(cell => cell.getBoundingClientRect().width);
-  if (unit > 0 && initial.every(width => width > 0)) sizing.widths = initial.map(width => Math.max(unit, Math.round(width / unit) * unit));
   sizing.hostUpdated();
   return {
     cells, intact: () => handles.every((handle, index) => handle.parentElement === cells[index]), update: () => sizing.hostUpdated(),

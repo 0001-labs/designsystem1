@@ -303,7 +303,7 @@ export const constraints: Constraint[] = [
   {
     code: 'page.window-width',
     rule: 'A page is never wider than its window: nothing reaches past either edge unless something it stands in cuts it off or scrolls it, so a phone never zooms the page out or slides it sideways.',
-    why: 'A phone widens a page that is too wide and zooms it out, words and all, so a piece one square too wide spoils every piece on the page; check it at every phone width from 320px up.',
+    why: 'One piece that reaches past the edge can make a phone shrink the whole page. Check narrow and wide windows, including the widths where the layout changes.',
     components: ['ds-view', 'ds-page'],
     measures: ['piece', 'pieces'],
     count: root => drawn(root).length,
@@ -311,19 +311,22 @@ export const constraints: Constraint[] = [
       const page = (root as Node).ownerDocument ?? (root as Document);
       const width = page.documentElement.clientWidth || page.defaultView?.innerWidth || 0;
       if (!width) return [];
-      const past = (element: Element) => {
-        const box = element.getBoundingClientRect();
+      const offset = page.defaultView?.scrollX ?? 0;
+      const past = (box: DOMRect) => {
         if (!box.width || !box.height) return 0;
-        return Math.max(box.right - width, -box.left, 0);
+        return Math.max(box.right + offset - width, -box.left - offset, 0);
       };
       const findings: Finding[] = [];
-      for (const element of drawn(root)) {
-        const reach = past(element);
-        if (reach <= 1 || styleOf(element).position === 'fixed' || contained(element)) continue;
-        if (element.parentElement && past(element.parentElement) > 1) continue;
+      for (const element of root.querySelectorAll('body *')) {
         const box = element.getBoundingClientRect();
-        const side = box.right - width >= -box.left ? 'right' : 'left';
+        const reach = past(box);
+        if (reach <= 1 || styleOf(element).position === 'fixed' || contained(element)) continue;
+        if (element.parentElement && past(element.parentElement.getBoundingClientRect()) > 1) continue;
+        const side = box.right + offset - width >= -box.left - offset ? 'right' : 'left';
         findings.push({ element, message: `It reaches ${px(reach)} past the window's ${side} edge, in a window ${px(width)} wide.` });
+      }
+      if (root === page && !findings.length && page.documentElement.scrollWidth > width + 1) {
+        findings.push({ element: page.documentElement, message: `The page is ${px(page.documentElement.scrollWidth)} wide in a window ${px(width)} wide.` });
       }
       return findings;
     },

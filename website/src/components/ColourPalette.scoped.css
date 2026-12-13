@@ -21,8 +21,13 @@
 .colours-bar { margin-top: 0; padding: 0; justify-content: flex-start; }
 .mode { padding-inline: 0; }
 .scales { padding-bottom: calc(40px * var(--ds-sf, 1)); }
-.scale-grid { display: grid; gap: 0; overflow-x: auto; }
+.scale-grid { container-type: inline-size; line-height: var(--ds-unit); }
 .scale-row { display: grid; grid-template-columns: calc(5 * var(--ds-unit)) repeat(11, var(--ds-unit)); min-height: var(--ds-unit); font-size: var(--ds-type-size-default); line-height: var(--ds-unit); }
+@container (width < 16lh) {
+  .scale-row { grid-template-columns: repeat(11, minmax(0, var(--ds-unit))); }
+  .scale-row b { grid-column: 1 / -1; }
+  .scale-row > span:first-child { display: none; }
+}
 .scale-row b { font-weight: 500; }
 .scale-row i { display: block; height: 100%; }
 .scale-row i[data-core] { position: relative; --core-border: var(--ds-black); }
