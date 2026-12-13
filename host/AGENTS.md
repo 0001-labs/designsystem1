@@ -2,7 +2,7 @@
 
 > **Read first:** `/Users/joachim/.agents/harness-instructions.md`, `/Users/joachim/0001/AGENTS.md`, `../AGENTS.md`.
 
-The Cloudflare Worker that serves published stylesheets and the owner’s places. Public docs at designsystem1.com are served through Consistency’s docs routes from site `91PMRH`; this Worker’s assets are not their publication source. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
+This Cloudflare Worker serves the owner's places and the assets for public guides. Consistency site `91PMRH` owns the guide HTML. The matching scripts and styles from source `740d8a7f` live in the host's R2 guide archive. Keep their original hashed names until the last published reference is gone. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
 
 ## Source
 
@@ -22,4 +22,4 @@ The Cloudflare Worker that serves published stylesheets and the owner’s places
 
 ## Checks and deploy
 
-**Deploy immediately.** Run `vp run check`, `vp run build` and `vp run services:dryrun`; once they pass, deploy without asking. After scoped commits, `vp run deploy` stops while this repository has uncommitted changes (the site is built from it), publishes the Worker and checks that the dash serves every built app file; verify the routes over HTTP.
+**Deploy immediately.** Run `vp run check`, `vp run build`, `vp run guides:prepare` and `vp run services:dryrun`. After scoped commits, `vp run deploy` requires clean source, rebuilds, checks the published guides against the release before upload and verifies the dash. Verify the guide routes over HTTP.

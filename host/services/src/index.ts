@@ -133,6 +133,9 @@ export default {
 
     if (url.pathname.startsWith('/docs-pages/')) return new Response('Not found', { status: 404 });
     const response = await env.ASSETS.fetch(request);
+    if (response.status === 404 && url.pathname.startsWith('/assets/')) {
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
     if (
       response.status === 404 &&
       (request.method === "GET" || request.method === "HEAD") &&
