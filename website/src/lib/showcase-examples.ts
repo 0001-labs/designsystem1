@@ -326,7 +326,7 @@ export const SHOWCASE_EXAMPLES: Record<string, ComponentExample> = {
   "bento-layers": {
     "title": "Four layers",
     "hint": "A flow bento: three columns sharing the width, tiles one or two columns wide, half a square apart.",
-    "html": "<ds-bento>\n  <ds-card data-span=\"2\" tone=\"yellow\"><span slot=\"label\">Root</span><span slot=\"title\">One foundation</span>Colour, type and scale for everything after.</ds-card>\n  <ds-card tone=\"apple\"><span slot=\"label\">Core</span><span slot=\"title\">Small pieces</span>A control, a value, a state.</ds-card>\n  <ds-card tone=\"sharp\"><span slot=\"label\">Unit</span><span slot=\"title\">Together</span>Rows, lists and forms.</ds-card>\n  <ds-card data-span=\"2\" tone=\"pink\"><span slot=\"label\">Page</span><span slot=\"title\">Everything in its place</span>Navigation, work and context on one grid.</ds-card>\n</ds-bento>",
+    "html": "<ds-bento>\n  <ds-card data-span=\"2\" tone=\"yellow\"><span slot=\"label\">Root</span><span slot=\"title\">One foundation</span>Colour, type and scale for everything after.</ds-card>\n  <ds-card tone=\"apple\"><span slot=\"label\">Core</span><span slot=\"title\">Small pieces</span>A control, a value, a state.</ds-card>\n  <ds-card tone=\"sharp\"><span slot=\"label\">Unit</span><span slot=\"title\">Together</span>Rows, lists and forms.</ds-card>\n  <ds-card data-span=\"2\" tone=\"pink\"><span slot=\"label\">View</span><span slot=\"title\">Everything in its place</span>Navigation, work and context on one grid.</ds-card>\n</ds-bento>",
     "height": 460
   },
   "bento-squares": {

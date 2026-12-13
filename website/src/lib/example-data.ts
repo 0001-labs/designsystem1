@@ -1,4 +1,4 @@
-export function mountCmsSidebarExample(page: HTMLElementTagNameMap["ds-view"]) {
+export function mountCmsSidebarExample(page: HTMLElement & { closeDrawer(): void }) {
   const sidebar = page.querySelector("ds-sidebar")!;
   const narrow = matchMedia("(max-width: 599px)");
   let collapsed = false;
