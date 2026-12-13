@@ -40,7 +40,7 @@ One word for each thing, in code, docs, briefs and replies.
 - `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, AppLike, Flair: opt-in, never in the core bundle).
 - `native/apple`: the Swift package (module `DS1`). Apps reference `native/apple` in their exact npm release of `@0001-labs/design-system-1`.
 - `packages/docs-kit`: the documentation kit (TSX on the server, MDX in `website/src/content/docs`), renders docs at build time. DS1 ships links, sections and sample code in HTML. JavaScript enhances the page and runs previews. Aa, Drag and Consistency Docs take the `documentation` export through Sync 1.
-- `website/`: source documentation and its build. Public docs at designsystem1.com are editor-owned Consistency site `91PMRH` (wood-whip-black.c9y.site), routed by `Consistency/platform/docs-routes`. Read each live page and preserve its revision before editing; rebuilding this folder does not publish those pages. The host still serves stylesheets and owner surfaces.
+- `website/`: the guide HTML, scripts and styles ship together through `host/`. At designsystem1.com, `Consistency/platform/docs-routes` overlays matching text edits from the editor-owned site `91PMRH` (wood-whip-black.c9y.site).
 
 
 ## Scripts
@@ -49,7 +49,7 @@ One word for each thing, in code, docs, briefs and replies.
 
 **Release immediately.** When a change is done and its checks pass, commit, push and release it at once, without asking. The host Worker deploys the same way ([its brief](host/AGENTS.md)).
 
-- `vp run check`, `vp run build`; `vp run docs:dev` and `vp run docs:build` (`docs:audit` checks that each sidebar starts expanded and links every public guide, plus page weight, component coverage and editing round trips).
+- `vp run check` and `vp run build` check the library. `vp run docs:dev` previews guides. `vp run docs:build` audits navigation, weight, coverage and round trips. Run `vp run bombadil:ds1` from System against that build.
 - `vp run package:check` tests the real tarball, including the browser entries `ds1.css` and `ds1.js`: exports, extension isolation, shared icons and component loading. It reports package sizes. The package includes source and omits source maps.
 - `vp run native:build` builds the Swift package and tests the bundled glyphs and text styles.
 - `vp run release patch|minor` from a clean `main` (`--dry-run` first): it commits the version and pushes a tag; GitHub Actions publishes through npm trusted publishing. Confirm with `npm view`; `release current` retries a failed push.

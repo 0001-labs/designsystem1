@@ -2,7 +2,7 @@
 
 > **Read first:** `/Users/joachim/.agents/harness-instructions.md`, `/Users/joachim/0001/AGENTS.md`, `../AGENTS.md`.
 
-This Cloudflare Worker serves the owner's places and the assets for public guides. Consistency site `91PMRH` owns the guide HTML. The matching scripts and styles from source `740d8a7f` live in the host's R2 guide archive. Keep their original hashed names until the last published reference is gone. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
+This Cloudflare Worker serves the owner's places and builds the public guide HTML and assets together. Consistency overlays matching text edits from site `91PMRH`. Earlier scripts and styles from source `740d8a7f` live in the host's R2 guide archive. Keep their original hashed names until the last published reference is gone. Nobody signs in to Design system 1 and nobody owns a library there. All shared UI comes from the `@0001-labs/design-system-1` package; the library and docs build without this folder. Private values (licensed font origins, report contents) stay out of Git: `LICENSED_ORIGINS` is a Worker secret (1Password Agents: Design system 1 LICENSED_ORIGINS).
 
 ## Source
 
@@ -22,4 +22,4 @@ This Cloudflare Worker serves the owner's places and the assets for public guide
 
 ## Checks and deploy
 
-**Deploy immediately.** Run `vp run check`, `vp run build`, `vp run guides:prepare` and `vp run services:dryrun`. After scoped commits, `vp run deploy` requires clean source, rebuilds, checks the published guides against the release before upload and verifies the dash. Verify the guide routes over HTTP.
+**Deploy immediately.** Run `vp run check`, `vp run build`, `vp run guides:prepare` and `vp run services:dryrun`. After scoped commits, `vp run deploy` requires clean source, rebuilds, checks each built guide before adding archived assets and verifies the dash. Verify the guide routes over HTTP.
