@@ -2,11 +2,7 @@ import type { LayoutExample } from './layout-examples';
 import { library, text } from './library-example-parts';
 
 const composition = `<style>
-/* The page stands centred, so the grid starts where the page does. Sixty-one squares less a square
-   each side leave fifty-nine: three cards of nineteen, or two columns of twenty-nine, one square
-   apart. 50% centres one tile, so a line falls half a square left of the middle, as the odd width
-   needs. Below sixty-one squares the page fills and the grid keeps the left edge. */
-:root { --ds-grid-origin-x:max(0px, calc(50% - 30 * var(--ds-unit))); }
+:root { --ds-background:var(--ds-paper); --ds-grid-origin-x:max(0px, calc(50% - 30 * var(--ds-unit))); }
 .pricing-wrap { box-sizing:border-box; width:100%; max-width:calc(61 * var(--ds-unit)); margin-inline:auto; padding-inline:var(--ds-unit); min-width:0; }
 .pricing-header, .pricing-footer { display:block; max-width:calc(61 * var(--ds-unit)); margin-inline:auto; }
 .pricing-hero { padding-block:calc(3.5 * var(--ds-unit)) calc(5 * var(--ds-unit)); }
@@ -15,7 +11,7 @@ const composition = `<style>
 .pricing-hero .pricing-lead { max-width:calc(20 * var(--ds-unit)); margin-block-start:var(--ds-unit); }
 .pricing-plans { padding-block-end:calc(5 * var(--ds-unit)); }
 .pricing-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
-.pricing-cards > ds-card { min-width:0; }
+ds-card[data-plan]:not(:defined) { min-width:0; color:var(--ds-text-color); background:var(--ds-card-fill-override); }
 .pricing-plan { display:flex; flex-direction:column; flex:1; min-height:100%; min-width:0; }
 .pricing-plan > * + * { margin-block-start:calc(0.5 * var(--ds-unit)); }
 .pricing-facts { display:flex; flex-wrap:wrap; gap:0 calc(0.5 * var(--ds-unit)); }
@@ -25,7 +21,8 @@ const composition = `<style>
 .pricing-addon-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 calc(0.5 * var(--ds-unit)); }
 .pricing-foot { display:grid; gap:var(--ds-unit); margin-block-start:auto; padding-block-start:var(--ds-unit); }
 .pricing-foot ds-button { --ds-button-inline-size:100%; --ds-button-align:center; }
-.pricing-foot a, .pricing-note a { color:inherit; font-weight:600; text-underline-offset:calc(3px * var(--ds-sf, 1)); }
+.pricing-header a, .pricing-foot a, .pricing-note a { color:inherit; }
+.pricing-foot a, .pricing-note a { font-weight:600; text-underline-offset:calc(3px * var(--ds-sf, 1)); }
 .pricing-section { padding-block:calc(7 * var(--ds-unit)); }
 .pricing-section > .pricing-wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(1.5 * var(--ds-unit)); }
 .pricing-section[data-band] > .pricing-wrap { gap:var(--ds-unit); }

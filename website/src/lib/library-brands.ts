@@ -13,23 +13,20 @@ const composition = `<style>
 .brand-status:empty { display:none; }
 [hidden] { display:none!important; }
 
-/* The band: the brand's colour behind the header, the places and the opening, ending two squares
-   under the search so the search stands across its edge. */
 .trip-band { color:var(--brand-band-ink); background:linear-gradient(var(--brand-band) calc(100% - 3 * var(--ds-unit)), transparent 0); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 80%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 55%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); }
-.trip-band .trip-search { --ds-text-color:var(--brand-band-ink); }
+.trip-search > ds-button:not(:defined) { color:var(--brand-band); }
 .trip-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
 .trip-places { display:flex; flex-wrap:wrap; gap:calc(var(--ds-unit) / 2); }
 .trip-hero { display:grid; gap:var(--ds-unit); padding-block:calc(3 * var(--ds-unit)) calc(4 * var(--ds-unit)); }
 .trip-account { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); }
 .trip-level { color:var(--brand-highlight); }
-.trip-search { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) auto; gap:4px; margin:-4px; padding:4px; background:var(--brand-highlight); border-radius:var(--ds-radius-card); }
+.trip-search { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) auto; gap:4px; padding:4px; background:var(--brand-highlight); border-radius:var(--ds-radius-card); }
 .trip-field { box-sizing:border-box; display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:calc(56px * var(--ds-sf, 1)); padding:0 calc(var(--ds-unit) / 2) calc(4px * var(--ds-sf, 1)); background:var(--ds-paper); color:var(--ds-text-color); border-radius:calc(var(--ds-radius-card) - 4px); --ds-text-color:light-dark(#1a1a1a, #f2f5fa); --ds-text-color-muted:light-dark(#595959, #a8b3c4); --ds-border-color:light-dark(#e0e4ea, #2f3a49); --ds-fill:light-dark(#f2f4f7, #1f2733); }
 .trip-field > ds-icon { flex:none; }
 .trip-field-words { display:grid; grid-template-columns:minmax(0,1fr); flex:1; min-width:0; justify-items:start; }
 .trip-field-words > ds-text { line-height:calc(16px * var(--ds-sf, 1)); padding-top:calc(4px * var(--ds-sf, 1)); }
-.trip-field ds-input { width:100%; --ds-input-placeholder-color:#595959; }
-.trip-search > ds-button { align-self:stretch; }
-.trip-search > ds-button { --ds-control-size:56px; }
+.trip-field ds-input { width:100%; }
+.trip-search > ds-button { align-self:stretch; --ds-control-size:56px; }
 .trip-options { display:flex; flex-wrap:wrap; gap:var(--ds-unit); padding-block:var(--ds-unit); }
 .trip-options label { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); }
 .trip-recent { display:grid; grid-template-columns:calc(6 * var(--ds-unit)) minmax(0,1fr); min-height:calc(8 * var(--ds-unit)); }
@@ -37,9 +34,9 @@ const composition = `<style>
 .trip-recent-words { display:grid; align-content:center; gap:0; padding:0 var(--ds-unit); }
 .trip-recent-words > div { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
 .trip-review { display:grid; grid-template-columns:calc(5 * var(--ds-unit)) minmax(0,1fr); gap:var(--ds-unit); align-items:start; }
+#trending ds-bento:not(:defined) { display:grid; grid-template-columns:minmax(0,1fr); }
 .trip-review a { color:var(--ds-accent-color); }
 
-/* The design tool's page. */
 .easel-bar { display:flex; align-items:flex-end; gap:var(--ds-unit); padding:var(--ds-unit); border-bottom:1px solid var(--ds-border-color); }
 .easel-mark { display:inline-grid; grid-template-columns:repeat(2, calc(8px * var(--ds-sf, 1))); gap:calc(2px * var(--ds-sf, 1)); padding-bottom:calc(2px * var(--ds-sf, 1)); }
 .easel-mark span { width:calc(8px * var(--ds-sf, 1)); height:calc(8px * var(--ds-sf, 1)); border-radius:50%; }
