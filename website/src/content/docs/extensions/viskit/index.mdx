@@ -92,7 +92,7 @@ Figma’s frame badge and its width and height fields show the stage’s size as
 
 <PlatformExamples mode="chat" />
 
-Show an app at work inside an assistant's chat: the person's message, the tool the assistant called and the app's own surface drawn in the thread, as chat apps draw an MCP App. The surface is the window's content, a live iframe or the product's kit, and takes its own height; the chat around it is drawn.
+Use `claude-chat`, `chatgpt`, `codex-chat` or `chatgpt-web` to show a conversation with your app. Supply the result as a live element or iframe. It keeps its own height while the reply appears.
 
 ```html
 <ds-window kind="claude-chat" label="Room bookings" username="Studio · Team" model="Opus 5.5 High"
@@ -119,9 +119,22 @@ Choose `appearance="light|dark"`. The scene owns every word, and plays a convers
 | `model` | Named under the composer; a last word Low, Medium, High or Max is shown as its effort |
 | `project` | The project chip under the composer |
 
-Each part enters once with the chat's own motion and stays put while later attributes change, so a reply can be written a word at a time. With nothing sent the composer stands in the middle under the greeting, and moves to the foot when the first part arrives. Reduced motion shows every state at once. Under 900px the sidebar goes and the chat keeps the room.
+Use the same script in each frame. Pass elapsed milliseconds from your animation clock. The returned progress goes from zero to one while your app opens. Rewind by passing an earlier time. For reduced motion use `scene.durationMs`.
 
-Claude chat follows claude.ai as measured on 1 December 2026: its colours in light and dark, the sidebar, the composer before a chat starts, the message bubble and the reply's type. The system's sans and Georgia stand in for Claude's own faces, as they do on Claude where those are missing, and the mark is the icon catalogue's `app-claude`. The tool line, the app's frame and the composer once a chat has started follow Claude's stylesheet and its Code tab without a measured thread. A presentation template, not a version-certified replica.
+```js
+import { chatScene } from '@0001-labs/design-system-1/extensions/viskit/chat'
+
+const scene = chatScene(document.querySelector('ds-window'), {
+  prompt: 'Who is arriving this week?',
+  tool: 'Room shop · Show bookings',
+  reply: 'Four rooms are booked from Thursday.'
+})
+scene.setTime(0)
+```
+
+The examples use a 267px sidebar for the desktop ChatGPT window and a 252px sidebar for Claude. ChatGPT web uses a 768px composer. The frames use system fonts. Sidebar items and app results belong to the scene. The sidebar collapses below 900px.
+
+To fit a window into a smaller space, give its parent a width and height and set `viewport-width` and `viewport-height` in CSS pixels. A browser window adds its toolbar above that viewport. A chat uses those dimensions for the whole conversation.
 
 ## Device bezels
 
@@ -213,7 +226,7 @@ Use `ds-app-chrome kind="linkedin-message"`, `kind="instagram-message"` or `kind
 
 <PlatformExamples mode="chrome" />
 
-`ds-app-chrome` draws the controls independently of the window or device artwork. Available kinds are `macos`, `macos-compact`, `safari`, `chrome`, `edge`, `ios`, `ipados`, `safari-ios`, `instagram`, and the [app frames](#app-frames) `claude`, `codex` and `figma`, which hold their content in their own stage.
+`ds-app-chrome` draws the controls independently of the window or device artwork. Available kinds are `macos`, `macos-compact`, `safari`, `chrome`, `edge`, `ios`, `ipados`, `safari-ios`, `chrome-android`, `instagram`, and the [app frames](#app-frames) `claude`, `codex` and `figma`, which hold their content in their own stage.
 
 ```html
 <ds-app-chrome kind="ios" time="00:01"></ds-app-chrome>

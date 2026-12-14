@@ -19,6 +19,7 @@ export function browserIcon(name: string, kind: string) {
   if (native[name]) { const glyph=native[name]; return svg`<svg viewBox=${`0 0 ${glyph.size} ${glyph.size}`} aria-hidden="true" style="fill:currentColor;stroke:none"><path d=${glyph.path}/></svg>`; }
   const apple = kind === 'safari' || kind === 'safari-ios' || kind === 'macos';
   const paths: Record<string, string> = {
+    home: 'M2 9 10 2l8 7M4 8v10h4v-6h4v6h4V8',
     back: apple ? 'M12 4 6 10l6 6' : 'M16 10H4m6-6-6 6 6 6',
     forward: apple ? 'm8 4 6 6-6 6' : 'M4 10h12m-6-6 6 6-6 6',
     reload: 'M16 7a6.5 6.5 0 1 0 .4 5M16 3v4h-4',

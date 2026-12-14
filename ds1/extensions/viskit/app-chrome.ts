@@ -7,7 +7,7 @@ import { browserStyles } from './browser-styles';
 import { mobileChromeStyles, cellularSignal } from './mobile-chrome';
 import { isSocial, type SocialKind } from './social-kinds';
 
-export type AppChromeKind = 'macos' | 'macos-compact' | 'ios' | 'ipados' | 'safari' | 'chrome' | 'edge' | 'safari-ios' | 'instagram' | SocialKind | WorkspaceKind;
+export type AppChromeKind = 'macos' | 'macos-compact' | 'ios' | 'ipados' | 'safari' | 'chrome' | 'chrome-android' | 'edge' | 'safari-ios' | 'instagram' | SocialKind | WorkspaceKind;
 
 interface Overlay { styles: CSSResult; draw: (chrome: DsAppChrome) => TemplateResult }
 const action = (chrome: DsAppChrome) => (name: string) => chrome.dispatchEvent(new CustomEvent('chrome-action', { detail: { action: name }, bubbles: true, composed: true }));
@@ -16,7 +16,7 @@ const workspace = () => import('./workspace').then((module): Overlay => ({ style
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), project: c.project, pageTitle: c.pageTitle, stageSize: c.stageSize, lights: () => c.lights(),
 }) }));
 const chat = () => import('./chat').then((module): Overlay => ({ styles: module.chatStyles, draw: (c) => module.chat({
-  label: c.label, username: c.username, greeting: c.greeting, prompt: c.prompt, draft: c.draft, tool: c.tool, reply: c.reply, model: c.model, project: c.project,
+  kind: c.kind, label: c.label, username: c.username, greeting: c.greeting, prompt: c.prompt, draft: c.draft, tool: c.tool, reply: c.reply, model: c.model, project: c.project,
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), busy: c.busy, app: c.app, lights: () => c.lights(),
 }) }));
 const social = () => import('./social').then((module): Overlay => ({ styles: module.socialStyles, draw: (c) => module.social({
@@ -26,9 +26,16 @@ const social = () => import('./social').then((module): Overlay => ({ styles: mod
 }) }));
 const overlays: Partial<Record<AppChromeKind, () => Promise<Overlay>>> = {
   instagram: () => import('./instagram').then((module): Overlay => ({ styles: module.instagramStyles, draw: (c) => module.instagram({ interactive: c.interactive, username: c.username, caption: c.caption, avatar: c.avatar, verified: c.verified, likes: c.likes, comments: c.comments, reposts: c.reposts, shares: c.shares, progress: c.progress, action: action(c) }) })),
-  figma: workspace, codex: workspace, claude: workspace, 'claude-chat': chat,
+  figma: workspace, codex: workspace, claude: workspace, 'claude-chat': chat, chatgpt: chat, 'codex-chat': chat, 'chatgpt-web': chat,
   'linkedin-message': social, 'instagram-message': social, 'facebook-message': social, 'x-post': social,
 };
+function displayAddress(href: string) {
+  if (!href) return '';
+  try {
+    const url = new URL(href);
+    return /^https?:$/.test(url.protocol) ? url.host + (url.pathname === '/' ? '' : url.pathname) : '';
+  } catch { return ''; }
+}
 export class DsAppChrome extends LitElement {
   static properties = {
     username: {}, handle: {}, recipient: {}, byline: {}, posted: {}, views: {}, recipientAvatar: {attribute:'recipient-avatar'}, caption: {}, avatar: {}, verified: {type:Boolean}, likes: {}, comments: {}, reposts: {}, shares: {}, progress: {type:Number},
@@ -96,9 +103,6 @@ export class DsAppChrome extends LitElement {
     :host([appearance=dark]) .levels img { filter:invert(1); }
     :host([kind=ipados]) .status { height:32px; font-size:13px; justify-content:space-between; padding:0 26px; }
     :host([kind=ipados]) .clock { flex:none; padding:0; } :host([kind=ipados]) .island-space { display:none; } :host([kind=ipados]) .levels { flex:none; padding:0; }
-    .mobile { padding:8px 16px; background:var(--chrome-selected); }
-    .mobile .address { height:44px; border-radius:22px; }
-    .mobile-actions { display:flex; justify-content:space-between; margin-top:8px; }
   `, browserStyles, mobileChromeStyles, instagramFrameStyles, workspaceFrameStyles];
   private drawIcon?: typeof import('./browser-icons').browserIcon;
   private overlay?: Overlay;
@@ -169,10 +173,12 @@ export class DsAppChrome extends LitElement {
     if(this.kind==='ios'||this.kind==='ipados') return html`<div class="status"><span class="clock">${this.time}</span><span class="island-space"></span><span class="levels">${this.dualSim ? cellularSignal(true) : html`<span class="cellular" role="img" aria-label="Full signal"><i></i><i></i><i></i><i></i></span>`}${this.network==='wifi' ? (this.assetBase ? html`<img class="wifi" alt="Wi-Fi" src=${this.assetBase+'status-wifi.svg'}>` : html`<ds-icon type="wifi" class="wifi" aria-label="Wi-Fi" style="--ds-icon-size:19px"></ds-icon>`) : html`<span class="network">${this.network}</span>`}${this.assetBase ? html`<span class="battery-art" role="img" aria-label=${`Battery ${Math.min(100,Math.max(0,this.battery))}%`}><img class="battery" alt="" src=${this.assetBase+'status-battery.svg'}><img class="battery charge-art" alt="" src=${this.assetBase+'status-battery.svg'} style=${`clip-path:inset(0 ${100-Math.min(100,Math.max(0,this.battery))}% 0 0)`}></span>` : html`<span class="battery-meter" role="img" aria-label=${`Battery ${Math.min(100,Math.max(0,this.battery))}%`} style=${`--battery-charge:${Math.min(100,Math.max(0,this.battery))}%`}><span class="charge"></span></span>`}</span></div>`;
     if(this.kind==='macos-compact') return html`<div class="compact">${this.lights()}${this.href?html`<a class="title" href=${this.href} target="_blank" rel="noopener noreferrer" title=${this.href}>${this.address || this.label}</a>`:html`<span class="title">${this.address || this.label}</span>`}</div>`;
     if(this.kind==='macos') return html`<div class="native">${this.lights()}<span class="title">${this.label}</span><slot name="controls"></slot></div>`;
-    if(this.kind==='safari-ios') return html`<div class="mobile">${this.control('back','Back',this.backAvailable)}<div class="address">${this.control('page-menu','Page menu')}<span>${this.address}</span>${this.control('reload','Reload')}</div>${this.control('tabs','Tabs')}</div>`;
-    if(this.kind==='safari') return html`<div class="toolbar safari-toolbar">${this.lights()}<div class="safari-group sidebar-group">${this.control('sidebar','Sidebar')}${this.control('chevron-down','Tab groups')}</div><div class="safari-group history">${this.control('back','Back',this.backAvailable)}${this.control('forward','Forward',this.forwardAvailable)}</div><div class="address safari-address">${this.favicon?html`<img class="favicon" src=${this.favicon} alt="">`:nothing}<span>${this.address}</span>${this.control('page-menu','Page menu')}</div><div class="safari-group safari-actions">${this.control('share','Share')}${this.control('plus','New tab')}${this.control('tabs','Tab overview')}</div></div>`;
+    const address = this.address || displayAddress(this.href) || (this.label === 'Application' ? '' : this.label);
+    if(this.kind==='chrome-android') return html`<div class="android">${this.control('home','Home')}<div class="address">${this.control('tune','Site information')}<span>${address}</span>${this.control('plus','New tab')}</div>${this.control('tabs','Tabs')}${this.control('more','Settings and more')}</div>`;
+    if(this.kind==='safari-ios') return html`<div class="mobile">${this.control('back','Back',this.backAvailable)}<div class="address">${this.control('page-menu','Page menu')}<span>${address}</span>${this.control('reload','Reload')}</div>${this.control('tabs','Tabs')}</div>`;
+    if(this.kind==='safari') return html`<div class="toolbar safari-toolbar">${this.lights()}<div class="safari-group sidebar-group">${this.control('sidebar','Sidebar')}${this.control('chevron-down','Tab groups')}</div><div class="safari-group history">${this.control('back','Back',this.backAvailable)}${this.control('forward','Forward',this.forwardAvailable)}</div><div class="address safari-address">${this.control('page-menu','Page menu')}<span>${this.favicon?html`<img class="favicon" src=${this.favicon} alt="">`:nothing}${address}</span>${this.control('reload','Reload')}</div><div class="safari-group safari-actions">${this.control('share','Share')}${this.control('plus','New tab')}${this.control('tabs','Tab overview')}</div></div>`;
     const edge=this.kind==='edge';
-    return html`<div class="tabs">${this.lights()}${this.control('chevron-down','Search tabs')}<div class="tab">${this.favicon?html`<img class="favicon" src=${this.favicon} alt="">`:this.icon('globe')}<span>${this.label}</span>${this.control('close-tab','Close tab')}</div>${this.control('plus','New tab')}</div><div class="toolbar browser-toolbar">${this.control('back','Back',this.backAvailable)}${!edge||this.forwardAvailable?this.control('forward','Forward',this.forwardAvailable):nothing}${this.control('reload','Reload')}<div class="address">${this.control(edge?'lock':'tune','Site information')}<span>${this.address}</span>${edge?this.control('reading','Reading mode'):nothing}${this.control('star',edge?'Add to favorites':'Bookmark this tab')}</div>${this.control(edge?'favorites':'extensions',edge?'Favorites':'Extensions')}${this.control('profile','Profile')}${this.control(edge?'more-horizontal':'more','Settings and more')}</div>`;
+    return html`<div class="tabs">${this.lights()}${this.control('chevron-down','Search tabs')}<div class="tab">${this.favicon?html`<img class="favicon" src=${this.favicon} alt="">`:this.icon('globe')}<span>${this.label === 'Application' && address ? address : this.label}</span>${this.control('close-tab','Close tab')}</div>${this.control('plus','New tab')}</div><div class="toolbar browser-toolbar">${this.control('back','Back',this.backAvailable)}${!edge||this.forwardAvailable?this.control('forward','Forward',this.forwardAvailable):nothing}${this.control('reload','Reload')}<div class="address">${this.control(edge?'lock':'tune','Site information')}<span>${address}</span>${edge?this.control('reading','Reading mode'):nothing}${this.control('star',edge?'Add to favorites':'Bookmark this tab')}</div>${this.control(edge?'favorites':'extensions',edge?'Favorites':'Extensions')}${this.control('profile','Profile')}${this.control(edge?'more-horizontal':'more','Settings and more')}</div>`;
   }
 }
 define('ds-app-chrome', DsAppChrome);

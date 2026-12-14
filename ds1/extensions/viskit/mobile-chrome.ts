@@ -3,12 +3,24 @@ import { css, html, svg } from 'lit';
 export const mobileChromeStyles = css`
   :host([kind=safari-ios]) { background:transparent; color:#080808; }
   :host([kind=safari-ios][appearance=dark]) { color:#f5f5f5; }
-  .mobile { display:flex; align-items:center; gap:7px; padding:0 33px; height:49px; background:transparent; }
+  .android { display:flex; align-items:center; padding:6px; gap:4px; background:var(--browser-toolbar); color:var(--browser-ink); border-bottom:1px solid #8883; }
+  .android button { flex:none; width:36px; height:36px; border-radius:50%; }
+  .android svg { width:20px; height:20px; }
+  .android .address { overflow:hidden; gap:0; border:0; height:40px; padding:0 2px; background:var(--browser-address); border-radius:20px; }
+  .android .address span { font-size:15px; }
+  @container toolbar (max-width:340px) { .android > button:first-child, .android .address button:last-child { display:none; } }
+  .mobile { display:flex; align-items:center; gap:7px; padding:0 clamp(10px, 7.5cqi, 33px); height:49px; background:transparent; }
   .mobile > button,.mobile .address { height:49px; border:1px solid #00000016; border-radius:28px; background:linear-gradient(155deg,#ffffffa0,#ffffff66 45%,#ffffffb8); box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #ffffffb0,0 2px 9px #00000005; backdrop-filter:blur(3px) saturate(1.5); -webkit-backdrop-filter:blur(3px) saturate(1.5); }
   .mobile > button { width:49px; flex:none; }
   .mobile .address { min-width:0; flex:1; padding:0 12px; gap:6px; justify-content:space-between; }
   .mobile .address span { text-align:center; color:inherit; font-size:17px; font-weight:600; letter-spacing:-.4px; }
   .mobile .address button { width:24px; height:36px; flex:none; }
+  @container toolbar (max-width:370px) {
+    .mobile { padding:0 8px; gap:5px; }
+    .mobile .address { padding:0 6px; gap:2px; }
+    .mobile .address span { font-size:15px; }
+  }
+  @container toolbar (max-width:290px) { .mobile .address button:first-child, .mobile > button:last-child { display:none; } }
   .mobile svg { width:28px; height:28px; stroke-width:1.65; }
   .mobile > button:first-child svg { width:27px; height:27px; stroke-width:1.8; }
   .mobile .address button svg { width:24px; height:24px; }

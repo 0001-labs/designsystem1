@@ -1,7 +1,16 @@
 import { html, svg } from 'lit';
 
 const paths: Record<string, string> = {
-  sidebar: 'M2 3h12v10H2ZM6 3v10', back: 'M10 3 5 8l5 5', forward: 'm6 3 5 5-5 5', plus: 'M8 3v10M3 8h10',
+  filter: 'M2 4h12M4 8h8M6 12h4', share: 'M3 9v3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9M8 10V2M5 5l3-3 3 3',
+  details: 'M3 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM8 5h6M3 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM8 12h6',
+  monitor: 'M3 2.5h10q1 0 1 1v7q0 1-1 1H3q-1 0-1-1v-7q0-1 1-1ZM6 12v1.5h4V12',
+  dot: 'M5 3Q8 0 11 3q3 0 3 4 2 2-1 5-1 2-3 2-2 2-5 0-3 0-3-4-2-2 0-4 0-3 3-3ZM5 8q.7-1 1.5 0m3 0q.7-1 1.5 0',
+  library: 'M2 2h2v12H2ZM6 2h2v12H6ZM10 3l2-.5 2.4 10.8-2 .5Z',
+  archive: 'M2 2h12v3H2ZM3 5v7q0 2 2 2h6q2 0 2-2V5M6 8h4',
+  image: 'M2 5q0-2 2-2h8q2 0 2 2v6q0 2-2 2H4q-2 0-2-2ZM2 11l4-4 4 4 2-2 2 2M10 6h.1',
+  ghost: 'M2.5 13V7a5.5 5.5 0 0 1 11 0v6q0 1-1 1l-2-1.5L8 14l-2.5-1.5L3.5 14q-1 0-1-1ZM6 7.5h.2m3.6 0h.2',
+  chatPair: 'M5.5 11H2l1.4-2.2A5 5 0 1 1 12 4M14 14h-4a3.8 3.8 0 1 1 3.3-1.9Z',
+  sidebar: 'M3.5 2.5h9Q14 2.5 14 4v8q0 1.5-1.5 1.5h-9Q2 13.5 2 12V4q0-1.5 1.5-1.5ZM6 3v10', back: 'M10 3 5 8l5 5', forward: 'm6 3 5 5-5 5', plus: 'M8 3v10M3 8h10',
   compose: 'M7 3H3v10h10V9M12 2l2 2-6 6H6V8Z', search: 'm11 11 3 3M12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0Z',
   stack: 'M5 2h7a2 2 0 0 1 2 2v7M2 5h8v9H2Z', clock: 'M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0ZM8 5v3l2 2',
   case: 'M2 5h12v8H2ZM6 5V3h4v2', chevron: 'm4 6 4 4 4-4',
