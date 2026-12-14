@@ -1,0 +1,76 @@
+---
+title: Empty state
+description: A place with nothing in it yet, said quietly, with the action that fills it.
+---
+
+An empty state takes the place of a list, a table or a panel that has nothing to show. It says so in a title, explains in a line of text, and offers the action that fills the place. The words sit on the paper with no box, no picture and no colour; every line is one square.
+
+## Design examples
+
+<doc-component-example example="empty-archive"></doc-component-example>
+
+<doc-component-example example="empty-filter"></doc-component-example>
+
+<doc-component-example example="empty-complete"></doc-component-example>
+
+## Try it
+
+<doc-component-example example="empty"></doc-component-example>
+
+<doc-component-example example="empty-search" compact></doc-component-example>
+
+## Use it
+
+Without a `heading`, the title is the shared words' "Nothing here yet" in the current language. Give a `text` that says what will appear here or what to do, and put the action in the `actions` slot: a button for an action, a link drawn as a button for a destination.
+
+```html
+<ds-empty icon="lists" text="Lists you make or are given appear here.">
+  <ds-button slot="actions" primary>New list</ds-button>
+</ds-empty>
+```
+
+`heading` and `text` are translation keys, like [Text](/2-core/text/); `literal` shows them as written. Words that need a link or a strong word go in the default slot, and a title that needs markup in the `heading` slot, as inline content.
+
+### Done
+
+A place can be empty because everything in it is finished: every receipt found, nothing left to review. `tone="done"` says so. Its icon is the check unless you give another, standing on a round mark one control high in the success green (`--ds-success-color`: Apple green deepened with the ink on light paper, Apple green itself on dark), and the title takes the same green.
+
+```html
+<ds-empty tone="done" heading="Every receipt is found" text="New payments without one appear here.">
+</ds-empty>
+```
+
+## API
+
+| Attribute | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `heading` | string | "Nothing here yet" | The title: a translation key, or the words with `literal`. |
+| `text` | string | Empty | The line under the title. The default slot takes its place. |
+| `literal` | boolean | `false` | Show `heading` and `text` as written, never looked up. |
+| `icon` | string | Empty | An [icon](/2-core/icon/) inline before the title, in the muted ink. |
+| `centered` | boolean | `true` | Centre the words in the space the element stands in. |
+| `level` | number | None | Make the title a heading of this level, 1 to 6. |
+| `tone` | `done` | None | Empty because everything is finished: the check (or `icon`) on the success green's mark, the title in that green. |
+
+| Slot | What it holds |
+| --- | --- |
+| Default | The text, when it needs more than words. |
+| `heading` | The title. |
+| `icon` | An icon of the page's own. |
+| `actions` | Buttons or links, on one row one square below the text. |
+
+## Measures
+
+The block is at most sixteen squares wide (`--ds-empty-measure`), with no room above or below unless the page gives it some (`--ds-empty-padding`). The block, text and actions are centred. The icon and title share the first square: a 16px icon with 4px before the title, both on the lower sixteen (scaled). Each line of text takes one square; one square stands between the text and the actions, which share a row with half a square between them. The title is in the medium face and the text in the muted ink. Nothing is illustrated and nothing is in capitals.
+
+## React
+
+React uses the element directly. The heading, text and actions are light DOM, so the words are in the server's HTML and in the product's tests. Register `ds-empty` in the browser before hydration.
+
+```tsx
+import "@0001-labs/design-system-1/ds1/2-core/ds-empty";
+
+<ds-empty icon="search" heading="No results" text="Try another word.">
+  <ds-button slot="actions" secondary onClick={clear}>Clear the search</ds-button>
+</ds-empty>
+```

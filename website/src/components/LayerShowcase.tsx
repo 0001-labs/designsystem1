@@ -12,7 +12,7 @@ const files = assets(import.meta.url, { scoped: './LayerShowcase.scoped.css' });
 
 export default async function LayerShowcase(ctx: Ctx<any>) {
   ctx.use(files);
-  const { number } = ctx.props as { number: number };
+  const number = Number(ctx.props.number);
   const layer = LAYERS.find(layer => layer.number === number)!;
   const accents: Record<string, string> = { yellow: 'yellow', 'light-green': 'apple-green', 'light-blue': 'zenith-blue', pink: 'pink' };
   const introductions = [

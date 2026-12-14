@@ -1,0 +1,44 @@
+---
+title: Root
+description: Shared visual foundations and behavior used by every layer.
+next:
+  label: Constraints
+  link: /1-root/constraints/
+---
+
+<doc-layer-showcase number="1"></doc-layer-showcase>
+
+Root establishes the common ground for the system: the square, colours, type, scale and the built-in behavior and utilities available across the system. Configure these foundations before composing a page; a change here can affect many controls at once.
+
+## What belongs here
+
+<div class="topic-table">
+
+| Topic | Responsibility |
+| --- | --- |
+| [Constraints](/1-root/constraints/) | The rules every piece keeps: the squares, no collisions, the sixteen and an added face's line. |
+| [Colours](/colours/) | Palette, inks, pastels and their dark counterparts. |
+| [Fonts](/1-root/fonts/) | Typefaces, font loading and specimens. |
+| [Prose](/1-root/prose/) | Long-form writing in native HTML, drawn on the grid inside `data-ds-prose`. |
+| [Languages](/1-root/languages/) | Supported languages, shared words and translation lookup. |
+| [Formatting](/1-root/formatting/) | Dates, times, relative time, numbers, money, prices and lists in the current language. |
+| [Theming](/1-root/theming/) | Appearance tokens and light/dark behavior. |
+| [Material](/1-root/material/) | Solid, paper, glass and wash: four opt-in surface finishes. |
+| [Shape](/1-root/shape/) | Square, rounded or circular corners, the reader's choice. |
+| [Device](/1-root/device/) | Device detection and responsive scale. |
+| [Scaling](/1-root/scaling/) | The phone and tablet scale, `--ds-sf`, put on the page. |
+| [Preferences](/1-root/preferences/) | Remembering supported user choices. |
+
+</div>
+
+All built-ins are grouped here alongside the visual foundations: Languages, Formatting, Theming, Shape, Device and Preferences. Formatting writes values, prices too; they do not implement billing or payments. These topics support interface controls rather than being controls themselves. The language module belongs here; the visible language choice, a [Cycle](/2-core/cycle/), belongs in Core. The docs group runtime foundations here even when their implementation lives in `ds1/1-root/`; this does not move their source or change import paths.
+
+## How the layers fit
+
+[Core](/2-core/overview/) uses these foundations for individual controls. [Unit](/3-unit/overview/) composes controls, and [View](/4-page/overview/) arranges those compositions. Application state, permissions and persistence stay with the application. Internal component visibility is separate from these layers: an internal control does not become a Root topic merely because it is hidden from the catalogue.
+
+## Use the foundations
+
+Load the component library as shown in [Installation](/getting-started/installation/). Its stylesheet supplies fonts, tokens and shared measures; its JavaScript registers the Lit elements.
+
+Customize public `--ds-*` tokens on the root or a scoped surface. A [library](/libraries/) is the stylesheet that holds those choices. Keep content, application data and routing in your page.

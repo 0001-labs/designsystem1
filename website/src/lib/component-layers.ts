@@ -2,7 +2,7 @@ const sources = import.meta.glob<string>(
   ['../../../ds1/2-core/**/*.ts', '../../../ds1/3-unit/**/*.ts', '../../../ds1/4-page/**/*.ts', '../../../ds1/extensions/applike/{2-core,3-unit,4-page}/**/*.ts'],
   { query: '?raw', import: 'default', eager: true },
 );
-const docs = new Set(Object.keys(import.meta.glob(['../content/docs/[234]-*/*.{md,mdx}', '../content/docs/extensions/applike/*.{md,mdx}'])).map(path => path.replace(/^\.\.\/content\/docs\/|\.mdx?$/g, '')));
+const docs = new Set(Object.keys(import.meta.glob(['../content/docs/[234]-*/*.md', '../content/docs/extensions/applike/*.md'])).map(path => path.replace(/^\.\.\/content\/docs\/|\.md$/g, '')));
 
 import { ALL_LAYERS } from '../../../shared/component-directory';
 

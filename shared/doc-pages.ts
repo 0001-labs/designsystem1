@@ -1,7 +1,7 @@
 import { blockRuns, parseBlocks, tableAlignments, tableRows, type Block } from '@0001-labs/aa/parse';
 
 export interface DocBlock { kind: 'atom' | 'text'; source: string; html: string }
-export interface DocPage { path: string; file: string; mdx: boolean; title: string; description: string; head: string; source: string; blocks: DocBlock[] }
+export interface DocPage { path: string; file: string; title: string; description: string; source: string; blocks: DocBlock[] }
 export interface DocListing { path: string; title: string; description: string; file: string }
 export interface DocEdit { path: string; title: string; description: string; source: string; base: string; revision: number; savedAt: number }
 export interface DocAtomView { id: number; label: string; html: string }
@@ -40,11 +40,10 @@ export function segments(page: DocPage, body: string): Segment[] {
   }
   return found;
 }
-const bodyOf = (page: DocPage, source: string) => (page.head && source.startsWith(page.head) ? source.slice(page.head.length) : source).trim();
 
 export function toEditable(page: DocPage, source: string): { text: string; atoms: DocAtomView[] } {
   const atoms = new Map<number, DocAtomView>();
-  const text = segments(page, bodyOf(page, source)).map(({ source: words, block }) => {
+  const text = segments(page, source.trim()).map(({ source: words, block }) => {
     if (block?.kind !== 'atom') return words;
     const id = page.blocks.indexOf(block);
     atoms.set(id, { id, label: atomLabel(block.source), html: atomPreview(block.html) });
@@ -58,17 +57,15 @@ export function fromEditable(page: DocPage, text: string): string {
     const block = page.blocks[Number(id)];
     return block?.kind === 'atom' ? `\n\n${block.source}\n\n` : whole;
   }).trim();
-  return page.head ? `${page.head}\n\n${body}` : body;
+  return body;
 }
 
-const plainWords = (source: string) => source.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
 export function docRefusal(page: DocPage, source: string): string | null {
-  for (const { source: words, block } of segments(page, bodyOf(page, source))) {
+  for (const { source: words, block } of segments(page, source.trim())) {
     if (block) continue;
     if (ATOM.test(words)) { ATOM.lastIndex = 0; return 'unknown-block'; }
     ATOM.lastIndex = 0;
-    if (page.mdx && (/^(?:import|export)\s/.test(words) || /[<{]/.test(plainWords(words).replace(/\\[<{]/g, '')))) return 'bad-markup';
-    if (!page.mdx && /^<[A-Za-z]/.test(words)) return 'bad-markup';
+    if (/^<[A-Za-z]/.test(words)) return 'bad-markup';
   }
   return null;
 }
@@ -148,7 +145,7 @@ const HEADING = /<h([23])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
 const unescape = (text: string) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 
 export function renderDoc(page: DocPage, source: string): { html: string; headings: DocHeading[] } {
-  const parts = segments(page, bodyOf(page, source)), used = new Set<string>();
+  const parts = segments(page, source.trim()), used = new Set<string>();
   for (const { block } of parts) if (block?.kind === 'text') for (const match of block.html.matchAll(HEADING)) used.add(match[2]!);
   const headings: DocHeading[] = [];
   const html = parts.map(({ source: text, block }) => {

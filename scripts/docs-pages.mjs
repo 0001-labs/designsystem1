@@ -12,7 +12,7 @@ const walk = directory => readdirSync(directory).flatMap(name => {
   const path = join(directory, name);
   return statSync(path).isDirectory() ? (path === out ? [] : walk(path)) : [path];
 });
-const MARK = /<template data-doc-block="(atom|text|esm)\.([\w-]+)"><\/template>|<template data-doc-block-end="([\w-]+)"><\/template>/g;
+const MARK = /<template data-doc-block="(atom|text)\.([\w-]+)"><\/template>|<template data-doc-block-end="([\w-]+)"><\/template>/g;
 
 export function splitFile(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(text);
@@ -46,14 +46,10 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(path, page.html);
     const address = `/${relative(dist, dirname(path)).split(sep).join('/')}/`.replace(/^\/\.?\/$/, '/').replace(/^\/\//, '/');
     const { frontmatter, body } = splitFile(readFileSync(join(content, page.file), 'utf8'));
-    const imports = page.blocks.filter(block => block.kind === 'esm').map(block => block.source);
-    const words = imports.reduce((text, line) => text.replace(line, ''), body).trim();
-    const head = imports.join('\n');
     const record = {
-      path: address, file: page.file, mdx: page.file.endsWith('.mdx'),
+      path: address, file: page.file,
       title: field(frontmatter, 'title'), description: field(frontmatter, 'description'),
-      head, blocks: page.blocks.filter(block => block.kind !== 'esm'),
-      source: head ? `${head}\n\n${words}` : words,
+      blocks: page.blocks, source: body.trim(),
     };
     const name = address === '/' ? 'index-page' : address.slice(1, -1);
     mkdirSync(dirname(join(out, `${name}.json`)), { recursive: true });

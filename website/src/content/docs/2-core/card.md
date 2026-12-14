@@ -1,0 +1,57 @@
+---
+title: Card
+description: One thing shown on a fill of its own, with its name, a title and a picture that runs off its foot.
+---
+
+A card shows one thing among others: its name, a title, a line of writing and a picture of it that can run off the card's foot and end edge and be cut there, never framed. Cards stand side by side in a [carousel](/3-unit/carousel/) or a grid. The picture stands on the card's foot, so in a row of cards of one height, with pictures of one aspect ratio, the pictures stand on one level whatever the words above them. A picture is never rounded where it meets the card: its corners on the foot are square, and only the corners towards the words keep a picture's corner. Ordinary writing still sits straight on the paper; a card is not a box for a page's paragraphs.
+
+## Design examples
+
+<doc-component-example example="card-exhibitions"></doc-component-example>
+
+## Try it
+
+<doc-component-example example="card"></doc-component-example>
+
+<doc-component-example example="card-outlined" compact></doc-component-example>
+
+## Use it
+
+```html
+<ds-card href="/lists" tone="sharp" width="14" height="22" media="center">
+  <span slot="label">Lists</span>
+  <span slot="title">Everything on one grid</span>
+  <img slot="media" src="lists.webp" alt="A list on a phone" />
+</ds-card>
+```
+
+| Attribute | What it does |
+| --- | --- |
+| `href` | The whole card is one link. |
+| `interactive` | The whole card is one press target that fires `ds-card-press`; use `href` for a destination. |
+| `tone` | A palette colour for the fill (`sharp-blue`, `apple-green`, `pink`, `orange`…), drawn as its pastel and dim in dark mode, or `ink` for the ink with the paper's words. The quiet fill by default. |
+| `variant` | `filled` (the default) or `outlined`, a 1px line and no fill. |
+| `width`, `height` | The size in whole squares. |
+| `padding` | `none`, `small` (half a square), `medium` (one, the default) or `large` (two). |
+| `media` | Where the picture stands: `start`, `center` or `bleed` (on to the end edge and down to the foot, with no corners of its own: the card's edges cut it square). |
+| `disabled` | Neither pressed nor followed. |
+
+| Slot | Holds |
+| --- | --- |
+| `label` | The thing's name, muted, on one square. |
+| `title` | The title in the display size, a square and a half a line, so a title that wraps stays together. |
+| (default) | Writing, one square a line. |
+| `media` | A picture, on the card's foot and a square below the words at least. |
+
+The corners are a card's (`--ds-radius-card`, 4px by default); a product sets `--ds-card-corner-size` for rounder ones.
+
+## Constraints it keeps
+
+<doc-constraint-list component="ds-card"></doc-constraint-list>
+
+## Accessibility
+
+- A card with `href` is one link and a card with `interactive` one button: never put a second link or button inside either. Keyboard focus rings it 2px inside.
+- The pointer tints the card; nothing in it moves.
+
+[Carousel](/3-unit/carousel/) · [Row](/3-unit/row/)
