@@ -87,7 +87,12 @@ export function createPlayEditor(parent: HTMLElement, value: string, onChange: (
   host.className = 'play-aa';
   host.setAttribute('aria-label', 'Code of the file');
   parent.replaceChildren(lines, host);
-  const editor = createPlainEditor(host, { value, onChange: () => { paint(); onChange(); } });
+  let text = value, frame = 0;
+  const editor = createPlainEditor(host, { value, onChange: next => {
+    text = next;
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; paint(); });
+    onChange();
+  } });
   const block = host.querySelector<HTMLElement>('.aa-block')!;
   let language: 'html' | 'css' = 'html';
 
@@ -104,40 +109,37 @@ export function createPlayEditor(parent: HTMLElement, value: string, onChange: (
     walk(block);
     return out;
   }
-  function range(map: ReturnType<typeof nodes>, from: number, to: number): Range | null {
-    const start = map.find(part => part.node.nodeType === Node.TEXT_NODE && from >= part.from && from <= part.from + part.length);
-    const end = map.find(part => part.node.nodeType === Node.TEXT_NODE && to >= part.from && to <= part.from + part.length);
-    if (!start || !end) return null;
-    const result = document.createRange();
-    result.setStart(start.node, from - start.from);
-    result.setEnd(end.node, to - end.from);
-    return result;
-  }
   function paint() {
-    const text = editor.value;
     const count = Math.max(1, text.split('\n').length - (text.endsWith('\n') ? 1 : 0));
-    if (lines.childElementCount !== count) {
-      lines.replaceChildren(...Array.from({ length: count }, (_, index) => {
-        const number = document.createElement('span');
-        number.textContent = String(index + 1);
-        return number;
-      }));
-      marked = null;
+    while (lines.childElementCount > count) lines.lastElementChild!.remove();
+    while (lines.childElementCount < count) {
+      const number = document.createElement('span');
+      number.textContent = String(lines.childElementCount + 1);
+      lines.append(number);
     }
     mark();
     if (!supported) return;
     const map = nodes();
-    const groups = new Map<TokenKind, Range[]>(KINDS.map(kind => [kind, []]));
+    let cursor = 0;
+    function at(offset: number) {
+      while (cursor < map.length && (map[cursor].node.nodeType !== Node.TEXT_NODE || map[cursor].from + map[cursor].length < offset)) cursor++;
+      const part = map[cursor];
+      return part && offset >= part.from ? part : null;
+    }
+    const groups = new Map<TokenKind, StaticRange[]>(KINDS.map(kind => [kind, []]));
     for (const token of highlight(text, language)) {
-      const found = range(map, token.from, token.to);
-      if (found) groups.get(token.kind)!.push(found);
+      const start = at(token.from), end = at(token.to);
+      if (start && end) groups.get(token.kind)!.push(new StaticRange({
+        startContainer: start.node, startOffset: token.from - start.from,
+        endContainer: end.node, endOffset: token.to - end.from,
+      }));
     }
     for (const kind of KINDS) CSS.highlights.set(`play-${kind}`, new Highlight(...groups.get(kind)!));
   }
-
   let marked: Element | null = null;
   function mark() {
-    const line = caretOffset() === null ? -1 : editor.value.slice(0, caretOffset()!).split('\n').length - 1;
+    const offset = caretOffset();
+    const line = offset === null ? -1 : text.slice(0, offset).split('\n').length - 1;
     const next = line >= 0 ? lines.children[line] ?? null : null;
     if (next === marked) return;
     marked?.classList.remove('play-line-current');
@@ -147,6 +149,7 @@ export function createPlayEditor(parent: HTMLElement, value: string, onChange: (
   function caretOffset(): number | null {
     const selection = document.getSelection();
     if (!selection?.rangeCount || !block.contains(selection.anchorNode)) return null;
+    if (selection.anchorNode === block.firstChild && selection.anchorNode?.nodeType === Node.TEXT_NODE) return selection.anchorOffset;
     const before = document.createRange();
     before.selectNodeContents(block);
     before.setEnd(selection.anchorNode!, selection.anchorOffset);
@@ -162,9 +165,13 @@ export function createPlayEditor(parent: HTMLElement, value: string, onChange: (
   paint();
 
   return {
-    get value() { return editor.value; },
-    get caret() { return caretOffset() ?? editor.value.length; },
+    get value() { return text; },
+    get caret() { return caretOffset() ?? text.length; },
     set(next: string, nextLanguage: 'html' | 'css' = 'html') {
+      if (next === text && language === nextLanguage) return;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      text = next;
       language = nextLanguage;
       editor.value = next;
       paint();
