@@ -12,11 +12,11 @@ export type AppChromeKind = 'macos' | 'macos-compact' | 'ios' | 'ipados' | 'safa
 interface Overlay { styles: CSSResult; draw: (chrome: DsAppChrome) => TemplateResult }
 const action = (chrome: DsAppChrome) => (name: string) => chrome.dispatchEvent(new CustomEvent('chrome-action', { detail: { action: name }, bubbles: true, composed: true }));
 const workspace = () => import('./workspace').then((module): Overlay => ({ styles: module.workspaceStyles, draw: (c) => module.workspace({
-  kind: c.kind as WorkspaceKind, label: c.label, address: c.address, username: c.username, prompt: c.prompt, reply: c.reply, model: c.model,
+  assetBase: c.assetBase, kind: c.kind as WorkspaceKind, label: c.label, address: c.address, username: c.username, prompt: c.prompt, reply: c.reply, model: c.model,
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), project: c.project, pageTitle: c.pageTitle, stageSize: c.stageSize, lights: () => c.lights(),
 }) }));
 const chat = () => import('./chat').then((module): Overlay => ({ styles: module.chatStyles, draw: (c) => module.chat({
-  kind: c.kind, label: c.label, username: c.username, greeting: c.greeting, prompt: c.prompt, draft: c.draft, tool: c.tool, reply: c.reply, model: c.model, project: c.project,
+  assetBase: c.assetBase, kind: c.kind, label: c.label, username: c.username, greeting: c.greeting, prompt: c.prompt, draft: c.draft, tool: c.tool, reply: c.reply, model: c.model, project: c.project,
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), busy: c.busy, app: c.app, lights: () => c.lights(),
 }) }));
 const social = () => import('./social').then((module): Overlay => ({ styles: module.socialStyles, draw: (c) => module.social({

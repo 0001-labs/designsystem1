@@ -8,9 +8,10 @@ export function frameScale(available: {width: number; height: number}, content: 
 }
 
 export class DsWindow extends LitElement {
-  static properties = { viewportWidth:{type:Number,attribute:'viewport-width'}, viewportHeight:{type:Number,attribute:'viewport-height'}, frameless:{type:Boolean,reflect:true}, kind:{reflect:true}, appearance:{reflect:true}, label:{}, address:{}, href:{}, interactive:{type:Boolean}, favicon:{}, backAvailable:{type:Boolean,attribute:'back-available'}, forwardAvailable:{type:Boolean,attribute:'forward-available'}, username:{}, prompt:{}, reply:{}, model:{}, items:{}, project:{}, pageTitle:{attribute:'page-title'}, greeting:{}, draft:{}, tool:{}, busy:{type:Boolean}, app:{type:Boolean} };
+  static properties = { viewportWidth:{type:Number,attribute:'viewport-width'}, viewportHeight:{type:Number,attribute:'viewport-height'}, assetBase:{attribute:'asset-base'}, frameless:{type:Boolean,reflect:true}, kind:{reflect:true}, appearance:{reflect:true}, label:{}, address:{}, href:{}, interactive:{type:Boolean}, favicon:{}, backAvailable:{type:Boolean,attribute:'back-available'}, forwardAvailable:{type:Boolean,attribute:'forward-available'}, username:{}, prompt:{}, reply:{}, model:{}, items:{}, project:{}, pageTitle:{attribute:'page-title'}, greeting:{}, draft:{}, tool:{}, busy:{type:Boolean}, app:{type:Boolean} };
   declare viewportWidth?: number;
   declare viewportHeight?: number;
+  declare assetBase?: string;
   private sizing?: ResizeObserver;
   private get fitted() { return !this.frameless && (this.viewportWidth ?? 0) > 0 && (this.viewportHeight ?? 0) > 0; }
   private fit = () => {
@@ -58,7 +59,7 @@ export class DsWindow extends LitElement {
   render(){
     const viewport=html`<div class="viewport" part="viewport"><slot></slot></div>`;
     const workspace=isWorkspace(this.kind);
-    const chrome=html`<ds-app-chrome class=${workspace?'workspace':''} .kind=${this.kind} .appearance=${this.appearance} .label=${this.label} .address=${this.address} .href=${this.href} .interactive=${this.interactive} .favicon=${this.favicon} .backAvailable=${this.backAvailable} .forwardAvailable=${this.forwardAvailable} .username=${this.username} .prompt=${this.prompt} .reply=${this.reply} .project=${this.project} .pageTitle=${this.pageTitle} .model=${this.model} .items=${this.items} .greeting=${this.greeting} .draft=${this.draft} .tool=${this.tool} .busy=${this.busy} .app=${this.app}>${workspace?html`${viewport}<slot name="tool-icon" slot="tool-icon"></slot>`:''}</ds-app-chrome>`;
+    const chrome=html`<ds-app-chrome class=${workspace?'workspace':''} .kind=${this.kind} .assetBase=${this.assetBase ?? ''} .appearance=${this.appearance} .label=${this.label} .address=${this.address} .href=${this.href} .interactive=${this.interactive} .favicon=${this.favicon} .backAvailable=${this.backAvailable} .forwardAvailable=${this.forwardAvailable} .username=${this.username} .prompt=${this.prompt} .reply=${this.reply} .project=${this.project} .pageTitle=${this.pageTitle} .model=${this.model} .items=${this.items} .greeting=${this.greeting} .draft=${this.draft} .tool=${this.tool} .busy=${this.busy} .app=${this.app}>${workspace?html`${viewport}<slot name="tool-icon" slot="tool-icon"></slot>`:''}</ds-app-chrome>`;
     const size = this.fitted ? `width:${this.viewportWidth}px;--content-height:${this.viewportHeight}px` : '';
     return html`<div class="frame" style=${size} part="frame">${chrome}${workspace ? '' : viewport}</div>`;
   }

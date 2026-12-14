@@ -87,6 +87,8 @@ Figma’s frame badge and its width and height fields show the stage’s size as
 
 Use `claude-chat`, `chatgpt`, `codex-chat` or `chatgpt-web` to show a conversation with your app. Supply the result as a live element or iframe. It keeps its own height while the reply appears.
 
+Claude, ChatGPT and Codex windows share their toolbar, sidebar and composer icons. Set `asset-base` on `ds-window` or `ds-app-chrome` to use a local copy of the matching artwork. Each app loads one SVG sheet. The built-in outlines stay visible while it loads or if it is unavailable.
+
 ```html
 <ds-window kind="claude-chat" label="Room bookings" username="Studio · Team" model="Opus 5.5 High"
   prompt="Who is arriving this week?" tool="Room shop · Show bookings" app

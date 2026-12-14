@@ -1,5 +1,5 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
-import { glyph, ico } from './workspace-glyphs';
+import { symbols } from './workspace-glyphs';
 
 export const chatStyles = css`
   .ws-chat { --ch-serif:"Inter Arrows", Georgia,'Times New Roman',Times,serif; --ch-ease:cubic-bezier(.165,.84,.44,1); font:400 14px/21px "Inter Arrows", system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
@@ -58,8 +58,7 @@ export const chatStyles = css`
   .ch-tools { grid-area:tools; display:flex; align-items:center; justify-content:flex-end; gap:4px; height:28px; }
   .ch-send, .ch-stop { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:8px; animation:ch-pop .18s var(--ch-ease) both; }
   .ch-send { background:var(--ws-accent); color:#fff; }
-  .ch-stop { background:var(--ws-ink); }
-  .ch-stop i { width:10px; height:10px; border-radius:2px; background:var(--ws-main); }
+  .ch-stop { background:var(--ws-ink); color:var(--ws-main); }
   .ch-meta { display:flex; align-items:center; gap:4px; height:28px; margin-top:8px; padding:0 6px; }
   .ch-chip { display:flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:8px; white-space:nowrap; }
   .ch-chip span { color:var(--ws-muted); }
@@ -92,14 +91,14 @@ export const chatStyles = css`
   .ws-chat .ch-meta { overflow:hidden; }
   .ws-chat .ch-foot .ws-text { flex:0 1 auto; }
   .ch-recent { position:absolute; bottom:42px; align-self:center; display:flex; align-items:center; gap:6px; }
-  .ch-recent svg { transform:rotate(180deg); width:16px; }
+  .ch-recent svg { transform:rotate(180deg); width:16px; height:16px; }
   .ch-recent i { width:34px; height:25px; border-radius:5px; background:repeating-linear-gradient(var(--ws-pop) 0 5px,var(--ws-line) 5px 6px); border:1px solid var(--ws-line); box-shadow:-12px 1px var(--ws-field),12px 1px var(--ws-field); margin-right:14px; }
   .ws-chat .ws-main { position:relative; container-type:size; }
   @container (max-height:480px) { .ch-recent { display:none; } }
   @container (max-height:330px) { .ch-meta, .ch-bar { display:none; } .ch-greet { padding-bottom:12px; } }
   .ws-chat .ch-tools .ch-small { margin-inline:-3px 6px; }
   .ws-chat .ch-stop { border-radius:50%; }
-  .ws-chat .ch-tools svg { width:19px; height:19px; }
+  .ws-chat .ch-tools :is(.ch-small, .ch-send, .ch-stop) svg, .ch-row .ico:last-child svg { width:16px; height:16px; }
   .ws-chat .ch-bar { padding-inline-end:9px; }
 
   .gp { font:400 14px/22.75px "Inter Arrows", -apple-system,system-ui,'Segoe UI',sans-serif; letter-spacing:-.1px; --gp-bubble:#e7f3ff; --gp-text:#0a284b; }
@@ -146,7 +145,7 @@ export const chatStyles = css`
   .gp .ch-tools { gap:8px; font-size:13px; }
   .gp .ch-tools svg { width:16px; height:16px; }
   .gp .ch-stop,.gp .ch-send { background:var(--ws-ink); color:var(--ws-main); border-radius:50%; }
-  .gp .ch-stop i { width:9px; height:9px; }
+  .gp-desktop .ch-tools .ch-stop svg, .gp-desktop .ch-small svg { width:14px; height:14px; }
   .gp .ch-tools .ws-text { margin-inline-end:auto; color:var(--ws-muted); }
   .gp .ch-tools .ch-sub { flex-shrink:1; white-space:nowrap; overflow:hidden; }
   .gp .ch-dock .ico { flex:none; }
@@ -184,23 +183,28 @@ export const chatStyles = css`
 `;
 
 export interface ChatOptions {
+  assetBase?: string;
   kind?: string; label: string; username: string; greeting: string; prompt: string; draft: string; tool: string; reply: string; model: string; project: string;
   items: string[]; busy: boolean; app: boolean;
   lights: () => TemplateResult;
 }
 
-const row = (icon: string, text: string, on = false) => html`<div class=${on ? 'ch-row on' : 'ch-row'}>${ico(icon)}<span class="ws-text">${text}</span></div>`;
 const recent = (text: string, current = false) => html`<div class=${current ? 'ch-row plain on' : 'ch-row plain'}><span class="ws-text">${text}</span></div>`;
 const mark = html`<ds-icon type="app-claude" aria-hidden="true"></ds-icon>`;
-const down = html`<span class="ch-small">${glyph('chevron')}</span>`;
+function controls(claude: boolean, base?: string) {
+  const { ico, glyph } = symbols(claude ? 'claude' : 'chatgpt', base);
+  const down = html`<span class="ch-small">${glyph('chevron')}</span>`;
+  return { ico, glyph, down };
+}
 
-function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, title: string) {
+function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, title: string, { ico, down }: ReturnType<typeof controls>) {
+  const row = (icon: string, text: string, on = false) => html`<div class=${on ? 'ch-row on' : 'ch-row'}>${ico(icon)}<span class="ws-text">${text}</span></div>`;
   const [name = '', plan] = o.username.split(' · ');
   const initials = name.trim().split(/\s+/).slice(0, claude ? 1 : 2).map(word => word[0]).join('').toUpperCase();
   const history = html`<p class="ch-group">Recents</p>${!empty && !o.project ? recent(o.label, true) : nothing}${o.items.map(item => recent(item))}`;
   return html`<aside class="ws-side ch-side" part="sidebar">
     ${claude ? html`<div class="ch-head">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ch-mode">${ico('chatPair', true)}${ico('code')}</span></div>
-      <nav>${row('compose','New chat',empty)}<div class="ch-row">${ico('plus')}Create<span class="ws-fill"></span>${ico('forward')}</div></nav>
+      <nav>${row('compose','New chat',empty)}<div class="ch-row">${ico('plus')}Create<span class="ws-fill"></span>${ico('next')}</div></nav>
       <div class="ch-pins">
         ${o.project ? html`<p class="ch-group">Pinned</p><div class="ch-row"><i class="ch-pin"></i><span class="ws-text">${o.project}</span></div>` : nothing}
         ${history}${!empty && o.project ? recent(o.label,true) : nothing}<div class="ch-row plain ch-muted">Show all</div>
@@ -220,6 +224,8 @@ function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, 
 export function chat(o: ChatOptions) {
   const kind = o.kind ?? 'claude-chat';
   const claude = kind === 'claude-chat', web = kind === 'chatgpt-web', codex = kind === 'codex-chat';
+  const icons = controls(claude, o.assetBase);
+  const { ico, glyph, down } = icons;
   const title = claude ? 'Claude' : codex ? 'Codex' : 'ChatGPT';
   const effort = o.model.match(/ (Extra High|High|Low|Medium|Max)$/)?.[1];
   const model = effort ? o.model.slice(0, -effort.length - 1) : o.model;
@@ -228,18 +234,18 @@ export function chat(o: ChatOptions) {
   const greeting = o.greeting || (claude ? 'How can I help?' : 'Where should we begin?');
   const placeholder = claude ? empty ? 'How can I help you today?' : 'Reply to Claude' : codex ? 'Work with Codex' : 'Ask ChatGPT';
   return html`<div class=${`ws ws-chat ws-${kind} ${claude ? '' : web ? 'gp gp-web' : 'gp gp-desktop'}`}>
-    ${sidebar(o, empty, claude, web, title)}
+    ${sidebar(o, empty, claude, web, title, icons)}
     <div class="ws-main" ?data-empty=${empty}>
       <div class="ch-bar" part="titlebar">
         ${web ? nothing : o.lights()}
         ${empty ? nothing : html`<strong class="ws-text">${o.label}</strong>${down}`}
         <span class="ws-fill"></span>
-        ${claude ? ico(empty ? 'ghost' : 'more') : html`${ico('share')}${ico('details')}${ico('sidebar')}`}
+        ${claude ? ico(empty ? 'ghost' : 'more') : html`${ico('share')}${ico('details')}${ico('right')}`}
       </div>
       <div class="ch-scroll" part="conversation">
         ${empty ? html`<p class="ch-col ch-greet" part="greeting">${claude ? mark : nothing}<span>${greeting}</span></p>` : html`<div class="ch-col ch-thread">
           ${o.prompt ? html`<p class="ch-bubble" part="prompt">${o.prompt}</p>` : nothing}
-          ${o.tool ? html`<p class="ch-tool" part="tool"><slot name="tool-icon">${claude ? nothing : glyph('monitor')}</slot><span class="ws-text">${o.tool}</span>${claude ? glyph('forward') : nothing}</p>` : nothing}
+          ${o.tool ? html`<p class="ch-tool" part="tool"><slot name="tool-icon">${claude ? nothing : glyph('monitor')}</slot><span class="ws-text">${o.tool}</span>${claude ? glyph('detail') : nothing}</p>` : nothing}
           ${o.app ? html`<div class="ch-frame" part="app"><div class="ws-stage" part="stage"><slot></slot></div></div>` : nothing}
           ${o.reply ? html`<p class="ch-reply" part="reply">${o.reply}</p>` : nothing}
           ${claude && (o.busy || o.reply) ? html`<p class=${o.busy ? 'ch-mark busy' : 'ch-mark'}>${mark}</p>` : nothing}
@@ -252,8 +258,8 @@ export function chat(o: ChatOptions) {
           ${ico('plus')}
           <div class="ch-tools">
             ${!claude && !web ? html`<span class="ws-text">${codex ? 'Approve for me' : ''}</span>${modelLabel}` : nothing}
-            ${ico('mic')}${claude ? down : nothing}
-            ${o.busy ? html`<span class="ch-stop" aria-label="Stop"><i></i></span>` : o.draft || web ? html`<span class=${o.draft ? 'ch-send' : 'ch-send idle'} aria-label="Send">${glyph('up')}</span>` : ico('wave')}
+            ${ico('mic')}${claude ? html`<span class="ch-small">${glyph('dictation')}</span>` : nothing}
+            ${o.busy ? html`<span class="ch-stop" aria-label="Stop">${glyph('stop')}</span>` : o.draft || web ? html`<span class=${o.draft ? 'ch-send' : 'ch-send idle'} aria-label="Send">${glyph('up')}</span>` : ico('wave')}
           </div>
         </div>
         ${claude ? html`<div class="ch-meta"><span class="ch-chip ch-project">${o.project || 'Project or folder'}${down}</span><span class="ws-fill"></span>${modelLabel}<span class="ch-chip">Auto</span></div>` : nothing}

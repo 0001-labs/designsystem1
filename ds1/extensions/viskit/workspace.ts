@@ -1,6 +1,6 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import type { WorkspaceKind } from './workspace-frame';
-import { glyph, ico } from './workspace-glyphs';
+import { symbols } from './workspace-glyphs';
 
 export const workspaceStyles = css`
   .ws svg { width:16px; height:16px; flex:none; }
@@ -39,7 +39,7 @@ export const workspaceStyles = css`
   .ws-claude .ws-input { min-height:44px; padding:0 6px; gap:6px; border-radius:14px; background:var(--ws-field); box-shadow:none; }
   .ws-claude .ws-input .ico { color:var(--ws-ink); }
   .ws-stop { display:grid; place-items:center; width:28px; height:28px; }
-  .ws-stop i { width:12px; height:12px; border-radius:3px; background:var(--ws-ink); }
+  .ws-claude .ws-stop svg { width:20px; height:20px; }
   .ws-claude .ws-meta { gap:20px; height:36px; font-size:13px; }
   .ws-claude .ws-meta b { font-weight:400; color:var(--ws-ink); }
   .ws-spin { width:14px; height:14px; border-radius:50%; border:2px solid var(--ws-line); border-top-color:#3b82f6; }
@@ -106,9 +106,14 @@ export const workspaceStyles = css`
   @container (max-width:520px) { .ws-claude .ws-pane .ws-bar > .lights, .ws-codex .ws-pane .ws-bar > .lights { display:flex; } }
 `;
 
-const row = (name: string | null, text: string, on = false, child = false) => html`<div class=${['ws-row', on ? 'on' : '', child ? 'child' : ''].join(' ')}>${name ? ico(name) : nothing}<span class="ws-text">${text}</span></div>`;
+function controls(family?: 'claude' | 'chatgpt', base?: string) {
+  const { ico, glyph } = symbols(family, base);
+  const row = (name: string | null, text: string, on = false, child = false) => html`<div class=${['ws-row', on ? 'on' : '', child ? 'child' : ''].join(' ')}>${name ? ico(name) : nothing}<span class="ws-text">${text}</span></div>`;
+  return { ico, glyph, row };
+}
 
 export interface WorkspaceOptions {
+  assetBase?: string;
   kind: WorkspaceKind; label: string; address: string; username: string; prompt: string; reply: string; model: string; project: string; pageTitle: string;
   items: string[];
   stageSize: { width: number; height: number } | null;
@@ -119,12 +124,13 @@ const thread = (o: WorkspaceOptions) => html`<div class="ws-thread">${o.prompt ?
 const stage = html`<div class="ws-stage" part="stage"><slot></slot></div>`;
 
 function claude(o: WorkspaceOptions) {
+  const { glyph, ico, row } = controls('claude', o.assetBase);
   const [name, plan] = o.username.split(' · ');
   const initial = (name.trim()[0] ?? 'A').toUpperCase();
   const [model, effort] = o.model.split(/ (?=Low$|Medium$|High$|Max$)/);
   return html`<div class="ws ws-claude">
     <aside class="ws-side">
-      <div class="ws-bar">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ws-mode">${ico('chat')}${ico('code', true)}</span></div>
+      <div class="ws-bar">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ws-mode">${ico('chatPair')}${ico('code', true)}</span></div>
       <nav>${row('plus', 'New')}${row('search', 'Search')}${row('stack', 'Artifacts')}${row('clock', 'Scheduled')}${row('plug', 'Plugins')}</nav>
       <p class="ws-group">${o.project || 'Sessions'}${o.project ? glyph('chevron') : nothing}</p>
       <div class="ws-row on"><span class="ws-text">${o.label}</span><span class="ico more">${glyph('more')}</span></div>${o.items.map(item => row(null, item))}
@@ -133,7 +139,7 @@ function claude(o: WorkspaceOptions) {
     <div class="ws-main">
       <div class="ws-bar ws-title">${o.lights()}<strong class="ws-text">${o.label}</strong>${ico('chevron')}<span class="ws-fill"></span>${ico('list', false, true)}${ico('terminal', false, true)}${ico('diff', false, true)}${ico('globe', true)}${ico('folder', false, true)}${ico('more')}</div>
       ${thread(o)}
-      <div class="ws-composer"><div class="ws-input">${ico('plus')}<span class="ws-text">⏎ to send, ⌘⏎ to queue for later</span><span class="ws-stop" aria-label="Stop"><i></i></span>${ico('mic')}</div><div class="ws-meta">${model ? html`<span><b>${model}</b>${effort ? html` ${effort}` : nothing}</span>` : nothing}<b>Auto</b><span class="ws-spin" aria-hidden="true"></span></div></div>
+      <div class="ws-composer"><div class="ws-input">${ico('plus')}<span class="ws-text">⏎ to send, ⌘⏎ to queue for later</span><span class="ws-stop" aria-label="Stop">${glyph('stop')}</span>${ico('mic')}</div><div class="ws-meta">${model ? html`<span><b>${model}</b>${effort ? html` ${effort}` : nothing}</span>` : nothing}<b>Auto</b><span class="ws-spin" aria-hidden="true"></span></div></div>
     </div>
     <section class="ws-pane">
       <div class="ws-pane-head">
@@ -146,6 +152,7 @@ function claude(o: WorkspaceOptions) {
 }
 
 function codex(o: WorkspaceOptions) {
+  const { glyph, ico, row } = controls('chatgpt', o.assetBase);
   return html`<div class="ws ws-codex">
     <aside class="ws-side">
       <div class="ws-bar">${o.lights()}<span class="ws-fill"></span>${ico('sidebar')}</div>
@@ -170,6 +177,7 @@ function codex(o: WorkspaceOptions) {
 }
 
 function figma(o: WorkspaceOptions) {
+  const { ico, row } = controls();
   const size = o.stageSize;
   const field = (name: string, value: string | number) => html`<span class="ws-field"><i>${name}</i>${value}</span>`;
   const section = (title: string, body: TemplateResult | typeof nothing = nothing) => html`<section class="ws-section"><header><span>${title}</span>${ico('plus')}</header>${body}</section>`;

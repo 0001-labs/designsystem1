@@ -1,4 +1,5 @@
-import { html, svg } from 'lit';
+import { html, nothing, svg, type TemplateResult } from 'lit';
+import { until } from 'lit/directives/until.js';
 
 const paths: Record<string, string> = {
   filter: 'M2 4h12M4 8h8M6 12h4', share: 'M3 9v3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9M8 10V2M5 5l3-3 3 3',
@@ -28,7 +29,57 @@ const paths: Record<string, string> = {
   text: 'M3 3h10M8 3v10', comment: 'M3 3h10v8H7l-3 3v-3H3Z', cursor: 'M3 2l10 5-4.5 1.5L7 13Z',
   play: 'M5 3l8 5-8 5Z', wave: 'M2.5 6.5v3M5.5 4v8M8.5 5.5v5M11.5 2.5v11M14 6.5v3', brush: 'M13.5 2.5 7 9M5.5 9.5a2 2 0 0 1 2 2c0 1.5-1.5 2.5-4.5 2.5.8-.8.5-1.6.5-2.5a2 2 0 0 1 2-2Z', code: 'M5 4 1 8l4 4M11 4l4 4-4 4', layer: 'M3 3h10v10H3ZM3 7h10',
 };
-export const glyph = (name: string) => name === 'more'
+const outline = (name: string) => name === 'more'
   ? svg`<svg viewBox="0 0 16 16" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg>`
   : svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d=${paths[name]}/></svg>`;
-export const ico = (name: string, on = false, extra = false) => html`<span class=${['ico', on ? 'on' : '', extra ? 'extra' : ''].join(' ')}>${glyph(name)}</span>`;
+
+const sheets = {
+  claude: { file: 'chat-claude-40a01e5c24b9.svg', integrity: 'sha256-QKAeXCS5oRyMJpxeV+AD49w2hXQgJLyvP8lifxB5nXA=' },
+  chatgpt: { file: 'chat-chatgpt-f18521d02891.svg', integrity: 'sha256-8YUh0CiRCoNOIiKkd6hVP9kBqNo4zm700L0gosuZmEc=' },
+};
+const aliases: Record<string, string> = { next: 'forward', detail: 'forward', dictation: 'chevron', right: 'sidebar' };
+
+async function loadSheet(url: string, integrity: string) {
+  const icons = new Map<string, TemplateResult>();
+  const response = await fetch(url, { integrity, credentials: 'omit' });
+  if (!response.ok) return icons;
+  const source = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+  for (const symbol of source.querySelectorAll('symbol[id]')) {
+    const paths = Array.from(symbol.querySelectorAll('path[d]'), path =>
+      svg`<path d=${path.getAttribute('d')} fill-rule=${path.getAttribute('fill-rule') ?? 'nonzero'}/>`);
+    if (paths.length) icons.set(symbol.id, svg`<svg viewBox=${symbol.getAttribute('viewBox')} aria-hidden="true" style="fill:currentColor;stroke:none">
+      <g transform=${symbol.id === 'right' ? 'translate(16 0) scale(-1 1)' : nothing}>${paths}</g>
+    </svg>`);
+  }
+  return icons;
+}
+
+type IconSheet = Awaited<ReturnType<typeof loadSheet>>;
+const cache = new Map<string, IconSheet | Promise<IconSheet>>();
+
+function artwork(family: keyof typeof sheets | undefined, base: string) {
+  if (!family || !base || typeof document === 'undefined') return;
+  const sheet = sheets[family];
+  const url = URL.parse(base.replace(/\/?$/, '/') + sheet.file, document.baseURI)?.href;
+  if (!url) return;
+  const cached = cache.get(url);
+  if (cached) return cached;
+  const pending = loadSheet(url, sheet.integrity).catch(() => new Map<string, TemplateResult>()).then(result => {
+    cache.set(url, result);
+    return result;
+  });
+  cache.set(url, pending);
+  return pending;
+}
+
+export function symbols(family?: keyof typeof sheets, base = '') {
+  const icons = artwork(family, base);
+  const glyph = (name: string) => {
+    const fallback = () => outline(aliases[name] ?? name);
+    return icons instanceof Promise
+      ? until(icons.then(result => result.get(name) ?? fallback()), fallback())
+      : icons?.get(name) ?? fallback();
+  };
+  const ico = (name: string, on = false, extra = false) => html`<span class=${['ico', on ? 'on' : '', extra ? 'extra' : ''].join(' ')}>${glyph(name)}</span>`;
+  return { glyph, ico };
+}
