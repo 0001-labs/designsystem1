@@ -1,7 +1,7 @@
 import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 import { keyed } from "lit/directives/keyed.js";
-import { contrastRatio, colorReader, composite, type RGBA } from "../1-root/constraints/text-contrast";
+import { contrastRatio, colorReader, composite, paintedParent, watchPaint, type RGBA } from "../1-root/constraints/text-contrast";
 import { define } from "../1-root/define";
 import { provideIcons } from "./ds-icon";
 import { avatarIcon } from "./generated/icon-avatar";
@@ -109,26 +109,17 @@ export class Avatar extends LitElement {
     this.fit = "cover";
     this.logo = this.mask = this.outlined = this.pending = this.plain = this.loaded = this.failed = false;
   }
-  private inkObserver?: MutationObserver;
+  private stopInk?: () => void;
   private inkFrame = 0;
-  private readonly queueInk = () => {
-    const view = this.ownerDocument.defaultView!;
-    if (!this.inkFrame) this.inkFrame = view.requestAnimationFrame(() => { this.inkFrame = 0; this.resolveInk(); });
-  };
   connectedCallback() {
     super.connectedCallback();
-    const view = this.ownerDocument.defaultView!;
-    this.inkObserver = new view.MutationObserver(this.queueInk);
-    for (let parent: Element | null = this; parent; parent = parent.parentElement ?? (parent.getRootNode() as ShadowRoot).host ?? null) {
-      this.inkObserver.observe(parent, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
-    }
-    view.addEventListener('load', this.queueInk, true);
+    this.stopInk ??= watchPaint(this, () => this.resolveInk());
   }
   disconnectedCallback() {
-    super.disconnectedCallback(); this.inkObserver?.disconnect();
-    const view = this.ownerDocument.defaultView!;
-    view.cancelAnimationFrame(this.inkFrame); this.inkFrame = 0;
-    view.removeEventListener('load', this.queueInk, true);
+    super.disconnectedCallback();
+    this.stopInk?.(); this.stopInk = undefined;
+    this.ownerDocument.defaultView?.cancelAnimationFrame(this.inkFrame);
+    this.inkFrame = 0;
   }
   protected willUpdate(changed: PropertyValues<this>) {
     if (changed.has("src")) {
@@ -147,11 +138,12 @@ export class Avatar extends LitElement {
     const frame = this.renderRoot.querySelector<HTMLElement>(".frame");
     if (!frame || !this.isConnected) return;
     if (this.ink || this.pending || this.plain) return;
-    const view = this.ownerDocument.defaultView!;
+    const view = this.ownerDocument.defaultView;
+    if (!view) return;
     const read = colorReader(this.ownerDocument);
     let fill = read(view.getComputedStyle(frame).backgroundColor);
     if (fill && fill[3] > 0) {
-      for (let parent: Element | null = this; parent && fill[3] < 1; parent = parent.parentElement ?? (parent.getRootNode() as ShadowRoot).host ?? null) {
+      for (let parent: Element | null = this; parent && fill[3] < 1; parent = paintedParent(parent)) {
         const background = read(view.getComputedStyle(parent).backgroundColor);
         if (background) fill = composite(fill, background);
       }
@@ -162,7 +154,12 @@ export class Avatar extends LitElement {
       if (frame.style.color !== ink) frame.style.color = ink;
       return;
     }
-    if (tries < 60) this.ownerDocument.defaultView!.requestAnimationFrame(() => this.resolveInk(tries + 1));
+    if (tries < 60 && !this.inkFrame) {
+      this.inkFrame = view.requestAnimationFrame(() => {
+        this.inkFrame = 0;
+        this.resolveInk(tries + 1);
+      });
+    }
   }
   render() {
     const src = this.src;

@@ -16,6 +16,29 @@ export function paintedParent(e: Element): Element | null {
   return e.assignedSlot ?? e.parentElement ?? (e.getRootNode() as ShadowRoot).host ?? null;
 }
 
+export function watchPaint(host: HTMLElement, resolve: () => void) {
+  const doc = host.ownerDocument, view = doc.defaultView;
+  if (!view) return;
+  let frame = 0;
+  const queue = () => {
+    if (frame || !doc.defaultView) return;
+    frame = view.requestAnimationFrame(() => {
+      frame = 0;
+      if (host.isConnected && doc.defaultView) resolve();
+    });
+  };
+  const observer = new view.MutationObserver(queue);
+  for (let node: Element | null = host; node; node = paintedParent(node)) {
+    observer.observe(node, { attributes: true, attributeFilter: ["class", "style", "data-theme", "theme"] });
+  }
+  view.addEventListener("load", queue, true);
+  return () => {
+    observer.disconnect();
+    doc.defaultView?.cancelAnimationFrame(frame);
+    doc.defaultView?.removeEventListener("load", queue, true);
+  };
+}
+
 export function colorReader(document: Document) {
   const cache = new Map<string, RGBA | null>();
   let context: CanvasRenderingContext2D | null | undefined;

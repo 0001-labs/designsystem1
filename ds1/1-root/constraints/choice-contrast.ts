@@ -1,30 +1,13 @@
-import { colorReader, composite, contrastRatio, paintedParent, TEXT_CONTRAST_MINIMUM, type RGBA } from "./text-contrast";
+import { colorReader, composite, contrastRatio, paintedParent, watchPaint, TEXT_CONTRAST_MINIMUM, type RGBA } from "./text-contrast";
 
 export class ChoiceContrast {
-  private observer?: MutationObserver;
-  private frame = 0;
+  private stop?: () => void;
   constructor(private readonly host: HTMLElement, private readonly controls: () => HTMLElement[]) {}
-  private queue = () => {
-    const view = this.host.ownerDocument.defaultView!;
-    if (!this.frame) this.frame = view.requestAnimationFrame(() => { this.frame = 0; this.resolve(); });
-  };
-  connect() {
-    if (this.observer) return;
-    const view = this.host.ownerDocument.defaultView!;
-    this.observer = new view.MutationObserver(this.queue);
-    for (let node: Element | null = this.host; node; node = paintedParent(node)) {
-      this.observer.observe(node, { attributes: true, attributeFilter: ["class", "style", "data-theme", "theme"] });
-    }
-    view.addEventListener("load", this.queue, true);
-  }
-  disconnect() {
-    this.observer?.disconnect(); this.observer = undefined;
-    const view = this.host.ownerDocument.defaultView!;
-    view.cancelAnimationFrame(this.frame); this.frame = 0;
-    view.removeEventListener("load", this.queue, true);
-  }
+  connect() { this.stop ??= watchPaint(this.host, () => this.resolve()); }
+  disconnect() { this.stop?.(); this.stop = undefined; }
   resolve() {
-    const view = this.host.ownerDocument.defaultView!;
+    const view = this.host.ownerDocument.defaultView;
+    if (!view || !this.host.isConnected) return;
     const read = colorReader(this.host.ownerDocument);
     for (const control of this.controls()) {
       control.style.removeProperty("--_ds-choice-ink");
