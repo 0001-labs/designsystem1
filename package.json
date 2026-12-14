@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.42",
+  "version": "0.6.43",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -157,7 +157,7 @@
   },
   "devDependencies": {
     "@0001-labs/aa": "0.14.1",
-    "@0001-labs/id-1": "4.0.11",
+    "@0001-labs/id-1": "8.0.0",
     "@ds-one/css-validate": "file:./packages/css-validate",
     "@types/node": "^20.0.0",
     "esbuild": "^0.27.0",
