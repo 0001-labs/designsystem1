@@ -156,7 +156,7 @@
     "lit": "^3.0.0"
   },
   "devDependencies": {
-    "@0001-labs/aa": "0.14.1",
+    "@0001-labs/aa": "0.14.9",
     "@0001-labs/id-1": "8.0.0",
     "@ds-one/css-validate": "file:./packages/css-validate",
     "@types/node": "^20.0.0",

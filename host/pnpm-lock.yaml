@@ -52,8 +52,8 @@ importers:
   app:
     dependencies:
       '@0001-labs/aa':
-        specifier: 0.14.1
-        version: 0.14.1
+        specifier: 0.14.9
+        version: 0.14.9
       '@0001-labs/design-system-1':
         specifier: 0.6.42
         version: 0.6.42(lit@3.3.3)
@@ -103,17 +103,9 @@ importers:
 
 packages:
 
-  '@0001-labs/aa@0.14.1':
-    resolution: {integrity: sha512-Cs52/3XFnhruMVsN/3uhYE0inf/BE7zTRCFC9J9zk7OTIlR+mabMKh4OOq64ir31PqDwQxRKR8v1M3LnKFI0ug==}
+  '@0001-labs/aa@0.14.9':
+    resolution: {integrity: sha512-ocV+JjK/l6f/2dBUxMGE1F5DUgkvYjeWmfRtX4YD7rra1BSkKWWvOP4HWqulyj6p1lOedqjtQQcfxohk8mXaLQ==}
     hasBin: true
-    peerDependencies:
-      convex: '>=1.30'
-      react: '>=19'
-    peerDependenciesMeta:
-      convex:
-        optional: true
-      react:
-        optional: true
 
   '@0001-labs/design-system-1@0.6.42':
     resolution: {integrity: sha512-qUcAJxG5yRsGv/LTsuZ9b8qZVEl0+abvSc9A4eJGWsoEKZpjaD4GOeTcRPCp5BFWvEemOxC2XvKZntx5hpBh6w==}
@@ -1950,9 +1942,8 @@ packages:
 
 snapshots:
 
-  '@0001-labs/aa@0.14.1':
+  '@0001-labs/aa@0.14.9':
     dependencies:
-      lit: 3.3.3
       yjs: 13.6.33
 
   '@0001-labs/design-system-1@0.6.42(lit@3.3.3)':
