@@ -87,6 +87,31 @@ try {
 
   await checkPageGrid(consumer);
 
+  const { inspectLinkFocus } = await import(pathToFileURL(join(installed, 'dist/1-root/constraints/field-focus.js')).href);
+  const link = { matches: selector => selector.includes('a[href]') && selector.includes(':focus-visible') };
+  const style = { getPropertyValue: () => '', outlineStyle: 'auto', outlineWidth: '3px', boxShadow: 'none', textDecorationLine: 'none' };
+  const rules = [];
+  const focusPage = {
+    documentElement: {}, querySelectorAll: () => [], styleSheets: [{ cssRules: rules }],
+    activeElement: { shadowRoot: { activeElement: link } },
+    defaultView: { matchMedia: () => ({ matches: false }), getComputedStyle: () => style },
+  };
+  assert.equal(inspectLinkFocus(focusPage).length, 1, 'Native link outline in a shadow root');
+  style.outlineStyle = 'none';
+  assert.equal(inspectLinkFocus(focusPage).length, 1, 'Missing focus indicator');
+  style.textDecorationLine = 'underline';
+  assert.deepEqual(inspectLinkFocus(focusPage), []);
+  style.textDecorationLine = 'none';
+  style.boxShadow = 'rgb(0, 0, 0) 0px 2px 0px 0px';
+  assert.deepEqual(inspectLinkFocus(focusPage), []);
+  style.boxShadow = 'rgb(0, 0, 0) 0px 0px 0px 2px';
+  assert.equal(inspectLinkFocus(focusPage).length, 1, 'Boxed shadow around a wordmark');
+  focusPage.activeElement = null;
+  rules.push({ selectorText: '.wordmark:focus-visible', style: { ...style, boxShadow: 'none', filter: 'brightness(0.6)' } });
+  assert.equal(inspectLinkFocus(focusPage).length, 1, 'Wordmark darkening without moving focus');
+  focusPage.defaultView.matchMedia = () => ({ matches: true });
+  assert.deepEqual(inspectLinkFocus(focusPage), [], 'Keep the system focus indicator in forced colours');
+
   const iconModule = 'dist/2-core/generated/icons-extra.js';
   const chunk = files.find(file => /^package\/dist\/icons-extra-[\w-]+\.js$/.test(file));
   assert.ok(chunk, 'Missing deferred icon chunk');

@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
 
 :root {
+  --sf: var(--ds-sf);
   --workbench-ink: #171717;
   --workbench-muted: #737373;
   --workbench-line: #d8d8d5;

@@ -5,11 +5,26 @@ export function docsThemeFromMessage(data: unknown): 'light' | 'dark' | null {
   return message.theme === 'light' || message.theme === 'dark' ? message.theme : null;
 }
 
-export function initializeDocsEmbed() {
+function initializeDocsEmbed() {
   if (window.parent === window || new URLSearchParams(window.location.search).get('embed') !== 'docs') return;
 
+  let parentRoot: HTMLElement;
+  try { parentRoot = window.parent.document.documentElement; } catch { return; }
   const root = document.documentElement;
   root.dataset.docsEmbed = '';
+  root.setAttribute('data-ds-scaling-managed', '');
+  const follow = () => {
+    const scale = getComputedStyle(parentRoot).getPropertyValue('--ds-sf').trim() || '1';
+    root.style.setProperty('--ds-sf', scale);
+    root.toggleAttribute('data-mobile', parentRoot.hasAttribute('data-mobile'));
+  };
+  follow();
+  window.parent.addEventListener('scaling-changed', follow);
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) window.parent.removeEventListener('scaling-changed', follow);
+  });
+  window.addEventListener('resize', follow);
+
   const applyTheme = (theme: 'light' | 'dark') => {
     root.dataset.docsTheme = theme;
     root.style.colorScheme = theme;
@@ -24,15 +39,4 @@ export function initializeDocsEmbed() {
   window.parent.postMessage({ type: 'ds1:docs-ready' }, window.location.origin);
 }
 
-export function followDocsScale() {
-  const root = document.documentElement;
-  const follow = () => {
-    const scale = getComputedStyle(window.parent.document.documentElement).getPropertyValue('--sf').trim() || '1';
-    root.style.setProperty('--sf', scale);
-    root.toggleAttribute('data-mobile', window.parent.document.documentElement.hasAttribute('data-mobile'));
-  };
-  root.setAttribute('data-ds-scaling-managed', '');
-  root.style.setProperty('--ds-sf', 'var(--sf, 1)');
-  follow();
-  window.addEventListener('resize', () => requestAnimationFrame(follow));
-}
+initializeDocsEmbed();

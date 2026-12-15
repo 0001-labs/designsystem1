@@ -13,7 +13,7 @@ A destination is a link and an action is a button. Every link here is a real `<a
 
 ## A text link
 
-`.ds-link` (from `controls.css`) is a link in running text: the text's own ink, underlined by a hairline 2px below the letters. The line turns to the full ink under the pointer, a visited link is drawn in the muted ink, and keyboard focus shows the shared focus ring. Its words keep their sentence case.
+`.ds-link` in `controls.css` keeps the surrounding text colour and sentence case. A hairline sits 2px below the letters and turns to full ink under the pointer. Visited links use muted ink. Keyboard focus thickens the underline to 2px and keeps the text colour.
 
 <a class="ds-link" href="/icons/">Browse the icons</a>
 
@@ -30,7 +30,7 @@ A destination is a link and an action is a button. Every link here is a real `<a
 
 ## A plain text link
 
-Add `ds-link--plain` for a text link without an underline, including on hover. Use it in clearly labelled navigation or related-component lists. It keeps the normal link behaviour, visited colour and visible keyboard focus.
+Add `ds-link--plain` in clearly labelled navigation or lists of related components. The underline appears only on keyboard focus. The link keeps its normal behaviour and visited colour.
 
 <p class="not-content" data-ds-not-prose>Example uses <a class="ds-link ds-link--plain" href="/4-page/footer/">Footer</a> · <a class="ds-link ds-link--plain" href="/1-root/prose/">Prose</a> · <a class="ds-link ds-link--plain" href="/3-unit/table/">Table</a></p>
 

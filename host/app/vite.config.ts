@@ -9,7 +9,10 @@ export default defineConfig({
     outDir: "../dist/app",
     emptyOutDir: true,
     rollupOptions: {
-      output: { entryFileNames: chunk => chunk.name === "architecture-document" ? "docs/architecture.js" : "assets/[name]-[hash].js" },
+      output: {
+        strictExecutionOrder: true,
+        entryFileNames: chunk => chunk.name === "architecture-document" ? "docs/architecture.js" : "assets/[name]-[hash].js",
+      },
       input: [resolve(__dirname, "index.html"), resolve(__dirname, "src/docs/architecture-document.ts")],
     },
   },
