@@ -211,11 +211,6 @@ body.sidebar-open {
 }
 .main-pane footer .pagination-links a:hover { background: var(--ds-row-fill-hover); }
 .main-pane footer .pagination-links a:active { background: var(--ds-row-fill-press); }
-.main-pane footer .pagination-links a:focus-visible {
-  outline: calc(2px * var(--ds-sf)) solid var(--ds-text-color);
-  outline-offset: calc(-2px * var(--ds-sf));
-}
-
 .docs-navigation, .docs-sidebar { box-sizing: border-box; padding-block-start: calc(var(--ds-unit) / 2); }
 .right-sidebar-panel, .docs-toc { padding: var(--ds-unit) var(--ds-unit) 0; }
 

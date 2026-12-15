@@ -25,7 +25,7 @@
   .forum p, .forum h1, .forum h2, .forum ul, .forum dl, .forum dd, .forum blockquote, .forum pre { margin: 0; }
   .forum a { color: var(--link); text-decoration: none; }
   .forum a:hover { text-decoration: underline; color: #d31141; }
-  .forum a:focus-visible, .forum button:focus-visible, .forum input:focus-visible, .forum textarea:focus-visible { outline: 2px solid #d31141; outline-offset: 1px; }
+  .forum button:focus-visible, .forum input:focus-visible, .forum textarea:focus-visible { outline: 2px solid #d31141; outline-offset: 1px; }
   .pb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* The board: a white panel, three squares in from the window on a computer, every block a square apart. */

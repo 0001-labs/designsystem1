@@ -23,32 +23,16 @@ An application stands in one frame, edge to edge in the window. A bar two square
 </ds-app>
 ```
 
-Start the scale first, in the document’s first module, before anything else draws, so the first paint is already on whole squares. `ds-app` starts it too, but an app that starts it itself never draws a frame at another scale first:
-
-```ts
-import { startAppScale } from "@0001-labs/design-system-1/ds1/4-page/app-scale";
-startAppScale({ anchor: "top" });
-```
+The app and the page use the same [desktop grid](/1-root/scaling/#desktop-aligned) from the first draw. Press G five times to inspect it.
 
 ### From the package
 
-The package exports its source, `ds1/*`, as written: modules are imported without their `.ts` ending, so a Vite app resolves the folder itself and TypeScript finds it the same way, and the package stays out of Vite's prebundling so the frame's styles load as the components ask for them:
+Load the stylesheet and the frame in your first module.
 
 ```ts
-// vite.config.ts
-import { fileURLToPath } from "node:url";
-export default {
-  resolve: { alias: [{ find: "@0001-labs/design-system-1/DS1", replacement: fileURLToPath(new URL("./node_modules/@0001-labs/design-system-1/DS1", import.meta.url)) }] },
-  optimizeDeps: { exclude: ["@0001-labs/design-system-1"] },
-};
+import "@0001-labs/design-system-1/styles";
+import "@0001-labs/design-system-1/ds1/4-page/ds-app";
 ```
-
-```json
-// tsconfig.json, under compilerOptions
-"paths": { "@0001-labs/design-system-1/ds1/*": ["./node_modules/@0001-labs/design-system-1/ds1/*"] }
-```
-
-### Before it is ready
 
 `one.css` (through `grid.css`) draws the frame before its script has run: the window, the bar's paper and hairline, and what it holds out of sight, so the first paint is already the frame. `await app.updateComplete` settles once the frame and the view under its bar have both drawn, when everything slotted stands in its place and can be measured.
 
@@ -69,9 +53,9 @@ The frame is a [View](/4-page/page/) in the `inspector` layout under a bar, so i
 
 ## On the scaled desktop
 
-The frame stands on [Desktop aligned](/1-root/scaling/#desktop-aligned): on a computer the scale moves slightly so the window is a whole number of squares wide, and the first row starts at the top edge. The bar takes two whole squares. Any partial row falls at the bottom. The shared components follow the same scale, so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across. Set `grid-anchor="bottom"` to put the partial row at the top instead. Set the same anchor in the early startup call when the view starts the scale before the frame connects.
+The frame stands on [Desktop aligned](/1-root/scaling/#desktop-aligned): on a computer the scale moves slightly so the window is a whole number of squares wide, and the first row starts at the top edge. The bar takes two whole squares. Any partial row falls at the bottom. The shared components follow the same scale, so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across. Set `grid-anchor="bottom"` to put the partial row at the top instead.
 
-Two scales must not run at once. Remove a view's own `startScaling()` when it moves into the frame, and any pin such as `--ds-sf: 1` that holds the components at another scale. The root carries `data-ds-scaling-managed`, so the device module reads the frame's scale instead of putting its own. `fixed-scale` leaves the scale to the view altogether, for a frame drawn inside something that sets its own.
+An embedded frame with `fixed-scale` inherits the scale of its surrounding surface. The page keeps its own grid.
 
 ## Resizable panes
 
@@ -122,7 +106,7 @@ document.querySelector('ds-app').apps = [
 | `resize-key` | `ds-app:` and the name | Where the widths are remembered. |
 | `drawer-label` | `Menu` | The menu button's and drawer's name, a translation key. |
 | `grid-anchor` | `top` | The edge where the desktop grid starts. `bottom` moves the partial row above the frame. |
-| `fixed-scale` | false | Leaves the scale to the view: the frame starts no scale of its own. |
+| `fixed-scale` | false | Inherits the surrounding scale in an embedded frame. |
 | `flush` | false | The work runs to its pane's edges, for a wall of pictures or a canvas; the navigation and the inspector keep their room. |
 | `flow` | false | The view is the document: the window scrolls it under a bar that stays at the top. |
 | `apps` | none | The apps the name leads to, `{ name, href }[]`; see Between apps. |

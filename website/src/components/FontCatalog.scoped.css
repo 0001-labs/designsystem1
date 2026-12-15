@@ -51,7 +51,7 @@
   .face-regular-jp { font-family: var(--ds-typeface-regular-jp); }
   .face-regular-zh-hans { font-family: var(--ds-typeface-regular-zh-hans); }
   .face-regular-zh-hant { font-family: var(--ds-typeface-regular-zh-hant); }
-  .font-catalog :is(a, button, [contenteditable]):focus-visible { outline: 2px solid currentColor; outline-offset: calc(4px * var(--ds-sf)); }
+  .font-catalog :is(button, [contenteditable]):focus-visible { outline: 2px solid currentColor; outline-offset: calc(4px * var(--ds-sf)); }
   @media (max-width: 50rem) {
     .development-details > div { grid-template-columns: 1fr; margin-bottom: var(--square); }
   }

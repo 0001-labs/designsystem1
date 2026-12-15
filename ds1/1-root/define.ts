@@ -1,3 +1,4 @@
+import './scaling';
 import { componentIds } from './component-ids';
 import { noteComponent } from './live';
 

@@ -93,11 +93,6 @@ a.ds-button[aria-disabled="true"] {
   text-decoration: none;
 }
 
-.ds-link:focus-visible {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: 1px;
-}
-
 .ds-link[aria-disabled="true"] {
   cursor: default;
   opacity: 0.5;

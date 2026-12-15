@@ -19,7 +19,7 @@
   }
   .wk a { color: var(--link); text-decoration: none; }
   .wk a:hover { text-decoration: underline; }
-  .wk a:focus-visible, .wk button:focus-visible, .wk input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+  .wk button:focus-visible, .wk input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
   .wk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   .wk-logo { grid-column: 2 / span 10; grid-row: 2 / span 4; display: grid; grid-template-columns: calc(4 * var(--u)) 1fr; gap: calc(var(--u) / 2); align-items: center; color: var(--ink) !important; }

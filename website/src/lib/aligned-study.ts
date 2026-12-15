@@ -1,5 +1,3 @@
-import { startScaling } from '../../../ds1/1-root/scaling';
-
 export interface Squares {
   unit: number;
   across: number;
@@ -34,7 +32,6 @@ let started = false;
 export function startStudy(): Squares {
   if (!started) {
     started = true;
-    startScaling({ desktop: 'aligned' });
     let frame = 0;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(frame);

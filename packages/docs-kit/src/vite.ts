@@ -33,7 +33,7 @@ export function kitPlugins(config: SiteConfig, urls?: UrlRegistry): Plugin[] {
       load(id) {
         if (!id.startsWith(`\0${ENTRY}`)) return;
         const files: string[] = JSON.parse(Buffer.from(new URL(id.slice(1), 'virtual:/').searchParams.get('f')!, 'base64url').toString());
-        return files.map(file => `import ${JSON.stringify(file)};`).join('\n');
+        return ['@ds1/1-root/scaling', ...files].map(file => `import ${JSON.stringify(file)};`).join('\n');
       },
     },
     ...(urls ? [{

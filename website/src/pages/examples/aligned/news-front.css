@@ -14,7 +14,6 @@
   .nf p, .nf h2, .nf h3, .nf h4, .nf ul, .nf ol, .nf dl, .nf dd, .nf figure { margin: 0; padding: 0; }
   .nf a { color: inherit; text-decoration: none; }
   .nf a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: calc(3px * var(--ds-sf)); }
-  .nf a:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 
   .nf-util { grid-column: 2 / -2; grid-row: 1; display: flex; gap: calc(2 * var(--u)); color: var(--soft); font-size: calc(12px * var(--ds-sf)); border-bottom: 1px solid var(--rule); box-sizing: border-box; }
   .nf-util-end { margin-left: auto; display: flex; gap: var(--u); }

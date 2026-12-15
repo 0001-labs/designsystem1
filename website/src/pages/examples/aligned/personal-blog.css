@@ -17,7 +17,6 @@
   .blog a { color: #2a5db0; }
   .blog a:visited { color: #8a3a8a; }
   .blog a:hover { color: #e05a00; }
-  .blog a:focus-visible { outline: 1px dotted #333; outline-offset: 1px; }
 
   .pb-page {
     grid-row: 2; background: #fff; box-shadow: 0 0 0 1px #8ea3cf, calc(4px * var(--ds-sf)) calc(4px * var(--ds-sf)) 0 rgb(60 80 140 / 0.25);

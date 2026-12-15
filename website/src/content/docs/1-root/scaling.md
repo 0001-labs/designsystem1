@@ -3,22 +3,22 @@ title: Scaling
 description: The page's scale, --ds-sf, for phones and tablets, Desktop aligned for a computer, put on before the first paint
 ---
 
-Every measure in Design system 1 is a number of squares multiplied by `--ds-sf`. The scaling module (`ds1/1-root/scaling.ts`) works the scale out and puts it on the page.
+Every measure in Design system 1 is a number of squares multiplied by `--ds-sf`. Design system 1 sets the scale as soon as its module loads. Press G five times to see the grid. Repeat to hide it or press Escape.
 
 ## The rule
 
-- **A computer stays at 1**, however narrow its window. A narrow window rearranges the layout with media queries; it does not scale. A page that asks for [Desktop aligned](#desktop-aligned) moves the scale slightly, so the window is whole squares wide.
+- **A computer** uses [Desktop aligned](#desktop-aligned) at every width. Each row fills the window with whole squares, starting at the top edge.
 - **A phone or a tablet** is drawn as if the screen were 280 units wide: the scale is the page's width (without its scroll bar) over 280, never under 0.75 or over 2. A 375px phone gets 1.339, so everything is a third larger.
 - A phone or tablet is a mobile browser, or a screen that takes touch and whose shorter side is at most 820px.
 
 ## Which screens scale
 
-Before it works out a scale, the module decides whether the page is on a phone or a tablet. That decision is the only one it needs about the device, and it makes it itself, with nothing imported:
+Before it works out a scale, the module decides whether the page is on a phone or a tablet. That decision is the only one it needs about the device, and it makes it automatically.
 
 1. **The browser says it is mobile.** The user agent names a phone or tablet: `Mobile`, `Android`, `iPhone`, `iPad`, `iPod`, `Windows Phone`, `Kindle`, `Silk`, `Opera Mini`, `Tablet` and the like.
 2. **Or the screen takes touch and is small enough.** It reports more than one touch point (`navigator.maxTouchPoints > 1`) and the shorter side of the window is at most 820px. An iPad that reports itself as a Mac is caught here when its shorter side is 820px or less, and so is a phone browser asking for the desktop site. A larger iPad in desktop mode, 1024px on its shorter side, counts as a computer.
 
-Either one makes it a phone or a tablet: the page scales, and the root gets `data-mobile`. Neither makes it a computer: `--ds-sf` stays 1 and `data-mobile` is taken off. A touch-screen laptop whose window is wider and taller than 820px stays a computer, and so does a computer's window made as narrow as a phone's.
+Either one makes it a phone or a tablet: the page scales, and the root gets `data-mobile`. Otherwise the root gets `data-desktop-aligned` and the desktop scale. A touch-screen laptop whose window is wider and taller than 820px stays a computer, and so does a computer's window made as narrow as a phone's.
 
 The check runs again with every resize and turn, so a tablet's split-screen view is decided afresh. The scale itself never tells a phone from a tablet; both follow the same rule, and only the cap at 2 sets a tablet apart.
 
@@ -36,7 +36,7 @@ A phone is always fourteen squares wide. 280 units are fourteen squares of 20, s
 | 402px | 1.436 | 28.71px | 20.1px | 14 |
 | 430px | 1.536 | 30.71px | 21.5px | 14 |
 | 768px | 2 | 40px | 28px | 19.2 |
-| A computer, any width | 1 | 20px | 14px | the window's width over 20 |
+| A 1447px desktop | 1.00486 | 20.097px | 14.07px | 72 |
 
 - **The scale stops at 2.** From 560px across, a tablet or a phone turned on its side keeps a 40px square and gains squares instead, so the layout's wider arrangements (its media queries) take over there as they do on a computer.
 - **It does not go under 0.75.** Below 210px the square stays at 15px rather than shrink further, so fewer than fourteen fit across.
@@ -48,39 +48,32 @@ Without `snap` the scale keeps three decimals, so a square on a 375px phone is 2
 
 ## Put it on the page
 
-Call `startScaling()` before the page renders, so the first paint is already to scale:
+Use the [standard installation](/getting-started/installation/) in the document head. The package, `ds1.js`, individual components and the [App frame](/4-page/app/) share one page scale and grid shortcut. A standalone page that needs only scaling and inspection can import the smaller module.
 
 ```ts
-import { startScaling } from './ds1/1-root/scaling';
-
-startScaling();
+import '@0001-labs/design-system-1/ds1/1-root/scaling';
 ```
 
-It sets `--ds-sf` on the root element, and `data-mobile` on a phone or tablet, and follows every resize and turn of the screen. It returns a function that stops following. `applyScaling()` does the same once and returns the factor.
+The module sets `--ds-sf` immediately and recalculates it on resize and rotation. The page keeps following the window. Use `startScaling(options)` to customise the calculation. Its return value clears that configuration. Use `applyScaling(options)` for a single measurement.
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `snap` | none | `"layout"` rounds the scale so a square is a whole number of the 1/64px steps browsers lay pages out in; long runs of rows stay on lines drawn exactly. `"pixel"` rounds it down so a square is a whole number of device pixels, which keeps every grid line and hairline sharp. |
-| `baseWidth`, `minScale`, `maxScale` | 280, 0.75, 2 | The rule above. |
-| `mode` | `"auto"` | `"fixed"` keeps the scale at 1. |
-| `desktop` | none | `"aligned"` puts a computer's window on whole squares; see [Desktop aligned](#desktop-aligned). |
-| `columns` | none | With Desktop aligned, `"even"` takes an even number of squares across, so a centred column stands on whole squares. |
+| `snap` | none | On phones and surfaces, `"layout"` rounds to a 1/64px layout step and `"pixel"` rounds down to a device pixel. |
+| `baseWidth`, `minScale`, `maxScale` | 280, 0.75, 2 | Width and scale limits for phones and surfaces. |
+| `mode` | `"auto"` | `"fixed"` keeps a phone or surface at 1. Desktop pages always fit whole squares. |
+| `columns` | nearest fit | `"even"` puts a desktop grid line at the window's centre. |
 | `leftover` | `"bottom"` | The edge that takes any height left after the whole rows. |
-| `root` | the document's root | The element that receives `--ds-sf` and `data-mobile`. With an element `surface`, the element that receives that surface's `--ds-sf`. |
-| `surface` | none | Scale a surface to its own width instead; see below. |
-
-```ts
-startScaling({ snap: 'layout' });
-```
+| `root` | document root | The element that receives the scale. |
+| `surface` | none | Measure a surface by its own width. |
 
 ## A surface with a scale of its own
 
 A phone drawn on a page, such as a prototype in a frame, scales to its own width rather than the window's, on any device, a computer too:
 
 ```ts
-startScaling({ surface: document.querySelector('.phone'), snap: 'pixel' });
-// Or every element marked data-ds-surface:
-startScaling({ surface: true });
+import { startScaling } from '@0001-labs/design-system-1/ds1/1-root/scaling';
+
+const stop = startScaling({ surface: true, snap: 'pixel' });
 ```
 
 ```html
@@ -95,13 +88,7 @@ The surface's width must not depend on its own `--ds-sf`: give it a width of the
 
 ## Desktop aligned
 
-A phone is always fourteen squares wide, so its page ends on a square at both sides. A computer's window is any width: at 1447px it holds 72.35 squares, and the right edge cuts through one. Desktop aligned gives a computer the same exactness. It is opt-in:
-
-```ts
-startScaling({ desktop: 'aligned' });
-```
-
-**Across, the scale moves to the nearest whole number of squares.** Fewer squares would draw the page slightly larger and one more would draw it slightly smaller; the count whose scale is closer to 1 is taken, and `--ds-sf` is the window's width over that many squares. The change is small, under one percent from 1000px across, and it is worked out again with every resize.
+**Each row fits the window.** At 1447px, a fixed 20px square would leave 7px at the right edge. Design system 1 divides the width by 72 instead. Each square is about 20.097px wide. The calculation compares the two neighbouring column counts and picks the scale closest to 1.
 
 **Rows start at the top edge.** The window width sets the size of a square. Any height left below the last whole row is less than one square.
 
@@ -122,28 +109,17 @@ On a computer the root gets `data-desktop-aligned` and four values:
 
 The grid overlay and the page share the same top edge. A layout that uses only whole rows can set its height to `calc(var(--ds-grid-rows) * var(--ds-grid-unit))`.
 
-- **A square is rarely a whole pixel.** At 1447px it is 20.097px. The squares still add up to exactly the window, and borders stay sharp, but the overlay's lines can soften a little. `snap` rounds the scale as on a phone, for sharp lines and a fit that is no longer exact.
-- **The scroll bar's room is kept.** `grid.css` sets `scrollbar-gutter: stable` on the root, so a scroll bar that comes and goes never changes the width the scale is worked out from.
-- **Phones and tablets keep their own rule.** There the option does nothing: fourteen squares across, and none of the values above.
+Desktop squares keep their exact width even when it falls between pixels. The stylesheet reserves room for the scrollbar before measurement. On a phone or tablet the desktop values clear and the screen width sets the scale.
 
-For an [App frame](/4-page/app/#on-the-scaled-desktop), set `grid-anchor="top"` or `grid-anchor="bottom"`. With `startScaling()`, pass `leftover: 'top'` to anchor the grid at the bottom. The root then sets `--ds-grid-top`, and the body takes the extra space as top padding.
+For a centred column, `startScaling({ columns: 'even' })` keeps the centre on a grid line. To anchor a frame at the bottom, use `grid-anchor="bottom"` or `leftover: 'top'`. The extra height goes above the first row as `--ds-grid-top`.
 
-A page centred in the window, with its column in the middle, asks for an even count: `startScaling({ desktop: 'aligned', columns: 'even' })`, or `setScalingConfig({ desktop: 'aligned', columns: 'even' })` where the device module scales the page. The window's middle is then a line, so a centred column an even number of squares wide starts and ends on lines at every width. The scale moves a little further for it, at most two squares across the window.
-
-`alignedGrid(width, height, snap, pixelRatio, columns)` is the calculation alone, returning the scale, the columns, the rows and the leftover. See it at work on the [Desktop aligned example](/examples/desktop-aligned/): resize the window, and turn the mode off to compare. The [field grids example](/examples/desktop-aligned-grids/) lays pictures out on field grids of whole squares, after the Swiss grid systems: each picture fills whole fields with its caption on the square below, and a picture can run to the window's edge. The [Multitrack workbench](/start-here/examples/workbenches/) is a whole tool on it: its panes, tracks and beat grid are whole squares measured from the top.
-
-**Every application stands on it in the [App frame](/4-page/app/).** `ds-app` starts Desktop aligned through `startAppScale()` (`4-page/app-scale.ts`), which also marks the root `data-ds-scaling-managed`, so the device module reads that scale instead of putting its own. Its bar is two squares high from the top edge. Call `startAppScale()` first in an app's entry module, and never a second `startScaling()` beside it: two scales on one page fight.
+Resize the [Desktop aligned example](/examples/desktop-aligned/) to watch the measurements change. The [field grids example](/examples/desktop-aligned-grids/) fits pictures and captions to whole squares. The [Multitrack workbench](/start-here/examples/workbenches/) uses the same grid for its panes, tracks and beats.
 
 ## In the styles
 
 Write lengths as squares or `calc(Npx * var(--ds-sf))`, never bare pixels, except hairlines. `[data-mobile]` on the root marks a phone or tablet for the few rules that differ there.
 
-Shared components read their own `--ds-sf`, which stays 1 so an embedded document keeps its scale. A page whose components follow the phone's scale sets it from the page's:
-
-```css
-:root {
-}
-```
+Shared components inherit the page scale. Inside a marked surface they inherit its local scale.
 
 ## The margin after scaling
 
@@ -154,8 +130,8 @@ The column is whole squares, never more than its measure, with at least a square
 ```css
 body {
   --column: min(
-    calc(28 * var(--ds-1)),
-    calc(2 * round(down, (100% - 2 * var(--ds-1)) / 2, var(--ds-1)))
+    calc(28 * var(--ds-unit)),
+    calc(2 * round(down, (100% - 2 * var(--ds-unit)) / 2, var(--ds-unit)))
   );
 }
 main {
@@ -163,7 +139,7 @@ main {
 }
 ```
 
-`--ds-1` is one square, `calc(20px * var(--ds-sf))`. On a 768px tablet, at a 40px square, the room is 19.2 squares: the column takes sixteen and the 1.6 squares left on each side are shared equally, so the column stays centred on the grid.
+`--ds-unit` is one square, `calc(20px * var(--ds-sf))`. On a 768px tablet, at a 40px square, the room is 19.2 squares: the column takes sixteen and the 1.6 squares left on each side are shared equally, so the column stays centred on the grid.
 
 On a phone the content then stands a little past the column's edges, by `--ds-page-bleed`, while the column and the grid's lines stay where they are. Lists and prose get a slightly longer line on the narrowest screens, with the square of margin still reading as the page's edge:
 
@@ -179,7 +155,3 @@ On a phone the content then stands a little past the column's edges, by `--ds-pa
 ```
 
 The bleed is multiplied by `--ds-sf` like every other measure, so it is 5.36px on a 375px phone. [View](/4-page/page/) takes the same `--ds-page-bleed`: its padding is a square less the bleed, and its column grows by the bleed on each side.
-
-## Copying it
-
-The module imports nothing. Sync 1's `root` export copies it alone with `"modules": ["scaling"]`, as `1-root/scaling.ts` (`"scriptsTo"` puts it in a folder apart from the stylesheets); see [Root](/).

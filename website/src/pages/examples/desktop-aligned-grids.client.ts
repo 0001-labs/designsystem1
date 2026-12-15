@@ -1,19 +1,12 @@
       import '../../../../ds1/2-core/ds-button';
       import '../../../../ds1/2-core/ds-switch';
       import '../../../../ds1/3-unit/ds-tabs';
-      import '../../../../ds1/1-root/grid';
-      import { startScaling } from '../../../../ds1/1-root/scaling';
 
-      startScaling({ desktop: 'aligned' });
-
-      /** A picture or words on the fields from `column`, `row` (counted from 1), `columns` × `rows` fields large. */
       interface Piece {
         at: [column: number, row: number, columns?: number, rows?: number];
         picture?: string;
         alt?: string;
-        /** Words under the picture, on the square below its fields. */
         caption?: string;
-        /** The picture runs on to the window's right edge, its foot, or both. */
         bleed?: 'right' | 'bottom' | 'both';
         title?: string;
         words?: string;
@@ -77,7 +70,6 @@
         },
       ];
 
-      /** The narrowest and lowest a field may be before the plate gives up its grid and runs as a column. */
       const SQUARE = 20, MARGIN = 2, TOP = 2, MIN_WIDTH = 5, MIN_HEIGHT = 4;
       const root = document.documentElement;
       const page = document.getElementById('page')!;
@@ -105,7 +97,6 @@
         build();
       }
 
-      /** The window in squares: whole under Desktop aligned; on a phone, its fourteen. */
       function squares() {
         const style = getComputedStyle(root);
         const unit = SQUARE * (Number(style.getPropertyValue('--ds-sf')) || 1);
@@ -130,7 +121,6 @@
         return `<div class="piece words${item.accent ? ' accent' : ''}" style="${place}">${title}${words}${small}</div>`;
       }
 
-      /** Puts the plate's pieces on the page, once a plate: a resize only measures the fields again. */
       function build() {
         const plate = PLATES[current];
         page.dataset.plate = String(current);

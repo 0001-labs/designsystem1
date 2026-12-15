@@ -13,10 +13,10 @@ const writingSheets = { prose: 'prose.css', cjk: 'cjk.css', material: 'material.
 const askedSheets = options => Object.entries(writingSheets).filter(([flag]) => options[flag]).map(([, file]) => file);
 const rootFonts = ['GT-America-Standard-Regular.woff2', 'GT-America-Standard-Medium.woff2', 'GT-America-Compressed-Regular.woff2', 'GT-Canon-M-Standard-Medium-Trial.woff2', ...arrowAssets, 'Iosevka-Regular.woff2', 'Iosevka-LICENSE.md'];
 const rootModules = {
-  grid: ['grid.ts', 'constraints/layout-inspector.ts', 'constraints/grid-fit.ts', 'constraints/constraint-panel.ts', 'constraints/constraint-shortcut.ts', 'constraints/constraint-site.ts', 'constraints/constraints.ts', 'constraints/fault-lines.ts', 'constraints/button-label.ts', 'constraints/tag-label.ts', 'constraints/text-contrast.ts', 'constraints/word-wrap.ts', 'constraints/window-shape.ts', 'scaling.ts', 'constraints/contrast-watch.ts', 'constraints/contrast-selectors.ts', 'failures.ts'],
+  grid: ['grid.ts'],
   'grid-fit': ['constraints/grid-fit.ts'],
   'layout-inspector': ['constraints/layout-inspector.ts'],
-  constraints: ['constraints/constraint-panel.ts', 'constraints/constraint-shortcut.ts', 'constraints/constraint-site.ts', 'constraints/constraints.ts', 'constraints/fault-lines.ts', 'constraints/button-label.ts', 'constraints/tag-label.ts', 'constraints/text-contrast.ts', 'constraints/word-wrap.ts', 'constraints/window-shape.ts', 'scaling.ts', 'constraints/contrast-watch.ts', 'constraints/contrast-selectors.ts', 'failures.ts'],
+  constraints: ['constraints/constraint-panel.ts', 'constraints/constraint-shortcut.ts'],
   'contrast-watch': ['constraints/contrast-watch.ts', 'constraints/contrast-selectors.ts', 'constraints/text-contrast.ts', 'failures.ts'],
   scaling: ['scaling.ts'],
   'theme-bootstrap': ['theme-bootstrap.js'],
@@ -24,7 +24,7 @@ const rootModules = {
   keys: ['keys.ts'],
   'overlay-swipe': ['overlay-swipe.ts'],
   header: ['header.ts', 'attach-overlay.ts'],
-  'app-banner': ['app-banner.ts', 'scaling.ts'],
+  'app-banner': ['app-banner.ts'],
   bento: ['bento.ts'],
   focus: ['focus.ts', 'focus-vision.swift'],
   carousel: ['carousel.ts'],
@@ -122,7 +122,9 @@ export default {
         for (const font of fonts) files[`fonts/${font}`] = read(`ds1/1-root/fonts/${font}`);
         for (const name of options.modules ?? []) {
           if (!Object.hasOwn(rootModules, name)) throw new Error(`Unknown page script: ${name}`);
-          for (const file of rootModules[name]) files[posix.join(options.scriptsTo ?? '.', '1-root', file)] = read(`ds1/1-root/${file}`);
+          for (const file of rootModules[name]) {
+            for (const [path, content] of moduleGraph(read, `1-root/${file}`)) files[posix.join(options.scriptsTo ?? '.', path)] = content;
+          }
         }
         return files;
       },

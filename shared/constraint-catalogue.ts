@@ -1,6 +1,8 @@
 import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
+  'link.inline-focus': { id: 'C020', tag: 'Inline focus' },
+  'page.scaled-grid': { id: 'C019', tag: 'Scaled grid' },
   'motion.transform-opacity': { id: 'C018', tag: 'Light motion' },
   'field.focus-line': { id: 'C017', tag: 'Focus line' },
   'message.mark-room': { id: 'C016', tag: 'Mark room' },

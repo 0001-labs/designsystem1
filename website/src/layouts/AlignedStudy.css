@@ -47,7 +47,7 @@
     white-space: nowrap;
   }
   .study-chip a:hover, .study-chip button:hover, .study-chip button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: calc(3px * var(--ds-sf)); }
-  .study-chip a:focus-visible, .study-chip button:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; }
+  .study-chip button:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; }
   :root[data-narrow] .study-chip { right: 0; left: 0; justify-content: end; padding-inline-end: var(--u); background: #000; mix-blend-mode: normal; }
   :root[data-narrow] body { padding-bottom: var(--u); }
   :root[data-embedded] .study-chip { display: none; }

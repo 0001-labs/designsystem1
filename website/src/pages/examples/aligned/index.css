@@ -12,7 +12,6 @@
   .sections a span { color: #5f5f59; font-family: var(--ds-typeface-mono); font-size: calc(12px * var(--ds-sf)); }
   .sections a:hover { color: #f2f2ee; }
   .sections a[aria-current='page'] { color: #f2f2ee; text-decoration: underline; text-underline-offset: calc(4px * var(--ds-sf)); }
-  .sections a:focus-visible { outline: 1px solid #f2f2ee; outline-offset: calc(2px * var(--ds-sf)); }
 
   .section h2 { margin: 0; font: normal calc(40px * var(--ds-sf)) / calc(2 * var(--u)) var(--ds-typeface-compressed); }
   .section .about { margin: 0 0 var(--u); color: #8d8d86; }
@@ -22,8 +21,7 @@
   .frames a { display: block; color: inherit; text-decoration: none; }
   .thumb { position: relative; display: block; width: calc(var(--thumb-w) * var(--u)); height: calc(var(--thumb-h) * var(--u)); overflow: hidden; background: #1a1a18; outline: 1px solid #2c2c29; outline-offset: -1px; }
   .thumb iframe { position: absolute; top: 0; left: 0; width: 1440px; height: var(--frame-h, 900px); border: 0; transform-origin: 0 0; transform: scale(var(--thumb-scale, 0.2222)); pointer-events: none; }
-  .frames a:hover .thumb, .frames a:focus-visible .thumb { outline: 2px solid #f2f2ee; outline-offset: -2px; }
-  .frames a:focus-visible { outline: none; }
+  .frames a:hover .thumb { outline: 2px solid #f2f2ee; outline-offset: -2px; }
   .caption { display: block; height: calc(3 * var(--u)); overflow: hidden; }
   .caption b { display: block; font-family: var(--ds-typeface-medium); font-weight: normal; height: var(--u); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .caption b i { font-style: normal; font-family: var(--ds-typeface-mono); font-size: calc(12px * var(--ds-sf)); color: #8d8d86; display: inline-block; width: calc(2 * var(--u)); }

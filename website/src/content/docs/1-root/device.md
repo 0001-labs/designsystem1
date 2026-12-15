@@ -117,7 +117,7 @@ Back and Forward in the browser's own controls animate nothing themselves, so th
 
 ## Integration with Scaling
 
-Device detection and scaling are unified: this module puts the scale on the page with the scaling module's rule, setting `--ds-sf` and `data-mobile` on the root and emitting `scaling-changed`. A computer uses `--ds-sf: 1`, however narrow its window, unless the page asks for Desktop aligned, while phones and tablets calculate a scaling factor based on the page's width. A page that needs only the scale calls `startScaling()` from the scaling module instead. See [Scaling](/1-root/scaling/) for details.
+Device detection reads the shared [page scale](/1-root/scaling/). A desktop window always fits whole squares, even at phone width. Phones and tablets use their screen width. The `scaling-changed` event carries the current scale and configuration.
 
 ## Best Practices
 

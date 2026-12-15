@@ -14,4 +14,3 @@
     overflow-wrap: anywhere;
   }
   .large-directory li a:hover { background: var(--layer-color); color: var(--ds-black, #1e1e1e); }
-  .large-directory li a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

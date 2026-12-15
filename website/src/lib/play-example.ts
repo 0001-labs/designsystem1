@@ -7,7 +7,7 @@ const head = (title: string) => `<head>
 
   <!-- Design system 1: the stylesheet, then the components. -->
   <link rel="stylesheet" href="https://designsystem1.com/ds1.css">
-  <script type="module" src="https://designsystem1.com/ds1.js"></script>
+  <script type="module" blocking="render" src="https://designsystem1.com/ds1.js"></script>
 </head>`;
 
 const header = (current: string) => `  <ds-header brand="Garden club" href="index.html" label="Main" literal>

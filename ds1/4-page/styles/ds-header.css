@@ -36,11 +36,6 @@
   text-decoration-color: currentColor;
 }
 
-::slotted(a:focus-visible) {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: 1px;
-}
-
 ::slotted([slot="brand"]) {
   display: inline-flex;
   align-items: center;

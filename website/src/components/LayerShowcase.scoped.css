@@ -21,7 +21,6 @@
   .tile[data-span="2"] { grid-column:span 2; }
   .tile { display:flex; flex-direction:column; min-width:0; text-decoration:none; color:inherit; border-radius:var(--ds-corner-size,4px); background:var(--ds-fill); overflow:hidden; }
   .tile:hover { background:var(--ds-fill-hover); }
-  .tile:focus-visible, .directory a:focus-visible { outline:2px solid var(--ds-focus-ring); outline-offset:2px; }
   .preview { height:calc(10 * var(--u)); display:flex; align-items:flex-start; justify-content:flex-start; padding:var(--u); overflow:hidden; background:color-mix(in srgb,var(--layer-accent) 18%,var(--ds-paper)); pointer-events:none; font-size:var(--ds-type-size-default,14px); line-height:var(--u); }
   .caption { position:relative; padding:var(--u); flex:1; }
   .caption h3 { font-size:var(--ds-type-size-default,14px); line-height:var(--u); margin:0; padding-right:var(--u); }

@@ -77,11 +77,6 @@
   text-decoration-color: currentColor;
 }
 
-.ds-document__toc-list a:focus-visible {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: -1px;
-}
-
 .ds-document__body {
   flex: 1 1 0;
   min-width: min(100%, calc(20 * var(--ds-unit)));

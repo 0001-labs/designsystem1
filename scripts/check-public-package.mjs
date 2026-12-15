@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { build as viteBuild } from 'vite';
+import { checkPageGrid } from './check-page-grid.mjs';
 import { checkBuiltArrows } from './check-arrows.mjs';
 import { publicModules } from './public-modules.mjs';
 execFileSync(process.execPath, ['scripts/fonts/embed-arrows.mjs', '--check'], { stdio: 'inherit' });
@@ -83,6 +84,8 @@ try {
     mkdirSync(dirname(join(consumer, 'node_modules', name)), { recursive: true });
     symlinkSync(realpathSync(join('node_modules', name)), join(consumer, 'node_modules', name), 'dir');
   }
+
+  await checkPageGrid(consumer);
 
   const iconModule = 'dist/2-core/generated/icons-extra.js';
   const chunk = files.find(file => /^package\/dist\/icons-extra-[\w-]+\.js$/.test(file));

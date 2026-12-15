@@ -1,5 +1,5 @@
 import { constraints, measureConstraints, type Constraint } from './constraints';
-import { calculateScalingFactor, defaultScalingConfig } from '../scaling';
+import { calculateScalingFactor, defaultScalingConfig } from '../page-scale';
 
 const LANDSCAPE_PHONE = 568;
 export const PHONE_WIDTHS = [320, 375, 390, 393, 430, LANDSCAPE_PHONE];

@@ -10,7 +10,9 @@
   --ds-8: calc(var(--ds-1) * 8);
   --ds-12: calc(var(--ds-1) * 12);
   --ds-20: calc(var(--ds-1) * 20);
+}
 
+:root, :where([data-ds-surface]) {
   --ds-grid-unit: calc(var(--ds-1) * var(--ds-sf));
 }
 
@@ -18,7 +20,7 @@
   --ds-grid-origin-y: var(--ds-grid-top, 0px);
   scrollbar-gutter: stable;
 }
-:root[data-desktop-aligned] body {
+:root[data-ds-grid-bottom-anchored] body {
   padding-block-start: var(--ds-grid-top, 0px);
 }
 

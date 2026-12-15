@@ -70,7 +70,7 @@ export default function DocPage(ctx: Ctx<{ components?: DocComponents; systemThe
   ctx.use(files);
   const route: DocRoute = ctx.locals.route;
   const c = { Head, Header, Sidebar, PageFrame: Frame, TwoColumnContent: Columns, MarkdownContent, PageTitle, TableOfContents, Footer, ...ctx.props.components };
-  return <html data-ds-grid-presses="4" lang={route.lang} dir={route.dir} data-has-toc={Boolean(route.toc)} data-has-sidebar={route.hasSidebar}>
+  return <html lang={route.lang} dir={route.dir} data-has-toc={Boolean(route.toc)} data-has-sidebar={route.hasSidebar}>
     <head>{!ctx.props.systemTheme && <script set:html={docsTheme} />}<c.Head /></head>
     <body>
       <a href="#_top" class="skip-link">Skip to content</a>

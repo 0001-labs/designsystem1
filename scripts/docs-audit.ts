@@ -22,7 +22,7 @@ const failures: string[] = [];
 const fail = (page: string, why: string) => failures.push(`${page.padEnd(36)} ${why}`);
 
 const dist = join(root, 'website/dist');
-const cache = new Map<string, { bytes: number; imports: URL[] }>();
+const cache = new Map<string, { bytes: number; imports: URL[]; grid: boolean }>();
 function asset(url: URL) {
   const cached = cache.get(url.pathname);
   if (cached) return cached;
@@ -36,7 +36,7 @@ function asset(url: URL) {
       if (specifier && isStringLiteral(specifier)) imports.push(new URL(specifier.text, url));
     }
   }
-  const result = { bytes: gzipSync(file).byteLength, imports };
+  const result = { bytes: gzipSync(file).byteLength, imports, grid: file.includes('data-ds-grid-ready') };
   cache.set(url.pathname, result);
   return result;
 }
@@ -55,6 +55,17 @@ function startup(assets: string[], scripts: string[]) {
   }
   assets.forEach(href => add(new URL(href, 'https://designsystem1.com')));
   return { css, js, visited };
+}
+
+for (const file of walk(dist).filter(file => file.endsWith('.html'))) {
+  const html = readFileSync(file, 'utf8');
+  if (!html.includes('src="/assets/')) continue;
+  const scripts = [...html.matchAll(/<script[^>]* src="(\/assets\/[^"]+\.js)"/g)].map(match => match[1]!);
+  if (!scripts.length) continue;
+  const { visited } = startup(scripts, []);
+  if (![...visited].some(path => cache.get(path)?.grid) || !html.includes('blocking="render"')) {
+    fail(relative(dist, file), 'Load the shared page scale and five-G grid in the first module.');
+  }
 }
 
 const play = inspectPage(readFileSync(join(dist, 'play/index.html'), 'utf8'));

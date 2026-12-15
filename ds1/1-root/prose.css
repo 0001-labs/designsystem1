@@ -76,11 +76,6 @@
   text-underline-offset: calc(3px * var(--ds-sf, 1));
 }
 
-[data-ds-prose] :where(a:focus-visible):not(:where([data-ds-not-prose] *)) {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: 1px;
-}
-
 [data-ds-prose] :where(strong, b, th):not(:where([data-ds-not-prose] *)) {
   font-family: "Inter Arrows", var(--ds-typeface-medium);
   font-weight: var(--ds-type-weight-bold);

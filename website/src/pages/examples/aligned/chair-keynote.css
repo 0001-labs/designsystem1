@@ -15,7 +15,7 @@
   .product-nav b { font-family: var(--ds-typeface-medium); font-weight: normal; font-size: calc(18px * var(--ds-sf)); }
   .product-nav .links { display: flex; align-items: center; gap: var(--u); font-size: calc(12px * var(--ds-sf)); }
   .product-nav a { color: #d2d2d7; text-decoration: none; }
-  .product-nav a:hover, .product-nav a:focus-visible { color: #fff; text-decoration: underline; }
+  .product-nav a:hover { color: #fff; text-decoration: underline; }
   .buy { all: unset; height: var(--u); padding-inline: calc(var(--u) * 0.75); border-radius: var(--u); background: #f5f5f7; color: #000; line-height: var(--u); cursor: pointer; }
   .buy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 

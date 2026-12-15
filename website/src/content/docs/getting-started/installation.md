@@ -13,7 +13,7 @@ Install the package for a project with a build step, or to host a pinned copy of
 npm install @0001-labs/design-system-1
 ```
 
-For interactive components, see the [component catalogue](/2-core/overview/#choose-a-piece) and each component's import/API documentation. The package is another distribution channel, and it may lag the current documentation release; check that a component exists in the installed version. CSS-only pages do not need that package or its JavaScript bundle.
+For interactive components, see the [component catalogue](/2-core/overview/#choose-a-piece) and each component's import/API documentation. The package is another distribution channel, and it may lag the current documentation release; check that a component exists in the installed version. Include the module on static pages too. It fits the desktop grid to the window and installs the five-G shortcut.
 
 ## Use it with a bundler
 
@@ -55,7 +55,7 @@ Copy `ds1.css` and `ds1.js` beside the package’s `dist/` and `ds1/` folders. K
 
 ```html
 <link rel="stylesheet" href="./ds1.css">
-<script type="module" src="./ds1.js"></script>
+<script type="module" blocking="render" src="./ds1.js"></script>
 ```
 
 jsDelivr serves the same files by version, at `https://cdn.jsdelivr.net/npm/@0001-labs/design-system-1@latest/` or with an exact version in place of `latest`.

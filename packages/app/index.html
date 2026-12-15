@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppLike</title><link rel="stylesheet" href="/resources/one.css"><link rel="stylesheet" href="/extensions/applike/preview/app.css"><script type="module" src="/extensions/applike/preview/app.js"></script>
-<script>document.documentElement.dataset.component = new URLSearchParams(location.search).get('component') || location.hash.slice(1) || 'loading-indicator';</script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppLike</title><link rel="stylesheet" href="/resources/one.css"><link rel="stylesheet" href="/extensions/applike/preview/app.css"><script type="module" blocking="render" src="/extensions/applike/preview/app.js"></script>
+<script>if (window !== parent) document.documentElement.setAttribute('data-ds-scaling-managed', ''); document.documentElement.dataset.component = new URLSearchParams(location.search).get('component') || location.hash.slice(1) || 'loading-indicator';</script>
 <style>
 body{margin:0;background:var(--ds1-docs-content-bg);color:var(--ds-text-color);font-family:var(--ds-typeface-regular)}
 main{box-sizing:border-box;width:100%;max-width:calc(40 * var(--ds-unit));padding:calc(2 * var(--ds-unit))}

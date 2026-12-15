@@ -10,7 +10,7 @@ framework and no language runtime. A page without the components copies it
 with Sync 1's `root` export, `"modules": ["keys"]`; the components export
 can use it to label its own controls.
 
-In these docs, press G four times in quick succession to show the inspection grid. Other DS1 pages use five presses by default. Set `data-ds-grid-presses` on the page’s root element to choose a different count. Repeat to hide it, or press Escape. The shortcut ignores typing inside fields and editors.
+Press G five times in quick succession to show the inspection grid on any Design system 1 page. Press G five more times or Escape to hide it. The shortcut starts with [scaling](/1-root/scaling/) and ignores typing inside fields and editors.
 
 ## A shortcut, written once
 

@@ -13,7 +13,7 @@
   }
   .portal a { color: var(--link); text-decoration: underline; }
   .portal a.visited { color: var(--seen); }
-  .portal a:focus-visible, .portal button:focus-visible, .portal input:focus-visible, .portal select:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
+  .portal button:focus-visible, .portal input:focus-visible, .portal select:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
   .portal h2, .portal p, .portal ul, .portal table { margin: 0; padding: 0; }
   .portal ul { list-style: none; }
   .portal table { border-collapse: collapse; width: 100%; }

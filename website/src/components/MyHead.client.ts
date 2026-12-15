@@ -1,10 +1,8 @@
-import { startAppScale } from '../../../ds1/4-page/app-scale';
 import '../../../ds1/1-root/theme-bootstrap.js';
 import { connectOwner, isOwner, OWNER_EVENT } from '../lib/owner';
 import { prefetchDocLinks } from '../lib/doc-prefetch';
 import { connectSidebar } from './MySidebar.client';
 
-startAppScale();
 connectOwner();
 prefetchDocLinks();
 

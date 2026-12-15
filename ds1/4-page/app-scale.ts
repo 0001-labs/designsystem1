@@ -1,4 +1,3 @@
-import "../1-root/grid";
 import { startScaling } from "../1-root/scaling";
 
 const STARTED = Symbol.for("ds1.app-scale");
@@ -11,14 +10,10 @@ export function startAppScale(options: { anchor?: AppGridAnchor } = {}): () => v
   const running = started[STARTED];
   const anchor: AppGridAnchor = options.anchor === "bottom" ? "bottom" : "top";
   if (running && (!options.anchor || running.anchor === anchor)) return running;
-  running?.();
-  const root = document.documentElement;
-  root.setAttribute("data-ds-scaling-managed", "");
-  const stopScaling = startScaling({ desktop: "aligned", leftover: anchor === "top" ? "bottom" : "top" });
+  const stopScaling = startScaling({ leftover: anchor === "top" ? "bottom" : "top" });
   const stop = () => {
     if (started[STARTED] !== stop) return;
     stopScaling();
-    root.removeAttribute("data-ds-scaling-managed");
     delete started[STARTED];
   };
   started[STARTED] = Object.assign(stop, { anchor });

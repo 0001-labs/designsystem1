@@ -1,5 +1,6 @@
 import { signal } from "@lit-labs/signals";
-import { applyScaling, calculateScalingFactor as calculateScale, defaultScalingConfig, detectMobileDevice, type ScalingConfig } from "./scaling";
+import { updatePageScale } from "./page-scale";
+import { calculateScalingFactor as calculateScale, defaultScalingConfig, detectMobileDevice, type ScalingConfig } from "./scaling";
 export type { ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap } from "./scaling";
 export { applyScaling, detectMobileDevice, startScaling, toDevicePixel, toLayoutStep } from "./scaling";
 
@@ -58,31 +59,15 @@ export function calculateScalingFactor(
 }
 
 export function setScalingConfig(config: Partial<ScalingConfig>): void {
-  const currentConfig = scalingConfig.get();
-  const newConfig = { ...currentConfig, ...config };
-  scalingConfig.set(newConfig);
-
-  if (typeof window !== "undefined") {
-    updateScalingFactor();
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    scalingConfig.set({ ...scalingConfig.get(), ...config });
+    return;
   }
+  updatePageScale(config);
 }
 
 export function updateScalingFactor(): void {
-  if (typeof window === "undefined" || typeof document === "undefined") {
-    return;
-  }
-
-  const config = scalingConfig.get();
-  const root = document.documentElement;
-  const factor = root.hasAttribute("data-ds-scaling-managed")
-    ? Number(root.style.getPropertyValue("--ds-sf")) || 1
-    : applyScaling(config);
-  scalingFactor.set(factor);
-  window.dispatchEvent(
-    new CustomEvent("scaling-changed", {
-      detail: { scalingFactor: factor, config },
-    })
-  );
+  if (typeof window !== "undefined" && typeof document !== "undefined") updatePageScale(scalingConfig.get());
 }
 
 export function getScalingFactor(): number {
@@ -98,65 +83,26 @@ export function unscale(scaledPx: number): number {
   return factor === 0 ? scaledPx : scaledPx / factor;
 }
 
-export function initDeviceDetection(): DeviceInfo {
-  const deviceInfo = getDeviceInfo();
-
-  if (typeof document === "undefined") {
-    return deviceInfo;
-  }
-
-  if (deviceInfo.isMobile) {
-    document.documentElement.classList.add("mobile");
-    document.documentElement.classList.remove("desktop");
-  } else {
-    document.documentElement.classList.add("desktop");
-    document.documentElement.classList.remove("mobile");
-  }
-
-  updateScalingFactor();
-
-  const factor = scalingFactor.get();
-  if (typeof window !== "undefined" && (window as any).DS_ONE_DEBUG) {
-    console.log(
-      deviceInfo.isMobile
-        ? `[Design system 1] Mobile device detected - ${deviceInfo.deviceType} (${deviceInfo.screenWidth}x${deviceInfo.screenHeight}), scaling factor: ${factor.toFixed(2)}`
-        : `[Design system 1] Desktop device detected (${deviceInfo.screenWidth}x${deviceInfo.screenHeight})`
-    );
-    console.log("[Design system 1] Device Info:", {
-      type: deviceInfo.deviceType,
-      isMobile: deviceInfo.isMobile,
-      isTablet: deviceInfo.isTablet,
-      isDesktop: deviceInfo.isDesktop,
-      isTouchCapable: deviceInfo.isTouchCapable,
-      viewport: `${deviceInfo.screenWidth}x${deviceInfo.screenHeight}`,
-      scalingFactor: factor,
-      userAgent: deviceInfo.userAgent,
-    });
-  }
-
-  return deviceInfo;
+function syncDevice(factor: number, config: ScalingConfig): void {
+  const root = document.documentElement;
+  const mobile = root.hasAttribute("data-mobile");
+  root.classList.toggle("mobile", mobile);
+  root.classList.toggle("desktop", !mobile);
+  scalingConfig.set(config);
+  scalingFactor.set(factor);
 }
 
-if (typeof window !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      initDeviceDetection();
-    });
-  } else {
-    initDeviceDetection();
-  }
+export function initDeviceDetection(): DeviceInfo {
+  updateScalingFactor();
+  return getDeviceInfo();
+}
 
-  let resizeTimeout: ReturnType<typeof setTimeout>;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      initDeviceDetection();
-    }, 100);
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  window.addEventListener("scaling-changed", event => {
+    const detail = (event as CustomEvent<{ scalingFactor: number; config: ScalingConfig }>).detail;
+    if (detail?.config) syncDevice(detail.scalingFactor, detail.config);
   });
-
-  window.addEventListener("orientationchange", () => {
-    setTimeout(initDeviceDetection, 100);
-  });
+  updatePageScale();
 }
 
 export function applike(): void {

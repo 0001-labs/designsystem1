@@ -7,11 +7,11 @@ Constraints are the rules every piece of Design system 1 keeps, so a page never 
 
 ## On the squares
 
-Everything is counted in squares of 20 pixels, multiplied by `--ds-sf` on phones and tablets (see [Scaling](/1-root/scaling/)). Widths are whole squares, heights are whole squares, and gaps are whole squares or half a square at most. Nothing takes a size of its own.
+Everything is counted in squares of 20 pixels, multiplied by `--ds-sf` on every screen (see [Scaling](/1-root/scaling/)). Widths are whole squares, heights are whole squares, and gaps are whole squares or half a square at most. Nothing takes a size of its own.
 
 <doc-constraints example="grid"></doc-constraints>
 
-To see the squares behind a page while you build it, lay a [Grid](/extensions/applike/grid/) under it.
+Press G five times to inspect the squares. The `page.scaled-grid` check looks for the shortcut and verifies that whole columns fit the desktop window.
 
 ## Fault lines
 
@@ -35,6 +35,8 @@ The `page.fault-lines` check measures actual rendered edges and gaps across sepa
 Unlabelled card/button grids sharing outer edges are also compared, but uncertain relationships are reported for review rather than failing a release. Name a related family to enforce it. Use a different family or `data-ds-fault-lines="off"` for an intentional independent layout, not to hide a genuine fault. A one-column Signal list, for example, need not share the two-column filter grid.
 
 Check the whole page at each size. Include widths on both sides of each breakpoint and try changing the scale while the window stays the same size. Findings name the viewport and measured drift. The source regression reproduces mismatched 20px/10px card gaps, shifted edges, subpixel rounding and responsive reflow in Chromium and WebKit. Reach uses one family and one gap for its view, Product and Country cards.
+
+Keyboard focus adds a line in the link’s existing colour. A graphic wordmark gets the same line below it. The `link.inline-focus` check reads the styles and the current keyboard focus without moving it. In forced colours the system supplies the focus colour.
 
 ## Nothing collides
 
@@ -118,10 +120,10 @@ Every small rule is also a check that measures a page as it is drawn. On a page 
 
 **Site** checks three pages at a time. Each page in the sitemap opens once. The frame changes size from a phone in portrait and landscape to a tablet and a wide desktop. The panel lists the widths it checks. Only phone sizes use the phone scale. Every rule is measured, and each one a page breaks is listed with its width, what is wrong, the element and a link to the page. When it ends, **Rules** counts what each rule measured over every page view, and **Pages** lists every page it checked, kept at every width or broken at which ones. `?constraints=site` opens the panel on that check. The frames' addresses carry `ph=out`, so analytics that honour it count no visits, and anything the pages store in the browser is put back afterwards.
 
-The panel comes with the grid shortcut (`1-root/grid`, Sync 1's root `"modules": ["grid"]`), or alone as `"constraints"` (`1-root/constraints/constraint-shortcut`) for a site that shows no grid, and starts itself when the page loads it. Only the shortcut loads with the page: the panel and the layout inspector load the first time they are asked for. Unlike the grid, five presses of C answer the owner alone; for anyone else they do nothing. The address opens the panel for anyone, since it only measures:
+The page loads the shortcuts automatically. The panel and layout inspector load when opened. Five presses of C open the panel for the owner. Anyone can open it by address.
 
 - **A site with sign-in** sets `data-ds-owner` on `<html>` once its server has said the person signed in owns it, and takes it off when they sign out.
-- **A site without sign-in** has no owner to ask, so the owner switches on each browser they check it in, once: open any page of the site with `?ds-owner=on` added to its address, and the browser remembers it for that site. `?ds-owner=off` forgets it. The panel measures the page and shows nothing else, so a browser switched on shows no one anything private. A product whose `package.json` lists its `sideEffects` must name the copied `1-root/grid.ts` and `1-root/constraints/constraint-shortcut.ts` there, or a bundler drops a script imported for what it does and the panel never reaches the page. `inspectConstraints()` returns the same list to a script or a test.
+- **A site without sign-in** has no owner to ask, so the owner switches on each browser they check it in, once: open any page of the site with `?ds-owner=on` added to its address, and the browser remembers it for that site. `?ds-owner=off` forgets it. The panel measures the page and shows nothing else, so a browser switched on shows no one anything private. `inspectConstraints()` returns the same list to a script or a test.
 
 ### On every phone
 

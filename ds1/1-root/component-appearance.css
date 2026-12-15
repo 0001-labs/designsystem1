@@ -26,3 +26,19 @@
     --ds-corner-shape: squircle;
   }
 }
+
+:is(a[href], [role="link"], .ds-link, .brand, [slot="brand"], [part~="brand"], [data-wordmark], [class*="wordmark" i]):focus-visible:not(.ds-row, .ds-row__target, .ds-card, [role="button"]) {
+  outline: none;
+  text-decoration: underline solid currentColor 2px;
+  text-underline-offset: 2px;
+
+  &:is(.brand, [slot="brand"], [part~="brand"], [data-wordmark], [class*="wordmark" i], :has(img, svg, picture, ds-icon)) {
+    text-decoration: none;
+    box-shadow: 0 2px currentColor;
+  }
+
+  @media (forced-colors: active) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

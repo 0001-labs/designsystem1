@@ -1,9 +1,7 @@
-import { startAppScale } from '@ds1/4-page/app-scale';
 import '@ds1/4-page/ds-app';
 import '@ds1/2-core/ds-text';
 import { extendSidebarDividers } from './sidebar-divider';
 
-startAppScale();
 for (const app of document.querySelectorAll<HTMLElementTagNameMap['ds-app']>('ds-app.docs-app')) {
   void extendSidebarDividers(app);
   app.querySelector('.docs-navigation')?.addEventListener('sidebar-activate', () => app.closeDrawer());

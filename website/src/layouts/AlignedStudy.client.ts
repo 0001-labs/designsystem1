@@ -1,4 +1,3 @@
-      import '../../../ds1/1-root/grid';
       import { startStudy } from '../lib/aligned-study';
 
       const root = document.documentElement;

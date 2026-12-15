@@ -266,12 +266,6 @@
   gap: calc(var(--ds-unit) / 2);
 }
 
-.ds-header__nav a:focus-visible,
-.ds-header__brand:focus-visible {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: 1px;
-}
-
 .ds-header > .ds-header__toggle {
   display: none;
   grid-column: 3;
@@ -486,11 +480,6 @@
 .ds-footer__column--stack .ds-footer__icons a:hover {
   background: var(--ds-text-color-muted);
   color: var(--ds-footer-mark-color, light-dark(var(--ds-white), var(--ds-black)));
-}
-
-:is(.ds-footer__links a, .ds-footer__heading a, .ds-footer__icons a, .ds-footer__mark):focus-visible {
-  outline: 2px solid var(--ds-focus-ring);
-  outline-offset: 1px;
 }
 
 .ds-footer__base {

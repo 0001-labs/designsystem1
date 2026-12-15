@@ -1,3 +1,4 @@
+import '../../ds1/1-root/scaling';
 import '../../ds1/1-root/prose.css';
 import '../docs-kit/layout/docs-appearance.css';
 import '../../website/src/styles/example-code.css';
@@ -16,7 +17,7 @@ if (root.dataset.component === 'spacing-handle') {
 }
 
 window.addEventListener('message', event => {
-  if (event.origin !== location.origin || event.source !== parent || !['ds1:docs-theme', 'ds1-example-theme'].includes(event.data?.type)) return;
+  if (window === parent || event.origin !== location.origin || event.source !== parent || !['ds1:docs-theme', 'ds1-example-theme'].includes(event.data?.type)) return;
   const scale = Number(event.data.scale);
   if (Number.isFinite(scale) && scale > 0 && scale <= 4) root.style.setProperty('--ds-sf', String(scale));
   const dark = event.data.theme === 'dark';

@@ -1,9 +1,11 @@
+import { pageScale } from './page-scale';
 import type { createLayoutInspector } from './constraints/layout-inspector';
 import { initGridFit } from './constraints/grid-fit';
 import { initConstraintShortcut } from './constraints/constraint-shortcut';
 
 export const GRID_PRESSES = 5;
-let canTouchToggle: (() => boolean) | undefined;
+const GRID = Symbol.for("ds1.grid");
+type GridOptions = { canTouchToggle?: () => boolean };
 
 function scrollRegions(root: ParentNode, found: HTMLElement[] = []): HTMLElement[] {
   root.querySelectorAll<HTMLElement>('[data-ds-grid-scroll]').forEach(element => found.push(element));
@@ -11,14 +13,17 @@ function scrollRegions(root: ParentNode, found: HTMLElement[] = []): HTMLElement
   return found;
 }
 
-export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {}): void {
-  if (options.canTouchToggle) canTouchToggle = options.canTouchToggle;
-  if (typeof document === "undefined") return;
-  const root = document.documentElement;
-  if (root.hasAttribute("data-ds-grid-ready")) return;
-  root.setAttribute("data-ds-grid-ready", "");
+export function initGridShortcut(options: GridOptions = {}): void {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  pageScale();
+  const root = document.documentElement as HTMLElement & { [GRID]?: GridOptions };
+  if (root[GRID]) {
+    Object.assign(root[GRID], options);
+    return;
+  }
+  const settings = { ...options };
+  root[GRID] = settings;
   root.setAttribute("data-design-system", "1");
-  initGridFit();
   initConstraintShortcut();
 
   const overlay = document.createElement("div");
@@ -41,25 +46,17 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
       position: absolute;
       inset: 0;
       --cell: var(--ds-grid-unit, calc(var(--ds-1, 20px) * var(--ds-sf, 1)));
-      --line: var(--ds-grid-color, light-dark(#61528440, #e0caff50));
+      --line: var(--ds-grid-color, light-dark(#1e1e1e2b, #fff4));
       --x: calc(var(--ds-grid-origin-x, 0px) - var(--ds-grid-scroll-x, 0px) - var(--ds-grid-line-offset, 0px));
       --y: calc(var(--ds-grid-origin-y, 0px) - var(--ds-grid-scroll-y, 0px) - var(--ds-grid-line-offset, 0px));
-      /* One repeating gradient across the whole overlay, never a tile per square: browsers round a
-         tile to whole pixels (WebKit draws a 20.14px square as 20px), so tiled lines drift off the
-         squares under any scale but 1. A repeating gradient keeps its stops where they are put, and
-         repeats them before its first one too. */
       background-image: repeating-linear-gradient(to right, var(--line) var(--x), var(--line) calc(var(--x) + 1px), transparent calc(var(--x) + 1px), transparent calc(var(--x) + var(--cell)));
     }
-    /* The rules across are drawn apart from the lines down, so the page's first one can be left out. */
     .grid::after {
       content: "";
       position: absolute;
       inset: 0;
       background-image: repeating-linear-gradient(to bottom, var(--line) var(--y), var(--line) calc(var(--y) + 1px), transparent calc(var(--y) + 1px), transparent calc(var(--y) + var(--cell)));
     }
-    /* Desktop aligned (scaling.ts) adds the height's leftover, --ds-grid-top, to the first row:
-       the rule at the leftover's edge is not drawn while it is in view, so that row shows as one
-       taller square. Without a leftover the stop is far above the page and nothing is left out. */
     .grid:not([data-ds-grid-region])::after {
       --first-rule: calc(var(--ds-grid-top, -100000px) - var(--ds-grid-scroll-y, 0px) - var(--ds-grid-line-offset, 0px) + 1px);
       -webkit-mask-image: linear-gradient(to bottom, transparent var(--first-rule), #000 var(--first-rule));
@@ -67,7 +64,9 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
     }
     @media print { :host { display: none !important; } }
   </style><div class="grid"></div>`;
-  document.body.appendChild(overlay);
+  const mount = () => {
+    if (!overlay.isConnected) document.body.appendChild(overlay);
+  };
   let layout: ReturnType<typeof createLayoutInspector> | null = null;
   let layoutLoading: Promise<ReturnType<typeof createLayoutInspector>> | null = null;
   const toggleLayout = () => void (layoutLoading ??= import('./constraints/layout-inspector').then(module => (layout = module.createLayoutInspector()))).then(inspector => inspector.toggle());
@@ -112,17 +111,18 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
     overlay.hidden = !visible;
     root.toggleAttribute("data-ds-grid-visible", visible);
     if (visible) {
+      if (!overlay.isConnected && document.body) mount();
       tracking = true;
       updatePosition();
       document.addEventListener('scroll', updatePosition, { passive: true, capture: true });
       window.addEventListener('scroll', updatePosition, { passive: true });
-      window.addEventListener('resize', updatePosition, { passive: true });
-      regionsChanged.observe(document.body, { childList: true, subtree: true });
+      window.addEventListener('scaling-changed', updatePosition);
+      regionsChanged.observe(document.body ?? root, { childList: true, subtree: true });
     } else {
       tracking = false;
       document.removeEventListener('scroll', updatePosition, true);
       window.removeEventListener('scroll', updatePosition);
-      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scaling-changed', updatePosition);
       regionsChanged.disconnect(); resize.disconnect();
       scopedGrids.forEach((grid, element) => { element.removeEventListener('scroll', updatePosition); grid.remove(); }); scopedGrids.clear(); pageGrid.style.clipPath = '';
     }
@@ -132,9 +132,16 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
   window.addEventListener("design-system-toggle-grid", () => setVisible(overlay.hidden !== false));
   window.addEventListener("design-system-toggle-layout", toggleLayout);
 
-  const preview = new URLSearchParams(window.location.search);
-  if (preview.get('grid') === '1') setVisible(true);
-  if (preview.get('layout') === '1') toggleLayout();
+  const ready = () => {
+    mount();
+    const preview = new URLSearchParams(window.location.search);
+    if (preview.get('grid') === '1') setVisible(true);
+    if (preview.get('layout') === '1') toggleLayout();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGridFit, { once: true });
+  else initGridFit();
+  if (document.body) ready();
+  else document.addEventListener("DOMContentLoaded", ready, { once: true });
 
   {
     const development = Boolean((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV);
@@ -144,6 +151,7 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
     let touch: { id: number; x: number; y: number; time: number } | null = null;
     const resetTaps = () => { taps = 0; touch = null; };
     window.addEventListener('pointerdown', (event: PointerEvent) => {
+      const { canTouchToggle } = settings;
       if ((!canTouchToggle && !development) || (!mobile.matches && !root.hasAttribute('data-mobile')) || (canTouchToggle && !canTouchToggle()) || event.pointerType !== 'touch' || !event.isPrimary) {
         resetTaps();
         return;
@@ -152,6 +160,7 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
     }, { passive: true, capture: true });
     window.addEventListener('pointerup', (event: PointerEvent) => {
       if (!touch || event.pointerId !== touch.id) return;
+      const { canTouchToggle } = settings;
       if (canTouchToggle && !canTouchToggle()) { resetTaps(); return; }
       const now = performance.now();
       const moved = Math.hypot(event.clientX - touch.x, event.clientY - touch.y);
@@ -179,6 +188,12 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
   const reset = () => { presses = 0; lastKey = ''; };
   window.addEventListener("blur", reset);
   window.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      reset();
+      if (!overlay.hidden) setVisible(false);
+      layout?.hide();
+      return;
+    }
     const editing = document.designMode === "on" || event.composedPath().some((target) =>
       target instanceof HTMLElement && (
         target.isContentEditable || target.matches('input, textarea, select, [role="textbox"], [role="combobox"]')
@@ -188,7 +203,6 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
       reset();
       return;
     }
-    if (event.key === "Escape") { setVisible(false); layout?.hide(); }
     const key = event.key.toLowerCase();
     if (key !== 'g' && key !== 'l') {
       reset();
@@ -198,20 +212,13 @@ export function initGridShortcut(options: { canTouchToggle?: () => boolean } = {
     presses = key === lastKey && now - lastPress <= 800 ? presses + 1 : 1;
     lastKey = key;
     lastPress = now;
-    const gridPresses = Number(root.getAttribute("data-ds-grid-presses"));
-    const required = key === 'g' && Number.isInteger(gridPresses) && gridPresses > 1 ? gridPresses : GRID_PRESSES;
-    if (presses === required) {
+    if (presses === GRID_PRESSES) {
       reset();
       if (key === 'g') setVisible(overlay.hidden !== false);
       else toggleLayout();
     }
-  });
+  }, { capture: true });
+  root.setAttribute("data-ds-grid-ready", "");
 }
 
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => initGridShortcut(), { once: true });
-  } else {
-    initGridShortcut();
-  }
-}
+initGridShortcut();

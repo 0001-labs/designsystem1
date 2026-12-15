@@ -197,7 +197,7 @@ export async function buildSite(root: string) {
     const scripted = name ? chunkAssets(manifest, byName.get(name)!) : { css: [], js: '', imports: [] };
     const head = pageStyles([...sheetFiles, ...scripted.css]).map(href => `<link rel="stylesheet" href="/${href}">`).join('')
       + scripted.imports.map(href => `<link rel="modulepreload" href="/${href}">`).join('')
-      + (name ? `<script type="module" src="/${scripted.js}"></script>` : '');
+      + (name ? `<script type="module" blocking="render" src="/${scripted.js}"></script>` : '');
     let html = document(rendered.html, head);
     for (const [token, href] of urlOf) html = html.replaceAll(token, href);
     writeFileSync(file, html);
@@ -231,7 +231,7 @@ export async function devSite(root: string, port?: number) {
       const rendered = await renderRoute(server, config, docs, route);
       if (rendered.body !== undefined) { res.end(rendered.body); return; }
       const files = [...rendered.styles, ...rendered.scripts];
-      const head = files.length ? `<script type="module" src="/@id/__x00__${entryId(files)}"></script>` : '';
+      const head = files.length ? `<script type="module" blocking="render" src="/@id/__x00__${entryId(files)}"></script>` : '';
       res.setHeader('content-type', 'text/html; charset=utf-8');
       res.end(await server.transformIndexHtml(path, document(rendered.html, head)));
     } catch (error) {

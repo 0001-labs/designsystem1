@@ -2,11 +2,10 @@ import './example-preferences';
 import { loadComponents } from './doc-elements';
 import type { GridLineChart } from '../../../ds1/2-core/ds-chart';
 
-const [{ startScaling, setScalingConfig }, { configureI18n, setLanguage }] = await Promise.all([
+const [{ startScaling }, { configureI18n, setLanguage }] = await Promise.all([
   import('../../../ds1/1-root/device'),
   import('../../../ds1/1-root/i18n'),
 ]);
-setScalingConfig({ desktop: 'aligned' });
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true, ...(document.documentElement.lang === 'en' ? {} : { langTarget: false as const }) });
 setLanguage('en');
 
@@ -97,7 +96,6 @@ window.addEventListener('message', event => {
   if (event.data?.type === 'ds1-layout-layers') {
     stopScaling?.();
     stopScaling = undefined;
-    setScalingConfig({ desktop: event.data.phone ? undefined : 'aligned' });
     if (event.data.phone) stopScaling = startScaling({ surface: sample, mode: 'fluid' });
     else sample.style.removeProperty('--ds-sf');
     showing = Boolean(event.data.on);

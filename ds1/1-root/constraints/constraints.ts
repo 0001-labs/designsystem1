@@ -1,3 +1,4 @@
+import { measures } from '../measures';
 import { inspectTagLabels } from './tag-label';
 import { inspectStepLabels, stepRows } from './progress-steps';
 import { faultLineGrids, faultLineColumns, inspectFaultLines } from './fault-lines';
@@ -5,7 +6,7 @@ import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast } from "./text-contrast";
 import { inspectWordWrap, wordHeaders } from './word-wrap';
 import { windowRatioFloor } from './window-shape';
-import { inspectFieldFocus } from './field-focus';
+import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
 
 export type Finding = { element: Element; message: string; review?: boolean };
@@ -112,7 +113,35 @@ function tableType(root: ParentNode) {
   });
 }
 
+function designPage(root: ParentNode) {
+  const page = root.querySelector<HTMLElement>('html');
+  return page && (page.matches('[data-design-system="1"], [data-desktop-aligned]') || page.querySelector('ds-app, ds-view, ds-page') || styleOf(page).getPropertyValue('--ds-grid-unit')) ? page : null;
+}
+
 export const constraints: Constraint[] = [
+  {
+    code: 'page.scaled-grid',
+    rule: 'Every page has the five-G grid shortcut. Desktop pages fit whole squares across the window.',
+    components: ['ds-view', 'ds-page', 'ds-app'],
+    measures: ['page', 'pages'],
+    count: root => Number(Boolean(designPage(root))),
+    inspect(root) {
+      const element = designPage(root);
+      if (!element) return [];
+      const findings: Finding[] = [];
+      if (!element.hasAttribute('data-ds-grid-ready')) {
+        findings.push({ element, message: 'Load the Design system 1 page module to enable the five-G grid shortcut.' });
+      }
+      if (element.hasAttribute('data-mobile') || element.hasAttribute('data-ds-scaling-managed')) return findings;
+      const style = styleOf(element);
+      const columns = Number(style.getPropertyValue('--ds-grid-columns'));
+      const unit = measures.square * Number(style.getPropertyValue('--ds-sf'));
+      if (!element.hasAttribute('data-desktop-aligned') || !Number.isInteger(columns) || columns < 1 || !near(columns * unit, element.clientWidth)) {
+        findings.push({ element, message: 'Use Desktop aligned from Design system 1 and let it set the page scale.' });
+      }
+      return findings;
+    },
+  },
   {
     code: 'overlay.escape-close',
     rule: 'Escape always closes the top sheet, including while typing or with focus outside it; editors, disabled Escape options and close vetoes cannot block it, and unsent drafts are preserved.',
@@ -192,6 +221,14 @@ export const constraints: Constraint[] = [
     why: 'The action must remain readable; a chosen width cannot cut off its label.',
     components: ['ds-button'],
     measures: ['button', 'buttons'], count: root => labelledButtons(root).length, inspect: inspectButtonLabels,
+  },
+  {
+    code: 'link.inline-focus',
+    rule: 'Keyboard focus on a link or wordmark adds a visible line in the existing foreground colour. Keep the ink unchanged and leave forced colours to the system.',
+    components: ['ds-header', 'ds-footer', 'ds-app'],
+    measures: ['link', 'links'],
+    count: root => root.querySelectorAll(INLINE_LINKS).length,
+    inspect: inspectLinkFocus,
   },
   {
     code: 'field.focus-line',

@@ -18,7 +18,7 @@ input {
 
   --ds-grid-color: light-dark(var(--ds-grid-color-light), var(--ds-grid-color-dark));
   --ds-grid-color-light: #1e1e1e2b;
-  --ds-grid-color-dark: var(--ds-white);
+  --ds-grid-color-dark: #fff4;
 
   --ds-type-size-japanese-default: calc(12px * var(--ds-sf));
   --ds-type-size-japanese-heading: calc(14px * var(--ds-sf));
