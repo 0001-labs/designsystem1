@@ -7,7 +7,7 @@ import { browserStyles } from './browser-styles';
 import { mobileChromeStyles, cellularSignal } from './mobile-chrome';
 import { isSocial, type SocialKind } from './social-kinds';
 
-export type AppChromeKind = 'macos' | 'macos-compact' | 'ios' | 'ipados' | 'safari' | 'chrome' | 'chrome-android' | 'edge' | 'safari-ios' | 'instagram' | SocialKind | WorkspaceKind;
+export type AppChromeKind = 'macos' | 'macos-compact' | 'ios' | 'ipados' | 'safari' | 'chrome' | 'chrome-android' | 'edge' | 'safari-ios' | 'apple-mail' | 'instagram' | SocialKind | WorkspaceKind;
 
 interface Overlay { styles: CSSResult; draw: (chrome: DsAppChrome) => TemplateResult }
 const action = (chrome: DsAppChrome) => (name: string) => chrome.dispatchEvent(new CustomEvent('chrome-action', { detail: { action: name }, bubbles: true, composed: true }));
@@ -25,6 +25,7 @@ const social = () => import('./social').then((module): Overlay => ({ styles: mod
   likes: c.likes, comments: c.comments, reposts: c.reposts, views: c.views, action: action(c),
 }) }));
 const overlays: Partial<Record<AppChromeKind, () => Promise<Overlay>>> = {
+  'apple-mail': () => import('./apple-mail').then((module): Overlay => ({ styles: module.mailStyles, draw: (c) => module.mail(c, action(c)) })),
   instagram: () => import('./instagram').then((module): Overlay => ({ styles: module.instagramStyles, draw: (c) => module.instagram({ interactive: c.interactive, username: c.username, caption: c.caption, avatar: c.avatar, verified: c.verified, likes: c.likes, comments: c.comments, reposts: c.reposts, shares: c.shares, progress: c.progress, action: action(c) }) })),
   figma: workspace, codex: workspace, claude: workspace, 'claude-chat': chat, chatgpt: chat, 'codex-chat': chat, 'chatgpt-web': chat,
   'linkedin-message': social, 'instagram-message': social, 'facebook-message': social, 'x-post': social,
@@ -38,7 +39,7 @@ function displayAddress(href: string) {
 }
 export class DsAppChrome extends LitElement {
   static properties = {
-    username: {}, handle: {}, recipient: {}, byline: {}, posted: {}, views: {}, recipientAvatar: {attribute:'recipient-avatar'}, caption: {}, avatar: {}, verified: {type:Boolean}, likes: {}, comments: {}, reposts: {}, shares: {}, progress: {type:Number},
+    subject: {}, lang: { reflect: true }, username: {}, handle: {}, recipient: {}, byline: {}, posted: {}, views: {}, recipientAvatar: {attribute:'recipient-avatar'}, caption: {}, avatar: {}, verified: {type:Boolean}, likes: {}, comments: {}, reposts: {}, shares: {}, progress: {type:Number},
     kind: { reflect: true }, appearance: { reflect: true }, time: {}, address: {}, label: {}, href: {},
     network: {}, battery: {type:Number}, dualSim: {type:Boolean,attribute:'dual-sim'},
     favicon: {}, backAvailable: {type:Boolean, attribute:'back-available'}, forwardAvailable: {type:Boolean, attribute:'forward-available'},
@@ -46,6 +47,7 @@ export class DsAppChrome extends LitElement {
     prompt: {}, reply: {}, model: {}, items: {}, project: {}, pageTitle: {attribute:'page-title'}, stageSize: { state: true },
     greeting: {}, draft: {}, tool: {}, busy: {type:Boolean}, app: {type:Boolean},
   };
+  declare subject: string;
   declare username:string; declare handle:string; declare recipient:string; declare byline:string; declare posted:string; declare views:string; declare recipientAvatar:string; declare caption:string; declare avatar:string; declare verified:boolean; declare likes:string; declare comments:string; declare reposts:string; declare shares:string; declare progress:number;
   declare kind: AppChromeKind;
   declare appearance: string;
@@ -64,10 +66,11 @@ export class DsAppChrome extends LitElement {
   declare prompt: string; declare reply: string; declare model: string; declare items: string; declare project: string; declare pageTitle: string;
   declare stageSize: { width: number; height: number } | null;
   declare greeting: string; declare draft: string; declare tool: string; declare busy: boolean; declare app: boolean;
-  constructor(){super();this.username='account';this.handle='account';this.recipient='';this.byline='';this.posted='';this.views='';this.recipientAvatar='';this.caption='';this.avatar='';this.verified=false;this.likes='';this.comments='';this.reposts='';this.shares='';this.progress=0;this.kind='macos';this.appearance='light';this.time='00:01';this.address='';this.label='Application';this.href='';this.assetBase='';this.interactive=false;this.favicon='';this.network='4G';this.battery=80;this.dualSim=false;this.backAvailable=true;this.forwardAvailable=false;this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.stageSize=null;this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;}
+  constructor(){super();this.subject='';this.username='account';this.handle='account';this.recipient='';this.byline='';this.posted='';this.views='';this.recipientAvatar='';this.caption='';this.avatar='';this.verified=false;this.likes='';this.comments='';this.reposts='';this.shares='';this.progress=0;this.kind='macos';this.appearance='light';this.time='00:01';this.address='';this.label='Application';this.href='';this.assetBase='';this.interactive=false;this.favicon='';this.network='4G';this.battery=80;this.dualSim=false;this.backAvailable=true;this.forwardAvailable=false;this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.stageSize=null;this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;}
   static styles = [css`
     :host { display:block; color:#202124; background:#f4f4f4; font-family:"Inter Arrows", -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; --chrome-line:#d6d6d6; --chrome-field:#fff; --chrome-selected:#fff; }
     :host([appearance=dark]) { color:#efefef; background:#292a2d; --chrome-line:#444; --chrome-field:#202124; --chrome-selected:#35363a; }
+    :host([kind=apple-mail]) { height:100%; }
     :host([kind=linkedin-message]), :host([kind=instagram-message]), :host([kind=facebook-message]), :host([kind=x-post]) { height:100%; background:#fff; } :host([kind=linkedin-message][appearance=dark]) { background:#1b1f23; } :host([kind=instagram-message][appearance=dark]), :host([kind=facebook-message][appearance=dark]), :host([kind=x-post][appearance=dark]) { background:#000; }
     * { box-sizing:border-box; } button { font:inherit; color:inherit; border:0; background:none; padding:0; display:grid; place-items:center; width:28px; height:28px; border-radius:5px; }
     button:focus-visible { outline:2px solid #1677ff; outline-offset:1px; } button:enabled:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
@@ -136,7 +139,7 @@ export class DsAppChrome extends LitElement {
   protected updated(changed: Map<string, unknown>) {
     this.observeStage();
     if (!changed.has('kind') && !changed.has('interactive')) return;
-    if (this.kind === 'instagram' || isSocial(this.kind)) return;
+    if (this.kind === 'apple-mail' || this.kind === 'instagram' || isSocial(this.kind)) return;
     if (this.kind === 'ios' || this.kind === 'ipados') return;
     if ((this.kind === 'macos' || this.kind === 'macos-compact' || isWorkspace(this.kind)) && !this.interactive) return;
     void import('./browser-icons').then(async (icons) => {
@@ -168,6 +171,7 @@ export class DsAppChrome extends LitElement {
   lights() { return html`<div class="lights">${this.control('close','Close window')}${this.control('minimize','Minimize window')}${this.control('zoom','Zoom window')}</div>`; }
   render() {
     if(this.overlay) return this.overlay.draw(this);
+    if(this.kind==='apple-mail') return html`<slot></slot>`;
     if(this.kind==='instagram') return instagramFrame();
     if(isWorkspace(this.kind)) return workspaceFrame(this.kind, this.lights());
     if(this.kind==='ios'||this.kind==='ipados') return html`<div class="status"><span class="clock">${this.time}</span><span class="island-space"></span><span class="levels">${this.dualSim ? cellularSignal(true) : html`<span class="cellular" role="img" aria-label="Full signal"><i></i><i></i><i></i><i></i></span>`}${this.network==='wifi' ? (this.assetBase ? html`<img class="wifi" alt="Wi-Fi" src=${this.assetBase+'status-wifi.svg'}>` : html`<ds-icon type="wifi" class="wifi" aria-label="Wi-Fi" style="--ds-icon-size:19px"></ds-icon>`) : html`<span class="network">${this.network}</span>`}${this.assetBase ? html`<span class="battery-art" role="img" aria-label=${`Battery ${Math.min(100,Math.max(0,this.battery))}%`}><img class="battery" alt="" src=${this.assetBase+'status-battery.svg'}><img class="battery charge-art" alt="" src=${this.assetBase+'status-battery.svg'} style=${`clip-path:inset(0 ${100-Math.min(100,Math.max(0,this.battery))}% 0 0)`}></span>` : html`<span class="battery-meter" role="img" aria-label=${`Battery ${Math.min(100,Math.max(0,this.battery))}%`} style=${`--battery-charge:${Math.min(100,Math.max(0,this.battery))}%`}><span class="charge"></span></span>`}</span></div>`;

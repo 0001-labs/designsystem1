@@ -8,6 +8,7 @@ VisKit supplies the surroundings for showing an app: desktop windows, device bez
 | Layer | Contains |
 | --- | --- |
 | [Windows](#windows) | macOS app windows, Safari, Google Chrome and Microsoft Edge |
+| [Apple Mail](#apple-mail) | An open email on iPhone, with the sender, recipients, subject and message controls |
 | [LinkedIn, Instagram, Facebook and X](#linkedin-instagram-facebook-and-x) | Messages in LinkedIn, Instagram and Facebook Messenger, and an X post, drawn from the words you give them |
 | [App frames](#app-frames) | The product being built in Claude, Codex or Figma |
 | [Device Bezels](#device-bezels) | Measured iPhone and iPad artwork with a live app viewport |
@@ -194,6 +195,24 @@ Use `ds-app-chrome kind="instagram"` around a video, image or live animation. Th
 
 Set `username`, `avatar`, `caption`, `verified`, `likes`, `comments`, `reposts` and `shares` from the scene. Counts default empty; `progress` is a fraction from 0 to 1. Slot content fills the viewport. The device’s `edge-to-edge` mode runs the slotted page up under its status bar and omits the separate home strip; the status bar’s ink follows `appearance`, black for `light` over a light page and white for `dark` over a dark one or a photograph. Set `interactive` on AppChrome to emit `chrome-action` requests; no social actions happen automatically.
 
+## Apple Mail
+
+<doc-social-example mode="mail"></doc-social-example>
+
+Place the email body inside `ds-app-chrome`. The message scrolls between the top controls and the toolbar. Press the sender to see the address. Set `lang="da"` for Danish labels.
+
+```html
+<ds-device-bezel edge-to-edge time="9:41" asset-base="/examples/visual-kit/" chrome-assets="/examples/visual-kit/">
+  <ds-app-chrome kind="apple-mail" username="Room shop" address="hello@rooms.example"
+    recipient="Alex" posted="9:38" subject="See you on Saturday">
+    <p>Pick up your key at the front desk.</p>
+    <a slot="attachments" href="/arrival.pdf">Arrival guide</a>
+  </ds-app-chrome>
+</ds-device-bezel>
+```
+
+Set `avatar` to replace the initials with a photo. Match `appearance` on the phone and message. With `interactive`, the controls emit `chrome-action` with `detail.action` set to `back`, `previous`, `next`, `delete`, `move`, `reply` or `compose`. The host decides what each action does.
+
 ## LinkedIn, Instagram, Facebook and X
 
 <doc-social-example></doc-social-example>
@@ -221,7 +240,7 @@ Use `ds-app-chrome kind="linkedin-message"`, `kind="instagram-message"` or `kind
 
 <doc-platform-examples mode="chrome"></doc-platform-examples>
 
-`ds-app-chrome` draws the controls independently of the window or device artwork. Available kinds are `macos`, `macos-compact`, `safari`, `chrome`, `edge`, `ios`, `ipados`, `safari-ios`, `chrome-android`, `instagram`, and the [app frames](#app-frames) `claude`, `codex` and `figma`, which hold their content in their own stage.
+`ds-app-chrome` draws the controls independently of the window or device artwork. Available kinds are `apple-mail`, `macos`, `macos-compact`, `safari`, `chrome`, `edge`, `ios`, `ipados`, `safari-ios`, `chrome-android`, `instagram`, and the [app frames](#app-frames) `claude`, `codex` and `figma`, which hold their content in their own stage.
 
 ```html
 <ds-app-chrome kind="ios" time="00:01"></ds-app-chrome>
