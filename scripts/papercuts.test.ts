@@ -2,7 +2,29 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
+import { menuPointer } from "../ds1/1-root/menu-hover";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
+
+test("returning through a header does not reopen a menu under the pointer", () => {
+  const doc = new EventTarget() as Document;
+  const pointer = menuPointer(doc);
+  const at = (name: string, x: number, pointerType = "mouse") =>
+    Object.assign(new Event(name), { clientX: x, clientY: 40, pointerType }) as PointerEvent;
+  for (const type of ["mouse", "pen"]) {
+    doc.dispatchEvent(at("pointerdown", 80, type));
+    doc.dispatchEvent(at("pointerup", 81, type));
+    const returned = at("pointerenter", 81, type);
+    assert.equal(menuPointer(doc).entered(returned), false);
+    doc.dispatchEvent(at("pointermove", 81, type));
+    assert.equal(pointer.entered(returned), false);
+    doc.dispatchEvent(at("pointermove", 10, type));
+    assert.equal(pointer.entered(returned), true);
+    doc.dispatchEvent(at("pointermove", 81, type));
+    doc.dispatchEvent(at("pointerleave", 81, type));
+    assert.equal(pointer.entered(returned), true);
+  }
+  assert.equal(pointer.entered(at("pointerenter", 120, "touch")), false);
+});
 
 test("a rule reset with all: initial or unset is no motion", () => {
   assert.deepEqual(heavyMotion(["initial"]), []);

@@ -1,4 +1,5 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
+import { menuPointer } from "../1-root/menu-hover";
 import { LitElement, html, unsafeCSS, type CSSResultGroup } from "lit";
 import { define } from "../1-root/define";
 import "../2-core/ds-button";
@@ -22,22 +23,17 @@ export function topFloatingMenu(document: Document): Menu | undefined {
   return menu?.open && menu.floating ? menu : undefined;
 }
 
-type MenuNavigation = { menus: Set<Menu>; blocked: Set<Menu>; point: { x: number; y: number } | null; version: number };
+type MenuNavigation = { menus: Set<Menu>; blocked: Set<Menu>; version: number };
 const navigationState = new WeakMap<Document, MenuNavigation>();
 function menuNavigation(document: Document): MenuNavigation {
   let state = navigationState.get(document);
   if (state) return state;
-  state = { menus: new Set(), blocked: new Set(), point: null, version: 0 };
+  const blocked = new Set<Menu>();
+  state = { menus: new Set(), blocked, version: 0 };
   navigationState.set(document, state);
-  const held = state;
-  const pointer = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-    const moved = !held.point || held.point.x !== event.clientX || held.point.y !== event.clientY;
-    held.point = { x: event.clientX, y: event.clientY };
-    if (moved) for (const menu of held.blocked) menu.releaseNavigationHoverIfOutside(held.point);
-  };
-  document.addEventListener("pointermove", pointer, { capture: true, passive: true });
-  document.addEventListener("pointerdown", pointer, { capture: true, passive: true });
+  menuPointer(document).moved.add(point => {
+    for (const menu of blocked) menu.releaseNavigationHoverIfOutside(point);
+  });
   return state;
 }
 export function dismissMenusForNavigation(document: Document = window.document) {
@@ -301,7 +297,7 @@ export class Menu extends LitElement {
       this.hoverReleased = false;
     }
     if (this.hoverReleased) return;
-    const point = state.point;
+    const point = menuPointer(this.ownerDocument).point;
     const rect = (this.trigger ?? this).getBoundingClientRect();
     this.hoverAwaitingExit = Boolean(point && rect.width > 0 && rect.height > 0 && point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom);
     if (this.hoverAwaitingExit) state.blocked.add(this); else state.blocked.delete(this);
@@ -316,8 +312,10 @@ export class Menu extends LitElement {
   private onHoverEnter = (event: PointerEvent) => {
     if ((!this.hover && this.triggerMode !== "submenu") || event.pointerType === "touch") return;
     clearTimeout(this.hoverTimer);
-    const point = navigationState.get(this.ownerDocument)?.point;
-    if (point && point.x === event.clientX && point.y === event.clientY) this.holdNavigationHover();
+    if (!menuPointer(this.ownerDocument).entered(event)) {
+      this.holdNavigationHover();
+      return;
+    }
     if (this.hoverAwaitingExit) return;
     if (!this.open) { this.focusOnOpen = false; this.toggleFromTrigger(true); }
   };

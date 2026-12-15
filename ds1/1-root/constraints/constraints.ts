@@ -118,7 +118,21 @@ function designPage(root: ParentNode) {
   return page && (page.matches('[data-design-system="1"], [data-desktop-aligned]') || page.querySelector('ds-app, ds-view, ds-page') || styleOf(page).getPropertyValue('--ds-grid-unit')) ? page : null;
 }
 
+const hoverMenus = 'ds-menu[hover], ds-menu[trigger-mode="submenu"], ds-app-switch, nav [aria-controls][aria-expanded]';
+
 export const constraints: Constraint[] = [
+  {
+    code: 'menu.fresh-hover',
+    rule: 'A menu that appears beneath a stationary pointer stays closed until the pointer leaves and enters again. Click, tap and keyboard actions still work immediately.',
+    why: 'Returning through a page title can put a dropdown directly under the pointer.',
+    components: ['ds-menu', 'ds-app-switch'],
+    measures: ['menu', 'menus'],
+    count: root => root.querySelectorAll(hoverMenus).length,
+    inspect: root => Array.from(root.querySelectorAll(hoverMenus), element => ({
+      element, review: true,
+      message: 'Return through a header above this trigger without moving the pointer. Check that the menu stays closed, then opens on a fresh entry or an intentional press.',
+    })),
+  },
   {
     code: 'page.scaled-grid',
     rule: 'Every page has the five-G grid shortcut. Desktop pages fit whole squares across the window.',

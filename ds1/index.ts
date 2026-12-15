@@ -55,6 +55,7 @@ export * from "./4-page/ds-header";
 export * from "./4-page/ds-footer";
 
 export * from "./3-unit/ds-menu";
+export { menuPointer } from "./1-root/menu-hover";
 export * from "./3-unit/ds-context";
 export * from "./3-unit/ds-tabs";
 export * from "./4-page/ds-overlay";

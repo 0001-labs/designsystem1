@@ -1,5 +1,6 @@
 import { LitElement, html, nothing, unsafeCSS } from "lit";
 import { define } from "../1-root/define";
+import { menuPointer } from "../1-root/menu-hover";
 import { getText } from "../1-root/words";
 import metrics from "../1-root/component-metrics.css?inline";
 import overlay from "../1-root/overlay.css?inline";
@@ -39,6 +40,7 @@ export class AppSwitch extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    menuPointer(this.ownerDocument);
     window.addEventListener("language-changed", this.relabel);
     window.addEventListener("translations-loaded", this.relabel);
   }
@@ -80,7 +82,7 @@ export class AppSwitch extends LitElement {
     return html`<div
       class="switch"
       part="switch"
-      @pointerenter=${(event: PointerEvent) => { if (event.pointerType !== "touch") this.show(); }}
+      @pointerenter=${(event: PointerEvent) => { if (menuPointer(this.ownerDocument).entered(event)) this.show(); }}
       @pointerleave=${(event: PointerEvent) => { if (event.pointerType !== "touch") this.hide(true); }}
       @focusin=${this.show}
       @focusout=${(event: FocusEvent) => { if (!this.renderRoot.contains(event.relatedTarget as Node | null)) this.hide(); }}

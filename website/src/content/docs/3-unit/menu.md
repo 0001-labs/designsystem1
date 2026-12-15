@@ -55,7 +55,7 @@ A menu opens from the button `for` names, an id in the same document or shadow r
 | `submenu` | Beside its row: a press, hover, the forward arrow, Enter or Space. |
 | `manual` | Only from a script, with `open` or `openAt()`. |
 
-`hover` opens a menu while a mouse or pen rests on the trigger, and closes it 180ms after the pointer leaves, so the gap can be crossed, unless focus is inside it. A trigger that is a link then follows its link when pressed, and the arrow keys still open the menu. Touch does not hover.
+`hover` opens a menu when a mouse or pen enters the trigger. If a page change puts the trigger beneath a stationary pointer, the menu stays closed until the pointer leaves and enters again. A click, tap or arrow key works immediately. When the pointer leaves, the menu waits 180ms to let you cross the gap. It stays open while focus is inside. A link trigger follows its link when pressed.
 
 A menu stands half a square from its anchor, by default below it. `placement` asks for `top`, `right` or `left`. It flips when its side lacks the room and the other has more, and it stays on the visible screen. Its height and the room it takes round down to whole squares. Its width is `--ds-menu-width`, or else the anchor's width rounded up to whole squares and at least four. A `context`, `submenu` or `manual` menu is eight squares wide. `data-ds-hug` makes a menu as wide as its words instead, rounded up to whole squares.
 
@@ -67,7 +67,7 @@ The engine does not close on a choice: that is Select's and Context's rule, and 
 
 Focus returns to the opener after Escape, a choice or the back arrow. After a press outside or Tab it stays where the reader moved it.
 
-Call `dismissMenusForNavigation()` before a route swap. It closes every floating menu, and a hover menu that appears under a resting pointer stays closed until the pointer has left it. Click and keyboard opening work at once. A menu reconnected from a page cache comes back closed.
+Call `dismissMenusForNavigation()` before a route swap to close outstanding floating menus, including those restored from a page cache. Hover protection works automatically. For a custom trigger, call `const pointer = menuPointer(document)` at setup and check `pointer.entered(event)` in its `pointerenter` handler.
 
 ## Keyboard
 
@@ -99,7 +99,7 @@ Give the menu an `aria-label` unless a visible label names it. Hover opening nev
 | `for` | string | Empty | The id of the button that opens it. |
 | `trigger-mode` | string | `click` | `click`, `context`, `submenu` or `manual`. |
 | `context-selector` | string | Empty | The rows a `context` trigger serves. |
-| `hover` | boolean | false | Opens under a resting pointer. |
+| `hover` | boolean | false | Opens on fresh mouse or pen entry. |
 | `placement` | string | `bottom` | `top`, `bottom`, `right` or `left`. |
 | `compact` | boolean | false | Filled rows with no frame. |
 | `columns` | number | 1 | Grid columns; more than one makes a grid. |
