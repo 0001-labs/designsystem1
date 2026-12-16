@@ -25,7 +25,7 @@ The default device clock is **00:01**. Browser addresses are empty until supplie
 
 <doc-platform-examples mode="windows"></doc-platform-examples>
 
-A window has a window's shape, whatever it holds: `ds-window` stands 16:10 by itself and 4:5 on a phone's width, and its page is cut by the foot or zoomed out as one picture. Show a phone's screen in a [Device Bezel](#device-bezels), not in a tall window.
+`ds-window` defaults to 4:3 on desktop and 4:5 on phones. Keep the first action in view below the toolbar. Longer pages scroll inside the window. Use a [Device Bezel](#device-bezels) for a phone screen.
 
 <doc-constraint-list component="ds-window"></doc-constraint-list>
 

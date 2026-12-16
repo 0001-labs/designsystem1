@@ -9,6 +9,8 @@ Image displays a photograph at its natural proportions or inside a chosen frame.
 
 <doc-component-example example="image-fit"></doc-component-example>
 
+<doc-constraint-list component="ds-image"></doc-constraint-list>
+
 ## Use
 
 ```html
@@ -24,13 +26,11 @@ Image displays a photograph at its natural proportions or inside a chosen frame.
 
 - `src` and `alt` supply the image and its text alternative. Use `alt=""` only for decorative images.
 - `width` and `height` describe the source dimensions and reserve space before it loads.
-- Omit `ratio` to keep natural proportions. Set it to `1`, `4 / 3` or `16 / 9` for a frame.
+- Omit `ratio` to keep natural proportions. Set it to `1`, `4 / 3` or `16 / 9` for a frame. Wider frames stop at `16 / 9`.
 - `fit="cover"` fills that frame; `fit="contain"` shows the whole image. `position` chooses the focal point, such as `50% 25%`.
 - `srcset` and `sizes` let the browser select a responsive source.
 - Images load lazily by default. Use `loading="eager"` for a prominent image at the top of the page.
 - `caption` adds visible text underneath. It does not replace `alt`.
-
-Copy `image` through Sync 1.
 
 ## Behaviour
 

@@ -53,6 +53,7 @@ export class DsWindow extends LitElement {
     :host([appearance=dark]) { --frame-shadow:0 0 0 1px #ffffff36,0 3px 9px #0002,0 16px 38px -8px #0005; --ds-window-paper:#1c1c1e; }
     :host([kind=macos-compact]) { border-radius:calc(10px * var(--ds-sf,1)); box-shadow:none; border:1px solid; border-color:color-mix(in srgb,var(--ds-text-color,#26251e) 10%,transparent); }
     ds-app-chrome { flex:none; } .viewport { position:relative; flex:1; min-height:0; overflow:hidden; }
+    :host(:not([data-fitted]):not([frameless])) .viewport { overflow-y:auto; }
     ds-app-chrome.workspace { flex:1; min-height:0; } ds-app-chrome.workspace > .viewport { height:100%; }
     ::slotted(iframe) { display:block; width:100%; height:100%; border:0; }
   `;

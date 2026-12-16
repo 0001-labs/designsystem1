@@ -1,10 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
+import { constraints } from "../ds1/1-root/constraints/constraints";
+import { PHONE_WINDOW_RATIO, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
+
+test("windows leave room below the toolbar and pictures keep their subject", () => {
+  const inspect = (code: string, width: number, height: number, phone = false, ratio = "4 / 3") => {
+    const frame = { getBoundingClientRect: () => ({ width, height }) };
+    const element = { ...frame, localName: "ds-window", hasAttribute: () => false, ratio,
+      getAttribute: () => ratio, shadowRoot: { querySelector: () => frame } };
+    const page = { documentElement: { clientWidth: phone ? 390 : 1440 }, querySelectorAll: () => [element] };
+    return constraints.find(rule => rule.code === code)!.inspect(page as unknown as Document).length;
+  };
+  assert.equal(inspect("window.shape", 786, 400), 1);
+  assert.equal(inspect("window.shape", 786, 786 / WINDOW_RATIO), 0);
+  assert.equal(inspect("window.shape", 360, 360 / PHONE_WINDOW_RATIO, true), 0);
+  assert.equal(inspect("window.shape", 360, 500, true), 1);
+  assert.equal(inspect("image.shape", 800, 450), 0);
+  assert.equal(inspect("image.shape", 800, 200), 1);
+  assert.equal(inspect("image.shape", 800, 200, false, ""), 0);
+});
 
 test("returning through a header does not reopen a menu under the pointer", () => {
   const doc = new EventTarget() as Document;

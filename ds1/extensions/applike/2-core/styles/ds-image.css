@@ -1,7 +1,7 @@
 @import "../../../../1-root/component-metrics.css";
 :host { display: block; width: 100%; max-width: 100%; min-width: 0; }
 :host([hidden]) { display: none !important; }
-figure { margin: 0; }
+figure { margin: 0; container-type: inline-size; }
 .media { overflow: hidden; border-radius: var(--ds-radius); border-start-end-radius: var(--ds-image-end-radius, var(--ds-radius)); border-end-end-radius: var(--ds-image-end-radius, var(--ds-radius)); border-end-start-radius: var(--ds-image-foot-radius, var(--ds-radius)); background: var(--ds-image-background, var(--ds-fill)); }
 img { display: block; width: 100%; max-width: 100%; }
 figcaption {

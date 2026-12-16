@@ -5,7 +5,7 @@ import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } f
 import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast } from "./text-contrast";
 import { inspectWordWrap, wordHeaders } from './word-wrap';
-import { windowRatioFloor } from './window-shape';
+import { WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
 
@@ -35,8 +35,17 @@ const styleOf = (element: Element) => (element.ownerDocument.defaultView ?? wind
 function windows(root: ParentNode) {
   return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless]), ds-app-chrome:is([kind=macos], [kind=macos-compact], [kind=safari], [kind=chrome], [kind=edge], [kind=figma], [kind=codex], [kind=claude])')).flatMap(element => {
     const frame = element.localName === 'ds-window' ? element : element.parentElement;
-    const box = frame?.getBoundingClientRect();
+    const fitted = frame?.hasAttribute('data-fitted') && frame.shadowRoot?.querySelector('[part=frame]');
+    const box = (fitted || frame)?.getBoundingClientRect();
     return frame && box?.width && box.height ? [{ frame, box }] : [];
+  });
+}
+
+function framedPictures(root: ParentNode) {
+  return Array.from(root.querySelectorAll('ds-image')).flatMap(element => {
+    if (!element.ratio && !element.getAttribute('ratio')) return [];
+    const box = element.shadowRoot?.querySelector('[part=media]')?.getBoundingClientRect();
+    return box?.width && box.height ? [{ element, box }] : [];
   });
 }
 
@@ -384,8 +393,8 @@ export const constraints: Constraint[] = [
   },
   {
     code: 'window.shape',
-    rule: "A window with a computer's chrome keeps a computer window's shape whatever it holds, 16:10 and never taller than it is wide, and stands no taller than 4:5 on a phone's width.",
-    why: 'What a window holds comes to the window: its page is cut by the foot or zoomed out as one picture, and the window never grows to fit it or to fill a column beside it.',
+    rule: 'Desktop windows start at 4:3 and stay between square and 16:10. On phones they can stand as tall as 4:5.',
+    why: 'Leave room below the toolbar for the work and its controls. Let longer content scroll inside the window.',
     components: ['ds-window'],
     measures: ['window', 'windows'],
     count: root => windows(root).length,
@@ -393,9 +402,27 @@ export const constraints: Constraint[] = [
       const page = (root as Node).ownerDocument ?? (root as Document);
       const width = page.documentElement.clientWidth || page.defaultView?.innerWidth || 0;
       if (!width) return [];
-      return windows(root).filter(({ box }) => box.height > box.width / windowRatioFloor(width) + 1).map(({ frame, box }) => ({
-        element: frame,
-        message: `The window is ${px(box.width)} by ${px(box.height)}, too tall for a window in a page ${px(width)} wide.`,
+      return windows(root).flatMap(({ frame, box }) => {
+        const shallow = box.height + 1 < box.width / WIDEST_WINDOW_RATIO;
+        if (!shallow && box.height <= box.width / windowRatioFloor(width) + 1) return [];
+        return [{
+          element: frame,
+          message: `The window is ${px(box.width)} by ${px(box.height)}, too ${shallow ? 'shallow' : 'tall'} for a page ${px(width)} wide.`,
+        }];
+      });
+    },
+  },
+  {
+    code: 'image.shape',
+    rule: 'A framed picture is at most 16:9 wide. Unframed pictures keep their natural proportions.',
+    why: 'A shallow crop can lose the subject. Leave a panorama at its natural size to show the whole scene.',
+    components: ['ds-image'],
+    measures: ['framed picture', 'framed pictures'],
+    count: root => framedPictures(root).length,
+    inspect(root) {
+      return framedPictures(root).filter(({ box }) => box.height + 1 < box.width / WIDEST_IMAGE_RATIO).map(({ element, box }) => ({
+        element,
+        message: `The picture is ${px(box.width)} by ${px(box.height)}. Give the frame at least ${px(box.width / WIDEST_IMAGE_RATIO)} of height.`,
       }));
     },
   },

@@ -2,6 +2,7 @@ import { LitElement, html, nothing, unsafeCSS } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { define } from "../../../1-root/define";
+import { WIDEST_IMAGE_RATIO } from "../../../1-root/constraints/window-shape";
 import styles from "./styles/ds-image.css?inline";
 
 export class Image extends LitElement {
@@ -26,7 +27,10 @@ export class Image extends LitElement {
   render() {
     const dimension = (value?: number) => value && Number.isFinite(value) && value > 0 ? value : undefined;
     return html`<figure>
-      <div class="media" part="media" style=${styleMap({ aspectRatio: this.ratio || undefined })}>
+      <div class="media" part="media" style=${styleMap({
+        aspectRatio: this.ratio || undefined,
+        minHeight: this.ratio ? `calc(100cqi / ${WIDEST_IMAGE_RATIO})` : undefined,
+      })}>
         <img part="image" src=${ifDefined(this.src || undefined)} alt=${this.alt}
           srcset=${ifDefined(this.srcset || undefined)} sizes=${ifDefined(this.sizes || undefined)}
           width=${ifDefined(dimension(this.width))} height=${ifDefined(dimension(this.height))}
