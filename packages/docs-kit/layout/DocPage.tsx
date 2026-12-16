@@ -23,7 +23,7 @@ export function Head(ctx: Ctx) {
     <link rel="canonical" href={route.canonical.href} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {route.favicon && <link rel="shortcut icon" href={route.favicon} type={route.favicon.endsWith('.svg') ? 'image/svg+xml' : undefined} />}
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={route.canonical.pathname === '/' ? route.siteTitle : title} />
     <meta property="og:type" content="article" />
     <meta property="og:url" content={route.canonical.href} />
     <meta property="og:locale" content={route.lang} />

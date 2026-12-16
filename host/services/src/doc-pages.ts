@@ -125,7 +125,7 @@ export async function applyDocEdit(response: Response, pathname: string, env: Do
     .on('ds-table-of-contents', { element(element) { element.setInnerContent(contents, { html: true }); } })
     .on('title', { element(element) { element.setInnerContent(`${edit.title} | Design system 1`); } })
     .on('h1#_top', { element(element) { element.setInnerContent(edit.title); } })
-    .on('meta[property="og:title"]', { element(element) { element.setAttribute('content', edit.title); } })
+    .on('meta[property="og:title"]', { element(element) { element.setAttribute('content', path === '/' ? 'Design system 1' : edit.title); } })
     .on('meta[name="description"], meta[property="og:description"]', { element(element) { element.setAttribute('content', edit.description); } })
     .transform(response);
   result.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
