@@ -3,10 +3,12 @@
   min-width: 0;
 }
 
-:host([sticky]) {
+:host([sticky]),
+:host([hide-on-scroll]) {
   position: sticky;
   top: 0;
   z-index: 1;
+  background: var(--ds-header-paper, var(--ds-background, Canvas));
 }
 
 :host([hidden]),

@@ -3,6 +3,42 @@ import { componentIds } from "./component-ids";
 
 const started = new WeakMap<Element, Drawer>();
 
+export function hideHeaderOnScroll(header: HTMLElement) {
+  const page = header.ownerDocument;
+  const view = page.defaultView!;
+  const position = () => Math.max(0, Math.min(view.scrollY, page.documentElement.scrollHeight - view.innerHeight));
+  let edge = position();
+  let hidden = false;
+  let slide: Animation | undefined;
+  const reveal = () => {
+    edge = position();
+    hidden = false;
+    slide?.cancel();
+    slide = undefined;
+  };
+  const scroll = () => {
+    const y = position();
+    if (y === 0 || header.matches(':focus-within') || header.querySelector('[aria-expanded="true"]') || header.shadowRoot?.querySelector('dialog[open]')) {
+      reveal();
+      return;
+    }
+    edge = hidden ? Math.max(edge, y) : Math.min(edge, y);
+    if (hidden ? edge - y < 8 : y < header.offsetHeight || y - edge < 8) return;
+    edge = y;
+    hidden = !hidden;
+    if (slide) slide.reverse();
+    else slide = header.animate({ translate: ['0 0', '0 -100%'] }, { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    if (view.matchMedia('(prefers-reduced-motion: reduce)').matches) slide.finish();
+  };
+  view.addEventListener('scroll', scroll, { passive: true });
+  header.addEventListener('focusin', reveal);
+  return () => {
+    view.removeEventListener('scroll', scroll);
+    header.removeEventListener('focusin', reveal);
+    reveal();
+  };
+}
+
 function normalise(path: string): string {
   return path.replace(/\/index\.html?$/, "/").replace(/\.html?$/, "").replace(/\/+$/, "") || "/";
 }

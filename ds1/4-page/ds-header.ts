@@ -4,7 +4,7 @@ import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { getText } from "../1-root/words";
 import { define } from "../1-root/define";
 import { attachOverlay, type Drawer } from "../1-root/attach-overlay";
-import { markCurrentLink } from "../1-root/header";
+import { hideHeaderOnScroll, markCurrentLink } from "../1-root/header";
 import "../2-core/ds-icon";
 import metrics from "../1-root/component-metrics.css?inline";
 import overlay from "../1-root/overlay.css?inline";
@@ -23,6 +23,7 @@ export class Header extends LitElement {
     label: { type: String },
     literal: { type: Boolean, reflect: true },
     sticky: { type: Boolean, reflect: true },
+    hideOnScroll: { type: Boolean, attribute: "hide-on-scroll", reflect: true },
   };
 
   static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
@@ -33,7 +34,9 @@ export class Header extends LitElement {
   declare label: string | undefined;
   declare literal: boolean;
   declare sticky: boolean;
+  declare hideOnScroll: boolean;
 
+  private stopScroll?: () => void;
   private drawer: Drawer | null = null;
   private readonly relabel = () => this.requestUpdate();
 
@@ -43,6 +46,7 @@ export class Header extends LitElement {
     this.href = "/";
     this.literal = false;
     this.sticky = false;
+    this.hideOnScroll = false;
   }
 
   get menuOpen(): boolean {
@@ -61,6 +65,8 @@ export class Header extends LitElement {
   }
 
   disconnectedCallback() {
+    this.stopScroll?.();
+    this.stopScroll = undefined;
     window.removeEventListener("language-changed", this.relabel);
     window.removeEventListener("translations-loaded", this.relabel);
     this.drawer?.destroy();
@@ -74,6 +80,11 @@ export class Header extends LitElement {
 
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
+    if (this.isConnected && this.hideOnScroll) this.stopScroll ??= hideHeaderOnScroll(this);
+    else if (this.stopScroll) {
+      this.stopScroll();
+      this.stopScroll = undefined;
+    }
     if (this.drawer) return;
     const root = this.renderRoot;
     const toggle = root.querySelector<HTMLElement>('[part="toggle"]');
@@ -112,7 +123,7 @@ export class Header extends LitElement {
       : this.brand
         ? html`<a class="ds-header__brand" part="brand" href=${this.href || "/"}>${this.words(this.brand)}</a>`
         : html`<slot name="brand" @slotchange=${this.relabel}></slot>`;
-    return html`<header class="ds-header${this.variant === "app" ? " ds-header--app" : ""}${this.sticky ? " ds-header--sticky" : ""}" part="header">
+    return html`<header class="ds-header${this.variant === "app" ? " ds-header--app" : ""}${this.sticky || this.hideOnScroll ? " ds-header--sticky" : ""}" part="header">
       ${brand}
       <nav class="ds-header__nav" part="nav" id="nav" aria-label=${this.label ? this.words(this.label) : nothing} ?hidden=${!hasNav}><slot @slotchange=${this.onNavChange}></slot></nav>
       <div class="ds-header__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>

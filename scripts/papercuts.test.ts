@@ -7,6 +7,7 @@ import { PHONE_WINDOW_RATIO, WINDOW_RATIO } from "../ds1/1-root/constraints/wind
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
+import { hideHeaderOnScroll } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
 
 test("a showcase uses the app alone, with no invented controls or inline replicas", () => {
@@ -70,6 +71,32 @@ test("windows leave room below the toolbar and pictures keep their subject", () 
   assert.equal(inspect("image.shape", 800, 450), 0);
   assert.equal(inspect("image.shape", 800, 200), 1);
   assert.equal(inspect("image.shape", 800, 200, false, ""), 0);
+});
+
+test("a scrolling header returns on upward travel and focus, and stays for a menu", () => {
+  const view = Object.assign(new EventTarget(), { scrollY: 0, innerHeight: 640, matchMedia: () => ({ matches: true }) });
+  const moves: string[] = [];
+  let open = false;
+  const header = Object.assign(new EventTarget(), {
+    ownerDocument: { defaultView: view, documentElement: { scrollHeight: 1640 } },
+    offsetHeight: 60, matches: () => false, querySelector: () => open,
+    animate: () => {
+      moves.push("hide");
+      return { reverse: () => moves.push("reverse"), cancel: () => moves.push("cancel"), finish: () => moves.push("finish") };
+    },
+  });
+  const stop = hideHeaderOnScroll(header as unknown as HTMLElement);
+  const scroll = (y: number) => { view.scrollY = y; view.dispatchEvent(new Event("scroll")); };
+  [20, 200, 198, 202, 190].forEach(scroll);
+  assert.deepEqual(moves, ["hide", "finish", "reverse", "finish"]);
+  scroll(300);
+  header.dispatchEvent(new Event("focusin"));
+  open = true;
+  scroll(400);
+  open = false;
+  stop();
+  scroll(500);
+  assert.deepEqual(moves.slice(4), ["reverse", "finish", "cancel"]);
 });
 
 test("returning through a header does not reopen a menu under the pointer", () => {

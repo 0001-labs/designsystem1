@@ -45,11 +45,13 @@ The links are the page's own `<a href>` elements, in the page, so they render wi
 | `label` | string | Empty | The navigation's accessible name, when a page has more than one. |
 | `literal` | boolean | `false` | Show `brand` and `label` as written. |
 | `sticky` | boolean | `false` | Stay at the top of the page as it scrolls, on the paper. |
+| `hide-on-scroll` | boolean | `false` | Stick to the top, slide away on scroll down and return on scroll up. The header stays visible while a menu is open or a control has focus. |
+
+For a sticky site header with its own markup, call `hideHeaderOnScroll(header)` from `1-root/header`. Call the returned function when removing the header. With reduced motion enabled the change is immediate.
 
 | Slot | What it holds |
 | --- | --- |
 | Default | The navigation's links. |
-| `variant` | `site` or `app` | `site` | Full site navigation or compact app title bar. |
 | `brand` | A brand of the page's own: a logo, one square high. |
 | `actions` | Buttons or links at the end of the row. |
 
