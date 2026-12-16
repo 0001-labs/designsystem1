@@ -42,8 +42,8 @@ function windows(root: ParentNode) {
 }
 
 function framedPictures(root: ParentNode) {
-  return Array.from(root.querySelectorAll('ds-image')).flatMap(element => {
-    if (!element.ratio && !element.getAttribute('ratio')) return [];
+  return Array.from(root.querySelectorAll<HTMLElement & { ratio?: string }>('ds-image')).flatMap(element => {
+    if (!(element.ratio ?? element.getAttribute('ratio'))) return [];
     const box = element.shadowRoot?.querySelector('[part=media]')?.getBoundingClientRect();
     return box?.width && box.height ? [{ element, box }] : [];
   });
