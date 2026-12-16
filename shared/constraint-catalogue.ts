@@ -1,6 +1,7 @@
 import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
+  'showcase.real-app': { id: 'C023', tag: 'Actual app' },
   'image.shape': { id: 'C022', tag: 'Picture shape' },
   'menu.fresh-hover': { id: 'C021', tag: 'Fresh hover' },
   'link.inline-focus': { id: 'C020', tag: 'Inline focus' },

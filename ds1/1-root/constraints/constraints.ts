@@ -6,6 +6,7 @@ import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast } from "./text-contrast";
 import { inspectWordWrap, wordHeaders } from './word-wrap';
 import { WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
+import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
 
@@ -390,6 +391,15 @@ export const constraints: Constraint[] = [
       }
       return findings;
     },
+  },
+  {
+    code: 'showcase.real-app',
+    rule: 'Show the actual app. Use its own views, controls and interactions on sample records. Never invent UI for a showcase.',
+    why: 'People expect to find what they saw in the demo. Only the records and the surroundings belong to the presentation.',
+    components: ['ds-window', 'ds-device-bezel', 'ds-app-chrome'],
+    measures: ['app showcase', 'app showcases'],
+    count: root => showcases(root).length,
+    inspect: inspectShowcases,
   },
   {
     code: 'window.shape',

@@ -2,11 +2,58 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { constraints } from "../ds1/1-root/constraints/constraints";
+import { appFrame } from "../ds1/extensions/viskit/app-frame";
 import { PHONE_WINDOW_RATIO, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
+
+test("a showcase uses the app alone, with no invented controls or inline replicas", () => {
+  const rule = constraints.find(item => item.code === "showcase.real-app")!;
+  function element(localName: string, attrs: Record<string, string> = {}, ...children: Element[]) {
+    const node = {
+      localName, nodeType: 1, children, childNodes: children, textContent: "",
+      getAttribute: (name: string) => attrs[name] ?? null,
+      hasAttribute: (name: string) => Object.hasOwn(attrs, name),
+      setAttribute: (name: string, value: string) => { attrs[name] = value; },
+      set srcdoc(value: string) { attrs.srcdoc = value; },
+      get srcdoc() { return attrs.srcdoc!; },
+    };
+    return node as unknown as HTMLElement;
+  }
+  const check = (frame: Element) => {
+    const root = { querySelectorAll: (selector: string) => selector.includes("ds-window") ? [frame] : [] } as unknown as ParentNode;
+    assert.equal(rule.count(root), 1);
+    return rule.inspect(root).length;
+  };
+  const app = element("iframe", {src: "/app/"});
+  const button = element("button");
+  const link = element("a", {href: "/app/"});
+  link.textContent = "View app";
+  const doc = { createElement: element, documentElement: {lang: "en"} } as unknown as Document;
+  const kit = {revision: "abcdef012345"};
+  const view = appFrame({title: "Orders", kit, options: {text: "</script><button>Extra</button>"}}, doc);
+  const entry = appFrame({title: "App", entry: "/public/view.js"}, doc);
+  assert.match(view.srcdoc, /kit\/abcdef012345\/kit.js/);
+  assert.match(view.srcdoc, /connect-src 'none'/);
+  assert.doesNotMatch(view.srcdoc, /<button>/);
+  assert.throws(() => appFrame({title: "App", entry: "//outside.example/script.js"}, doc));
+  assert.throws(() => appFrame({title: "App", kit: {revision: "../other"}, options: {}}, doc));
+  for (const tag of ["ds-window", "ds-device-bezel", "section"]) {
+    const frame = (...children: Element[]) => element(tag, {}, ...children);
+    for (const real of [app, view, entry, link, element("div", {}, app)]) assert.equal(check(frame(real)), 0);
+    for (const fake of [button, element("span"), element("img"), element("canvas"), element("div", {}, button),
+      element("iframe", {src: "data:text/html,replica"}), element("iframe", {src: "/screen.png"}),
+      element("iframe", {src: "/app/", srcdoc: "<button>Extra</button>"}), element("iframe", {srcdoc: view.srcdoc}),
+      element("a", {href: "/app/"}, button), element("div", {}, app, button)]) assert.equal(check(frame(fake)), 1);
+    assert.equal(check(frame(app, button)), 1);
+  }
+  view.srcdoc += "<button>Extra</button>";
+  assert.equal(check(element("ds-window", {}, view)), 1);
+  entry.setAttribute("sandbox", "allow-scripts allow-same-origin");
+  assert.equal(check(element("ds-window", {}, entry)), 1);
+});
 
 test("windows leave room below the toolbar and pictures keep their subject", () => {
   const inspect = (code: string, width: number, height: number, phone = false, ratio = "4 / 3") => {

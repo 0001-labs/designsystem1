@@ -3,7 +3,7 @@ title: VisKit
 description: Real app content, presented in windows and device frames.
 ---
 
-VisKit supplies the surroundings for showing an app: desktop windows, device bezels and platform controls. It replaces the names VisualKit and FilmKit. The app content remains the product’s own code on sample records.
+VisKit supplies desktop windows, device bezels and platform controls. Show the actual app in every demo, guide and film. Its production code owns every screen, label, control and interaction. You can change the records. Never invent UI to complete a story. If the app cannot show a step, omit it.
 
 | Layer | Contains |
 | --- | --- |
@@ -261,7 +261,21 @@ Set `favicon` to the scene’s icon URL. The `backAvailable` and `forwardAvailab
 
 ## App content
 
-A product film shows the app as it is deployed today. VisKit makes that so: with every deploy the product publishes its own app as a **kit**, and the film loads that kit from the product's site. Nobody rebuilds the app inside the film, and every render records the revision it showed.
+Load the real application URL in an iframe, or mount the product’s published **kit** on sample records. Keep captions, playback, scene selection and downloads outside the frame. A screenshot cannot serve as an interactive demo.
+
+Constraint C023 checks windows and device bezels. Mark a bare viewport with `data-ds-showcase` to check it too. It rejects hand-built screens, lookalike actions layered over an app, and unverified inline documents. A plain link can stand in while a real view loads. Check the source behind each URL and confirm that every action belongs to the app.
+
+```ts
+import { appFrame } from '@0001-labs/design-system-1/extensions/viskit';
+
+const response = await fetch('/kit/latest.json');
+if (!response.ok) throw new Error('The app is unavailable.');
+const kit = await response.json();
+const frame = appFrame({ title: 'Orders', kit, options: { path: '/orders' } });
+document.querySelector('ds-window')!.replaceChildren(frame);
+```
+
+For a standalone production bundle, pass `entry: '/review/app.js'` in place of `kit` and `options`. The sandbox can run scripts and has no access to account storage. Use a live route when the demonstration needs the app’s server.
 
 **Status: first version.** VisKit is a part of the 0001 System, copied with Sync 1 like any other shared source. Any product that builds with Vite (Vite+, plain Vite or Astro) and serves static files can publish one.
 
