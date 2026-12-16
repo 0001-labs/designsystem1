@@ -30,6 +30,8 @@
   window[marker] = true;
   const disableKey = "ga-disable-" + settings.id;
   const preferenceKey = "website-analytics-out";
+  const classify = document.currentScript?.analyticsTraffic;
+  let audience;
   let started = false;
   let previousPage = "";
 
@@ -87,7 +89,7 @@
     return settings.pages.includes(segment) ? segment : null;
   }
 
-  function track() {
+  async function track() {
     const page = publicPage();
     const enabled = page !== null && allowed();
     if (started && window[disableKey] === enabled) {
@@ -100,7 +102,10 @@
       previousPage = "";
       return;
     }
-    if (location.pathname === previousPage) return;
+    if (!classify || location.pathname === previousPage) return;
+    const path = location.pathname;
+    const traffic = await (audience ??= classify(document.cookie.split("; ").includes("ds1-owner=1")));
+    if (!traffic || path !== location.pathname || path === previousPage || !allowed()) return;
     window.dataLayer ||= [];
     function send() { window.dataLayer.push(arguments); }
     if (!started) {
@@ -110,6 +115,7 @@
         ad_user_data: "denied", ad_personalization: "denied",
       });
       send("set", "ads_data_redaction", true);
+      if (traffic === "internal") send("set", "traffic_type", "internal");
       send("js", new Date());
     }
     let referrer = "";
