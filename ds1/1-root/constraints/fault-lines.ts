@@ -1,4 +1,5 @@
 import type { Finding } from './constraints';
+import { measures } from '../measures';
 
 const tolerance = 1;
 const near = (a: number, b: number) => Math.abs(a - b) <= tolerance;
@@ -10,6 +11,42 @@ const visible = (el: Element) => {
 
 function elements(root: ParentNode): Element[] {
   return Array.from(root.querySelectorAll('*')).flatMap(el => [el, ...(el.shadowRoot ? elements(el.shadowRoot) : [])]);
+}
+
+export function faultLineAreas(root: ParentNode): Element[] {
+  const areas = new Set<Element>();
+  for (const el of elements(root)) {
+    if (el.hasAttribute('data-ds-area')) areas.add(el);
+    if (!el.matches('main, section, article, aside') || !style(el).display.includes('grid')) continue;
+    const tracks = Array.from(el.children).filter(child =>
+      child.matches('div, section, article, aside, figure, picture, img, form') && visible(child));
+    if (tracks.length >= 2) tracks.forEach(child => areas.add(child));
+  }
+  return [...areas].filter(el => !el.closest('[data-ds-fault-lines="off"]') && visible(el));
+}
+
+type Drift = { edge: 'left' | 'right' | 'top' | 'bottom'; actual: number; expected: number };
+function areaDrift(element: Element): Drift[] {
+  const doc = element.ownerDocument;
+  const view = doc.defaultView!;
+  const scroll = element.parentElement?.closest('[data-ds-grid-scroll]');
+  const css = view.getComputedStyle(scroll ?? doc.documentElement);
+  const value = (name: string) => css.getPropertyValue(name).trim();
+  const px = (name: string) => value(name).endsWith('px') ? Number.parseFloat(value(name)) : 0;
+  const unit = px('--ds-grid-unit') || measures.square * Number(value('--ds-sf'));
+  if (!(unit > 0)) return [];
+  const offset = px('--ds-grid-line-offset');
+  const x = px('--ds-grid-origin-x') - offset - view.scrollX - (scroll?.scrollLeft ?? 0);
+  const y = px('--ds-grid-origin-y') - offset - view.scrollY - (scroll?.scrollTop ?? 0);
+  const box = element.getBoundingClientRect();
+  const drift: Drift[] = [];
+  for (const edge of ['left', 'right', 'top', 'bottom'] as const) {
+    const origin = edge === 'left' || edge === 'right' ? x : y;
+    const actual = box[edge];
+    const expected = origin + unit * Math.round((actual - origin) / unit);
+    if (!near(actual, expected)) drift.push({ edge, actual, expected });
+  }
+  return drift;
 }
 
 type Grid = { element: Element; family: string | null; axis: 'x' | 'y'; lines: number[]; gaps: number[]; crossGap?: number; internalDrift: boolean; start: number; end: number };
@@ -101,9 +138,16 @@ function referenceFor(grids: Grid[], i: number) {
     });
 }
 
-export function inspectFaultLines(root: ParentNode): Finding[] {
+export function inspectFaultLines(root: ParentNode, areas = faultLineAreas(root)): Finding[] {
   const grids = faultLineGrids(root);
   const findings: Finding[] = [];
+  for (const element of areas) {
+    const drift = areaDrift(element);
+    if (!drift.length) continue;
+    const distances = drift.map(({edge,actual,expected}) => `${edge} ${Math.abs(actual-expected).toFixed(1)}px`);
+    findings.push({ element, ...(!element.hasAttribute('data-ds-area') ? {review:true} : {}),
+      message: `Fault lines at ${element.ownerDocument.documentElement.clientWidth}px: edges between squares (${distances.join(', ')}). Align the bounds to the scaled page grid.` });
+  }
   for (const column of faultLineColumns(root)) for (const entry of column.entries) {
     if (near(entry.edge, column.reference)) continue;
     findings.push({element:entry.element, message:`Fault lines at ${entry.element.ownerDocument.documentElement.clientWidth}px: leading text edge drifts ${Math.round(Math.abs(entry.edge-column.reference))}px from its content column. Align headings, prose and text-tab labels; measure visible words across shadow roots and slots, not their outer boxes. Mark an intentional independent alignment with data-ds-fault-lines="off".`});
@@ -137,7 +181,8 @@ export function paintFaultLines(root: ParentNode, layer: SVGSVGElement): void {
   layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483644';
   layer.replaceChildren();
   const grids = faultLineGrids(root);
-  const failed = new Set(inspectFaultLines(root).map(finding => finding.element));
+  const areas = faultLineAreas(root);
+  const failed = new Set(inspectFaultLines(root, areas).map(finding => finding.element));
   const drawn = new Set<string>();
   const referenceInk = '#087ba8';
   const faultInk = '#de0331';
@@ -147,6 +192,19 @@ export function paintFaultLines(root: ParentNode, layer: SVGSVGElement): void {
     if (title) {const tip = doc.createElementNS(node.namespaceURI, 'title');tip.textContent = title;node.appendChild(tip);}
     layer.appendChild(node);
     return node;
+  }
+  for (const element of areas) {
+    if (failed.has(element)) {
+      const box = element.getBoundingClientRect();
+      for (const { edge, actual, expected } of areaDrift(element)) {
+        const vertical = edge === 'left' || edge === 'right';
+        for (const [position, kind] of [[expected, 'reference'], [actual, 'actual']] as const) {
+          const line = vertical ? {x1:position, x2:position, y1:box.top, y2:box.bottom} : {x1:box.left, x2:box.right, y1:position, y2:position};
+          mark('line', { ...line, [`data-fault-${kind}`]: '', stroke: kind === 'reference' ? referenceInk : faultInk,
+            'stroke-width':kind === 'reference' ? 1 : 2, 'stroke-dasharray':kind === 'reference' ? '4 4' : '' }, `Grid drift at ${edge} edge`);
+        }
+      }
+    }
   }
   for (const column of faultLineColumns(root)) {
     const bounds = column.element.getBoundingClientRect();

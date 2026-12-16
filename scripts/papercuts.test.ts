@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
+import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
@@ -81,6 +82,42 @@ test("a sitemap index leads to the site's pages, never another site's pages", as
   });
   assert.deepEqual(await findSitePages({ location: { origin } } as Document), [origin + "/guide"]);
   assert.deepEqual(requested, [origin + "/sitemap.xml", origin + "/sitemap-index.xml", origin + "/guides.xml"]);
+});
+
+test("site checks keep the open page when the sitemap omits it", async t => {
+  const origin = "https://docs.example";
+  t.mock.method(globalThis, "fetch", async () => new Response("<urlset><loc>/</loc></urlset>"));
+  assert.deepEqual(await findSitePages({ location: { origin, pathname: "/contact/" } } as Document),
+    [origin + "/contact/", origin + "/"]);
+});
+
+test("two columns can agree with each other and still miss the scaled page grid", () => {
+  const unit = 20.1;
+  const doc = {
+    documentElement: { clientWidth: 1266 },
+    defaultView: { scrollX: 0, scrollY: 13, getComputedStyle: (el: {display: string}) => ({
+      display: el.display, getPropertyValue: (key: string) => key === "--ds-sf" ? String(unit / 20) : ""
+    }) }
+  };
+  let shifted = unit / 2;
+  let marked = false;
+  const element = (tag: string, start: number, end: number, children: unknown[] = []) => ({
+    localName: tag, ownerDocument: doc, display: children.length ? "grid" : "block", children,
+    getAttribute: () => null, closest: () => null,
+    hasAttribute: (key: string) => marked && key === "data-ds-area" && tag !== "section",
+    matches: (selector: string) => selector.split(/, */).includes(tag),
+    getBoundingClientRect: () => ({left: start * unit + shifted, right: end * unit + shifted,
+      top: 7 * unit - 13, bottom: 34 * unit - 13, width: (end - start) * unit, height: 27 * unit})
+  });
+  const columns = [element("div", 3, 30), element("form", 33, 60)];
+  const root = { querySelectorAll: () => [element("section", 3, 60, columns), ...columns] } as unknown as ParentNode;
+  const findings = inspectFaultLines(root);
+  assert.equal(findings.length, 2);
+  assert.ok(findings.every(f => f.review && f.message.includes("left") && f.message.includes("right") && !f.message.includes("top")));
+  marked = true;
+  assert.equal(inspectFaultLines(root).filter(f => !f.review).length, 2);
+  shifted = 0.5;
+  assert.deepEqual(inspectFaultLines(root), []);
 });
 
 test("a missing viewport measurement cannot pass", async () => {

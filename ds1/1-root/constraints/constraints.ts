@@ -1,7 +1,7 @@
 import { measures } from '../measures';
 import { inspectTagLabels } from './tag-label';
 import { inspectStepLabels, stepRows } from './progress-steps';
-import { faultLineGrids, faultLineColumns, inspectFaultLines } from './fault-lines';
+import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } from './fault-lines';
 import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast } from "./text-contrast";
 import { inspectWordWrap, wordHeaders } from './word-wrap';
@@ -174,10 +174,10 @@ export const constraints: Constraint[] = [
   },
   {
     code: 'page.fault-lines',
-    rule: 'Fault lines keep related card and control grids aligned across the whole page, with matching track edges and gaps. Headings, prose and text tabs in a content column share the leading visible text edge, including labels inside shadow roots and slots, at every checked viewport width.',
-    why: 'Compare separate sections in the same alignment family; responsive layouts may change together, while unrelated groups and intentional exceptions remain independent.',
+    rule: 'Layout areas meet the scaled grid on all four edges. Related grids share track edges and gaps. Headings, prose and text tabs in a column share their leading text edge.',
+    why: 'Two columns can line up with each other while both miss the page grid. Check their positions at each viewport width.',
     components: ['ds-view', 'ds-page'],
-    measures: ['alignment group', 'alignment groups'], count: root => faultLineGrids(root).length + faultLineColumns(root).length, inspect: inspectFaultLines,
+    measures: ['alignment group', 'alignment groups'], count: root => faultLineAreas(root).length + faultLineGrids(root).length + faultLineColumns(root).length, inspect: inspectFaultLines,
   },
   {
     code: 'select.hug',

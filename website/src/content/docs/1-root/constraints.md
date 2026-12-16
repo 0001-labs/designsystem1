@@ -23,6 +23,8 @@ Fault lines are the continuous alignment lines made by related groups of cards a
 
 Headings, paragraphs and text tabs that are direct siblings in a semantic content column (`main`, `article`, `section` or `[data-ds-prose]`) must share their leading visible text edge. The check follows open shadow roots and slots to the words: an intentional negative tab margin is valid only when its inner padding compensates for it. Nested columns are checked independently; centred text and hidden labels are excluded. Use `data-ds-fault-column` for another column container, or `data-ds-fault-lines="off"` for an intentional independent alignment. The overlay marks the expected column and the drifting text edge.
 
+Mark layout boundaries with `data-ds-area`. Fault lines measure all four edges against the scaled page grid, allowing one CSS pixel for rounding. Unmarked layout columns in a grid inside `main`, `section`, `article` or `aside` are flagged for review. The site check includes the page you opened even if the sitemap omits it.
+
 The `page.fault-lines` check measures actual rendered edges and gaps across separate sections, including open shadow roots. Give grids that share tracks the same `data-ds-fault-lines="filters"` value. Use `data-ds-fault-axis="y"` for horizontal alignment lines through related rows; the default compares columns. Groups are compared at their current track count so coordinated responsive reflow is valid. Different card heights are allowed; hidden content and differences of at most one CSS pixel are ignored.
 
 ```html

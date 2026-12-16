@@ -298,7 +298,7 @@ export function createConstraintPanel() {
     panel.hidden = false;
     setLinesOnly(window.innerWidth < 640);
     if (mode === 'site') void runSite(); else run();
-    layoutChanges.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['style','class','hidden','data-ds-fault-lines','data-ds-fault-axis']});
+    layoutChanges.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['style','class','hidden','inert','data-ds-area','data-ds-fault-lines','data-ds-fault-axis']});
     sizeChanges?.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true, capture: true });
     window.addEventListener('resize', schedule);

@@ -31,6 +31,8 @@ export function sitemapPages(xml: string, origin: string): string[] {
 
 export async function findSitePages(page: Document = document): Promise<string[]> {
   const { origin } = page.location ?? window.location;
+  const current = page.location?.pathname;
+  const includeCurrent = (pages: string[]) => current ? [...new Set([origin + current, ...pages])] : pages;
   const read = async (url: string) => {
     try {
       const answer = await fetch(url);
@@ -43,17 +45,17 @@ export async function findSitePages(page: Document = document): Promise<string[]
     if (!/<(?:sitemapindex|urlset)\b/i.test(xml)) continue;
     const pages = sitemapPages(xml, origin);
     if (!pages.length) continue;
-    if (!/<sitemapindex\b/i.test(xml)) return pages;
+    if (!/<sitemapindex\b/i.test(xml)) return includeCurrent(pages);
     const nested = new Set<string>();
     for (const url of pages) {
       for (const page of sitemapPages(await read(url), origin)) nested.add(page);
     }
-    if (nested.size) return [...nested];
+    if (nested.size) return includeCurrent([...nested]);
   }
   const links = Array.from(page.querySelectorAll<HTMLAnchorElement>('a[href]'), link => new URL(link.href, origin))
     .filter(url => url.origin === origin && !/\.\w+$/.test(url.pathname))
     .map(url => `${url.origin}${url.pathname}`);
-  return [...new Set([`${origin}${(page.location ?? window.location).pathname}`, ...links])];
+  return includeCurrent(links);
 }
 
 const wait = (ms: number) => new Promise(done => setTimeout(done, ms));
