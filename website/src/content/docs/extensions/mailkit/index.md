@@ -45,6 +45,10 @@ const message = emailMessage({
 
 `emailMessage` escapes plain-text inputs and builds both HTML and plain text. For richer templates, `emailFrame`, `emailRow` and `emailAction` expose the same structure. The frame body and `headerHtml` are trusted template HTML: escape user values with `escapeHtml`, or render them with React. Use server-issued action URLs and keep permissions in the app.
 
+To send a message on a page’s own colours, pass `colours: emailColours(paper, ink)` to `emailMessage`, or to the frame, rows and action. Both are six-digit hex values. The ink moves towards black or white until it can be read, and the same colours show in light and dark mode.
+
+The phone sizes stay in the first style block, under the 8,192 characters Gmail accepts. Fonts come after it in their own block.
+
 ## Keep one source
 
 Products copy the renderer and font, just as they copy the rest of Design system 1. A product takes them as the `email` export in its `sync.json`, and `sync1 check` verifies the copy. Edit the source here, then sync; never edit the copies.

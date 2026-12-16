@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.49",
+  "version": "0.6.50",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -110,7 +110,7 @@
     "reports:scan": "vp exec tsx scripts/component-adoption.ts",
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
-    "test": "node --import tsx --test scripts/check-arrows.test.mjs scripts/papercuts.test.ts",
+    "test": "node --import tsx --test scripts/check-arrows.test.mjs scripts/papercuts.test.ts scripts/mailkit.test.ts",
     "check": "node scripts/check-arrows.mjs && vp run test && vp run components:check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
     "generate:inner-controls": "node scripts/inner-controls.mjs",
