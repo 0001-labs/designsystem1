@@ -3,7 +3,7 @@ import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { constraints } from "../ds1/1-root/constraints/constraints";
 import { appFrame } from "../ds1/extensions/viskit/app-frame";
-import { PHONE_WINDOW_RATIO, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
+import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
@@ -71,6 +71,24 @@ test("windows leave room below the toolbar and pictures keep their subject", () 
   assert.equal(inspect("image.shape", 800, 450), 0);
   assert.equal(inspect("image.shape", 800, 200), 1);
   assert.equal(inspect("image.shape", 800, 200, false, ""), 0);
+});
+
+test("a window on a phone stands whole and its app stays readable", () => {
+  const inspect = (code: string, left: number, width: number, { page = 375, app = width, carousel = false } = {}) => {
+    const view = { slot: "", offsetWidth: app, getBoundingClientRect: () => ({ width }) };
+    const frame = { children: [view], closest: () => carousel ? frame : null, getBoundingClientRect: () => ({ left, right: left + width, width, height: 400 }) };
+    const root = { documentElement: { clientWidth: page }, querySelectorAll: () => [frame] };
+    return constraints.find(rule => rule.code === code)!.inspect(root as unknown as Document).length;
+  };
+  assert.equal(inspect("window.phone-whole", 27, 321), 0);
+  assert.equal(inspect("window.phone-whole", 27, 416), 1);
+  assert.equal(inspect("window.phone-whole", 456, 313, { carousel: true }), 0);
+  assert.equal(inspect("window.phone-whole", 456, 694, { carousel: true }), 1);
+  assert.equal(inspect("window.phone-whole", 27, 1416, { page: 1440 }), 0);
+  assert.equal(inspect("window.phone-size", 27, 281, { app: 440 }), 0);
+  assert.equal(inspect("window.phone-size", 27, 257, { app: 1120 }), 1);
+  assert.equal(unreadable(375, 257, 1120), true);
+  assert.equal(unreadable(1440, 257, 1120), false);
 });
 
 test("a scrolling header returns on upward travel and focus, and stays for a menu", () => {

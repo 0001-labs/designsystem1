@@ -1,6 +1,6 @@
 import { LitElement, css, html, unsafeCSS } from 'lit';
 import { define } from '../../1-root/define';
-import { PHONE_WIDTH, PHONE_WINDOW_RATIO, WINDOW_RATIO } from '../../1-root/constraints/window-shape';
+import { PHONE_WIDTH, PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from '../../1-root/constraints/window-shape';
 import './app-chrome';
 import { isWorkspace } from './workspace-frame';
 export function frameScale(available: {width: number; height: number}, content: {width: number; height: number}) {
@@ -8,13 +8,16 @@ export function frameScale(available: {width: number; height: number}, content: 
 }
 
 export class DsWindow extends LitElement {
-  static properties = { viewportWidth:{type:Number,attribute:'viewport-width'}, viewportHeight:{type:Number,attribute:'viewport-height'}, assetBase:{attribute:'asset-base'}, frameless:{type:Boolean,reflect:true}, kind:{reflect:true}, appearance:{reflect:true}, label:{}, address:{}, href:{}, interactive:{type:Boolean}, favicon:{}, backAvailable:{type:Boolean,attribute:'back-available'}, forwardAvailable:{type:Boolean,attribute:'forward-available'}, username:{}, prompt:{}, reply:{}, model:{}, items:{}, project:{}, pageTitle:{attribute:'page-title'}, greeting:{}, draft:{}, tool:{}, busy:{type:Boolean}, app:{type:Boolean} };
+  static properties = { viewportWidth:{type:Number,attribute:'viewport-width'}, viewportHeight:{type:Number,attribute:'viewport-height'}, assetBase:{attribute:'asset-base'}, frameless:{type:Boolean,reflect:true}, kind:{reflect:true}, appearance:{reflect:true}, label:{}, address:{}, href:{}, interactive:{type:Boolean}, favicon:{}, backAvailable:{type:Boolean,attribute:'back-available'}, forwardAvailable:{type:Boolean,attribute:'forward-available'}, username:{}, prompt:{}, reply:{}, model:{}, items:{}, project:{}, pageTitle:{attribute:'page-title'}, greeting:{}, draft:{}, tool:{}, busy:{type:Boolean}, app:{type:Boolean}, reflowed:{state:true} };
+  declare private reflowed: boolean;
   declare viewportWidth?: number;
   declare viewportHeight?: number;
   declare assetBase?: string;
   private sizing?: ResizeObserver;
-  private get fitted() { return !this.frameless && (this.viewportWidth ?? 0) > 0 && (this.viewportHeight ?? 0) > 0; }
+  private get sized() { return !this.frameless && (this.viewportWidth ?? 0) > 0 && (this.viewportHeight ?? 0) > 0; }
+  private get fitted() { return this.sized && !this.reflowed; }
   private fit = () => {
+    this.reflowed = this.sized && unreadable(this.ownerDocument.documentElement.clientWidth, this.clientWidth, this.viewportWidth!);
     const frame = this.renderRoot.querySelector<HTMLElement>('.frame');
     if (!frame || !this.fitted) return;
     const scale = frameScale({width:this.clientWidth, height:this.clientHeight}, {width:frame.offsetWidth, height:frame.offsetHeight});
@@ -22,7 +25,7 @@ export class DsWindow extends LitElement {
   };
   protected updated() {
     this.toggleAttribute('data-fitted', this.fitted);
-    if (!this.fitted) { this.sizing?.disconnect(); this.sizing = undefined; return; }
+    if (!this.sized) { this.sizing?.disconnect(); this.sizing = undefined; return; }
     if (typeof ResizeObserver === 'undefined') { this.fit(); return; }
     if (!this.sizing && this.isConnected) {
       this.sizing = new ResizeObserver(this.fit);
@@ -30,10 +33,10 @@ export class DsWindow extends LitElement {
       this.sizing.observe(this.renderRoot.querySelector('.frame')!);
     }
   }
-  connectedCallback() { super.connectedCallback(); if (this.fitted) this.requestUpdate(); }
+  connectedCallback() { super.connectedCallback(); if (this.sized) this.requestUpdate(); }
   disconnectedCallback() { this.sizing?.disconnect(); this.sizing = undefined; super.disconnectedCallback(); }
   declare frameless: boolean; declare kind: string; declare appearance: string; declare label: string; declare address: string; declare href: string; declare interactive: boolean; declare favicon: string; declare backAvailable: boolean; declare forwardAvailable: boolean; declare username: string; declare prompt: string; declare reply: string; declare model: string; declare items: string; declare project: string; declare pageTitle: string; declare greeting: string; declare draft: string; declare tool: string; declare busy: boolean; declare app: boolean;
-  constructor(){super();this.frameless=false;this.kind='macos';this.appearance='light';this.label='Application';this.address='';this.href='';this.interactive=false;this.favicon='';this.backAvailable=true;this.forwardAvailable=false;this.username='account';this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;}
+  constructor(){super();this.reflowed=false;this.frameless=false;this.kind='macos';this.appearance='light';this.label='Application';this.address='';this.href='';this.interactive=false;this.favicon='';this.backAvailable=true;this.forwardAvailable=false;this.username='account';this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;}
   static styles=css`
     :host { display:flex; flex-direction:column; width:100%; min-width:0; height:var(--ds-window-height,auto); aspect-ratio:${unsafeCSS(WINDOW_RATIO)}; overflow:hidden; --frame-shadow:0 0 0 1px #0002,0 3px 9px #0001,0 16px 38px -8px #0003; border-radius:16px; background:var(--ds-window-paper,#fff); box-shadow:var(--frame-shadow); }
     :host([kind=chatgpt]), :host([kind=codex-chat]) { border-radius:18px; }

@@ -8,3 +8,4 @@
   .chrome-example.phone { max-width: 393px; }
   .chrome-example[data-appearance="dark"] { background: #1c1c1e; color: white; }
   figcaption { display:flex; align-items:center; justify-content:space-between; }
+  @media (max-width: 600px) { .platform-fit { aspect-ratio: auto !important; } }

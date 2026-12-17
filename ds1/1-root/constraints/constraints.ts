@@ -5,7 +5,7 @@ import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } f
 import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast } from "./text-contrast";
 import { inspectWordWrap, wordHeaders } from './word-wrap';
-import { WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
+import { PHONE_WIDTH, READABLE_SCALE, WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
 import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
@@ -41,6 +41,25 @@ function windows(root: ParentNode) {
     return frame && box?.width && box.height ? [{ frame, box }] : [];
   });
 }
+
+const pageWidth = (root: ParentNode) => {
+  const page = (root as Node).ownerDocument ?? (root as Document);
+  return page.documentElement.clientWidth || page.defaultView?.innerWidth || 0;
+};
+
+function phoneFrames(root: ParentNode) {
+  const page = pageWidth(root);
+  if (!page || page > PHONE_WIDTH) return [];
+  return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless]), ds-device-bezel:not([frameless])')).flatMap(frame => {
+    const box = frame.getBoundingClientRect();
+    return box.width && box.height ? [{ frame, box, page }] : [];
+  });
+}
+
+const drawnScale = (frame: Element) => {
+  const app = Array.from(frame.children).find((child): child is HTMLElement => !child.slot && (child as HTMLElement).offsetWidth > 0);
+  return app ? app.getBoundingClientRect().width / app.offsetWidth : 1;
+};
 
 function framedPictures(root: ParentNode) {
   return Array.from(root.querySelectorAll<HTMLElement & { ratio?: string }>('ds-image')).flatMap(element => {
@@ -420,6 +439,51 @@ export const constraints: Constraint[] = [
           message: `The window is ${px(box.width)} by ${px(box.height)}, too ${shallow ? 'shallow' : 'tall'} for a page ${px(width)} wide.`,
         }];
       });
+    },
+  },
+  {
+    code: 'window.phone-whole',
+    rule: 'On a phone a window or device stands whole on the page, as wide as the words beside it. In a carousel every card fits the screen.',
+    why: 'A window cut off at the edge hides its controls, and a clipped page gives no way to reach them.',
+    components: ['ds-window', 'ds-device-bezel'],
+    measures: ['window on a phone', 'windows on a phone'],
+    count: root => phoneFrames(root).length,
+    inspect(root) {
+      return phoneFrames(root).flatMap(({ frame, box, page }) => {
+        if (frame.closest('ds-carousel, .ds-carousel')) {
+          return box.width > page + 1 ? [{ element: frame, message: `It is ${px(box.width)} wide in a carousel on a page ${px(page)} wide, so it never shows whole.` }] : [];
+        }
+        const cut = Math.max(box.right - page, -box.left);
+        return cut > 1 ? [{ element: frame, message: `${px(cut)} of it is cut off at the edge of a page ${px(page)} wide. Let its stage take the column’s width.` }] : [];
+      });
+    },
+  },
+  {
+    code: 'window.phone-size',
+    rule: 'On a phone an app in a window is laid out for the phone and drawn at 60% of its real size or more. Never shrink a desktop page to fit.',
+    why: 'At a quarter of its size, 14px words are under 4px tall. Show the phone layout of the same screen.',
+    components: ['ds-window', 'ds-device-bezel'],
+    measures: ['app on a phone', 'apps on a phone'],
+    count: root => phoneFrames(root).length,
+    inspect(root) {
+      return phoneFrames(root).flatMap(({ frame }) => {
+        const scale = drawnScale(frame);
+        return scale + 0.01 < READABLE_SCALE ? [{ element: frame, message: `The app is drawn at ${Math.round(scale * 100)}% of its size. Give the frame the column’s width, or show the app’s phone layout.` }] : [];
+      });
+    },
+  },
+  {
+    code: 'showcase.playback',
+    rule: 'An animated demo plays only while it is in view, has a pause button, and rests on its finished state when motion is reduced.',
+    why: 'Movement beside words makes them hard to read, and a scene nobody sees still uses the battery.',
+    components: ['ds-window', 'ds-device-bezel'],
+    measures: ['animated demo', 'animated demos'],
+    count: root => root.querySelectorAll('[data-ds-scene]').length,
+    inspect(root) {
+      return Array.from(root.querySelectorAll<HTMLElement>('[data-ds-scene="playing"]')).filter(stage =>
+        !Array.from(stage.querySelectorAll<HTMLElement>('[data-ds-playback]')).some(control => control.getClientRects().length)).map(element => ({
+        element, message: 'Keep the scene’s pause button visible inside its stage.',
+      }));
     },
   },
   {

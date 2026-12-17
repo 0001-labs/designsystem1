@@ -6,3 +6,7 @@ export const PHONE_WIDTH = 600;
 export const TALLEST_WINDOW_RATIO = 1;
 
 export const windowRatioFloor = (pageWidth: number) => pageWidth <= PHONE_WIDTH ? PHONE_WINDOW_RATIO : TALLEST_WINDOW_RATIO;
+
+export const READABLE_SCALE = 0.6;
+export const unreadable = (pageWidth: number, room: number, appWidth: number) =>
+  pageWidth <= PHONE_WIDTH && room > 0 && appWidth > 0 && room / appWidth < READABLE_SCALE;

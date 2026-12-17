@@ -27,7 +27,28 @@ The default device clock is **00:01**. Browser addresses are empty until supplie
 
 `ds-window` defaults to 4:3 on desktop and 4:5 on phones. Keep the first action in view below the toolbar. Longer pages scroll inside the window. Use a [Device Bezel](#device-bezels) for a phone screen.
 
+### On a phone
+
+1. **Show the phone layout.** The app takes the window’s own width. A window given `viewport-width` stops shrinking on a phone once its app would be drawn under 60%, and lets the app lay itself out instead.
+2. **Keep the whole frame on the page.** It is as wide as the words beside it. In a carousel every card fits the screen.
+3. **Show one frame at a time.** Where a computer shows a window with a phone over it, show the phone alone.
+4. **Keep the frame still.** Only the app inside it moves, and it keeps its size while a scene plays.
+5. **Let people stop it.** Play a scene only while it is in view, with a pause button. With reduced motion it rests on its finished state.
+
 <doc-constraint-list component="ds-window"></doc-constraint-list>
+
+`playScene` keeps the fifth rule for any scene. It starts when a third of the stage is in view, stops when the stage or the tab is hidden, and sets the button’s name and icon. The button is a `ds-button` holding a `ds-icon`.
+
+```ts
+import { chatScene } from '@0001-labs/design-system-1/extensions/viskit/chat'
+import { playScene } from '@0001-labs/design-system-1/extensions/viskit/player'
+
+const scene = chatScene(frame, turn)
+const player = playScene(stage, { control: button, draw: scene.setTime })
+player.load(scene.durationMs)
+```
+
+Call `rest()` when a person starts using the demo, and pass `finished` to load the next scene.
 
 `ds-window` wraps app content in a macOS application window or a Safari, Google Chrome or Microsoft Edge browser window.
 
