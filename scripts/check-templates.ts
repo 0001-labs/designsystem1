@@ -33,8 +33,8 @@ const rules: Record<string, (template: Template) => string[]> = {
 };
 
 const directory = readDirectory(readFileSync(new URL('../.id', import.meta.url), 'utf8'));
-const constraints = (directory.identifiers ?? []).filter(entry => entry.chain.at(-1)!.startsWith('cn'));
-const ruleOf = (code: string) => constraints.find(entry => entry.chain.at(-1) === code)?.name;
+const ruleOf = (code: string) => directory.allocations?.find(entry => entry.code === code)?.key;
+const constraints = (directory.junctions ?? []).map(entry => entry.chain).filter(chain => chain.at(-1)!.startsWith('cn'));
 const codeOf = new Map((directory.allocations ?? []).filter(entry => entry.key.startsWith('template:')).map(entry => [entry.key.slice(9), entry.code]));
 const problems = Object.keys(rules).filter(code => !ruleOf(code)).map(code => `${code} is checked but missing from .id`);
 const pending: string[] = [];
@@ -42,13 +42,13 @@ let checked = 0;
 for (const { id } of DOC_EXAMPLES) {
   const layout = LAYOUT_EXAMPLES[id], file = HTML_EXAMPLES.find(example => `html-${example.id}` === id);
   if (!layout && !file) { problems.push(`${id}: no source`); continue; }
-  const code = codeOf.get(id), own = constraints.filter(entry => code && entry.chain.slice(0, -1).includes(code));
+  const code = codeOf.get(id), own = constraints.filter(chain => code && chain.slice(0, -1).includes(code));
   if (!own.length) { pending.push(id); continue; }
   checked++;
   const source = layout?.html ?? file!.body, script = layout?.script ?? (file && 'script' in file ? file.script : '');
   const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(match => match[1]).join('\n');
   const html = source.replace(/<style>[\s\S]*?<\/style>/g, '');
-  const replaced = new Set(own.flatMap(entry => [...entry.name.matchAll(/Replaces (cn[A-Za-z]{4})/g)].map(match => match[1]!)));
+  const replaced = new Set(own.flatMap(chain => [...ruleOf(chain.at(-1)!)!.matchAll(/Replaces (cn[A-Za-z]{4})/g)].map(match => match[1]!)));
   for (const [rule, inspect] of Object.entries(rules)) {
     if (replaced.has(rule)) continue;
     for (const finding of inspect({ id, html, css, script, words: `${html.replace(/<[^>]+>/g, ' ')} ${script}` })) problems.push(`${id}: ${finding}\n  DS ${rule} ${ruleOf(rule)}`);
