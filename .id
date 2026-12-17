@@ -6,6 +6,9 @@ Event
 DS Design system 1
 coLLLL Component
 tdLLLL Tool definition
+laLLLL Layout
+tmLLLL Template
+cnLLLL Constraint
 DS codQOF = component:/3-unit/accordion/
 DS covwuP = ds1-tag-ds-activity
 DS couLkM = ds1-tag-ds-app-chrome
@@ -95,3 +98,26 @@ DS coseoz = components-ds1-layer-3
 DS cohTNa = components-ds1-layer-4
 DS colnia = ds1-tag-ds-screen
 DS coFkjx = ds1-tag-ds-app-switch
+DS laGnuo layout:page
+DS laArFs layout:narrow
+DS laLvNP layout:mobile
+DS laWjeV layout:site
+DS laPKLz layout:app
+DS tmNtXc template:shop
+DS laGnuo-cnJMAW Separate sections with six squares of space, four on phones. Draw no line between them
+DS laGnuo-cnyYEK Words and pictures stand directly on the page. Use no cards, tinted panels, shadows, glows or gradients
+DS laGnuo-coRlsf-cnYKRx Set type sizes through the display and text size tokens, with lines of whole or half squares. Leave the device scale alone and add no font sizes in pixels
+DS laGnuo-coRlsf-cnxvNc Open with one headline in one colour and sentence case. Put no label, tag or date above it and force no line break in it
+DS laGnuo-coRlsf-cnQjYV Running text is at most 29 squares wide
+DS laGnuo-coRlsf-cnpQBP Invent no praise, ratings, awards or customer counts. Leave out notes about the demo and its library
+DS laGnuo-coRlsf-cnDHFx The answer to an action has a row kept for it, so nothing moves when it appears. It says what happened and never claims a payment or a message was sent
+DS laGnuo-cokSrM-cnqNDV Alternative text and captions describe the picture that is shown. A page shows a picture once. Without a true picture the words stand alone
+DS laGnuo-coSzdm-cnYCtY A view has one primary action. Its label starts with a verb and repeats word for word wherever the action returns
+DS laArFs-cnurCC Columns wrap by the room they have. Use container widths in squares and no window widths in pixels
+DS laLvNP-cnWVgR Below 40 squares everything stands in one column in reading order, the headline drops to 40 pixels and the first action stays on the first screen
+DS laWjeV-cnAbqd The name in the header, the headline, every section and the footer share one left edge
+DS laPKLz-cnHBXr The work comes first. The header names the view, the sidebar only moves between places and neither carries pictures or promotion
+DS laPKLz-cnhnjf A choice applies at once. Show Save only when an edit can be lost
+DS laGnuo-tmNtXc-cnrSHb The shop opens with a promise of two short sentences beside one furnished room. The collection follows without another introduction
+DS laGnuo-tmNtXc-cokSrM-cnGuLw Every piece shows a square picture, its name, its price and one action, in that order and on the same rows
+DS laGnuo-tmNtXc-coASTU-cnfyer The bag opens under the collection, lists each piece with its quantity and price and ends with the subtotal

@@ -1,4 +1,6 @@
 import type { LayoutExample } from './layout-examples';
+import * as part from './template-parts';
+import { templateStyle } from './template-parts';
 
 const composition = `<style>
 .example-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--ds-unit); min-width:0; align-content:start; }
@@ -20,13 +22,6 @@ const composition = `<style>
 .example-stack [hidden], .example-grid [hidden], .example-two [hidden], .example-tight [hidden] { display:none!important; }
 .example-status:empty { display:none; }
 .example-title { --ds-sf:calc(2 * var(--ds-sf, 1)); --ds-display-text-size:40px; --ds-typeface-regular:var(--ds-typeface-compressed); }
-.example-copy { max-width:calc(24 * var(--ds-unit)); }
-.example-shop-hero { display:grid; grid-template-columns:2fr 3fr; gap:var(--ds-unit); align-items:stretch; }
-.example-shop-intro { display:flex; flex-direction:column; justify-content:space-between; gap:calc(2 * var(--ds-unit)); padding-block:var(--ds-unit); }
-.example-shop-hero ds-image { align-self:start; }
-.example-story { display:grid; grid-template-columns:1fr 2fr; gap:calc(2 * var(--ds-unit)); padding-block:calc(2 * var(--ds-unit)); }
-.example-product { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); min-width:0; }
-.example-bag { padding-block:var(--ds-unit); border-block:1px solid var(--ds-border-color); }
 .example-workspace { --ds-page-nav:calc(8 * var(--ds-unit)); --ds-page-gap:calc(2 * var(--ds-unit)); }
 .example-workspace-nav { display:grid; gap:calc(2 * var(--ds-unit)); }
 .example-week { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:calc(var(--ds-unit) / 2); }
@@ -55,9 +50,7 @@ const composition = `<style>
 @media(max-width:900px) { .example-title { } .example-work { grid-template-columns:1fr; } .example-brief { grid-template-columns:1fr 1fr; gap:var(--ds-unit); } .example-cash { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:600px) {
  .example-title { --ds-display-text-size:30px; }
- .example-shop-hero,.example-audio-hero,.example-audio-detail,.example-package,.example-two,.example-story,.example-brief { grid-template-columns:1fr; gap:var(--ds-unit); }
- .example-shop-intro { padding-block:0; gap:var(--ds-unit); }
- .example-shop-hero { --hero-ratio:4 / 3; }
+ .example-audio-hero,.example-audio-detail,.example-package,.example-two,.example-brief { grid-template-columns:1fr; gap:var(--ds-unit); }
  .example-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ds-unit) calc(var(--ds-unit) / 2); }
  .example-grid > :first-child { grid-column:1 / -1; }
  .example-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -85,27 +78,26 @@ const footer = `<div slot="footer" class="example-footer">${text('Fictional demo
 
 export const PRODUCT_EXAMPLES: Record<string, LayoutExample> = {
   shop: {
-    name: 'Shop', use: 'An editorial furniture catalogue, with a full collection and an itemised shopping bag.', height: 820,
-    html: `${composition}<ds-page layout="column" measure="52" data-ds-surface>
-      <div slot="header" class="example-nav">${text('Room', 'strong size="display" class="example-brand"')}<div class="example-actions"><ds-button href="#collection">Collection</ds-button><ds-button href="#story" class="example-nav-secondary">About Room</ds-button><ds-button id="bag" secondary>Bag · 0</ds-button></div></div>
-      <div class="example-stack">
-        <section class="example-shop-hero">
-          <div class="example-shop-intro"><div class="example-tight">${text('Furniture, objects & everyday rituals', 'size="small" tone="muted" wrap')}${title('A room is never really finished.')}</div><div class="example-stack example-copy"><div data-ds-prose><p>A chair pulled up. A cup set down. A few things that make a place your own.</p></div><div><ds-button href="#collection" primary>Browse all ${icon('down')}</ds-button></div>${text('The autumn collection', 'size="small" tone="muted"')}</div></div>
-          ${photo('room.jpg', 'A cane chair in a room filled with afternoon light', 'var(--hero-ratio, 6 / 5)', 'loading="eager" position="50% 75%"')}
+    name: 'Shop', use: 'A furniture shop with one opening picture, a short collection and a bag that opens in place.', height: 820,
+    html: `${templateStyle}<style>
+.shop-title { --ds-typeface-regular:var(--ds-typeface-compressed); --ds-display-text-size:100px; line-height:calc(5 * var(--ds-unit)); }
+.shop-price { display:flex; justify-content:space-between; gap:var(--ds-unit); }
+@container (width < 40lh) { .shop-title { --ds-display-text-size:60px; line-height:calc(3 * var(--ds-unit)); } }
+</style><ds-page layout="column" measure="60" data-ds-surface>
+      <div slot="header" class="t-between">${part.text('Room', 'strong')}<div class="t-row"><ds-button href="#collection">Collection</ds-button><ds-button href="#story">About</ds-button><ds-button id="bag" secondary aria-expanded="false" aria-controls="bag-summary">Bag · 0</ds-button></div></div>
+      <div class="t">
+        <section class="t-split">
+          <div class="t-section">${part.text('Choose a chair. Keep it for years.', 'size="display" class="t-title shop-title" wrap role="heading" aria-level="1"')}${part.lead('Furniture and objects for the rooms you use every day.')}<div><ds-button href="#collection" primary>See the collection</ds-button></div></div>
+          ${part.photo('room.jpg', 'A cane chair beside a window in afternoon light', '1', 'loading="eager" position="50% 75%"')}
         </section>
-        <div class="example-caption">${text('Good things. Kept for years.', 'size="small" tone="muted"')}${text('Made for living', 'size="small" tone="muted"')}</div>
-        <section id="collection" class="example-stack example-section">
-          <div class="example-between">${heading('The everyday collection')}<div class="example-actions" role="group" aria-label="Filter collection"><ds-button control="host" data-category="all" active aria-pressed="true">All</ds-button><ds-button control="host" data-category="furniture" aria-pressed="false">Furniture</ds-button><ds-button control="host" data-category="objects" aria-pressed="false">Objects</ds-button></div></div>
-          <div class="example-grid">
-            <article class="example-product" data-product="furniture">${photo('chair.jpg', 'Everyday chair, a wooden chair with a slatted back', '1')}<div class="example-caption">${text('Everyday chair', 'strong wrap')}${text('€180')}</div>${text('Wood, with a little character.', 'tone="muted" size="small" wrap')}<div><ds-button secondary data-add="Everyday chair" data-price="180">${icon('plus')} Add to bag</ds-button></div></article>
-            <article class="example-product" data-product="objects">${photo('cup.jpg', 'A speckled ceramic cup', '1')}<div class="example-caption">${text('Morning cup', 'strong wrap')}${text('€28')}</div>${text('For the first ten quiet minutes.', 'tone="muted" size="small" wrap')}<div><ds-button secondary data-add="Morning cup" data-price="28">${icon('plus')} Add to bag</ds-button></div></article>
-            <article class="example-product" data-product="objects">${photo('forest.webp', 'A sunlit trail through a green forest', '1')}<div class="example-caption">${text('Forest print', 'strong wrap')}${text('€45')}</div>${text('A window into somewhere else.', 'tone="muted" size="small" wrap')}<div><ds-button secondary data-add="Forest print" data-price="45">${icon('plus')} Add to bag</ds-button></div></article>
-          </div>
-          <ds-text id="shop-status" class="example-status" literal role="status" wrap></ds-text>
-          <section id="bag-summary" class="example-stack example-bag" hidden aria-label="Your bag"><div class="example-between">${heading('Your bag')}<ds-button id="clear-bag">Empty bag</ds-button></div><ds-list id="bag-items"></ds-list><ds-text id="bag-content" literal wrap></ds-text></section>
+        <section id="collection" class="t-section">
+          <div class="t-between">${part.heading('Three pieces to start with')}${part.choices('Filter the collection', 'category', ['All', 'Furniture', 'Objects'])}</div>
+          <div class="t-columns">${[['chair.jpg', 'A wooden chair with a slatted back', 'Everyday chair', 180, 'furniture'], ['cup.jpg', 'A speckled ceramic cup', 'Morning cup', 28, 'objects'], ['forest.webp', 'A sunlit trail through a green forest', 'Forest print', 45, 'objects']].map(([file, alt, name, price, kind]) => `<article class="t-tight" data-product="${kind}">${part.photo(String(file), String(alt), '1')}<div class="shop-price">${part.text(String(name), 'wrap role="heading" aria-level="3"')}${part.text(`€${price}`)}</div><div><ds-button secondary data-add="${name}" data-price="${price}" label="Add ${name} to bag">Add to bag</ds-button></div></article>`).join('')}</div>
+          ${part.status('shop-status')}
+          <section id="bag-summary" class="t-stack" hidden aria-label="Your bag"><div class="t-between">${part.heading('Your bag')}<ds-button id="clear-bag">Empty bag</ds-button></div><ds-list id="bag-items"></ds-list><ds-text id="bag-content" literal wrap></ds-text></section>
         </section>
-        <section id="story" class="example-story example-rule"><div>${heading('Less, but more lived in.')}</div><div class="example-stack"><div data-ds-prose><p>We look for pieces with a useful shape and a reason to stay. Nothing too precious to touch. Nothing that needs a special occasion.</p><p>Put your feet up. Leave the book open. Let the room become yours.</p></div><div class="example-actions"><ds-tag>Useful by nature</ds-tag><ds-tag>Better with time</ds-tag></div></div></section>
-      </div>${footer}</ds-page>`,
+        <section id="story" class="t-split">${part.heading('Made to be used')}<div class="t-stack">${part.copy('Every piece has a useful shape and a reason to stay. Sit on the chair. Drink from the cup. Hang the print where you pass it.')}${part.copy('When something wears out, we repair it or find you a part.')}</div></section>
+      </div></ds-page>`,
     script: `const items = new Map();
 const bag = document.querySelector('#bag');
 const summary = document.querySelector('#bag-summary');
@@ -114,16 +106,16 @@ function renderBag() {
  for(const [name,item] of items){
   count+=item.quantity; total+=item.quantity*item.price;
   const row=document.createElement('ds-row'); row.setAttribute('fill','');
-  const words=document.createElement('ds-text'); words.setAttribute('literal',''); words.setAttribute('wrap',''); words.textContent=name+' × '+item.quantity;
+  const words=document.createElement('ds-text'); words.setAttribute('literal',''); words.setAttribute('wrap',''); words.textContent=item.quantity+' × '+name+', €'+item.quantity*item.price;
   const remove=document.createElement('ds-button'); remove.textContent='Remove'; remove.setAttribute('label','Remove '+name);
   remove.addEventListener('click',()=>{if(--item.quantity===0)items.delete(name);renderBag();document.querySelector('#shop-status').textContent=name+' removed.';});
   row.append(words,remove);list.append(row);
  }
  bag.textContent='Bag · '+count;
- document.querySelector('#bag-content').textContent=count?'Subtotal €'+total+'. No payment is taken in this demo.':'Your bag is empty. Find something in the collection.';
+ document.querySelector('#bag-content').textContent=count?'Subtotal €'+total+'. Nothing is charged here.':'Your bag is empty.';
 }
 document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.add;const item=items.get(name)||{quantity:0,price:Number(button.dataset.price)};item.quantity++;items.set(name,item);renderBag();document.querySelector('#shop-status').textContent=name+' added to your bag.';}));
-bag.addEventListener('click',()=>{renderBag();summary.hidden=!summary.hidden;if(!summary.hidden)summary.scrollIntoView({block:'nearest'});});
+bag.addEventListener('click',()=>{renderBag();summary.hidden=!summary.hidden;bag.setAttribute('aria-expanded',String(!summary.hidden));if(!summary.hidden)summary.scrollIntoView({block:'nearest'});});
 document.querySelector('#clear-bag').addEventListener('click',()=>{items.clear();renderBag();document.querySelector('#shop-status').textContent='Bag emptied.';});
 document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('[data-category]').forEach(item=>{item.toggleAttribute('active',item===button);item.setAttribute('aria-pressed',String(item===button));});

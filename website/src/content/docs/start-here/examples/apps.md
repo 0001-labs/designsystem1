@@ -25,7 +25,7 @@ A complete settings page with a profile, regional preferences and message choice
 
 ## Shop
 
-An editorial furniture catalogue, with a full collection and an itemised shopping bag.
+A furniture shop with one opening picture, a short collection and a bag that opens in place.
 
 <doc-layout-example layout="shop"></doc-layout-example>
 
