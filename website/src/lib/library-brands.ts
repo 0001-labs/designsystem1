@@ -1,183 +1,275 @@
 import type { LayoutExample } from './layout-examples';
-import { icon, library, photo, text } from './library-example-parts';
+import { library } from './library-example-parts';
+import { choices, choose, copy, heading, lead, photo, status, templateStyle, text, title } from './template-parts';
 
-const composition = `<style>
-.brand-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--ds-unit); min-width:0; align-content:start; }
-.brand-tight { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); min-width:0; align-content:start; }
-.brand-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-width:0; }
-.brand-between { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
-.brand-grow { flex:1; min-width:0; }
-.brand-giant { --ds-sf:calc(2 * var(--ds-sf, 1)); --ds-display-text-size:36px; }
-.brand-big { --ds-sf:calc(1.5 * var(--ds-sf, 1)); --ds-display-text-size:24px; }
-.brand-lead { --ds-sf:calc(1.5 * var(--ds-sf, 1)); }
-.brand-status:empty { display:none; }
-[hidden] { display:none!important; }
+const stay = (name: string, place: string, kind: string, beds: number, price: number) =>
+  `<article class="stay" data-stay="${name}" data-place="${place}" data-kind="${kind}" data-beds="${beds}" data-price="${price}">${text(name, 'class="stay-name" strong wrap role="heading" aria-level="3"')}${text(`${place}, sleeps ${beds}`, 'class="stay-place" tone="muted" wrap')}${text(`€${price} a night`, 'class="stay-price" data-total')}<div class="stay-action"><ds-button secondary data-choose label="Choose ${name}">Choose</ds-button></div></article>`;
+const landscape = (file: string, alt: string, name: string, words: string, kind: string, action: string, position: string) =>
+  `<article class="t-stack">${photo(file, alt, '3 / 2', `position="${position}"`)}${heading(name)}${copy(words)}<div><ds-button secondary data-landscape="${kind}">${action}</ds-button></div></article>`;
 
-.trip-band { color:var(--brand-band-ink); background:linear-gradient(var(--brand-band) calc(100% - 3 * var(--ds-unit)), transparent 0); --ds-text-color:var(--brand-band-ink); --ds-text-color-muted:color-mix(in srgb, var(--brand-band-ink) 80%, var(--brand-band)); --ds-border-color:color-mix(in srgb, var(--brand-band-ink) 55%, var(--brand-band)); --ds-fill:color-mix(in srgb, var(--brand-band-ink) 12%, var(--brand-band)); --ds-button-text-color:var(--brand-band-ink); }
-.trip-search > ds-button:not(:defined) { color:var(--brand-band); }
-.trip-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
-.trip-places { display:flex; flex-wrap:wrap; gap:calc(var(--ds-unit) / 2); }
-.trip-hero { display:grid; gap:var(--ds-unit); padding-block:calc(3 * var(--ds-unit)) calc(4 * var(--ds-unit)); }
-.trip-account { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); }
-.trip-level { color:var(--brand-highlight); }
-.trip-search { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) auto; gap:4px; padding:4px; background:var(--brand-highlight); border-radius:var(--ds-radius-card); }
-.trip-field { box-sizing:border-box; display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:calc(56px * var(--ds-sf, 1)); padding:0 calc(var(--ds-unit) / 2) calc(4px * var(--ds-sf, 1)); background:var(--ds-paper); color:var(--ds-text-color); border-radius:calc(var(--ds-radius-card) - 4px); --ds-text-color:light-dark(#1a1a1a, #f2f5fa); --ds-text-color-muted:light-dark(#595959, #a8b3c4); --ds-border-color:light-dark(#e0e4ea, #2f3a49); --ds-fill:light-dark(#f2f4f7, #1f2733); }
-.trip-field > ds-icon { flex:none; }
-.trip-field-words { display:grid; grid-template-columns:minmax(0,1fr); flex:1; min-width:0; justify-items:start; }
-.trip-field-words > ds-text { line-height:calc(16px * var(--ds-sf, 1)); padding-top:calc(4px * var(--ds-sf, 1)); }
-.trip-field ds-input { width:100%; }
-.trip-search > ds-button { align-self:stretch; --ds-control-size:56px; }
-.trip-options { display:flex; flex-wrap:wrap; gap:var(--ds-unit); padding-block:var(--ds-unit); }
-.trip-options label { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); }
-.trip-recent { display:grid; grid-template-columns:calc(6 * var(--ds-unit)) minmax(0,1fr); min-height:calc(8 * var(--ds-unit)); }
-.trip-recent ds-image { align-self:stretch; }
-.trip-recent-words { display:grid; align-content:center; gap:0; padding:0 var(--ds-unit); }
-.trip-recent-words > div { display:flex; align-items:flex-end; gap:calc(var(--ds-unit) / 2); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
-.trip-review { display:grid; grid-template-columns:calc(5 * var(--ds-unit)) minmax(0,1fr); gap:var(--ds-unit); align-items:start; }
-#trending ds-bento:not(:defined) { display:grid; grid-template-columns:minmax(0,1fr); }
-.trip-review a { color:var(--ds-accent-color); }
-
-.easel-bar { display:flex; align-items:flex-end; gap:var(--ds-unit); padding:var(--ds-unit); border-bottom:1px solid var(--ds-border-color); }
-.easel-mark { display:inline-grid; grid-template-columns:repeat(2, calc(8px * var(--ds-sf, 1))); gap:calc(2px * var(--ds-sf, 1)); padding-bottom:calc(2px * var(--ds-sf, 1)); }
-.easel-mark span { width:calc(8px * var(--ds-sf, 1)); height:calc(8px * var(--ds-sf, 1)); border-radius:50%; }
-.easel-nav { display:flex; align-items:flex-end; gap:calc(4px * var(--ds-sf, 1)); }
-.easel-hero { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr); gap:calc(2 * var(--ds-unit)); align-items:center; padding:calc(4 * var(--ds-unit)) var(--ds-unit); }
-.easel-hero > :last-child { justify-self:center; }
-.easel-section { display:grid; gap:calc(2 * var(--ds-unit)); padding:calc(2 * var(--ds-unit)) var(--ds-unit); }
-.easel-promo { position:sticky; bottom:0; display:flex; align-items:flex-end; gap:calc(2 * var(--ds-unit)); padding:var(--ds-unit); background:var(--brand-band); color:var(--brand-band-ink); }
-.easel-promo .brand-giant { --ds-typeface-medium:var(--ds-typeface-compressed); --ds-typeface-regular:var(--ds-typeface-compressed); }
-.easel-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
-
-@media(max-width:900px) {
- .trip-search { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
- .trip-search > :first-child { grid-column:1 / -1; }
- .easel-hero { grid-template-columns:1fr 1fr; }
- .easel-hero > :nth-child(2) { grid-row:span 2; }
- .easel-nav, .easel-secondary { display:none; }
-}
-@media(max-width:600px) {
- .brand-giant { --ds-display-text-size:30px; }
- .brand-big, .brand-lead { }
- .trip-search { grid-template-columns:minmax(0,1fr); }
- .trip-account ds-text, .trip-secondary { display:none; }
- .trip-recent { grid-template-columns:calc(4 * var(--ds-unit)) minmax(0,1fr); }
- .easel-hero { grid-template-columns:1fr; padding-block:calc(2 * var(--ds-unit)); }
- .easel-hero > :nth-child(2) { grid-row:auto; }
- .easel-stats { grid-template-columns:1fr; }
- .easel-promo { gap:var(--ds-unit); }
- .easel-promo > .brand-giant { display:none; }
- .trip-recent { min-height:calc(6 * var(--ds-unit)); }
-}
-</style>`;
-
-const giant = (words: string, level = 1) => text(words, `size="display" strong class="brand-giant" wrap role="heading" aria-level="${level}"`);
-const big = (words: string, level = 2) => text(words, `size="display" strong class="brand-big" wrap role="heading" aria-level="${level}"`);
-const lead = (words: string) => text(words, 'class="brand-lead" wrap');
-const media = (name: string, alt: string, ratio: string) => photo(name, alt, ratio, 'slot="media"');
-const place = (label: string, type: string, current = false) => `<ds-button data-size="medium" href="#${label.toLowerCase().replace(/[^a-z]+/g, '-')}"${current ? ' data-face="outlined" aria-current="page"' : ''}>${icon(type)}<span>${label}</span></ds-button>`;
-const destination = (name: string, country: string, file: string, span: number) =>
-  `<ds-card href="#${name.toLowerCase()}" data-span="${span}" media="bleed" padding="small"><span slot="label">${country}</span><span slot="title">${name}</span>${photo(file, `${name}, ${country}`, span === 3 ? '16 / 9' : '4 / 3', 'slot="media"')}</ds-card>`;
-const menu = (id: string, label: string, entries: string[]) =>
-  `<ds-button id="${id}" data-size="medium">${label}${icon('chevron-down')}</ds-button><ds-select for="${id}" aria-label="${label}">${entries.map(entry => `<ds-button menu-item role="menuitem">${entry}</ds-button>`).join('')}</ds-select>`;
-const legal = (name: string) => `<span slot="legal" style="min-width:0">${text(`Fictional demo, drawn by the ${name} library.`, 'size="small" tone="muted" wrap')}</span>`;
+const shape = (kind: string, colour: string, x: number, narrow: number, y: number, width: number, height: number) =>
+  `<button type="button" class="board-shape" data-shape="${kind}" data-fill="${colour}" aria-label="${colour} ${kind}" style="--x:${x};--nx:${narrow};--y:${y};--w:${width};--h:${height}"></button>`;
 
 export const LIBRARY_BRANDS: Record<string, LayoutExample> = {
   booking: {
-    name: 'Booking site', use: 'A travel booking home page in the Voyage library: a deep blue band, a yellow-framed search across its edge and bright blue buttons in three sizes.', height: 900,
+    name: 'Booking site', use: 'A booking page in the Voyage library: a search directly under the promise, and stays with the whole price for the chosen nights.', height: 900,
     library: library('voyage'),
-    html: `${composition}<div class="trip-band">
-<ds-page layout="column" measure="56" data-ds-surface>
-  <div class="brand-stack">
-    <div class="trip-top">${text('Staywise', 'size="display" strong')}
-      <div class="brand-row"><ds-button data-size="medium" class="trip-secondary">EUR</ds-button><ds-button data-size="medium" icon label="Language">${icon('globe')}</ds-button><ds-button data-size="medium" icon label="Help">${icon('help')}</ds-button><ds-button data-size="medium" class="trip-secondary">Open a work account</ds-button>
-        <div class="trip-account"><ds-avatar initial="A" color="var(--brand-highlight)" size="large"></ds-avatar><div class="brand-tight" style="gap:0">${text('Alex Rivera', 'strong')}${text('Traveller level 3', 'size="small" class="trip-level"')}</div></div></div>
-    </div>
-    <nav class="trip-places" aria-label="What to book">${place('Stays', 'building', true)}${place('Flights', 'plane')}${place('Flight + stay', 'bag')}${place('Car hire', 'car')}${place('Things to do', 'ticket')}${place('Airport taxis', 'map')}</nav>
-    <section class="trip-hero">${giant('Get more from every work trip')}<div style="max-width:calc(36 * var(--ds-unit))">${lead('It is easier with Staywise for work. Book, manage and track the team’s travel in one place.')}</div><div><ds-button primary data-size="large" href="#work">Open a free work account</ds-button></div></section>
-    <form class="trip-search" id="trip-search" role="search" aria-label="Find a stay">
-      <div class="trip-field">${icon('building')}<div class="trip-field-words">${text('Destination', 'size="small" tone="muted" id="trip-where-label"')}<ds-input id="trip-where" aria-labelledby="trip-where-label" placeholder="Where are you going?"></ds-input></div></div>
-      <div class="trip-field">${icon('calendar')}<div class="trip-field-words">${text('Dates', 'size="small" tone="muted"')}<ds-calendar picker id="trip-when" label="Dates" literal placeholder="Check-in — check-out" min="2026-10-21"></ds-calendar></div></div>
-      <div class="trip-field">${icon('people')}<div class="trip-field-words">${text('Guests and rooms', 'size="small" tone="muted"')}<ds-select><select id="trip-who" aria-label="Guests and rooms"><option>1 adult · 1 room</option><option selected>2 adults · 0 children · 1 room</option><option>2 adults · 2 children · 1 room</option><option>4 adults · 2 rooms</option></select></ds-select></div></div>
-      <ds-button primary data-size="large" id="trip-go">Search</ds-button>
+    html: `${templateStyle}<style>
+.stay-search { display:grid; grid-template-columns:minmax(0,1fr) calc(10 * var(--ds-unit)) calc(6 * var(--ds-unit)) auto; gap:var(--ds-unit); align-items:end; min-width:0; }
+.stay-field { display:grid; justify-items:start; min-width:0; }
+.stay-list { display:grid; gap:var(--ds-unit); min-width:0; }
+.stay { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr) auto; gap:0 var(--ds-unit); align-items:end; min-width:0; }
+@container (width < 36lh) { .stay-search { grid-template-columns:minmax(0,1fr); } }
+@container (width < 40lh) {
+ .stay { grid-template-columns:minmax(0,1fr) auto; }
+ .stay-price, .stay-action { grid-column:2; justify-self:end; }
+ .stay-name, .stay-price { grid-row:1; }
+ .stay-place, .stay-action { grid-row:2; }
+}
+
+</style><ds-page layout="column" measure="56" data-ds-surface>
+<div slot="header" class="t-between">${text('Staywise', 'strong')}<div class="t-row"><ds-button href="#stays">Stays</ds-button><ds-button href="#landscapes">Landscapes</ds-button><ds-button href="#price">Prices</ds-button></div></div>
+<div class="t">
+  <section class="t-section">
+    <div class="t-stack">${title('Pick a place. Stay a few nights.')}${lead('Cabins by the water, lodges in the woods and rooms in town.')}</div>
+    <form class="stay-search" id="stay-search" role="search" aria-label="Find a stay">
+      <div class="stay-field">${text('Where', 'id="stay-where-label"')}<ds-input id="stay-where" variant="field" aria-labelledby="stay-where-label" placeholder="Town or name"></ds-input></div>
+      <div class="stay-field">${text('When')}<ds-calendar picker id="stay-when" label="When" literal placeholder="Arrive and leave"></ds-calendar></div>
+      <div class="stay-field">${text('Guests')}<ds-select><select id="stay-guests" aria-label="Guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option></select></ds-select></div>
+      <ds-button primary data-size="medium" type="submit">Search stays</ds-button>
     </form>
-  </div>
-</ds-page>
+  </section>
+  <section id="stays" class="t-section">
+    <div class="t-between">${heading('Six places to sleep')}${choices('Filter the stays', 'kind', ['All', 'Water', 'Woods', 'Town'])}</div>
+    ${status('stay-status')}
+    <div class="stay-list">
+      ${stay('Boathouse', 'Bled', 'water', 2, 118)}
+      ${stay('Shore Cabin', 'Rättvik', 'water', 5, 134)}
+      ${stay('Timber Hut', 'Lillehammer', 'woods', 2, 76)}
+      ${stay('Forest Lodge', 'Triberg', 'woods', 4, 88)}
+      ${stay('Courtyard Flat', 'Lisbon', 'town', 4, 96)}
+      ${stay('Pier Rooms', 'Copenhagen', 'town', 2, 142)}
+    </div>
+  </section>
+  <section id="landscapes" class="t-split">
+    ${landscape('lake.jpg', 'A rocky mountain above a dark lake', 'Wake up by the water', 'Swim before breakfast. Both places stand on the shore.', 'water', 'See stays by the water', '50% 35%')}
+    ${landscape('forest.webp', 'A gravel path between two rows of tall trees', 'Walk out into the woods', 'Leave the car. The path starts at the door.', 'woods', 'See stays in the woods', '50% 50%')}
+  </section>
+  <section id="price" class="t-split">${heading('One price for the whole place')}<div class="t-stack">${copy('You pay for the place, however many of you sleep there.')}${copy('Choose your dates and search. Every row then shows the total for all your nights.')}</div></section>
 </div>
-<ds-page layout="column" measure="56" data-ds-surface>
-  <div class="brand-stack">
-    <div class="trip-options"><label><ds-checkbox><input type="checkbox" id="trip-work"></ds-checkbox>${text('I’m travelling for work')}</label><label><ds-checkbox><input type="checkbox"></ds-checkbox>${text('Add flights to my search')}</label></div>
-    <ds-text id="trip-status" class="brand-status" literal role="status" wrap></ds-text>
-    <section class="brand-stack">${big('Your recent searches')}
-      <div style="max-width:calc(26 * var(--ds-unit))"><ds-card interactive padding="none" id="recent"><div class="trip-recent">${photo('trip-wing.jpg', 'A plane’s wing over the sea', '3 / 4')}<div class="trip-recent-words"><div>${text('Tokyo', 'size="small" tone="muted"')}<span style="width:var(--ds-unit)"></span>${text('Copenhagen', 'size="small" tone="muted"')}</div><div>${text('TYO', 'strong')}${icon('right')}${text('CPH', 'strong')}</div><div>${icon('calendar')}${text('Thu, 29 Oct')}</div><div>${icon('avatar')}${text('1 traveller')}</div></div></div></ds-card></div>
-    </section>
-    <ds-card variant="outlined"><div class="trip-review">${photo('trip-room.jpg', 'A bright hotel room with two beds', '1')}<div class="brand-tight">${text('How was the Harbour Hotel in Hakodate?', 'strong wrap')}${text('Don’t forget to leave a review: you have 31 days left.', 'wrap')}<a class="ds-link" href="#review">Rate your stay</a></div></div></ds-card>
-    <section class="brand-stack" id="trending">
-      <div class="brand-tight">${big('Trending destinations')}${text('Most popular with travellers from Denmark', 'tone="muted"')}</div>
-      <ds-bento columns="6">${destination('Lisbon', 'Portugal', 'city-lisbon.jpg', 3)}${destination('Kyoto', 'Japan', 'city-kyoto.jpg', 3)}${destination('Oslo', 'Norway', 'city-oslo.jpg', 2)}${destination('Tokyo', 'Japan', 'city-tokyo.jpg', 2)}${destination('Copenhagen', 'Denmark', 'city-copenhagen.jpg', 2)}</ds-bento>
-    </section>
-    <section class="brand-stack" id="work">
-      <div class="brand-between">${big('Deals for the weekend')}<ds-button data-size="medium" data-face="outlined">See all deals</ds-button></div>
-      <ds-carousel label="Weekend deals" literal slide-width="auto" no-dots buttons>
-        ${[['Harbour Hotel', 'Hakodate', 'trip-room.jpg', '8.9', '€96'], ['Old Town Rooms', 'Lisbon', 'city-lisbon.jpg', '9.2', '€74'], ['Fjord House', 'Oslo', 'city-oslo.jpg', '8.7', '€128'], ['Canal Loft', 'Copenhagen', 'city-copenhagen.jpg', '9.0', '€142']].map(([name, city, file, score, price]) => `<ds-card href="#deal" width="14" padding="small" media="bleed"><span slot="label">${city}</span><span slot="title">${name}</span><div class="brand-row"><ds-tag>${score}</ds-tag>${text(`From ${price} a night`, 'tone="muted"')}</div>${media(file, `${name} in ${city}`, '4 / 3')}</ds-card>`).join('')}
-      </ds-carousel>
-    </section>
-  </div>
-  <ds-footer slot="footer" brand="Staywise" tagline="Stays, flights and everything between" literal year="2026" preferences="theme" columns='[{"heading":"Support","links":[{"label":"Your trips","href":"#trips"},{"label":"Help centre","href":"#help"}]},{"heading":"Discover","links":[{"label":"Work travel","href":"#work"},{"label":"Deals","href":"#work"}]}]'>${legal('Voyage')}</ds-footer>
+<ds-footer slot="footer" class="t-edge t-foot" brand="Staywise" href="#stay-search" tagline="Places to stay a few nights" literal year="2026" preferences="theme" columns='[{"heading":"Find a stay","links":[{"label":"Stays","href":"#stays"},{"label":"Landscapes","href":"#landscapes"},{"label":"Prices","href":"#price"}]}]'></ds-footer>
 </ds-page>`,
-    script: `const status = document.querySelector('#trip-status');
-document.querySelector('#trip-search').addEventListener('submit', event => event.preventDefault());
-document.querySelector('#trip-go').addEventListener('click', () => {
- const where = document.querySelector('#trip-where').value.trim();
- const [start, end] = (document.querySelector('#trip-when').value || '').split('/');
- if (!where) { status.textContent = 'Enter a destination to start searching.'; document.querySelector('#trip-where').focus(); return; }
- const nights = start && end ? Math.round((Date.parse(end) - Date.parse(start)) / 86400000) : 0;
- status.textContent = 'Stays in ' + where + (nights ? ' for ' + nights + (nights === 1 ? ' night' : ' nights') : '') + ', ' + document.querySelector('#trip-who').value + (document.querySelector('#trip-work').checked ? ', for work' : '') + '. Nothing is searched in this demo.';
+    script: `${choose}
+const where = document.querySelector('#stay-where');
+const when = document.querySelector('#stay-when');
+const guests = document.querySelector('#stay-guests');
+const answer = document.querySelector('#stay-status');
+const stays = [...document.querySelectorAll('[data-stay]')];
+let kind = 'all';
+let nights = 0;
+const plain = words => words.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase();
+const lasting = () => nights + (nights === 1 ? ' night' : ' nights');
+function show() {
+ const [start, end] = (when.value || '').split('/');
+ nights = start && end ? Math.max(0, Math.round((Date.parse(end) - Date.parse(start)) / 86400000)) : 0;
+ const words = plain((where.value || '').trim());
+ let found = 0;
+ for (const stay of stays) {
+  const { stay: name, place, beds, price, kind: landscape } = stay.dataset;
+  const fits = plain(name + ' ' + place).includes(words) && Number(beds) >= Number(guests.value) && (kind === 'all' || kind === landscape);
+  stay.hidden = !fits;
+  if (fits) found++;
+  stay.querySelector('[data-total]').textContent = nights ? '€' + price * nights + ' for ' + lasting() : '€' + price + ' a night';
+ }
+ answer.textContent = found ? found + (found === 1 ? ' stay' : ' stays') + (nights ? ' for ' + lasting() : '') + '.' : 'No stays fit. Try another place, fewer guests or All.';
+}
+document.querySelector('#stay-search').addEventListener('submit', event => {
+ event.preventDefault(); show(); document.querySelector('#stays').scrollIntoView({ block: 'nearest' });
 });
-document.querySelector('#recent').addEventListener('ds-card-press', () => { document.querySelector('#trip-where').value = 'Copenhagen'; status.textContent = 'Copenhagen is in the search again.'; });`,
+when.addEventListener('ds-calendar-toggle', () => {
+ const now = new Date();
+ when.setAttribute('min', [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-'));
+});
+document.querySelectorAll('[data-kind][aria-pressed]').forEach(button => button.addEventListener('click', () => { kind = button.dataset.kind; choose('[data-kind][aria-pressed]', button); show(); }));
+document.querySelectorAll('[data-landscape]').forEach(button => button.addEventListener('click', () => {
+ kind = button.dataset.landscape; where.value = '';
+ const filter = document.querySelector('[data-kind="' + kind + '"][aria-pressed]');
+ choose('[data-kind][aria-pressed]', filter);
+ show(); filter.focus({ preventScroll: true }); document.querySelector('#stays').scrollIntoView({ block: 'start' });
+}));
+document.querySelectorAll('[data-choose]').forEach(button => button.addEventListener('click', () => {
+ const stay = button.closest('[data-stay]');
+ answer.textContent = stay.dataset.stay + ' chosen. ' + (nights ? 'The total is €' + stay.dataset.price * nights + ' for ' + lasting() + '. Nothing is booked yet.' : 'Choose dates and search to see the total.');
+ answer.scrollIntoView({ block: 'nearest' });
+}));`,
   },
   canvas: {
-    name: 'Design tool', use: 'A design tool’s home page in the Studio library: black on white, menus in the bar, outlined and ink buttons in three sizes and a strip held at the foot.', height: 900,
+    name: 'Design tool', use: 'A design tool’s home page in the Studio library that opens on a working board: add shapes, colour them and move them by square.', height: 900,
     library: library('studio'),
-    html: `${composition}<header class="easel-bar">
-  <span class="easel-mark" aria-label="Easel" role="img"><span style="background:var(--ds-palette-tuned)"></span><span style="background:var(--ds-palette-orange)"></span><span style="background:var(--ds-palette-sharp)"></span><span style="background:var(--ds-palette-apple)"></span></span>
-  <nav class="easel-nav" aria-label="Easel">${menu('menu-products', 'Products', ['Design', 'Prototype', 'Slides', 'Sites', 'Whiteboard'])}${menu('menu-solutions', 'Solutions', ['For teams', 'For schools', 'For agencies'])}${menu('menu-community', 'Community', ['Files', 'Plugins', 'Events'])}${menu('menu-resources', 'Resources', ['Help', 'Courses', 'Blog'])}<ds-button data-size="medium" href="#pricing">Pricing</ds-button></nav>
-  <span class="brand-grow"></span>
-  <ds-button data-size="medium" href="#sign-in" class="easel-secondary">Sign in</ds-button><ds-button data-size="medium" data-face="outlined" href="#sales" class="easel-secondary">Talk to sales</ds-button><ds-button data-size="medium" primary href="#start">Start for free</ds-button>
-</header>
-<main>
-  <section class="easel-hero">
-    ${text('The whole studio on one canvas', 'size="display" class="brand-giant" wrap role="heading" aria-level="1"')}
-    ${photo('easel-collage.jpg', 'A collage of app screens, posters and swatches laid over one another on a canvas', '1', 'loading="eager"')}
-    <ds-button primary data-size="large" href="#start">Get started</ds-button>
+    html: `${templateStyle}<style>
+.board { position:relative; height:calc(20 * var(--ds-unit)); overflow:hidden; border-radius:var(--ds-radius-card); background:var(--ds-fill); }
+.board-shape { position:absolute; left:min(calc(var(--x) * var(--ds-unit)), calc(100% - var(--w) * var(--ds-unit))); top:calc(var(--y) * var(--ds-unit)); width:calc(var(--w) * var(--ds-unit)); height:calc(var(--h) * var(--ds-unit)); margin:0; padding:0; border:0; border-radius:0; cursor:grab; touch-action:none; }
+.board-shape[data-shape="circle"] { border-radius:50%; }
+.board-shape[data-fill="Blue"] { background:var(--ds-sharp-blue); }
+.board-shape[data-fill="Yellow"] { background:var(--ds-orange); }
+.board-shape[data-fill="Green"] { background:var(--ds-switch-track-on); }
+.board-shape[data-fill="Red"] { background:var(--ds-tuned-red); }
+.board-shape:is(:focus-visible, [data-selected]) { outline:2px solid var(--ds-text-color); outline-offset:2px; }
+@container (width < 40lh) { .board-shape { left:min(calc(var(--nx) * var(--ds-unit)), calc(100% - var(--w) * var(--ds-unit))); } }
+
+</style><ds-page layout="column" measure="56" data-ds-surface>
+<div slot="header" class="t-between">${text('Easel', 'strong')}<div class="t-row"><ds-button href="#board">Board</ds-button><ds-button href="#rules">How it works</ds-button><ds-button href="#pricing">Pricing</ds-button></div></div>
+<div class="t">
+  <section class="t-section">
+    <div class="t-stack">${title('Open a board. Move things around.')}${lead('Easel is for arranging shapes until an idea is clear. This board works, so try it.')}<div><ds-button primary data-start>Start drawing</ds-button></div></div>
+    <div class="t-tight">
+      <div class="t-between"><div class="t-row"><ds-button secondary data-add="square">Add square</ds-button><ds-button secondary data-add="circle">Add circle</ds-button><ds-button secondary data-add="bar">Add bar</ds-button></div>${choices('Colour', 'colour', ['Blue', 'Yellow', 'Green', 'Red'])}<div class="t-row"><ds-button secondary id="board-undo" disabled>Undo</ds-button><ds-button secondary id="board-delete" disabled>Delete</ds-button></div></div>
+      <div class="board" id="board" role="group" aria-label="Board" tabindex="-1">${shape('square', 'Blue', 14, 1, 4, 8, 8)}${shape('circle', 'Yellow', 20, 7, 8, 8, 8)}${shape('bar', 'Green', 26, 3, 16, 12, 2)}${shape('circle', 'Red', 32, 11, 2, 4, 4)}</div>
+      ${status('board-status')}
+    </div>
   </section>
-  <section class="easel-section" id="products">
-    <div class="brand-between">${big('From the first sketch to the shipped thing.')}<ds-button data-size="medium" data-face="outlined" href="#products">See all products</ds-button></div>
-    <ds-bento>
-      <ds-card tone="tuned" data-span="2" media="bleed"><span slot="label">Design</span><span slot="title">Every screen, every state, side by side.</span>${media('easel-file-app.jpg', 'App screens laid out on a canvas', '16 / 9')}</ds-card>
-      <ds-card tone="sharp"><span slot="label">Prototype</span><span slot="title">Press play on a design.</span>${text('Link the screens, then try it on your phone before anything is built.', 'wrap')}</ds-card>
-      <ds-card tone="orange"><span slot="label">Slides</span><span slot="title">Decks in the same file.</span>${text('Present the work where it lives.', 'wrap')}</ds-card>
-      <ds-card tone="ink" data-span="2" media="bleed"><span slot="label">Sites</span><span slot="title">Publish the design as it is.</span>${media('easel-file-poster.jpg', 'A website page designed on the canvas', '16 / 9')}</ds-card>
-    </ds-bento>
+  <section id="rules" class="t-section">
+    ${heading('Three rules keep it tidy')}
+    <div class="t-columns">
+      <div class="t-tight">${text('Shapes land on squares', 'strong role="heading" aria-level="3"')}${copy('Drag a shape anywhere. Let go and it lines up with the rest.')}</div>
+      <div class="t-tight">${text('Keys do the same work', 'strong role="heading" aria-level="3"')}${copy('Select a shape. Arrow keys move it one square and Delete removes it.')}</div>
+      <div class="t-tight">${text('Every change can be undone', 'strong role="heading" aria-level="3"')}${copy('Press Undo until the board looks the way it did when you came.')}</div>
+    </div>
   </section>
-  <section class="easel-section">
-    ${big('Made by the community')}
-    <ds-carousel label="Community files" literal slide-width="auto" no-dots buttons>
-      ${[['Poster kit', 'Ines Holm', 'easel-file-poster.jpg'], ['Mobile app screens', 'Kofi Mensah', 'easel-file-app.jpg'], ['Type specimens', 'Lea Park', 'easel-file-type.jpg'], ['Brand toolkit', 'Ana Ruiz', 'easel-file-brand.jpg']].map(([name, maker, file]) => `<ds-card href="#file" width="16" padding="small" media="bleed"><span slot="label">${maker}</span><span slot="title">${name}</span>${media(file, name, '4 / 3')}</ds-card>`).join('')}
-    </ds-carousel>
+  <section id="pricing" class="t-section">
+    ${heading('Draw alone for free')}
+    <div class="t-split">
+      <div class="t-stack">${text('€0', 'size="display"')}${copy('One person and as many boards as you like.')}<div><ds-button secondary data-start>Start drawing</ds-button></div></div>
+      <div class="t-stack">${text('€12 a month each', 'size="display"')}${copy('A team that draws on the same boards.')}<div><ds-button secondary href="mailto:hello@easel.example">Email us about teams</ds-button></div></div>
+    </div>
   </section>
-  <section class="easel-section" id="pricing">
-    <div class="easel-stats"><ds-stat figure="13 million" label="People designing each month" literal></ds-stat><ds-stat figure="4 in 5" label="Teams that ship from the same file" literal></ds-stat><ds-stat value="0" format="money" currency="EUR" whole label="To start" caption="Three files, forever" literal></ds-stat></div>
-    <div class="brand-row"><ds-button data-size="large" primary href="#start">Get started</ds-button><ds-button data-size="large" data-face="outlined" href="#sales">Talk to sales</ds-button></div>
-    <div class="brand-row">${text('One control, two squares and three:', 'tone="muted"')}<ds-button primary href="#start">Small</ds-button><ds-button primary data-size="medium" href="#start">Medium</ds-button><ds-button primary data-size="large" href="#start">Large</ds-button></div>
-  </section>
-  <ds-footer brand="Easel" tagline="Make it, together" literal year="2026" preferences="theme" columns='[{"heading":"Product","links":[{"label":"Design","href":"#products"},{"label":"Prototype","href":"#products"},{"label":"Pricing","href":"#pricing"}]},{"heading":"Company","links":[{"label":"Careers","href":"#careers"},{"label":"Press","href":"#press"}]}]'>${legal('Studio')}</ds-footer>
-</main>
-<aside class="easel-promo" id="promo" aria-label="Easel days">
-  ${text('Easel days', 'size="display" strong class="brand-giant"')}
-  <span class="brand-grow">${text('See everything we launched at Easel days.', 'wrap')}</span>
-  <ds-button primary data-size="medium" href="#news">Read more</ds-button>
-  <ds-button icon id="promo-close" label="Close">${icon('close')}</ds-button>
-</aside>`,
-    script: `document.querySelector('#promo-close').addEventListener('click', () => { document.querySelector('#promo').hidden = true; });`,
+</div>
+<ds-footer slot="footer" class="t-edge t-foot" brand="Easel" href="#board" tagline="Arrange shapes until the idea is clear" literal year="2026" preferences="theme" columns='[{"heading":"Easel","links":[{"label":"Board","href":"#board"},{"label":"How it works","href":"#rules"},{"label":"Pricing","href":"#pricing"}]}]'></ds-footer>
+</ds-page>`,
+    script: `${choose}
+const board = document.querySelector('#board');
+const answer = document.querySelector('#board-status');
+const undo = document.querySelector('#board-undo');
+const remove = document.querySelector('#board-delete');
+const sizes = { square: [4, 4], circle: [4, 4], bar: [8, 2] };
+const steps = [];
+let colour = 'Blue';
+let selected = null;
+let drag = null;
+let added = 0;
+const measure = (shape, name) => Number(shape.style.getPropertyValue(name));
+const square = shape => shape.offsetWidth / measure(shape, '--w') || 20;
+const named = shape => shape.dataset.fill + ' ' + shape.dataset.shape;
+const limit = (value, most) => Math.max(0, Math.min(Math.max(0, most), Math.round(value)));
+function select(shape) {
+ selected?.removeAttribute('data-selected');
+ selected = shape;
+ remove.disabled = !shape;
+ if (!shape) return;
+ shape.setAttribute('data-selected', '');
+ colour = shape.dataset.fill;
+ choose('[data-colour]', document.querySelector('[data-colour="' + colour.toLowerCase() + '"]'));
+}
+function remember() {
+ selected?.removeAttribute('data-selected');
+ steps.push(board.innerHTML);
+ selected?.setAttribute('data-selected', '');
+ undo.disabled = false;
+}
+function place(shape, x, y) {
+ const unit = square(shape);
+ const column = limit(x, Math.floor(board.clientWidth / unit + 0.01) - measure(shape, '--w'));
+ shape.style.setProperty('--x', column);
+ shape.style.setProperty('--nx', column);
+ shape.style.setProperty('--y', limit(y, Math.floor(board.clientHeight / unit + 0.01) - measure(shape, '--h')));
+}
+function add(kind) {
+ remember();
+ const shape = document.createElement('button');
+ const [width, height] = sizes[kind];
+ shape.type = 'button';
+ shape.className = 'board-shape';
+ shape.dataset.shape = kind;
+ shape.dataset.fill = colour;
+ shape.setAttribute('aria-label', named(shape));
+ shape.style.setProperty('--w', width);
+ shape.style.setProperty('--h', height);
+ board.append(shape);
+ place(shape, 1 + added % 6, 1 + added % 6);
+ added++;
+ shape.focus({ preventScroll: true });
+ select(shape);
+ answer.textContent = named(shape) + ' added. Drag it or press an arrow key.';
+}
+function drop() {
+ if (!selected) return;
+ remember();
+ const words = named(selected) + ' deleted.';
+ selected.remove();
+ select(null);
+ board.focus({ preventScroll: true });
+ answer.textContent = words;
+}
+document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => add(button.dataset.add)));
+document.querySelectorAll('[data-start]').forEach(button => button.addEventListener('click', () => { add('square'); board.scrollIntoView({ block: 'center' }); }));
+document.querySelectorAll('[data-colour]').forEach(button => button.addEventListener('click', () => {
+ const next = button.textContent.trim();
+ if (selected && selected.dataset.fill !== next) {
+  remember();
+  selected.dataset.fill = next;
+  selected.setAttribute('aria-label', named(selected));
+ }
+ colour = next;
+ choose('[data-colour]', button);
+ answer.textContent = selected ? 'The ' + selected.dataset.shape + ' is ' + next.toLowerCase() + '.' : 'The next shape will be ' + next.toLowerCase() + '.';
+}));
+undo.addEventListener('click', () => {
+ if (!steps.length) return;
+ select(null);
+ board.innerHTML = steps.pop();
+ undo.disabled = !steps.length;
+ if (undo.disabled) board.focus({ preventScroll: true });
+ answer.textContent = 'Last change undone.';
+});
+remove.addEventListener('click', drop);
+board.addEventListener('focusin', event => { const shape = event.target.closest('.board-shape'); if (shape) select(shape); });
+board.addEventListener('pointerdown', event => {
+ const shape = event.target.closest('.board-shape');
+ if (!shape) { select(null); return; }
+ if (event.button) return;
+ shape.focus({ preventScroll: true });
+ select(shape);
+ shape.setPointerCapture(event.pointerId);
+ drag = { shape, x: event.clientX, y: event.clientY, left: shape.offsetLeft, top: shape.offsetTop };
+});
+board.addEventListener('pointermove', event => {
+ if (drag) drag.shape.style.transform = 'translate(' + (event.clientX - drag.x) + 'px,' + (event.clientY - drag.y) + 'px)';
+});
+board.addEventListener('pointerup', event => {
+ if (!drag) return;
+ const { shape, x, y, left, top } = drag, unit = square(shape);
+ const column = (left + event.clientX - x) / unit, row = (top + event.clientY - y) / unit;
+ drag = null;
+ shape.style.removeProperty('transform');
+ if (Math.round(column) === Math.round(left / unit) && Math.round(row) === Math.round(top / unit)) return;
+ remember();
+ place(shape, column, row);
+ answer.textContent = named(shape) + ' moved.';
+});
+board.addEventListener('pointercancel', () => { drag?.shape.style.removeProperty('transform'); drag = null; });
+board.addEventListener('keydown', event => {
+ const shape = event.target.closest('.board-shape');
+ if (!shape) return;
+ if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); drop(); return; }
+ const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+ if (!move) return;
+ event.preventDefault();
+ const unit = square(shape), column = shape.offsetLeft / unit + move[0], row = shape.offsetTop / unit + move[1];
+ const next = Math.round(move[0] ? column : row), room = move[0] ? board.clientWidth : board.clientHeight;
+ if (next < 0 || next > Math.floor(room / unit + 0.01) - measure(shape, move[0] ? '--w' : '--h')) { answer.textContent = named(shape) + ' is at the edge.'; return; }
+ remember();
+ place(shape, column, row);
+ answer.textContent = named(shape) + ' moved.';
+});`,
   },
 };

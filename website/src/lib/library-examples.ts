@@ -1,268 +1,315 @@
 import type { LayoutExample } from './layout-examples';
-import { choices, choose, heading, icon, library, photo, text } from './library-example-parts';
+import { library } from './library-example-parts';
+import * as part from './template-parts';
 
-const composition = `<style>
-.lib-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--ds-unit); min-width:0; align-content:start; }
-.lib-tight { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); min-width:0; align-content:start; }
-.lib-actions { display:flex; flex-wrap:wrap; align-items:flex-end; gap:calc(var(--ds-unit) / 2); }
-.lib-between { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
-.lib-grow { flex:1; min-width:0; }
-.lib-rule { border-top:1px solid var(--ds-border-color); padding-top:var(--ds-unit); }
-.lib-three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
-.lib-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(2 * var(--ds-unit)); align-items:start; }
-.lib-hero { display:grid; grid-template-columns:1fr 1fr; gap:calc(2 * var(--ds-unit)); align-items:stretch; }
-.lib-hero-copy { display:flex; flex-direction:column; justify-content:space-between; gap:calc(2 * var(--ds-unit)); padding-block:var(--ds-unit); }
-.lib-title { --ds-sf:calc(1.5 * var(--ds-sf, 1)); --ds-display-text-size:32px; }
-.lib-copy { max-width:calc(24 * var(--ds-unit)); }
-.lib-caption { display:flex; justify-content:space-between; gap:var(--ds-unit); }
-.lib-caption > * { min-width:0; }
-.lib-nav { display:flex; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); }
-.lib-workspace { --ds-page-nav:calc(10 * var(--ds-unit)); --ds-page-gap:calc(2 * var(--ds-unit)); }
-.lib-workspace-nav { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(2 * var(--ds-unit)); align-content:start; min-width:0; }
-.lib-booking { display:flex; flex-wrap:wrap; align-items:flex-end; gap:calc(var(--ds-unit) / 2); }
-.lib-stay { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--ds-unit) / 2); min-width:0; }
-.lib-menu { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:calc(2 * var(--ds-unit)); align-items:start; }
-.lib-dish { box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:var(--ds-unit); align-items:end; min-height:calc(2 * var(--ds-unit)); padding-bottom:calc(var(--ds-unit) / 2 - 1px); border-bottom:1px solid var(--ds-border-color); }
-.lib-order { --ds-progress-track:var(--ds-paper); display:grid; gap:var(--ds-unit); padding:var(--ds-unit); background:var(--ds-fill); border-radius:var(--ds-radius-card); }
-.lib-line { display:flex; justify-content:space-between; align-items:flex-end; gap:var(--ds-unit); min-height:var(--ds-unit); line-height:calc(16px * var(--ds-sf, 1)); }
-.lib-status:empty { display:none; }
-.lib-week { display:grid; grid-template-columns:minmax(0,2fr) minmax(calc(14 * var(--ds-unit)),1fr); gap:calc(2 * var(--ds-unit)); align-items:start; }
-.lib-services { display:grid; gap:0; }
-.lib-service { display:grid; grid-template-columns:minmax(0,1fr) calc(6 * var(--ds-unit)) auto; gap:var(--ds-unit); align-items:end; min-height:var(--ds-unit); padding-block:calc(var(--ds-unit) / 2) calc(var(--ds-unit) / 2 - 1px); border-bottom:1px solid var(--ds-border-color); line-height:calc(16px * var(--ds-sf, 1)); }
-.lib-service ds-spark { height:var(--ds-unit); }
-.lib-stack [hidden], .lib-three [hidden], .lib-tight [hidden] { display:none!important; }
-@media(max-width:900px) { .lib-title { --ds-display-text-size:30px; } .lib-menu, .lib-week { grid-template-columns:minmax(0,1fr); } }
-@media(max-width:600px) {
- .lib-hero, .lib-two { grid-template-columns:1fr; gap:var(--ds-unit); }
- .lib-hero-copy { padding-block:0; gap:var(--ds-unit); }
- .lib-three { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .lib-three > :first-child { grid-column:1 / -1; }
- .lib-nav .lib-nav-secondary { display:none; }
- .lib-service { grid-template-columns:minmax(0,1fr) auto; }
- .lib-service ds-spark { display:none; }
-}
-</style>`;
-const title = (words: string) => text(words, 'size="display" class="lib-title" wrap role="heading" aria-level="1"');
-const footer = (name: string) => `<div slot="footer" class="lib-rule">${text(`Fictional demo, drawn by the ${name} library. Your changes stay here.`, 'size="small" tone="muted" wrap')}</div>`;
+const stays = [
+  { name: 'Pine cabin', sleeps: 2, detail: 'A wood stove', price: 140 },
+  { name: 'The boathouse', sleeps: 4, detail: 'A deck over the water', price: 190 },
+  { name: 'Reading cabin', sleeps: 2, detail: 'A wall of books', price: 160 },
+];
+
+const menu = [
+  { course: 'Coffee', dishes: [['Flat white', 'Double shot, whole milk', 3.6], ['Filter', 'Washed beans from Huila', 3.2], ['Cortado', 'Equal parts coffee and milk', 3.4]] },
+  { course: 'Tea', dishes: [['Rose and hibiscus', 'No caffeine', 3.4], ['Morning black', 'With oat milk', 3], ['Mint', 'Fresh leaves', 2.8]] },
+  { course: 'Baking', dishes: [['Cardamom bun', 'Plaited, with pearl sugar', 3.9], ['Lemon slice', 'On a shortbread base', 3.5], ['Rye cookie', 'Brown butter and sea salt', 2.6]] },
+] as const;
 
 export const LIBRARY_EXAMPLES: Record<string, LayoutExample> = {
   travel: {
-    name: 'Travel stays', use: 'A lakeside booking site in the Lagoon library: Hysteric blue water, Sharp blue and pill-shaped controls.', height: 860,
+    name: 'Travel stays', use: 'A small lakeside booking site in the Lagoon library: one tall picture of the lake beside dates, guests and three cabins.', height: 860,
     library: library('lagoon'),
-    html: `${composition}<ds-page layout="column" measure="52" data-ds-surface>
-      <div slot="header" class="lib-nav">${text('Stillwater', 'strong size="display"')}<div class="lib-actions"><ds-button href="#stays" class="lib-nav-secondary">Stays</ds-button><ds-button href="#how" class="lib-nav-secondary">How it works</ds-button><ds-button id="saved" secondary>${icon('star')} Saved · 0</ds-button></div></div>
-      <div class="lib-stack">
-        <section class="lib-hero">
-          <div class="lib-hero-copy"><div class="lib-tight">${text('Cabins on the water, open all year', 'size="small" tone="muted" wrap')}${title('Slow mornings by still water.')}</div>
-            <div class="lib-stack lib-copy"><div data-ds-prose><p>Twelve small cabins on three quiet lakes. A boat at the jetty, a stove for the evening, nowhere to be.</p></div>
-              <div class="lib-booking"><ds-calendar picker id="trip-dates" label="Dates" literal placeholder="Choose dates" value="2026-11-13/2026-11-16" min="2026-10-20"></ds-calendar><ds-select><select id="guests" aria-label="Guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="4">4 guests</option></select></ds-select><ds-button id="search" primary>Find a cabin ${icon('right')}</ds-button></div>
-              <ds-text id="trip-status" class="lib-status" literal role="status" wrap></ds-text></div></div>
-          ${photo('lake.jpg', 'Mountains mirrored in a still lake at dawn', '1', 'loading="eager"')}
-        </section>
-        <div class="lib-three"><ds-stat figure="12 cabins" label="On three lakes" caption="Each with its own jetty" literal></ds-stat><ds-stat value="140" format="money" currency="EUR" whole label="From, a night" caption="Breakfast basket included" literal></ds-stat><ds-stat figure="4.9 of 5" label="Guests say" caption="From 2,300 stays" literal></ds-stat></div>
-        <section id="stays" class="lib-stack lib-rule">
-          <div class="lib-between">${heading('Stays for your dates')}${choices('Kind of stay', 'kind', ['All', 'Cabins', 'Boathouses'])}</div>
-          <div class="lib-three">
-            <article class="lib-stay" data-stay="cabins">${photo('forest.webp', 'A path through pine forest to the cabin', '1')}<div class="lib-caption">${text('Pine cabin', 'strong')}${text('€140')}</div>${text('Sleeps 2 · Wood stove', 'size="small" tone="muted"')}<div class="lib-actions"><ds-tag>Lake view</ds-tag><ds-button secondary data-save="Pine cabin">${icon('star')} Save</ds-button></div></article>
-            <article class="lib-stay" data-stay="boathouses">${photo('lake.jpg', 'The boathouse jetty over clear water', '1', 'position="50% 80%"')}<div class="lib-caption">${text('The boathouse', 'strong')}${text('€190')}</div>${text('Sleeps 4 · Rowing boat', 'size="small" tone="muted"')}<div class="lib-actions"><ds-tag>On the water</ds-tag><ds-button secondary data-save="The boathouse">${icon('star')} Save</ds-button></div></article>
-            <article class="lib-stay" data-stay="cabins">${photo('room.jpg', 'A cane chair by the cabin window', '1', 'position="50% 75%"')}<div class="lib-caption">${text('Reading cabin', 'strong')}${text('€160')}</div>${text('Sleeps 2 · A shelf of books', 'size="small" tone="muted"')}<div class="lib-actions"><ds-tag>Quiet</ds-tag><ds-button secondary data-save="Reading cabin">${icon('star')} Save</ds-button></div></article>
+    html: `${part.templateStyle}<style>
+.stay-opening { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(2 * var(--ds-unit)); }
+.stay-list { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(1.5 * var(--ds-unit)); align-content:start; }
+.stay-row { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:var(--ds-unit); align-items:end; }
+.stay-row > :nth-child(even) { justify-self:end; }
+@container (width >= 40lh) {
+ .stay-opening { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; column-gap:calc(3 * var(--ds-unit)); row-gap:calc(3 * var(--ds-unit)); }
+ .stay-lake { grid-column:2; grid-row:1 / 3; }
+}
+</style><ds-page layout="column" measure="60" data-ds-surface>
+      <div slot="header" class="t-between">${part.text('Stillwater', 'strong')}<div class="t-row"><ds-button href="#cabins">Cabins</ds-button><ds-button href="#way">The way there</ds-button><ds-button id="saved" secondary>Saved · 0</ds-button></div></div>
+      <div class="t">
+        <section class="stay-opening">
+          <div class="t-section">${part.title('Stay by the lake. Wake to the mountain.')}${part.lead('Three cabins share one quiet shore. Each has a jetty and a rowing boat.')}
+            <div class="t-stack"><div class="t-row"><ds-calendar picker id="trip-dates" label="Dates" literal placeholder="Choose dates" value="2027-05-14/2027-05-17" min="2026-12-18"></ds-calendar><ds-select><select id="guests" aria-label="Guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></ds-select><ds-button id="search" primary>Check these dates</ds-button></div>${part.status('trip-status')}</div>
           </div>
+          <div class="stay-lake">${part.photo('lake.jpg', 'A rocky mountain above a dark forest, mirrored in a still lake', '4 / 5', 'loading="eager" position="50% 100%"')}</div>
+          <div id="cabins" class="stay-list">${stays.map(({ name, sleeps, detail, price }) => `<article class="stay-row" data-stay="${name}" data-sleeps="${sleeps}" data-price="${price}">${part.heading(name)}${part.text(`€${price} a night`, 'data-cost')}${part.text(`Sleeps ${sleeps}. ${detail}.`, 'tone="muted" wrap')}<ds-button secondary data-save="${name}" label="Save ${name}">Save</ds-button></article>`).join('')}</div>
         </section>
-        <section id="how" class="lib-two lib-rule"><div>${heading('Arrive, and the lake does the rest.')}</div><div class="lib-stack"><ds-accordion literal summary="How do I get the key?" open>A code arrives the morning you travel. The door opens with it until you leave.</ds-accordion><ds-accordion literal summary="Is there a boat?">Every cabin has a rowing boat, life jackets and a map of the swimming spots.</ds-accordion><ds-accordion literal summary="Can I bring a dog?">Yes, in the pine cabins. Bring its bed; we leave a bowl by the door.</ds-accordion></div></section>
-      </div>${footer('Lagoon')}</ds-page>`,
-    script: `${choose}
-const saved = new Set();
+        <section id="way" class="t-split">
+          ${part.photo('forest.webp', 'A gravel path curving between two rows of tall old trees', '4 / 3')}
+          <div class="t-section">${part.heading('Leave the car. Walk to the water.')}${part.copy('The last stretch is a gravel path under old trees. A cart for your bags stands where it begins.')}<div><ds-accordion literal summary="How do I get the key?" open>The door opens with a code. You get it on the morning you travel.</ds-accordion><ds-accordion literal summary="Is there a boat?">Every cabin has a rowing boat, life jackets and a map of places to swim.</ds-accordion><ds-accordion literal summary="Can I bring a dog?">Yes, in the Pine cabin. Bring its bed. A bowl stands by the door.</ds-accordion></div></div>
+        </section>
+      </div></ds-page>`,
+    script: `const saved = new Set();
 const status = document.querySelector('#trip-status');
-document.querySelectorAll('[data-kind]').forEach(button => button.addEventListener('click', () => {
- choose('[data-kind]', button);
- document.querySelectorAll('[data-stay]').forEach(stay => { stay.hidden = button.dataset.kind !== 'all' && stay.dataset.stay !== button.dataset.kind; });
-}));
-document.querySelectorAll('[data-save]').forEach(button => button.addEventListener('click', () => {
- const name = button.dataset.save;
- if (saved.has(name)) saved.delete(name); else saved.add(name);
- button.toggleAttribute('active', saved.has(name));
- document.querySelector('#saved').lastChild.textContent = ' Saved · ' + saved.size;
- status.textContent = name + (saved.has(name) ? ' saved.' : ' removed from saved.');
-}));
+const savedButton = document.querySelector('#saved');
+const stays = [...document.querySelectorAll('[data-stay]')];
+let guests = 1, nights = 0, onlySaved = false;
+const count = (number, word) => number + ' ' + word + (number === 1 ? '' : 's');
+function render() {
+ for (const stay of stays) {
+  stay.hidden = Number(stay.dataset.sleeps) < guests || (onlySaved && !saved.has(stay.dataset.stay));
+  stay.querySelector('[data-cost]').textContent = nights ? '€' + stay.dataset.price * nights + ' for ' + count(nights, 'night') : '€' + stay.dataset.price + ' a night';
+ }
+ savedButton.textContent = 'Saved · ' + saved.size;
+ savedButton.toggleAttribute('active', onlySaved);
+}
+function reset() { guests = 1; nights = 0; status.textContent = ''; render(); }
+document.querySelector('#trip-dates').addEventListener('change', reset);
+document.querySelector('#guests').addEventListener('change', reset);
 document.querySelector('#search').addEventListener('click', () => {
  const [start, end] = (document.querySelector('#trip-dates').value || '').split('/');
- const guests = document.querySelector('#guests').value;
- if (!start) { status.textContent = 'Choose your dates first.'; return; }
- const nights = end ? Math.round((Date.parse(end) - Date.parse(start)) / 86400000) : 1;
- status.textContent = nights + (nights === 1 ? ' night' : ' nights') + ' for ' + guests + (guests === '1' ? ' guest' : ' guests') + ': 3 cabins are free. Nothing is booked in this demo.';
- document.querySelector('#stays').scrollIntoView({ block: 'nearest' });
+ if (!start || !end || start === end) { status.textContent = start ? 'Choose the day you leave.' : 'Choose your dates first.'; return; }
+ nights = Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+ guests = Number(document.querySelector('#guests').value);
+ onlySaved = false;
+ render();
+ const open = stays.filter(stay => !stay.hidden).length;
+ status.textContent = count(open, 'cabin') + (open === 1 ? ' has' : ' have') + ' room for ' + count(guests, 'guest') + '. Prices are for ' + count(nights, 'night') + '.';
+});
+document.querySelectorAll('[data-save]').forEach(button => button.addEventListener('click', () => {
+ const name = button.dataset.save;
+ if (!saved.delete(name)) saved.add(name);
+ const kept = saved.has(name);
+ button.textContent = kept ? 'Saved' : 'Save';
+ button.setAttribute('label', (kept ? 'Remove ' : 'Save ') + name + (kept ? ' from saved' : ''));
+ button.toggleAttribute('active', kept);
+ if (!saved.size) onlySaved = false;
+ render();
+ if (button.closest('[data-stay]').hidden) savedButton.focus();
+ status.textContent = name + (kept ? ' saved.' : ' removed from saved.');
+}));
+savedButton.addEventListener('click', () => {
+ if (!saved.size) { status.textContent = 'No saved cabins yet.'; return; }
+ onlySaved = !onlySaved;
+ if (onlySaved) guests = 1;
+ render();
+ status.textContent = onlySaved ? 'Showing your saved cabins.' : 'Showing every cabin.';
+ document.querySelector('#cabins').scrollIntoView({ block: 'nearest' });
 });`,
   },
   cafe: {
-    name: 'Café', use: 'A café\'s order page in the Bloom library: Pink paper, Tuned red and soft corners.', height: 820,
+    name: 'Café', use: 'A café\'s order page in the Bloom library: the whole menu open on pink paper, with the order beside it.', height: 820,
     library: library('bloom'),
-    html: `${composition}<ds-page layout="column" measure="48" data-ds-surface>
-      <div slot="header" class="lib-nav">${text('Petal', 'strong size="display"')}<div class="lib-actions"><ds-tag class="lib-nav-secondary">Open until 18:00</ds-tag><ds-button id="order-count" secondary>Order · 0</ds-button></div></div>
-      <div class="lib-stack">
-        <section class="lib-hero">
-          <div class="lib-hero-copy"><div class="lib-tight">${text('Coffee, tea and things from the oven', 'size="small" tone="muted" wrap')}${title('Something warm, something sweet.')}</div><div class="lib-stack lib-copy"><div data-ds-prose><p>Order ahead and it waits for you on the counter, still warm, with your name on the cup.</p></div><div><ds-button href="#menu" primary>See today's menu ${icon('down')}</ds-button></div></div></div>
-          ${photo('cup.jpg', 'A speckled ceramic cup of coffee', '1', 'loading="eager"')}
-        </section>
-        <section id="menu" class="lib-menu lib-rule">
-          <div class="lib-stack">
-            <div class="lib-between">${heading('Today\'s menu')}${choices('Menu', 'course', ['Coffee', 'Tea', 'Baking'])}</div>
-            <div id="dishes"></div>
-          </div>
-          <aside class="lib-order" aria-label="Your order">
-            <div class="lib-between">${text('Your order', 'strong')}<ds-button id="clear-order" disabled>Clear</ds-button></div>
-            <ds-list id="order-lines"></ds-list>
-            <ds-text id="order-empty" literal tone="muted" wrap>Nothing yet. Add something from the menu.</ds-text>
-            <div class="lib-line">${text('Total', 'strong')}<ds-text id="order-total" literal strong>€0.00</ds-text></div>
-            <ds-button id="place-order" primary disabled>Order for pickup</ds-button>
-            <div class="lib-tight lib-rule"><ds-stat id="stamps" figure="7 of 10" label="Stamps" caption="Three more for a free cup" literal></ds-stat><ds-progress id="stamp-progress" value="0.7" label="7 of 10 stamps"></ds-progress></div>
-            <ds-text id="cafe-status" class="lib-status" literal role="status" wrap></ds-text>
-          </aside>
-        </section>
-      </div>${footer('Bloom')}</ds-page>`,
-    script: `${choose}
-const menu = {
- coffee: [['Flat white', 'Double shot, whole milk', 3.6, 'Popular'], ['Filter of the week', 'Washed, from Huila', 3.2], ['Cortado', 'Equal parts', 3.4]],
- tea: [['Rose and hibiscus', 'Caffeine free', 3.4, 'New'], ['Morning black', 'With oat milk', 3.0], ['Mint', 'Fresh leaves', 2.8]],
- baking: [['Cardamom bun', 'Baked at seven', 3.9, 'Warm'], ['Lemon slice', 'Shortbread base', 3.5], ['Rye cookie', 'Brown butter', 2.6]],
-};
-let course = 'coffee', stamps = 7;
-const order = new Map();
-const money = value => '€' + value.toFixed(2);
-function renderMenu() {
- const list = document.querySelector('#dishes'); list.replaceChildren();
- for (const [name, details, price, tag] of menu[course]) {
-  const row = document.createElement('div'); row.className = 'lib-dish';
-  const words = document.createElement('div'); words.className = 'lib-tight';
-  const label = document.createElement('ds-text'); label.setAttribute('literal', ''); label.setAttribute('strong', ''); label.textContent = name;
-  const more = document.createElement('ds-text'); more.setAttribute('literal', ''); more.setAttribute('size', 'small'); more.setAttribute('tone', 'muted'); more.textContent = details;
-  const line = document.createElement('div'); line.className = 'lib-actions'; line.append(label);
-  if (tag) { const badge = document.createElement('ds-tag'); badge.textContent = tag; line.append(badge); }
-  words.append(line, more);
-  const cost = document.createElement('ds-text'); cost.setAttribute('literal', ''); cost.textContent = money(price);
-  const add = document.createElement('ds-button'); add.setAttribute('secondary', ''); add.setAttribute('label', 'Add ' + name);
-  add.innerHTML = '<ds-icon type="plus" aria-hidden="true"></ds-icon> Add';
-  add.addEventListener('click', () => { const line = order.get(name) || { price, quantity: 0 }; line.quantity++; order.set(name, line); renderOrder(); document.querySelector('#cafe-status').textContent = name + ' added.'; });
-  row.append(words, cost, add); list.append(row);
- }
+    html: `${part.templateStyle}<style>
+.cafe { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(4 * var(--ds-unit)); }
+.cafe-menu { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(3 * var(--ds-unit)); align-content:start; }
+.cafe-dish { display:grid; grid-template-columns:minmax(0,1fr) calc(3 * var(--ds-unit)) calc(4 * var(--ds-unit)); column-gap:calc(var(--ds-unit) / 2); align-items:start; }
+.cafe-words { display:grid; grid-template-columns:minmax(0,1fr); }
+@container (width < 30lh) { .cafe-dish { grid-template-columns:minmax(0,1fr) calc(2 * var(--ds-unit)) calc(3 * var(--ds-unit)); } }
+.cafe-dish > ds-text, .cafe-dish > ds-button { justify-self:end; }
+.cafe-price { font-variant-numeric:tabular-nums; }
+@container (width >= 40lh) {
+ .cafe { grid-template-columns:minmax(0,1fr) calc(16 * var(--ds-unit)); column-gap:calc(4 * var(--ds-unit)); row-gap:calc(6 * var(--ds-unit)); }
+ .cafe-order { position:sticky; top:var(--ds-unit); align-self:start; }
 }
-function renderOrder() {
+@container (width >= 50lh) { .cafe-title { --ds-display-text-size:80px; line-height:calc(4 * var(--ds-unit)); } }
+</style><ds-page layout="column" measure="52" data-ds-surface>
+      <div slot="header" class="t-between">${part.text('Petal', 'strong')}<div class="t-row"><ds-button href="#menu">Menu</ds-button><ds-button id="order-count" href="#order" secondary>Order · 0</ds-button></div></div>
+      <div class="t">
+        <div class="cafe">
+          <section class="t-section">${part.text('Order ahead. Drink it warm.', 'size="display" class="t-title cafe-title" wrap role="heading" aria-level="1"')}${part.lead('Choose here, then collect and pay at the counter.')}<div><ds-button href="#menu" secondary>See the menu</ds-button></div></section>
+          ${part.photo('cup.jpg', 'A beige enamel mug with white speckles', '1', 'loading="eager" position="50% 54%"')}
+          <section id="menu" class="cafe-menu" aria-label="Menu">${menu.map(({ course, dishes }) => `<div class="t-stack">${part.heading(course)}${dishes.map(([name, detail, price]) => `<div class="cafe-dish"><div class="cafe-words">${part.text(name, 'wrap')}${part.text(detail, 'tone="muted" wrap')}</div>${part.text(`€${price.toFixed(2)}`, 'class="cafe-price" wrap')}<ds-button secondary data-add="${name}" data-price="${price}" label="Add ${name}">Add</ds-button></div>`).join('')}</div>`).join('')}</section>
+          <section id="order" class="cafe-order t-stack" aria-label="Your order">
+            <div class="t-between">${part.heading('Your order')}<ds-button id="clear-order" disabled>Clear</ds-button></div>
+            <ds-list id="order-lines"></ds-list>
+            <ds-text id="order-empty" tabindex="-1" literal tone="muted" wrap>Nothing yet. Add something from the menu.</ds-text>
+            <div class="t-between">${part.text('Total')}<ds-text id="order-total" class="cafe-price" literal strong>€0.00</ds-text></div>
+            <div><ds-button id="place-order" primary disabled>Order for pickup</ds-button></div>
+            ${part.status('cafe-status')}
+          </section>
+        </div>
+      </div></ds-page>`,
+    script: `const order = new Map();
+const status = document.querySelector('#cafe-status');
+const money = value => '€' + value.toFixed(2);
+const sum = () => [...order.values()].reduce((total, line) => ({ count: total.count + line.quantity, price: total.price + line.quantity * line.price }), { count: 0, price: 0 });
+function focusOrder(name) {
+ const buttons = [...document.querySelectorAll('[data-remove]')];
+ (buttons.find(button => button.dataset.remove === name) || buttons[0] || document.querySelector('#order-empty')).focus();
+}
+function render() {
  const list = document.querySelector('#order-lines'); list.replaceChildren();
- let total = 0, count = 0;
+ const { count, price } = sum();
  for (const [name, line] of order) {
-  total += line.price * line.quantity; count += line.quantity;
   const row = document.createElement('ds-row'); row.setAttribute('fill', '');
   const words = document.createElement('ds-text'); words.setAttribute('literal', ''); words.textContent = line.quantity + ' × ' + name;
-  const remove = document.createElement('ds-button'); remove.textContent = 'Remove'; remove.setAttribute('label', 'Remove ' + name);
-  remove.addEventListener('click', () => { if (--line.quantity === 0) order.delete(name); renderOrder(); });
+  const remove = document.createElement('ds-button'); remove.textContent = 'Remove'; remove.setAttribute('label', 'Remove one ' + name); remove.dataset.remove = name;
+  remove.addEventListener('click', () => { if (--line.quantity === 0) order.delete(name); render(); focusOrder(name); status.textContent = name + ' removed.'; });
   row.append(words, remove); list.append(row);
  }
- document.querySelector('#order-total').textContent = money(total);
+ document.querySelectorAll('[data-add]').forEach(button => { const line = order.get(button.dataset.add); button.textContent = line ? 'Add · ' + line.quantity : 'Add'; button.setAttribute('label', 'Add ' + button.dataset.add + (line ? ', ' + line.quantity + ' in your order' : '')); });
+ document.querySelector('#order-total').textContent = money(price);
  document.querySelector('#order-count').textContent = 'Order · ' + count;
  document.querySelector('#order-empty').hidden = count > 0;
  document.querySelector('#place-order').toggleAttribute('disabled', count === 0);
  document.querySelector('#clear-order').toggleAttribute('disabled', count === 0);
 }
-document.querySelectorAll('[data-course]').forEach(button => button.addEventListener('click', () => { choose('[data-course]', button); course = button.dataset.course; renderMenu(); }));
-document.querySelector('#clear-order').addEventListener('click', () => { order.clear(); renderOrder(); });
+document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => {
+ const name = button.dataset.add, line = order.get(name) || { price: Number(button.dataset.price), quantity: 0 };
+ line.quantity++; order.set(name, line); render(); status.textContent = name + ' added.';
+}));
+document.querySelector('#clear-order').addEventListener('click', () => { order.clear(); render(); focusOrder(); status.textContent = 'Order cleared.'; });
 document.querySelector('#place-order').addEventListener('click', () => {
- stamps = Math.min(10, stamps + 1);
- document.querySelector('#stamps').figure = stamps + ' of 10';
- document.querySelector('#stamps').caption = stamps === 10 ? 'Your next cup is on us' : (10 - stamps) + ' more for a free cup';
- document.querySelector('#stamp-progress').value = stamps / 10;
- document.querySelector('#cafe-status').textContent = 'Ordered. It will be ready in about eight minutes. Nothing is paid in this demo.';
- order.clear(); renderOrder();
-});
-renderMenu(); renderOrder();`,
-  },
-  trails: {
-    name: 'Walking log', use: 'A walker\'s week in the Grove library: Comfortable green paper, Metal green and square corners.', height: 820,
-    library: library('grove'),
-    html: `${composition}<ds-page layout="sidebar" drawer divided fill class="lib-workspace" data-ds-surface>
-      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="T" color="var(--ds-palette-metal-pastel)"></ds-avatar>${text('Trailhead', 'strong')}</ds-row><ds-sidebar label="Walks" id="trail-nav"></ds-sidebar><div class="lib-tight">${text('Next weekend', 'size="small" tone="muted"')}${photo('forest.webp', 'A sunlit trail through a green forest', '4 / 3')}${text('Pine ridge loop', 'strong')}${text('14 km · 420 m of climb', 'size="small" tone="muted"')}</div></div>
-      <div slot="header" class="lib-between"><ds-text id="trail-heading" literal strong>This week</ds-text><ds-button id="log-walk" primary>${icon('plus')} Log a walk</ds-button></div>
-      <div class="lib-stack">
-        <div class="lib-tight">${heading('Good legs this week.', 1)}<ds-text id="trail-summary" literal tone="muted" wrap>Four walks, and your longest climb since the spring.</ds-text></div>
-        <div class="lib-three"><ds-stat id="distance" value="42.6" format="number" digits="1" label="Distance, km" caption="7 km more than last week" literal></ds-stat><ds-stat id="climb" value="1180" format="number" label="Climb, m" caption="Mostly on Saturday" literal></ds-stat><ds-stat id="walks" value="4" format="number" label="Walks" caption="Goal: 4 a week" literal></ds-stat></div>
-        <section class="lib-week lib-rule">
-          <div class="lib-stack"><div class="lib-between">${text('Kilometres a day', 'strong')}${text('13–19 October', 'size="small" tone="muted"')}</div><ds-bars id="days" rows="6" aria-label="Kilometres walked each day this week"></ds-bars></div>
-          <div class="lib-stack">${text('Days out in October', 'strong')}<ds-calendar id="heat" compact heat fixed day-width="2" month="2026-10" label="Walks in October" literal></ds-calendar></div>
-        </section>
-        <section class="lib-stack lib-rule"><div class="lib-between">${heading('Recent walks')}<ds-tag id="walk-count">4 walks</ds-tag></div><ds-table id="walk-table" label="Recent walks"></ds-table></section>
-      </div>${footer('Grove')}</ds-page>`,
-    script: `const nav = document.querySelector('#trail-nav');
-let view = 'week';
-const walks = [
- { date: '19 Oct', name: 'River path', km: 8.4, climb: 120, time: '1 h 50', day: 19 },
- { date: '18 Oct', name: 'Pine ridge', km: 16.2, climb: 640, time: '4 h 10', day: 18 },
- { date: '16 Oct', name: 'Birch hollow', km: 9.6, climb: 230, time: '2 h 15', day: 16 },
- { date: '14 Oct', name: 'Lakeshore', km: 8.4, climb: 190, time: '1 h 55', day: 14 },
-];
-const earlier = [3, 4, 6, 8, 9, 11];
-const table = document.querySelector('#walk-table');
-table.columns = [{ key: 'date', label: 'Date' }, { key: 'name', label: 'Walk' }, { key: 'km', label: 'km', numeric: true }, { key: 'climb', label: 'Climb, m', numeric: true }, { key: 'time', label: 'Time', numeric: true }];
-function render() {
- nav.items = [{ id: 'week', label: 'This week', current: view === 'week' }, { id: 'all', label: 'All walks', meta: String(walks.length + earlier.length), current: view === 'all' }, { id: 'saved', label: 'Saved trails', meta: '3', current: view === 'saved' }];
- document.querySelector('#trail-heading').textContent = view === 'week' ? 'This week' : view === 'all' ? 'All walks' : 'Saved trails';
- table.data = walks.map(walk => ({ ...walk, km: walk.km.toFixed(1) }));
- const km = walks.reduce((sum, walk) => sum + walk.km, 0), climb = walks.reduce((sum, walk) => sum + walk.climb, 0);
- document.querySelector('#distance').value = km; document.querySelector('#climb').value = climb; document.querySelector('#walks').value = walks.length;
- document.querySelector('#walk-count').textContent = walks.length + ' walks';
- const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
- document.querySelector('#days').items = days.map((label, index) => { const value = walks.filter(walk => walk.day === 13 + index).reduce((sum, walk) => sum + walk.km, 0); return { label, value, tone: value >= 10 ? 'up' : undefined }; });
- document.querySelector('#heat').events = [...earlier.map(day => ({ title: 'Walk', start: '2026-10-' + String(day).padStart(2, '0'), count: 1 + (day % 3) })), ...walks.map(walk => ({ title: walk.name, start: '2026-10-' + String(walk.day).padStart(2, '0'), count: Math.ceil(walk.km / 4) }))];
-}
-nav.addEventListener('sidebar-activate', event => { view = event.detail.id; render(); document.querySelector('ds-page').closeDrawer(); });
-document.querySelector('#log-walk').addEventListener('click', () => {
- if (walks.some(walk => walk.day === 20)) return;
- walks.unshift({ date: '20 Oct', name: 'Evening loop', km: 5.2, climb: 80, time: '1 h 05', day: 20 });
- document.querySelector('#trail-summary').textContent = 'Five walks. One more than your goal.';
- render();
+ const { count, price } = sum();
+ if (count) status.textContent = 'Set for pickup: ' + count + (count === 1 ? ' thing' : ' things') + '. Pay ' + money(price) + ' at the counter.';
 });
 render();`,
   },
-  console: {
-    name: 'Deploy console', use: 'A service dashboard in the Signal library: code type throughout, Egg paper and Drip yellow.', height: 820,
-    library: library('signal'),
-    html: `${composition}<ds-page layout="sidebar" drawer divided fill class="lib-workspace" data-ds-surface>
-      <div slot="nav" class="lib-workspace-nav"><ds-row><ds-avatar initial="r" color="var(--ds-palette-orange-300)"></ds-avatar>${text('relay', 'strong')}</ds-row><ds-sidebar label="Console" id="console-nav"></ds-sidebar><div class="lib-tight">${text('Environment', 'size="small" tone="muted"')}<ds-select><select id="environment" aria-label="Environment"><option value="production">production</option><option value="staging">staging</option></select></ds-select><ds-row fill>${text('Deploy on merge')}<ds-switch><button type="button" role="switch" id="auto-deploy" aria-label="Deploy on merge" aria-checked="true"></button></ds-switch></ds-row></div></div>
-      <div slot="header" class="lib-between"><div class="lib-actions">${text('Overview', 'strong')}<ds-tag id="env-tag">production</ds-tag></div><ds-button id="deploy" primary>${icon('up')} Deploy main</ds-button></div>
-      <div class="lib-stack">
-        <div class="lib-three"><ds-stat value="0.9998" format="percent" digits="2" label="Uptime, 30 days" caption="One short blip on 2 Oct" literal></ds-stat><ds-stat figure="182 ms" label="p95 latency" change="-0.08" change-format="percent" caption="Since last deploy" literal></ds-stat><ds-stat id="error-rate" value="0.0002" format="percent" digits="2" label="Errors" caption="Below the 0.1% budget" literal></ds-stat></div>
-        <section class="lib-stack lib-rule"><div class="lib-between">${text('Requests a minute', 'strong')}${text('Last 24 hours', 'size="small" tone="muted"')}</div><ds-chart id="requests" kind="area" rows="8" labels aria-label="Requests a minute over the last day, peaking at midday"></ds-chart></section>
-        <section class="lib-two lib-rule">
-          <div class="lib-stack">${text('Services', 'strong')}<div class="lib-services" id="services"></div></div>
-          <div class="lib-stack"><div class="lib-between">${text('Deploys', 'strong')}<ds-text id="deploy-status" class="lib-status" literal size="small" tone="muted" role="status"></ds-text></div><ds-table id="deploys" label="Recent deploys"></ds-table></div>
+  trails: {
+    name: 'Walking log', use: 'A walker\'s week in the Grove library: the distance as the headline, one line to log a walk and seven square bars.', height: 820,
+    library: library('grove'),
+    html: `${part.templateStyle}<style>
+.trail-name { width:calc(12 * var(--ds-unit)); max-width:100%; }
+.trail-answer { display:flex; align-items:flex-start; gap:calc(var(--ds-unit) / 2); min-width:0; }
+.trail-answer > ds-text { min-width:0; overflow-wrap:anywhere; }
+.trail-answer > ds-button { flex:none; }
+@container (width < 17lh) { #heat { --ds-calendar-day:calc(1.5 * var(--ds-unit)); --ds-calendar-mark:calc(1.25 * var(--ds-unit)); } }
+@container (width >= 40lh) { .trail-total { --ds-typeface-regular:var(--ds-typeface-compressed); --ds-display-text-size:100px; line-height:calc(5 * var(--ds-unit)); } }
+</style><ds-page layout="column" measure="52" data-ds-surface>
+      <div slot="header" class="t-between">${part.text('Walking log', 'strong')}${part.text('12–18 October', 'tone="muted"')}</div>
+      <div class="t">
+        <section class="t-section">
+          ${part.text('42.6 km this week', 'id="trail-total" size="display" class="t-title trail-total" wrap role="heading" aria-level="1"')}
+          <div class="t-stack">
+            <div class="t-row"><ds-input id="walk-name" class="trail-name" aria-label="Name of the walk" placeholder="Name of the walk"></ds-input><ds-select><select id="walk-day" aria-label="Day"><option value="12">Monday</option><option value="13">Tuesday</option><option value="14">Wednesday</option><option value="15" selected>Thursday</option><option value="16">Friday</option><option value="17">Saturday</option><option value="18">Sunday</option></select></ds-select><ds-number id="walk-km" value="5" min="0.5" max="80" step="0.5" unit="km" width="4" aria-label="Kilometres"></ds-number><ds-button id="log-walk" primary>Log a walk</ds-button></div>
+            <div class="trail-answer">${part.status('trail-status')}<ds-button id="undo-walk" hidden>Undo</ds-button></div>
+          </div>
         </section>
-      </div>${footer('Signal')}</ds-page>`,
-    script: `const nav = document.querySelector('#console-nav');
-let view = 'overview';
-function renderNav() { nav.items = [{ id: 'overview', label: 'Overview', current: view === 'overview' }, { id: 'deploys', label: 'Deploys', meta: '24', current: view === 'deploys' }, { id: 'logs', label: 'Logs', current: view === 'logs' }, { id: 'settings', label: 'Settings', current: view === 'settings' }]; }
-nav.addEventListener('sidebar-activate', event => { view = event.detail.id; renderNav(); document.querySelector('ds-page').closeDrawer(); });
-renderNav();
-const chart = document.querySelector('#requests');
-chart.format = value => Math.round(value).toLocaleString('en-GB');
-chart.data = Array.from({ length: 48 }, (_, index) => ({ time: index * 1800, value: 900 + 1400 * Math.sin(Math.PI * index / 47) ** 2 + 120 * Math.sin(index * 1.7) }));
-const services = [['api', 'healthy', [4, 5, 4, 6, 5, 7, 6, 8]], ['web', 'healthy', [6, 6, 7, 6, 8, 7, 9, 8]], ['worker', 'busy', [3, 5, 8, 6, 9, 11, 10, 12]], ['search', 'healthy', [5, 4, 5, 5, 4, 5, 6, 5]]];
-const list = document.querySelector('#services');
-for (const [name, state, values] of services) {
- const row = document.createElement('div'); row.className = 'lib-service';
- const label = document.createElement('ds-text'); label.setAttribute('literal', ''); label.textContent = name;
- const spark = document.createElement('ds-spark'); spark.values = values; spark.setAttribute('aria-label', name + ' load over the last hour');
- const tag = document.createElement('ds-tag'); tag.textContent = state;
- row.append(label, spark, tag); list.append(row);
+        <section class="t-section">${part.heading('Kilometres a day')}<ds-bars id="days" rows="10" fill values aria-label="Kilometres walked on each day of the week"></ds-bars></section>
+        <section class="t-split">
+          <div class="t-section">${part.heading('October')}<ds-calendar id="heat" compact heat fixed no-header day-width="2" week-start="monday" month="2026-10" label="Walks in October" literal></ds-calendar></div>
+          <div class="t-section">${part.heading('Walks this month')}<ds-table id="walk-table" label="Walks this month"></ds-table></div>
+        </section>
+      </div></ds-page>`,
+    script: `const walks = [
+ { day: 18, name: 'River path', km: 8.4 },
+ { day: 17, name: 'Pine ridge', km: 16.2 },
+ { day: 16, name: 'Birch hollow', km: 9.6 },
+ { day: 14, name: 'Lakeshore', km: 8.4 },
+ { day: 11, name: 'Mill stream', km: 7.2 },
+ { day: 10, name: 'Long meadow', km: 14.8 },
+ { day: 7, name: 'Lakeshore', km: 6.4 },
+ { day: 4, name: 'Pine ridge', km: 12.1 },
+];
+const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const table = document.querySelector('#walk-table'), bars = document.querySelector('#days');
+const name = document.querySelector('#walk-name'), status = document.querySelector('#trail-status'), undo = document.querySelector('#undo-walk');
+const distance = list => list.reduce((sum, walk) => sum + walk.km, 0);
+let latest;
+table.columns = [{ key: 'date', label: 'Day' }, { key: 'name', label: 'Walk' }, { key: 'km', label: 'km', numeric: true }];
+bars.format = value => value.toFixed(1);
+function render() {
+ walks.sort((a, b) => b.day - a.day);
+ document.querySelector('#trail-total').textContent = distance(walks.filter(walk => walk.day >= 12)).toFixed(1) + ' km this week';
+ bars.items = names.map((label, index) => ({ label: label.slice(0, 3), value: distance(walks.filter(walk => walk.day === 12 + index)), tone: 'up' }));
+ table.data = walks.map(walk => ({ date: walk.day + ' Oct', name: walk.name, km: walk.km.toFixed(1) }));
+ document.querySelector('#heat').events = walks.map(walk => ({ title: walk.name, start: '2026-10-' + String(walk.day).padStart(2, '0'), count: Math.ceil(walk.km / 4) }));
+ undo.hidden = !latest;
 }
-const table = document.querySelector('#deploys');
-table.columns = [{ key: 'commit', label: 'Commit' }, { key: 'author', label: 'By' }, { key: 'when', label: 'When', numeric: true }];
-const deploys = [{ commit: 'a41f9c2', author: 'mika', when: '2 h' }, { commit: '7be03d1', author: 'ren', when: '1 d' }, { commit: 'c9d2e88', author: 'alex', when: '2 d' }];
-table.data = deploys;
-document.querySelector('#environment').addEventListener('change', event => { document.querySelector('#env-tag').textContent = event.target.value; });
-document.querySelector('#auto-deploy').addEventListener('click', event => { const on = event.currentTarget.getAttribute('aria-checked') !== 'true'; event.currentTarget.setAttribute('aria-checked', String(on)); });
-const deploy = document.querySelector('#deploy');
-deploy.addEventListener('click', () => {
- const status = document.querySelector('#deploy-status');
- deploy.setAttribute('disabled', '');
- status.textContent = 'Building e17a0b4…';
- setTimeout(() => { deploys.unshift({ commit: 'e17a0b4', author: 'you', when: 'now' }); table.data = [...deploys]; status.textContent = 'e17a0b4 is live on ' + document.querySelector('#environment').value + '.'; deploy.removeAttribute('disabled'); }, 1200);
-});`,
+function log() {
+ const words = (name.value || '').trim(), km = Number(document.querySelector('#walk-km').value);
+ if (!words) { status.textContent = 'Name the walk first.'; name.focus(); return; }
+ latest = { day: Number(document.querySelector('#walk-day').value), name: words, km };
+ walks.push(latest); name.value = ''; render();
+ status.textContent = words + ', ' + km.toFixed(1) + ' km, logged for ' + names[latest.day - 12] + '.';
+}
+document.querySelector('#log-walk').addEventListener('click', log);
+name.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) log(); });
+undo.addEventListener('click', () => { walks.splice(walks.indexOf(latest), 1); status.textContent = latest.name + ' removed.'; latest = undefined; render(); name.focus(); });
+render();`,
+  },
+  console: {
+    name: 'Deploy console', use: 'A deploy console in the Signal library: the live commit as the headline, in code type on egg paper with one yellow action.', height: 820,
+    library: library('signal'),
+    html: `${part.templateStyle}<style>
+.console-page { --ds-page-nav:calc(8 * var(--ds-unit)); --ds-page-gap:calc(3 * var(--ds-unit)); }
+.console-commit { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:var(--ds-unit); align-items:start; }
+.console-commit > :nth-child(2) { order:1; grid-column:1 / -1; }
+.console-commit > :nth-child(3) { order:2; grid-column:1 / -1; }
+.console-service { display:grid; grid-template-columns:minmax(0,1fr) calc(5 * var(--ds-unit)) calc(4 * var(--ds-unit)); column-gap:var(--ds-unit); align-items:end; min-height:var(--ds-unit); }
+.console-service > ds-text:nth-child(2) { justify-self:end; }
+@container (width < 30lh) { .console-service { grid-template-columns:minmax(0,1fr) calc(3 * var(--ds-unit)) calc(3 * var(--ds-unit)); column-gap:calc(var(--ds-unit) / 2); } }
+@container (width >= 50lh) {
+ .console-commit { grid-template-columns:calc(5 * var(--ds-unit)) minmax(0,1fr) calc(8 * var(--ds-unit)) calc(4 * var(--ds-unit)); }
+ .console-commit > :nth-child(n) { order:0; grid-column:auto; }
+ .console-commit > :last-child { justify-self:end; }
+}
+</style><ds-page layout="sidebar" drawer fill class="console-page" data-ds-surface>
+      <div slot="nav" class="t-section">${part.text('relay', 'strong')}<ds-sidebar label="Environments" id="console-nav"></ds-sidebar></div>
+      <div slot="header">${part.text('Production', 'id="environment" strong')}</div>
+      <div class="t">
+        <section class="t-section">${part.title('7be03d1 is live', 'id="live-commit"')}${part.text('Deployed by ren 2 hours ago. One newer commit is waiting on main.', 'id="live-detail" class="t-lead" wrap')}<div class="t-stack"><div><ds-button id="deploy" primary>Deploy main</ds-button></div>${part.status('deploy-status')}</div></section>
+        <section class="t-section">${part.heading('Commits on main')}<div class="t-stack" id="commits"></div></section>
+        <section class="t-split">
+          <div class="t-section">${part.heading('Services')}<div class="t-tight" id="services"></div></div>
+          <div class="t-section">${part.heading('Requests a minute')}<div class="t-tight"><ds-chart id="requests" kind="area" color="--ds-chart-up" rows="8" labels aria-label="Requests a minute over the last 24 hours"></ds-chart><ds-text id="requests-note" literal tone="muted" wrap>The last 24 hours.</ds-text></div></div>
+        </section>
+      </div></ds-page>`,
+    script: `const commits = [
+ { id: 'e17a0b4', words: 'Retry a failed webhook three times', author: 'mika', when: '20 min' },
+ { id: '7be03d1', words: 'Keep the queue open while workers restart', author: 'ren', when: '3 h' },
+ { id: 'a41f9c2', words: 'Move search to its own service', author: 'alex', when: '1 d' },
+ { id: 'c9d2e88', words: 'Shorten the cache to five minutes', author: 'mika', when: '2 d' },
+];
+const environments = {
+ production: { name: 'Production', live: 1, by: 'ren', since: '2 hours ago', hours: 2, peak: 2300, services: [['worker', 910, [3, 5, 8, 6, 9, 11, 10, 12]], ['api', 42, [4, 5, 4, 6, 5, 7, 6, 8]], ['web', 88, [6, 6, 7, 6, 8, 7, 9, 8]], ['search', 120, [5, 4, 5, 5, 4, 5, 6, 5]]] },
+ staging: { name: 'Staging', live: 0, by: 'mika', since: '15 minutes ago', hours: 0.25, peak: 60, services: [['api', 38, [1, 2, 1, 1, 3, 2, 1, 2]], ['web', 71, [2, 1, 2, 3, 2, 2, 1, 2]], ['worker', 64, [1, 1, 2, 1, 1, 2, 2, 1]], ['search', 97, [1, 2, 2, 1, 1, 1, 2, 1]]] },
+};
+let view = 'production';
+const nav = document.querySelector('#console-nav'), chart = document.querySelector('#requests'), status = document.querySelector('#deploy-status'), deploy = document.querySelector('#deploy');
+const counts = ['Nothing newer is', 'One newer commit is', 'Two newer commits are', 'Three newer commits are'];
+function words(text, tone) {
+ const node = document.createElement('ds-text'); node.setAttribute('literal', ''); node.setAttribute('wrap', '');
+ if (tone) node.setAttribute('tone', tone);
+ node.textContent = text; return node;
+}
+function release(index) {
+ const environment = environments[view], place = view, commit = commits[index];
+ if (environment.building || environment.live === index) return;
+ environment.building = commit.id; render(); status.focus();
+ setTimeout(() => {
+  Object.assign(environment, { building: undefined, live: index, by: 'you', since: 'just now', hours: 0 });
+  if (view === place) { render(); status.textContent = commit.id + ' is live on ' + environment.name + '.'; }
+ }, 1200);
+}
+function render() {
+ const environment = environments[view], live = commits[environment.live];
+ nav.items = Object.entries(environments).map(([id, { name }]) => ({ id, label: name, current: id === view }));
+ document.querySelector('#environment').textContent = environment.name;
+ document.querySelector('#live-commit').textContent = live.id + ' is live';
+ document.querySelector('#live-detail').textContent = 'Deployed by ' + environment.by + ' ' + environment.since + '. ' + counts[environment.live] + ' waiting on main.';
+ status.textContent = environment.building ? 'Building ' + environment.building + '…' : '';
+ deploy.toggleAttribute('disabled', Boolean(environment.building) || environment.live === 0);
+ const list = document.querySelector('#commits'); list.replaceChildren();
+ commits.forEach((commit, index) => {
+  const row = document.createElement('div'); row.className = 'console-commit';
+  let end = words(index === environment.live ? 'Live' : 'Next');
+  if (index && index !== environment.live) {
+   end = document.createElement('ds-button'); end.setAttribute('secondary', ''); end.setAttribute('label', 'Deploy ' + commit.id); end.textContent = 'Deploy';
+   end.toggleAttribute('disabled', Boolean(environment.building));
+   end.addEventListener('click', () => release(index));
+  }
+  row.append(words(commit.id), words(commit.words), words(commit.author + ', ' + commit.when + ' ago', 'muted'), end); list.append(row);
+ });
+ const services = document.querySelector('#services'); services.replaceChildren();
+ for (const [name, delay, values] of environment.services) {
+  const row = document.createElement('div'); row.className = 'console-service';
+  const spark = document.createElement('ds-spark'); spark.values = values; spark.setAttribute('aria-label', name + ' load over the last hour');
+  const slow = delay > 500;
+  row.append(words(slow ? name + ' is slow' : name, slow ? 'warning' : ''), words(delay + ' ms', slow ? 'warning' : 'muted'), spark); services.append(row);
+ }
+ chart.data = Array.from({ length: 48 }, (_, index) => ({ time: index * 1800, value: environment.peak * (0.4 + 0.55 * Math.sin(Math.PI * index / 47) ** 2 + 0.05 * Math.sin(index * 1.7)) }));
+ chart.markers = [{ time: 84600 - environment.hours * 3600, text: 'D' }];
+ document.querySelector('#requests-note').textContent = 'The last 24 hours. D marks the deploy of ' + live.id + '.';
+}
+status.tabIndex = -1;
+chart.format = value => Math.round(value).toLocaleString('en-GB');
+nav.addEventListener('sidebar-activate', event => { view = event.detail.id; render(); document.querySelector('ds-page').closeDrawer(); });
+deploy.addEventListener('click', () => release(0));
+render();`,
   },
 };

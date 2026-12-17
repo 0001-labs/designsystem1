@@ -13,7 +13,7 @@ The same components, each drawn by a different [library](/libraries/): its own p
 
 ## Booking site · Voyage
 
-A travel booking home page in the Voyage library: a deep blue band, a yellow-framed search across its edge and bright blue buttons in three sizes.
+A booking page in the Voyage library: a search directly under the promise, and stays with the whole price for the chosen nights.
 
 <doc-layout-example layout="booking"></doc-layout-example>
 
@@ -23,7 +23,7 @@ A travel booking home page in the Voyage library: a deep blue band, a yellow-fra
 
 ## Design studio · Atelier
 
-A design studio in the Atelier library: near-white paper, ink buttons, big rounded cards and sections that turn over to black.
+A design studio in the Atelier library: one large promise, the work in four steps from paper to wall, and a short form to start a project.
 
 <doc-layout-example layout="agency"></doc-layout-example>
 
@@ -33,7 +33,7 @@ A design studio in the Atelier library: near-white paper, ink buttons, big round
 
 ## Packages and prices · Tally
 
-A fixed-price service page in the Tally library: night bands, three package cards, big headings over plain lists, and a page of questions.
+A fixed-price service page: two packages on shared rows, add-ons and care in the same order, and a time to book at the end.
 
 <doc-layout-example layout="pricing"></doc-layout-example>
 
@@ -43,7 +43,7 @@ A fixed-price service page in the Tally library: night bands, three package card
 
 ## Packages and prices in Japanese · Tally
 
-The same fixed-price service page in Japanese, in the Tally library: night bands, three package cards, big headings and a page of questions.
+The same page in Japanese, with prices that include tax.
 
 <doc-layout-example layout="pricing-ja"></doc-layout-example>
 
@@ -53,7 +53,7 @@ The same fixed-price service page in Japanese, in the Tally library: night bands
 
 ## Speaker launch · Graphite
 
-A product launch in the Graphite library: white paper, Sharp blue, pill buttons and big rounded tiles.
+A speaker launch told in words in the Graphite library: white paper, one day on one charge and four colours to choose from.
 
 <doc-layout-example layout="speaker"></doc-layout-example>
 
@@ -63,7 +63,7 @@ A product launch in the Graphite library: white paper, Sharp blue, pill buttons 
 
 ## Bike maker · Grove
 
-An electric bike site in the Grove library: Comfortable green paper, Metal green and square corners.
+An electric bike maker in the Grove library: green paper, square corners and three bikes compared by their figures.
 
 <doc-layout-example layout="bike"></doc-layout-example>
 
@@ -73,7 +73,7 @@ An electric bike site in the Grove library: Comfortable green paper, Metal green
 
 ## Festival · Bloom
 
-A music festival in the Bloom library: Pink paper, Tuned red and round cards.
+A music festival in the Bloom library: pink paper, a line-up set like a poster and tickets that add up as you choose.
 
 <doc-layout-example layout="festival"></doc-layout-example>
 
@@ -83,7 +83,7 @@ A music festival in the Bloom library: Pink paper, Tuned red and round cards.
 
 ## Developer platform · Signal
 
-A developer platform in the Signal library: code type throughout, Egg paper and Drip yellow.
+A developer platform in the Signal library: code type throughout, each step shown as a command and its output.
 
 <doc-layout-example layout="platform"></doc-layout-example>
 
@@ -93,7 +93,7 @@ A developer platform in the Signal library: code type throughout, Egg paper and 
 
 ## Travel magazine · Lagoon
 
-A travel magazine in the Lagoon library: Hysteric blue paper, Sharp blue and soft pictures.
+A walking magazine in the Lagoon library: blue paper, a tall cover picture beside the contents and three short stories to read.
 
 <doc-layout-example layout="magazine"></doc-layout-example>
 
@@ -103,7 +103,7 @@ A travel magazine in the Lagoon library: Hysteric blue paper, Sharp blue and sof
 
 ## Travel stays · Lagoon
 
-A lakeside booking site in the Lagoon library: Hysteric blue water, Sharp blue and pill-shaped controls.
+A small lakeside booking site in the Lagoon library: one tall picture of the lake beside dates, guests and three cabins.
 
 <doc-layout-example layout="travel"></doc-layout-example>
 
@@ -113,7 +113,7 @@ A lakeside booking site in the Lagoon library: Hysteric blue water, Sharp blue a
 
 ## Café · Bloom
 
-A café's order page in the Bloom library: Pink paper, Tuned red and soft corners.
+A café's order page in the Bloom library: the whole menu open on pink paper, with the order beside it.
 
 <doc-layout-example layout="cafe"></doc-layout-example>
 

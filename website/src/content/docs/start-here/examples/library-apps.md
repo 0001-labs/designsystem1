@@ -13,7 +13,7 @@ The same components, each drawn by a different [library](/libraries/): its own p
 
 ## Issue tracker · Slate
 
-A quarterly roadmap and working issue list, drawn with Slate: a dark library on a finer 10px unit.
+A product roadmap as one dense list: group it by quarter, status or team, change a status in its line and open an issue in place.
 
 <doc-layout-example layout="issues"></doc-layout-example>
 
@@ -23,7 +23,7 @@ A quarterly roadmap and working issue list, drawn with Slate: a dark library on 
 
 ## Design tool · Studio
 
-A design tool’s home page in the Studio library: black on white, menus in the bar, outlined and ink buttons in three sizes and a strip held at the foot.
+A design tool’s home page in the Studio library that opens on a working board: add shapes, colour them and move them by square.
 
 <doc-layout-example layout="canvas"></doc-layout-example>
 
@@ -33,7 +33,7 @@ A design tool’s home page in the Studio library: black on white, menus in the 
 
 ## Private workspace · Nook
 
-A product home page for a private, local-first workspace: white paper, light display type, hairline page rules, soft blooms, black bands and a floating pill of places.
+A product home page for a private workspace: two short sentences, a page to try and three plain answers about where the work is kept.
 
 <doc-layout-example layout="nook"></doc-layout-example>
 
@@ -43,7 +43,7 @@ A product home page for a private, local-first workspace: white paper, light dis
 
 ## Deploy console · Signal
 
-A service dashboard in the Signal library: code type throughout, Egg paper and Drip yellow.
+A deploy console in the Signal library: the live commit as the headline, in code type on egg paper with one yellow action.
 
 <doc-layout-example layout="console"></doc-layout-example>
 
@@ -53,7 +53,7 @@ A service dashboard in the Signal library: code type throughout, Egg paper and D
 
 ## Walking log · Grove
 
-A walker's week in the Grove library: Comfortable green paper, Metal green and square corners.
+A walker's week in the Grove library: the distance as the headline, one line to log a walk and seven square bars.
 
 <doc-layout-example layout="trails"></doc-layout-example>
 

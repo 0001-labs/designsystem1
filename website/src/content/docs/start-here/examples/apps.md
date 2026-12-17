@@ -15,7 +15,7 @@ Each one uses only the components and the default look: [View](/4-page/page/) la
 
 ## General settings
 
-A complete settings page with a profile, regional preferences and message choices.
+A settings page where every change applies at once and is answered in its own group.
 
 <doc-layout-example layout="settings"></doc-layout-example>
 
@@ -35,7 +35,7 @@ A furniture shop with one opening picture, a short collection and a bag that ope
 
 ## Planning app
 
-A studio launch week, with assignments, progress and an expanding visual brief.
+A studio’s opening week, with every item under its day and a count of what is left.
 
 <doc-layout-example layout="planner"></doc-layout-example>
 
@@ -45,7 +45,7 @@ A studio launch week, with assignments, progress and an expanding visual brief.
 
 ## Finance app
 
-An open ledger whose balances, cash flow and spending follow the selected account.
+A ledger that opens on the balance, with a month of payments that every figure adds up from.
 
 <doc-layout-example layout="finance"></doc-layout-example>
 
@@ -55,7 +55,7 @@ An open ledger whose balances, cash flow and spending follow the selected accoun
 
 ## Product showcase
 
-A colourful headphone launch, with product details and a working package choice.
+A headphone page with the set, the price and the bag under the headline and one large picture.
 
 <doc-layout-example layout="product"></doc-layout-example>
 
@@ -65,7 +65,7 @@ A colourful headphone launch, with product details and a working package choice.
 
 ## Financial services
 
-A financial-services marketing site with an interactive product preview, modular products and developer documentation.
+A payments site that opens with a working record: choose how to sell, try a payment and see who receives what.
 
 <doc-layout-example layout="financial"></doc-layout-example>
 

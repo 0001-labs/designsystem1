@@ -10,10 +10,10 @@ const all = (source: string, pattern: RegExp) => [...source.matchAll(pattern)].m
 
 const rules: Record<string, (template: Template) => string[]> = {
   cnJMAW: ({ css }) => all(css, /border(?:-top|-bottom|-block|-block-start|-block-end)?\s*:\s*(?!0|none)[^;}]+/g),
-  cnyYEK: ({ html, css }) => [...all(css, /(?:box-shadow|text-shadow|backdrop-filter)\s*:[^;}]+|filter\s*:[^;}]+|(?:linear|radial|conic)-gradient/g), ...all(css, /background(?:-color)?\s*:\s*(?!none|transparent)[^;}]+/g), ...all(html, /<ds-(?:card|bento|unit-card|panel)\b[^>]*/g)],
+  cnyYEK: ({ html, css }) => [...all(css, /(?:box-shadow|text-shadow|backdrop-filter)\s*:[^;}]+|filter\s*:[^;}]+|(?:linear|radial|conic)-gradient/g), ...all(css, /background(?:-color)?\s*:\s*(?!none|transparent|var\(--ds-paper\))[^;}]+/g), ...all(html, /<ds-(?:card|bento|unit-card|panel)\b[^>]*/g)],
   cnYKRx: ({ html, css }) => {
     const styles = `${css} ${all(html, /style="[^"]*"/g).join(' ')}`;
-    return [...all(styles, /--ds-sf\s*:[^;}]+/g), ...all(styles, /(?<![\w-])font(?:-size)?\s*:[^;}]*\dpx[^;}]*/g), ...all(styles, /--ds-display-text-size\s*:\s*[^;}]+/g).filter(size => !['20px', '30px', ...TITLE_SIZES].includes(size.split(':')[1]!.trim()))];
+    return [...all(styles, /--ds-sf\s*:[^;}]+/g), ...all(styles, /(?<![\w-])font(?:-size)?\s*:[^;}]*\dpx[^;}]*/g), ...all(styles, /--ds-display-text-size\s*:\s*[^;}"]+/g).filter(size => !['20px', '30px', ...TITLE_SIZES].includes(size.split(':')[1]!.trim()))];
   },
   cnxvNc: ({ html }) => {
     const headlines = [...html.matchAll(/<(h1)\b[^>]*>([\s\S]*?)<\/h1>|<(ds-text)\b[^>]*aria-level="1"[^>]*>([\s\S]*?)<\/ds-text>/g)];

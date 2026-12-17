@@ -112,12 +112,173 @@ DS laGnuo-coRlsf-cnQjYV Running text is at most 29 squares wide
 DS laGnuo-coRlsf-cnpQBP Invent no praise, ratings, awards or customer counts. Leave out notes about the demo and its library
 DS laGnuo-coRlsf-cnDHFx The answer to an action has a row kept for it, so nothing moves when it appears. It says what happened and never claims a payment or a message was sent
 DS laGnuo-cokSrM-cnqNDV Alternative text and captions describe the picture that is shown. A page shows a picture once. Without a true picture the words stand alone
-DS laGnuo-coSzdm-cnYCtY A view has one primary action. Its label starts with a verb and repeats word for word wherever the action returns
+DS laGnuo-coSzdm-cnYCtY A view has at most one primary action. Its label starts with a verb and repeats word for word wherever the action returns
 DS laArFs-cnurCC Columns wrap by the room they have. Use container widths in squares and no window widths in pixels
-DS laLvNP-cnWVgR Below 40 squares everything stands in one column in reading order, the headline drops to 40 pixels and the first action stays on the first screen
+DS laLvNP-cnWVgR Below 40 squares the headline is at most 40 pixels. Below 30 everything stands in one column in reading order and the first action stays on the first screen
 DS laWjeV-cnAbqd The name in the header, the headline, every section and the footer share one left edge
 DS laPKLz-cnHBXr The work comes first. The header names the view, the sidebar only moves between places and neither carries pictures or promotion
 DS laPKLz-cnhnjf A choice applies at once. Show Save only when an edit can be lost
-DS laGnuo-tmNtXc-cnrSHb The shop opens with a promise of two short sentences beside one furnished room. The collection follows without another introduction
+DS laGnuo-tmNtXc-cnrSHb The shop opens with a promise of two short sentences beside one chair in a room. The collection follows without another introduction
 DS laGnuo-tmNtXc-cokSrM-cnGuLw Every piece shows a square picture, its name, its price and one action, in that order and on the same rows
 DS laGnuo-tmNtXc-coASTU-cnfyer The bag opens under the collection, lists each piece with its quantity and price and ends with the subtotal
+DS tmvHGp template:pricing
+DS tmPzar template:pricing-ja
+DS tmZSbM template:financial
+DS laGnuo-tmvHGp-cnvRDq The two packages stand side by side straight after the opening, with name, price, buyer, delivery time, button and contents on the same rows. Only the headline is larger than their prices
+DS laGnuo-tmvHGp-cnJdGc Add-ons and monthly care repeat the order of a package with a smaller price, so every offer reads the same way
+DS laGnuo-tmvHGp-cnbHwC The page says each fact once. Questions cover only what the packages leave open, and every answer stands open under its question
+DS laGnuo-tmvHGp-cndfjb The page ends where the time is booked. It asks for a package and a time, and the button under a package has already chosen that package
+DS laGnuo-tmPzar-cnRnHR The Japanese page keeps the composition of tmvHGp. Prices include tax and say so in the opening, and each one ends in 円
+DS laGnuo-tmPzar-cnDfRk Japanese lines break between phrases and never open with a closing mark. Headings have open lines, and questions and colons use full-width marks
+DS laGnuo-tmZSbM-cnJBZd The headline takes the full width. Under it the kind of payment and the one action stand beside the record they change
+DS laGnuo-tmZSbM-cnPNjm The record follows one payment in three rows: who pays, who receives, and the next date or the marketplace’s share. The next payout under them is its largest figure, and the record keeps its height for every kind
+DS laGnuo-tmZSbM-cnhpjA Each way to sell is told in words and opens its own payment in the record
+DS laGnuo-tmZSbM-cnxbfi The code describes the payment in the record and changes with it
+DS tmnBmd template:html-article
+DS laGnuo-tmnBmd-cnLFRW Every heading tells the reader what to do, so the headings alone give the whole advice in order
+DS laGnuo-tmnBmd-cnYPsS The article is headings, paragraphs, one list and one captioned picture in plain HTML. It has no button, field or script
+DS tmobBq template:html-form
+DS laGnuo-tmobBq-cnXiUB The form asks for the book, the host, the day and what to bring, in that order. Only the last may stay empty
+DS laGnuo-tmobBq-cnzusK The button writes an invitation under the form from the fields alone, and a field left empty leaves no gap in its sentences
+DS laGnuo-tmobBq-cnRbMg Clear empties the fields and the invitation together
+DS tmHaYc template:html-report
+DS laGnuo-tmHaYc-cnzSNy The headline asks one question and the sentence under it answers with the month, its visits and its sessions
+DS laGnuo-tmHaYc-cncihN The answer, the averages and the totals are worked out from the rows, so a changed row changes them all
+DS laGnuo-tmHaYc-cnZJZo One table holds every figure, with months down the side, numbers aligned right and the total last. Words under it say what was counted
+DS tmvvkx template:html-reference
+DS laGnuo-tmvvkx-cnSbZo Opening hours, the way in and the loan time stand open under the headline. Every other answer starts folded
+DS laGnuo-tmvvkx-cnoRZv Each fold is a question in the visitor's words. Its answer starts with yes, no or the figure and takes at most two sentences
+DS tmCEyR template:workbench-multitrack
+DS laGnuo-tmCEyR-cnUFBW One beat is one square at the middle zoom. The ruler, the lanes and the clips share the same beat lines, and the track names stay in place while the lanes scroll
+DS laGnuo-tmCEyR-cnfgtK A track keeps one colour on its name, its clips, its mixer strip and the clip pane. Red is kept for levels that are too loud
+DS laGnuo-tmCEyR-cnBeGw Clips, lanes, meters and the transport have flat fills, and drawn lines mark the beats, because a clip's start and length are read against time. No shadow or glow. Replaces cnyYEK
+DS laGnuo-tmCEyR-cnMjas Single lines part the tracks and the panes instead of empty space, so seven tracks, the mixer and the selected clip fit one window. Replaces cnJMAW
+DS tmUKtx template:planner
+DS tmWnTA template:finance
+DS tmxMqt template:product
+DS tmCjbE template:settings
+DS laGnuo-tmUKtx-cnUrVF The planner is one week. Five days stand side by side with their own items and stack in order where there is no room. No second list repeats them
+DS laGnuo-tmUKtx-cnzfHT The headline names the opening day and counts what is left. The count follows every tick and the person chosen
+DS laGnuo-tmUKtx-cnmvET A ticked item keeps its place in its day and turns grey. Every item names its person in words
+DS laGnuo-tmWnTA-cnpFKF The balance is the headline. The month as a curve follows, then where the money went, then the payments
+DS laGnuo-tmWnTA-cncPpC Balance, money in, money out and spending add up from the payments of the chosen account and month. A month opens with the balance the last one closed on
+DS laGnuo-tmWnTA-cnqAKA Search and the filter narrow the list of payments and change no other figure
+DS laGnuo-tmxMqt-cnNiju The set, its price and the one action stand under the headline, before the picture
+DS laGnuo-tmxMqt-cnNxek The picture fills the page width with the headphones in its centre. Phones crop it to a square so they stay large
+DS laGnuo-tmxMqt-cnCcpB Every fact about the headphones can be seen in the picture
+DS laGnuo-tmxMqt-cnJrPs The price and the contents of the box follow the chosen set
+DS laGnuo-tmCjbE-cnZnGK Settings run from the person to dates and times to email. Each group has its name on the left and its settings on the right
+DS laGnuo-tmCjbE-cnZrpP Each group has its own answer row under its settings, which gives the new value in a sentence. Dates and times always shows the first day of the week and one call in the chosen clock and time zone
+DS laGnuo-tmCjbE-cniXnh A name or address that cannot be used leaves the last good one in place, and the answer says what to correct
+DS tmijpv template:sidebar
+DS laGnuo-tmijpv-cnZRdn The sidebar shows how many items are left in each place. Ticking or adding an item changes the count at once
+DS laGnuo-tmijpv-cntYXQ Choosing a place changes the headline and the list together while the sidebar stays put
+DS laGnuo-tmijpv-cndbzV On a phone the places wait behind one menu button and the open place comes first
+DS tmSjFR template:split
+DS laGnuo-tmSjFR-cnhmgS The first recipe is open from the start, so the detail is never empty
+DS laGnuo-tmSjFR-cnoicX The list tells recipes apart by name and time alone. Ingredients and method wait for the detail
+DS laGnuo-tmSjFR-cnWhwT On a phone the list comes first and choosing a recipe moves the view to its name
+DS tmtQra template:inspector
+DS laGnuo-tmtQra-cnWRjC The work stands between its pages and its settings and has the largest words on the screen
+DS laGnuo-tmtQra-cnHKKD Every setting shows its effect in the work while it is being changed
+DS laGnuo-tmtQra-cnmgqW Preview takes both side columns away and leaves the work alone. The same button brings them back
+DS tmmTVu template:column
+DS laGnuo-tmmTVu-cnThCp One column 29 squares wide holds everything from the headline to the last line. Nothing stands beside it
+DS laGnuo-tmmTVu-cnZJPC The sections follow the order of the task: what you need, what you do and what you get
+DS laGnuo-tmmTVu-cnFNLD One picture follows the opening words. After it no picture, button or link interrupts the reading
+DS tmMUQb template:centered
+DS laGnuo-tmMUQb-cnqsUu The headline is the question. One field and one button of the same width follow it
+DS laGnuo-tmMUQb-cnKQUV No menu, link or second choice stands on the screen
+DS laGnuo-tmMUQb-cnBkTd The answer stands under the button and greets the person by the name they wrote
+DS tmEagp template:tiles
+DS laGnuo-tmEagp-cnCRLx The chart comes first, two tiles wide and two high. Four figures of one tile each fill the space beside or below it
+DS laGnuo-tmEagp-cnThnB Every figure is counted from the bars in the chart and names its unit and its day or period
+DS laGnuo-tmEagp-cnmkcc Choosing a week changes every tile at once and moves none of them
+DS tmXCrv template:nook
+DS tmwTXQ template:issues
+DS laGnuo-tmXCrv-cnXhjR Nook opens with two short sentences beside one line drawing of a laptop and a phone inside the same house. No photograph or screenshot stands in for the product
+DS laGnuo-tmXCrv-cnprzA A working page comes next. A task ticked or added there changes in the list, under its person and in the plain file, and switching between them moves nothing below
+DS laGnuo-tmXCrv-cneMnZ Three answers follow in this order: where the work is kept, who can read it and what happens when a team leaves. Each is one question with at most two sentences
+DS laGnuo-tmwTXQ-cnrdyL On a wide screen every issue is one line with its code, title, status, team and priority in the same columns. Its description and other settings open straight under that line
+DS laGnuo-tmwTXQ-cnsvbN The list groups by quarter, status or team and each group counts its issues. Inside a group the issues at risk come first and the finished ones last
+DS laGnuo-tmwTXQ-cnicGb Status changes in the line itself, and the issue moves to its new place at once
+DS laGnuo-tmwTXQ-cnZkbq A new issue needs only a title. It is written above the list, joins the last quarter and opens for the rest
+DS tmwqKd template:travel
+DS laGnuo-tmwqKd-cnwcbb The lake is one tall picture that holds the mountain and its whole reflection, with the promise, the dates and the cabins in the column beside it
+DS laGnuo-tmwqKd-cnisWy Dates, guests and Check these dates follow the promise directly. The cabins show the price of a night until they are pressed, then the price of the whole stay
+DS laGnuo-tmwqKd-cnyhQQ A cabin is words alone: its name and price on one line, who it sleeps and Save on the next
+DS laGnuo-tmwqKd-cnwCmL The page ends with the way there: the path under the trees beside the answers about keys, boats and dogs
+DS tmMfPW template:cafe
+DS laGnuo-tmMfPW-cneAKT Two columns run the whole page. The promise and the menu keep the wide one, the mug and the order keep the narrow one
+DS laGnuo-tmMfPW-cnFPKK Coffee, Tea and Baking stand open under each other. No tab or filter hides a part of the menu
+DS laGnuo-tmMfPW-cnaMmg A menu row gives the name, what is in it, the price and Add. Prices share one right edge and Add counts what is already in the order
+DS laGnuo-tmMfPW-cnSbic The order is on the page before anything is in it. It ends with the total and Order for pickup
+DS tmfxGX template:trails
+DS laGnuo-tmfxGX-cnVqUF The distance walked this week is the headline and the largest thing in the view. It counts up when a walk is logged
+DS laGnuo-tmfxGX-cnWUsK One line under the headline logs a walk: its name, the day, the kilometres and Log a walk
+DS laGnuo-tmfxGX-cnLeeR Seven bars across the full width are the only picture. A day without a walk stays empty
+DS laGnuo-tmfxGX-cnraKf Every bar and every marked day in the calendar comes from a row in the list of walks
+DS tmhxNR template:console
+DS laGnuo-tmhxNR-cnvEJe The headline names the commit that is live. Who deployed it, when and what is waiting stand in the sentence under it
+DS laGnuo-tmhxNR-cnbzcr The sidebar holds the environments and nothing else. Each one keeps its own live commit, services and requests
+DS laGnuo-tmhxNR-cnBcNb The commits on main follow the headline, newest first. Each row says Live or Next, or offers Deploy
+DS laGnuo-tmhxNR-cnFKSi A slow service stands first in the list and is the only one in the warning colour
+DS tmmdkA template:booking
+DS laGnuo-tmmdkA-cnDnPd The search stands directly under the promise and asks where, when and for how many, in that order and on one row where there is room
+DS laGnuo-tmmdkA-cnyvTV The stays follow the search on the same page. Each row gives the name, the place and how many it sleeps, the price and one action, and chosen dates turn every nightly price into the total
+DS laGnuo-tmmdkA-cnHbkg The only pictures are two landscapes of the same size below the list. The button under each narrows the list to stays in that landscape
+DS tmNhzZ template:canvas
+DS laGnuo-tmNhzZ-cnnwjL The page opens on a board that works, with a few shapes already on it. No picture stands in for the tool
+DS laGnuo-tmNhzZ-cndWJG The board has a fill and its shapes have colours, so people see where they can draw. Nothing else on the page is filled except buttons. Replaces cnyYEK
+DS laGnuo-tmNhzZ-cnHusa The tools stand directly above the board in the order people need them: add, colour, undo and delete
+DS laGnuo-tmNhzZ-cnGAAo A shape follows the pointer, comes to rest on whole squares and also moves with the arrow keys
+DS tmQpFN template:agency
+DS laGnuo-tmQpFN-cnvAJG The promise is set at 80 pixels with one sentence to a line, and one wide picture of hands at work lies under it
+DS laGnuo-tmQpFN-cnPtVu The work is shown as four steps from paper to wall, two beside two. Each step has a picture of that step, its name and one sentence
+DS laGnuo-tmQpFN-cnoZQR Every service ends with what the client is handed
+DS laGnuo-tmQpFN-cnZhKb The page closes on a short form that asks for a name, an email address and the project, with the studio’s own address beside it
+DS tmjZra template:speaker
+DS laGnuo-tmjZra-cnLGPA No picture stands in for the speaker. The headline is the largest thing on the page and says how long it plays
+DS laGnuo-tmjZra-cnhadS The page is one day told by the clock. Each hour stands large beside what happens then and how much of the charge is left, from full to empty
+DS laGnuo-tmjZra-cneark Colour, price and bag stand together at the end. A colour is a swatch with its name, and the bag lists speakers by colour
+DS tmStRx template:bike
+DS laGnuo-tmStRx-cnCgKR Range, weight and price stand in one row under the choice of bike, as large as the headline. Choosing a bike changes all three in place
+DS laGnuo-tmStRx-cnePSa One table compares every bike on the same rows and in the same units. No bike gets a section of its own
+DS laGnuo-tmStRx-cnpJPv The test ride names the bike chosen above and asks only for a day and a shop
+DS tmUnDE template:festival
+DS laGnuo-tmUnDE-cnyEPn The line-up is the picture. Names are set in compressed type and grow through each day, so the last act is the largest
+DS laGnuo-tmUnDE-cnTfHR All three days show at once in the order they happen, each act with its time and stage
+DS laGnuo-tmUnDE-cnDySp The sentence under the headline gives the dates and the place
+DS laGnuo-tmUnDE-cnVonh The kind of ticket, what it includes, the number and the total stand together above the action
+DS tmsETX template:platform
+DS laGnuo-tmsETX-cnHnCv The first command to type stands under the promise, and the primary action copies it
+DS laGnuo-tmsETX-cnWvzc Each step sets a command and its output beside one benefit, in the order of the work: preview, go live, read the logs, go back
+DS laGnuo-tmsETX-cnydVR The plans share one table with the price in the first row. Billing changes that row and the note under it, nothing else
+DS tmjXLS template:magazine
+DS laGnuo-tmjXLS-cnpsjk The opening is cover and contents at once: a tall picture beside the headline and the list of stories
+DS laGnuo-tmjXLS-cnLwWf Every line in the contents leads to a story printed in full on the page
+DS laGnuo-tmjXLS-cnNoaf A story sets its title in a narrow column and its text in a wide one. Its picture comes before both
+DS tmHRyp template:birdie
+DS tmERWv template:birdie-discover
+DS tmekaW template:birdie-species
+DS tmxMtA template:birdie-place
+DS tmymoC template:birdie-watcher
+DS tmiPwo template:birdie-notes
+DS tmQFmR template:birdie-story
+DS laGnuo-tmHRyp-cnGYRU Every Birdie page links only to what exists. A bird, place or note without a page of its own says all it has where it stands
+DS laGnuo-tmHRyp-cnPKGM Every Birdie page leaves out invented watchers and sightings. The only days and counts are the ones the reader adds to the life list
+DS laGnuo-tmHRyp-cnypmS Every Birdie page shows its birds as square pictures with the name or a short heading first, under the picture, or beside it on a phone and in the life list. At most one picture on a page is wide
+DS laGnuo-tmHRyp-cnhsRw The front page opens with a promise of two short sentences beside one bird that looks towards them
+DS laGnuo-tmHRyp-cnEPJJ Five garden birds follow the opening in one row, each with the mark to know it by. One place and one story then stand side by side, and the life list ends the page
+DS laGnuo-tmERWv-cnEMpZ The search and the habitats stand directly under the opening. The search answers to colours and marks as well as names
+DS laGnuo-tmERWv-cnjQxr All twenty birds start in one grid, each with its mark and a way onto the list. The number found stands over the grid and follows every letter
+DS laGnuo-tmekaW-cnTvuD The song plays beside the portrait in the opening. It is a real recording of the species and names the person who made it
+DS laGnuo-tmekaW-cnvNTd Length, wingspan, weight and eggs follow in one row of figures. How to know, hear and find the bird comes after them in three short columns
+DS laGnuo-tmxMtA-cnnPGV The place opens with its name, what makes it worth the trip and a map. One wide picture follows across the page
+DS laGnuo-tmxMtA-cnfKpr The four seasons stand side by side before the birds, each with its months and what to see. Every bird then says when it is there
+DS laGnuo-tmymoC-cnTVba The number of birds met stands under the headline, set against all twenty, and changes with each bird added
+DS laGnuo-tmymoC-cnwidE The whole checklist stands open by habitat. A bird keeps its place when it is met, and the day appears where Not met yet stood
+DS laGnuo-tmiPwo-cnWzeD One story leads with its title, one sentence, its button and the wide picture. It is the only note that opens another page
+DS laGnuo-tmiPwo-cnNGbZ Six short notes follow in rows of three. Each names one thing to look for and tells it in two sentences under its picture
+DS laGnuo-tmQFmR-cnqxEx The wide photograph stands between the opening and the text. The text then runs in one column along the left edge with no picture or link inside it
+DS laGnuo-tmQFmR-cnWgpu The story ends with when to go and how to behave there, followed by the one primary action

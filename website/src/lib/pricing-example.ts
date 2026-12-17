@@ -1,249 +1,179 @@
 import type { LayoutExample } from './layout-examples';
-import { library, text } from './library-example-parts';
+import { library } from './library-example-parts';
+import { choices, choose, copy as paragraph, heading, lead, status, templateStyle, text, title } from './template-parts';
 
 const composition = `<style>
-:root { --ds-background:var(--ds-paper); --ds-grid-origin-x:max(0px, calc(50% - 30 * var(--ds-unit))); }
-.pricing-wrap { box-sizing:border-box; width:100%; max-width:calc(61 * var(--ds-unit)); margin-inline:auto; padding-inline:var(--ds-unit); min-width:0; }
-.pricing-header, .pricing-footer { display:block; max-width:calc(61 * var(--ds-unit)); margin-inline:auto; }
-.pricing-hero { padding-block:calc(3.5 * var(--ds-unit)) calc(5 * var(--ds-unit)); }
-.pricing-hero .pricing-title { max-width:calc(30 * var(--ds-unit)); }
-.pricing-hero [lang='ja'] .pricing-title, [lang='ja'] .pricing-hero .pricing-title { max-width:none; }
-.pricing-hero .pricing-lead { max-width:calc(20 * var(--ds-unit)); margin-block-start:var(--ds-unit); }
-.pricing-plans { padding-block-end:calc(5 * var(--ds-unit)); }
-.pricing-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
-ds-card[data-plan]:not(:defined) { min-width:0; color:var(--ds-text-color); background:var(--ds-card-fill-override); }
-.pricing-plan { display:flex; flex-direction:column; flex:1; min-height:100%; min-width:0; }
-.pricing-plan > * + * { margin-block-start:calc(0.5 * var(--ds-unit)); }
-.pricing-facts { display:flex; flex-wrap:wrap; gap:0 calc(0.5 * var(--ds-unit)); }
-.pricing-plan > ul[data-list="dots"] { margin-block-start:var(--ds-unit); padding-block-start:calc(0.5 * var(--ds-unit)); border-block-start:1px solid var(--ds-border-color); }
-.pricing-addon { padding-block-start:var(--ds-unit); margin-block-start:var(--ds-unit); border-block-start:1px solid var(--ds-border-color); }
-.pricing-addon > * + * { margin-block-start:calc(0.5 * var(--ds-unit)); }
-.pricing-addon-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 calc(0.5 * var(--ds-unit)); }
-.pricing-foot { display:grid; gap:var(--ds-unit); margin-block-start:auto; padding-block-start:var(--ds-unit); }
-.pricing-foot ds-button { --ds-button-inline-size:100%; --ds-button-align:center; }
-.pricing-header a, .pricing-foot a, .pricing-note a { color:inherit; }
-.pricing-foot a, .pricing-note a { font-weight:600; text-underline-offset:calc(3px * var(--ds-sf, 1)); }
-.pricing-section { padding-block:calc(7 * var(--ds-unit)); }
-.pricing-section > .pricing-wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(1.5 * var(--ds-unit)); }
-.pricing-section[data-band] > .pricing-wrap { gap:var(--ds-unit); }
-.pricing-needs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--ds-unit); margin:0; border-block-start:1px solid var(--ds-text-color); }
-.pricing-needs > div { padding-block:var(--ds-unit) calc(17px * var(--ds-sf, 1)); border-block-end:1px solid var(--ds-border-color); }
-.pricing-needs dt, .pricing-needs dd { margin:0; }
-.pricing-subs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ds-unit); }
-.pricing-sub { display:grid; gap:calc(0.5 * var(--ds-unit)); align-content:start; min-width:0; }
-.pricing-sub > ul { margin-block-start:calc(0.5 * var(--ds-unit)); }
-.pricing-terms { padding-block:calc(3.5 * var(--ds-unit)); border-block-end:1px solid var(--ds-fill); }
-.pricing-terms > .pricing-wrap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ds-unit); }
-.pricing-terms p { margin:0; }
-.pricing-questions { border-block-start:1px solid var(--ds-text-color); }
-.pricing-closing { padding-block:calc(5 * var(--ds-unit)); }
-.pricing-closing > .pricing-wrap { display:grid; justify-items:start; gap:var(--ds-unit); }
-.pricing-closing .pricing-title { max-width:calc(30 * var(--ds-unit)); }
-.pricing-closing ds-button { --ds-button-inline-size:calc(17 * var(--ds-unit)); --ds-button-align:center; max-width:100%; }
-@media(max-width:899px) {
- .pricing-cards, .pricing-subs { grid-template-columns:minmax(0,1fr); }
-}
-@media(max-width:600px) {
- .pricing-section { padding-block:calc(4 * var(--ds-unit)); }
- .pricing-hero { padding-block:var(--ds-unit) calc(2 * var(--ds-unit)); }
- .pricing-plans { padding-block-end:calc(4 * var(--ds-unit)); }
- .pricing-needs, .pricing-terms > .pricing-wrap { grid-template-columns:minmax(0,1fr); }
- .pricing-closing ds-button { --ds-button-inline-size:100%; }
- .pricing-closing { padding-block:calc(4 * var(--ds-unit)); }
+.pricing { min-height:100%; background:var(--ds-paper); }
+.pricing-title, .pricing-price { --ds-typeface-regular:var(--ds-typeface-medium); --ds-type-weight-default:600; }
+.pricing-title { --ds-display-text-size:80px; --ds-display-text-tracking:-2px; line-height:calc(4 * var(--ds-unit)); text-wrap:balance; }
+.pricing-offers { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(22 * var(--ds-unit))),1fr)); gap:calc(var(--ds-unit) / 2) calc(2 * var(--ds-unit)); min-width:0; }
+.pricing-offer { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; grid-row:span var(--pricing-rows); align-items:start; min-width:0; }
+.pricing-price { --ds-display-text-size:30px; }
+.pricing-price[data-package] { --ds-display-text-size:60px; --ds-display-text-tracking:-2px; line-height:calc(3 * var(--ds-unit)); }
+.pricing-list { display:grid; gap:calc(var(--ds-unit) / 2); margin:0; padding:0; list-style:none; }
+@container (width < 48lh) { .pricing-offer + .pricing-offer { margin-block-start:calc(3 * var(--ds-unit)); } }
+@container (width < 40lh) {
+ .pricing-title { --ds-display-text-size:40px; --ds-display-text-tracking:-1px; line-height:calc(2 * var(--ds-unit)); }
+ .pricing-price[data-package] { --ds-display-text-size:40px; --ds-display-text-tracking:-1px; line-height:calc(2 * var(--ds-unit)); }
 }
 </style>`;
+const japanese = `<style>
+.pricing ds-text:lang(ja) { line-break:strict; word-break:auto-phrase; overflow-wrap:anywhere; }
+.pricing .pricing-title:lang(ja), .pricing .pricing-price:lang(ja) { --ds-typeface-regular:var(--ds-typeface-medium); }
+.pricing .pricing-title:lang(ja) { --ds-display-text-tracking:-1px; line-height:calc(5 * var(--ds-unit)); }
+.pricing .t-lead:lang(ja) { line-height:calc(2 * var(--ds-unit)); }
+.pricing .t-copy:lang(ja) { line-height:calc(1.5 * var(--ds-unit)); }
+@container (width < 40lh) { .pricing .pricing-title:lang(ja) { --ds-display-text-tracking:0px; line-height:calc(2.5 * var(--ds-unit)); } }
+</style>`;
 
-const type = (role: string, words: string, attrs = '') => text(words, `data-type="${role}" wrap ${attrs}`);
-const heading = (role: string, words: string, level: number, extra = '') => type(role, words, `role="heading" aria-level="${level}" ${extra}`);
-const dots = (items: string[]) => `<ul data-list="dots">${items.map(item => item.startsWith('*') ? `<li data-strong>${item.slice(1)}</li>` : `<li>${item}</li>`).join('')}</ul>`;
-const rules = (items: string[]) => `<ul data-list="rules">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
-const need = (name: string, words: string) => `<div><dt>${type('subhead', name)}</dt><dd>${type('body', words, 'tone="muted"')}</dd></div>`;
-const sub = (name: string, price: string, items: string[]) => `<ds-card data-plan="sheet"><div class="pricing-sub">${heading('title', name, 3)}${type('fee', price)}${rules(items)}</div></ds-card>`;
-const term = (name: string, words: string) => `<div>${type('body', name, 'strong')}${type('body', words, 'tone="muted"')}</div>`;
-const question = (words: string, answer: string) => `<ds-accordion icon="plus" data-size="large">${type('question', words, 'slot="summary"')}${type('body', answer, 'slot="details" tone="muted"')}</ds-accordion>`;
-
-interface Plan { name: string; price: string; amount: number; audience: string; days: string; rounds: string; items: string[]; demo: string }
-interface Addon { name: string; price: string; audience: string; items: string[]; days: string }
+interface Offer { name: string; amount: number; audience?: string; facts?: string; items: string[] }
 interface PricingCopy {
-  lang?: string; currency: string; name: string; use: string; book: string; bookShort: string;
-  nav: [string, string, string, string]; title: string; lead: string;
-  plans: [Plan, Plan]; addonsName: string; addonsLead: string; addons: [Addon, Addon];
-  send: string; needs: [string, string][]; sendNote: string;
-  after: string; subs: [string, string, string[]][]; afterNote: string;
-  terms: [string, string][]; questionsTitle: string; questions: [string, string][]; closing: string;
-  tagline: string; site: string; policies: string; legal: string;
+  lang?: string; currency: string; money: (amount: number) => string; name: string; use: string;
+  nav: [string, string, string, string]; title: string; lead: string; book: string; bookAbout: (name: string) => string;
+  plans: [Offer, Offer]; addonsTitle: string; addonsLead: string; addons: [Offer, Offer];
+  sendTitle: string; sendLead: string; needs: [string, string][];
+  careTitle: string; careLead: string; care: [Offer, Offer]; perMonth: (price: string) => string;
+  questionsTitle: string; questions: [string, string][];
+  bookTitle: string; bookLead: string; about: string; unsure: string; time: string; times: string[]; answer: string; footer: string;
 }
 
+const offer = (words: string[]) => `<article class="pricing-offer" style="--pricing-rows:${words.length}">${words.join('')}</article>`;
+const price = (words: string, attrs = '') => text(words, `size="display" class="pricing-price" wrap ${attrs}`);
+const list = (items: string[]) => `<ul class="pricing-list">${items.map(item => `<li>${text(item, 'wrap')}</li>`).join('')}</ul>`;
+
 const page = (copy: PricingCopy) => {
-  const book = `<ds-button primary data-size="large" href="#book"><span>${copy.book}</span></ds-button>`;
-  const plan = (tone: string, { name, price, audience, days, rounds, items, demo }: Plan) => `<ds-card data-plan="${tone}"><div class="pricing-plan">
-  ${heading('name', name, 2)}
-  ${type('price', price)}
-  ${type('body', audience)}
-  <div class="pricing-facts">${type('small', days, 'strong')}${type('small', rounds, 'tone="muted"')}</div>
-  ${dots(items)}
-  <div class="pricing-foot"><p class="pricing-note" style="margin:0">${type('small', demo, 'tone="muted"')}</p>${book}</div>
-</div></ds-card>`;
-  const addon = ({ name, price, audience, items, days }: Addon) => `<div class="pricing-addon">
-  <div class="pricing-addon-head">${heading('name', name, 3, 'data-heavy')}${type('name', price)}</div>
-  ${type('body', audience)}
-  ${dots(items)}
-  ${type('small', days, 'strong')}
-</div>`;
+  const plan = ({ name, amount, audience, facts, items }: Offer) => offer([
+    heading(name), price(copy.money(amount), 'data-package'), text(audience!, 'wrap'), text(facts!, 'wrap strong'),
+    `<div><ds-button secondary data-size="medium" href="#book" data-pricing-choose="${name}" label="${copy.bookAbout(name)}">${copy.book}</ds-button></div>`, list(items)]);
+  const addon = ({ name, amount, audience, facts, items }: Offer) => offer([heading(name, 3), price(`+${copy.money(amount)}`), text(audience!, 'wrap'), text(facts!, 'wrap strong'), list(items)]);
+  const care = ({ name, amount, items }: Offer) => offer([heading(name, 3), price(copy.perMonth(copy.money(amount))), list(items)]);
+  const pairs = (entries: [string, string][]) => entries.map(([name, words]) => `<div class="t-tight">${text(name, 'wrap strong role="heading" aria-level="3"')}${paragraph(words)}</div>`).join('');
   const [packages, send, after, questions] = copy.nav;
-  const content = `<div data-band="night" id="top">
-<ds-header class="pricing-header" data-links="end" label="Main"><a slot="brand" data-wordmark href="#top">plain<b>shop</b></a><a href="#packages">${packages}</a><a href="#send">${send}</a><a href="#after">${after}</a><a href="#questions">${questions}</a><ds-button slot="actions" href="#book"><span>${copy.bookShort}</span></ds-button></ds-header>
-<section class="pricing-hero"><div class="pricing-wrap">
-  ${heading('hero', copy.title, 1, 'class="pricing-title"')}
-  ${type('body', copy.lead, 'tone="muted" class="pricing-lead"')}
-</div></section>
-<section class="pricing-plans" id="packages"><div class="pricing-wrap"><div class="pricing-cards">
-  ${plan('night', copy.plans[0])}
-  ${plan('paper', copy.plans[1])}
-  <ds-card data-plan="accent"><div class="pricing-plan">
-    ${heading('name', copy.addonsName, 2)}
-    ${type('body', copy.addonsLead)}
-    ${copy.addons.map(addon).join('\n    ')}
-    <div class="pricing-foot">${book}</div>
-  </div></ds-card>
-</div></div></section>
-</div>
-<main>
-<section class="pricing-section" id="send"><div class="pricing-wrap">
-  ${heading('display', copy.send, 2)}
-  <dl class="pricing-needs">
-    ${copy.needs.map(([name, words]) => need(name, words)).join('\n    ')}
-  </dl>
-  ${type('body', copy.sendNote, 'tone="muted"')}
-</div></section>
-<section class="pricing-section" data-band="quiet" id="after"><div class="pricing-wrap">
-  ${heading('display', copy.after, 2)}
-  <div class="pricing-subs">
-    ${copy.subs.map(([name, price, items]) => sub(name, price, items)).join('\n    ')}
+  return `${templateStyle}${composition}${copy.lang === 'ja' ? japanese : ''}<ds-page class="pricing" layout="column" measure="60" data-ds-surface${copy.lang ? ` lang="${copy.lang}"` : ''}>
+  <div slot="header" class="t-between">${text('plainshop', 'strong')}<nav class="t-row" aria-label="${copy.name}"><ds-button href="#packages">${packages}</ds-button><ds-button href="#send">${send}</ds-button><ds-button href="#after">${after}</ds-button><ds-button href="#questions">${questions}</ds-button></nav></div>
+  <div class="t">
+    <section class="t-section">
+      ${title(copy.title, '', 'pricing-title')}
+      ${lead(copy.lead)}
+      <div><ds-button primary data-size="large" href="#book">${copy.book}</ds-button></div>
+    </section>
+    <section class="pricing-offers" id="packages" aria-label="${packages}">${copy.plans.map(plan).join('')}</section>
+    <section class="t-section" id="add-ons"><div class="t-stack">${heading(copy.addonsTitle)}${paragraph(copy.addonsLead)}</div><div class="pricing-offers">${copy.addons.map(addon).join('')}</div></section>
+    <section class="t-section" id="send"><div class="t-stack">${heading(copy.sendTitle)}${paragraph(copy.sendLead)}</div><div class="t-split">${pairs(copy.needs)}</div></section>
+    <section class="t-section" id="after"><div class="t-stack">${heading(copy.careTitle)}${paragraph(copy.careLead)}</div><div class="pricing-offers">${copy.care.map(care).join('')}</div></section>
+    <section class="t-section" id="questions">${heading(copy.questionsTitle)}<div class="t-split">${pairs(copy.questions)}</div></section>
+    <section class="t-split" id="book">
+      <div class="t-stack">${heading(copy.bookTitle)}${paragraph(copy.bookLead)}</div>
+      <div class="t-stack">
+        <div class="t-tight">${text(copy.about)}${choices(copy.about, 'pricing-about', [...copy.plans.map(({ name }) => name), copy.unsure])}</div>
+        <div class="t-tight">${text(copy.time)}${choices(copy.time, 'pricing-time', copy.times)}</div>
+        <div><ds-button primary data-size="large" data-pricing-book>${copy.book}</ds-button></div>
+        ${status('pricing-status')}
+      </div>
+    </section>
   </div>
-  ${type('body', copy.afterNote, 'tone="muted"')}
-</div></section>
-<section class="pricing-terms"><div class="pricing-wrap">
-  ${copy.terms.map(([name, words]) => term(name, words)).join('\n  ')}
-</div></section>
-<section class="pricing-section" id="questions"><div class="pricing-wrap">
-  ${heading('display', copy.questionsTitle, 2)}
-  <div class="pricing-questions">${copy.questions.map(([words, answer]) => question(words, answer)).join('')}</div>
-</div></section>
-</main>
-<div data-band="night">
-<section class="pricing-closing" id="book"><div class="pricing-wrap">
-  ${heading('closing', copy.closing, 2, 'class="pricing-title"')}
-  ${book}
-</div></section>
-<ds-footer class="pricing-footer" brand="plainshop" tagline="${copy.tagline}" literal year="2026" columns='${JSON.stringify([{ heading: copy.site, links: copy.nav.map((label, index) => ({ label, href: ['#packages', '#send', '#after', '#questions'][index] })) }])}' policies='${copy.policies}'><span slot="legal">${copy.legal}</span></ds-footer>
-</div>`;
-  return `${composition}${copy.lang ? `<div lang="${copy.lang}">${content}</div>` : content}`;
+  <div slot="footer">${text(copy.footer, 'wrap')}</div>
+</ds-page>`;
 };
 
+const script = (copy: PricingCopy) => `${choose}
+const chosen = { about:${JSON.stringify(copy.plans[0].name)}, time:${JSON.stringify(copy.times[0])} };
+const answer = document.querySelector('#pricing-status');
+['about','time'].forEach(part => document.querySelectorAll('[data-pricing-' + part + ']').forEach(button => button.addEventListener('click', () => {
+  chosen[part] = button.textContent.trim(); choose('[data-pricing-' + part + ']', button); if (answer) answer.textContent = '';
+})));
+document.querySelectorAll('[data-pricing-choose]').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('[data-pricing-about]').forEach(button => { if (button.textContent.trim() === link.dataset.pricingChoose) button.click(); });
+}));
+document.querySelectorAll('[data-pricing-book]').forEach(button => button.addEventListener('click', () => {
+  if (answer) answer.textContent = ${JSON.stringify(copy.answer)}.replace('{about}', chosen.about).replace('{time}', chosen.time);
+}));`;
+
 const ENGLISH: PricingCopy = {
-  currency: 'EUR', name: 'Packages and prices', book: 'Book 15 minutes', bookShort: 'Book 15 min.',
-  use: 'A fixed-price service page in the Tally library: night bands, three package cards, big headings over plain lists, and a page of questions.',
+  currency: 'EUR', money: amount => `€${amount.toLocaleString('en')}`, name: 'Packages and prices', book: 'Book 15 minutes', bookAbout: name => `Book 15 minutes about ${name}`,
+  use: 'A fixed-price service page: two packages on shared rows, add-ons and care in the same order, and a time to book at the end.',
   nav: ['Packages', 'What you send', 'After launch', 'Questions'],
-  title: 'Packages and prices.', lead: 'One fixed price for the whole shop. No hourly rates, no surprises. All prices exclude VAT.',
+  title: 'Open your online shop. Know the price first.', lead: 'Two packages, each at a fixed price for the whole shop. No hourly rates. Prices exclude VAT.',
   plans: [
-    { name: 'Start', price: '€2,900', amount: 2900, audience: 'For a single product or a small range, up to five.', days: '7 working days', rounds: '1 round of changes', items: ['Theme in your brand', 'Home page and one strong product page', 'Card and mobile payments', 'Shipping', 'Legal pages', 'Checked on phones', '30-minute handover'], demo: 'See the demo: <a href="#fern">Fern</a>' },
-    { name: 'Grow', price: '€5,900', amount: 5900, audience: 'For up to 50 products, or for selling subscriptions.', days: '12 working days', rounds: '2 rounds of changes', items: ['*Everything in Start', 'Collections', 'Filters', 'Free-shipping bar', 'Upsells', 'One build-your-own feature', 'Subscriptions, so customers buy again', 'Discount codes', 'Newsletter'], demo: 'See the demos: <a href="#harbour">Harbour</a> and <a href="#mill">Mill</a>' },
+    { name: 'Start', amount: 2900, audience: 'For a single product or a small range, up to five.', facts: '7 working days, 1 round of changes', items: ['Theme in your brand', 'Home page and one strong product page', 'Card and mobile payments', 'Shipping', 'Legal pages', 'Checked on phones', '30-minute handover'] },
+    { name: 'Grow', amount: 5900, audience: 'For up to 50 products, or for selling subscriptions.', facts: '12 working days, 2 rounds of changes', items: ['Everything in Start', 'Collections with filters', 'Subscriptions', 'Discount codes', 'Free-shipping bar', 'Suggestions for a second product', 'Newsletter', 'One feature of your own'] },
   ],
-  addonsName: 'Add-ons', addonsLead: 'Add to either package.',
+  addonsTitle: 'Add what you need', addonsLead: 'Both add-ons fit either package.',
   addons: [
-    { name: 'Ads ready', price: '+€2,900', audience: 'For running ads from day one.', items: ['Ad pixels and server events', 'Analytics set up', 'Tested events, so you can see what the ads sell', 'Product copy written for ads, up to five products', 'Three ad texts and one video script', 'An ad plan for the first 30 days'], days: '+3 working days' },
-    { name: 'Moving', price: '+€1,500', audience: 'For a shop that already lives somewhere else.', items: ['Products, variants and images, up to 100 products', 'Your customer list', 'Old addresses forwarded, so search engines and customers find the new shop'], days: '+3 working days' },
+    { name: 'Ads ready', amount: 2900, audience: 'For running ads from day one.', facts: '3 more working days', items: ['Ad pixels, server events and analytics, all tested', 'Product copy written for ads, up to five products', 'Three ad texts and one video script', 'An ad plan for the first 30 days'] },
+    { name: 'Moving', amount: 1500, audience: 'For a shop that already lives somewhere else.', facts: '3 more working days', items: ['Up to 100 products with variants and images', 'Your customer list', 'Old addresses forwarded to the new shop'] },
   ],
-  send: 'What you send.',
+  sendTitle: 'What you send', sendLead: 'The working days start when your deposit is paid and I have everything here.',
   needs: [
-    ['Logo', 'PNG or SVG if you can. No logo yet? I will set your name in a typeface that suits you.'],
+    ['Logo', 'PNG or SVG. No logo yet? I will set your name in a typeface that suits you.'],
     ['Photos', 'At least three of each product, sharp and in daylight. A new phone takes fine pictures.'],
-    ['Products', 'Name, price, variants such as size and colour, weight and stock. For Grow, in one spreadsheet.'],
-    ['Words', 'For Start, a few lines about each product and I will finish them. For Grow, finished product texts, and I will write the home page and the collections.'],
-    ['About you', 'Three to five lines on who you are and why you sell what you sell.'],
-    ['Shipping and rules', 'Which carriers and prices you want, your returns policy and your company details for the legal pages.'],
-    ['Access', 'I set up the shop myself. If you have a domain or an old shop, I will need access to them.'],
+    ['Products', 'Name, price, variants, weight and stock. For Grow, in one spreadsheet.'],
+    ['Words', 'A few lines about you. For Start, a few more on each product. For Grow, finished product texts.'],
+    ['Shipping and rules', 'Your carriers and their prices, your returns policy and your company details.'],
+    ['Access', 'Your domain and your old shop, if you have them. I set up the rest.'],
   ],
-  sendNote: 'Delivery time starts the day your deposit is paid and I have everything.',
-  after: 'After launch.',
-  subs: [
-    ['Care', '€190/month', ['Theme and app updates', 'Small changes to words, pictures and prices, up to one hour a month', 'Basket, payment and shipping checked every month', 'An answer within one working day']],
-    ['Care + Growth', '€390/month', ['Everything in Care', 'A look at your sales every month: where do customers drop off?', 'One improvement a month, such as the product page, the basket or an offer, up to three hours in all']],
-  ],
-  afterNote: 'No lock-in. You can also run the shop yourself.',
-  terms: [['Payment', 'Half when you order. The rest before the shop opens.'], ['Ownership', 'The shop is handed over before it opens, so it is entirely yours.'], ['First customers', 'The first three get 20% off, in return for letting me show the shop as a case.']],
-  questionsTitle: 'Questions.',
+  careTitle: 'After launch', careLead: 'Run the shop yourself, or let me look after it. Stop any month.',
+  care: [
+    { name: 'Care', amount: 190, items: ['Theme and app updates', 'Small changes to words, pictures and prices, up to one hour', 'Basket, payment and shipping checked', 'An answer within one working day'] },
+    { name: 'Care and growth', amount: 390, items: ['Everything in Care', 'A look at your sales and where customers leave', 'One improvement to a page, the basket or an offer, up to three hours'] },
+  ], perMonth: words => `${words} a month`,
+  questionsTitle: 'Questions',
   questions: [
-    ['Do the prices include VAT?', 'No. Every price on this page excludes VAT, which is added to the invoice.'],
-    ['Who owns the shop?', 'You do. The shop is built on your own account and is yours from the day it opens.'],
-    ['Is the platform’s monthly fee included?', 'No. You pay your shop platform directly, and I help you choose the plan that fits.'],
+    ['Which platform do you build on?', 'Mostly Shopify. If you prefer another, tell me on the call.'],
     ['How do I pay?', 'Half when you order, and the rest before the shop opens.'],
-    ['How fast will the shop be ready?', 'Start takes 7 working days and Grow takes 12, counted from the day your deposit is paid and I have everything.'],
-    ['What if I want changes?', 'Start includes one round of changes and Grow includes two. Anything beyond that is priced before I begin.'],
-    ['I already have a shop. Can you move it?', 'Yes. Moving is an add-on that brings across your products, your customer list and your old addresses.'],
-    ['Can you improve the shop I already have?', 'Often, yes. Book 15 minutes and we will look at it together.'],
-    ['Can my shop sell subscriptions?', 'Yes. Subscriptions are part of Grow, so customers can keep buying without coming back to order.'],
-    ['What happens once the shop is open?', 'You can run it yourself, or choose Care, which keeps it updated and checked every month.'],
-    ['What is the first-customer discount?', 'The first three customers get 20% off, in return for letting me show the shop as a case.'],
-    ['Which package should I choose?', 'Choose Start for a few products, and Grow for a larger range or subscriptions. If you are unsure, ask me.'],
+    ['Who owns the shop?', 'You do. It is built on your own account.'],
+    ['Is the platform’s monthly fee included?', 'No. You pay your shop platform directly, and I help you choose the plan that fits.'],
+    ['What if I want more changes?', 'I price them before I begin, and you decide.'],
+    ['Can you improve the shop I already have?', 'Often, yes. Bring it to the call and we will look at it together.'],
   ],
-  closing: 'Not sure which package fits?',
-  tagline: 'Online shops at a fixed price', site: 'Site', policies: '[{"label":"Terms","href":"#terms"},{"label":"Privacy","href":"#privacy"}]', legal: 'VAT 12 34 56 78',
+  bookTitle: 'Talk before you decide', bookLead: 'Tell me what you sell. I will say which package fits, or whether you need one at all.',
+  about: 'Package', unsure: 'Not sure', time: 'Time', times: ['Tue 10:00', 'Wed 14:00', 'Thu 16:00'], answer: '{about}, {time}. Your choice is ready, but nothing has been sent.', footer: 'plainshop. Online shops at a fixed price.',
 };
 
 const JAPANESE: PricingCopy = {
-  lang: 'ja', currency: 'JPY', name: 'ネットショップ制作の料金', book: '15分の相談を予約', bookShort: '15分相談',
-  use: '固定料金のサービスページを日本語で。Tallyライブラリで、夜色の帯、3枚の料金カード、大きな見出し、よくある質問を組みました。',
+  lang: 'ja', currency: 'JPY', money: amount => `${amount.toLocaleString('en')}円`, name: 'ネットショップ制作の料金', book: '15分の相談を予約', bookAbout: name => `15分の相談を予約（${name}）`,
+  use: '固定料金のサービスページを日本語で。2つのプランを同じ行で比べ、オプションと保守も同じ順に読み、最後に相談の日時を選びます。',
   nav: ['料金プラン', 'ご用意いただくもの', '公開後のサポート', 'よくある質問'],
-  title: 'ネットショップ制作の料金。', lead: 'ショップ一式を固定料金で。時間課金も、追加請求もありません。表示価格はすべて税込です。',
+  title: 'ネットショップ制作を、固定料金で。', lead: 'ショップ制作の一式を、2つのプランからお選びいただけます。時間課金はありません。表示価格はすべて税込です。',
   plans: [
-    { name: 'スタート', price: '298,000円', amount: 298000, audience: '商品数が少ないお店に。5商品まで対応します。', days: '7営業日で公開', rounds: '修正1回', items: ['ブランドに合わせたテーマ設定', 'トップページと商品ページ', 'クレジットカードとPayPay決済', '送料の設定', '特定商取引法などの法定ページ', 'スマホ表示の確認', '30分の引き渡し説明'], demo: 'デモを見る:<a href="#fern">Fern</a>' },
-    { name: 'グロース', price: '598,000円', amount: 598000, audience: '50商品まで。定期購入を始めたいお店にも。', days: '12営業日で公開', rounds: '修正2回', items: ['*スタートの内容すべて', 'コレクションページ', '絞り込み検索', '送料無料バー', 'おすすめ商品の表示', 'オリジナル機能1つ', '定期購入でリピートを促進', 'クーポン', 'メルマガとLINEの連携'], demo: 'デモを見る:<a href="#harbour">Harbour</a>、<a href="#mill">Mill</a>' },
+    { name: 'スタート', amount: 298000, audience: '商品数が少ないお店に。5商品まで対応します。', facts: '7営業日で公開、修正1回', items: ['ブランドに合わせたテーマ設定', 'トップページと商品ページ', 'クレジットカードとPayPay決済', '送料の設定', '特定商取引法に基づく表記などの法定ページ', 'スマホ表示の確認', '納品時の操作説明、30分'] },
+    { name: 'グロース', amount: 598000, audience: '50商品まで。定期購入を始めたいお店にも。', facts: '12営業日で公開、修正2回', items: ['スタートの内容すべて', 'コレクションページと絞り込み検索', '定期購入', 'クーポン', '送料無料バー', 'おすすめ商品の表示', 'メルマガとLINEの連携', 'オリジナル機能1つ'] },
   ],
-  addonsName: 'オプション', addonsLead: 'どちらのプランにも追加できます。',
+  addonsTitle: '必要なものだけ追加', addonsLead: 'どちらのプランにも追加できます。',
   addons: [
-    { name: '広告スタート', price: '+198,000円', audience: '公開初日から広告を出したい方に。', items: ['MetaピクセルとコンバージョンAPI', 'GA4とGoogle広告のタグ設定', '計測テスト済みで、広告の成果が見える', '広告向けの商品説明文、5商品まで', '広告文3本と動画台本1本', '最初の30日間の広告プラン'], days: '+3営業日' },
-    { name: 'ショップ移転', price: '+148,000円', audience: 'BASEやSTORES、WooCommerceなどからの移転に。', items: ['商品、バリエーション、画像、100商品まで', '顧客リスト', '旧URLの転送設定で、検索順位の評価を引き継ぎ'], days: '+3営業日' },
+    { name: '広告スタート', amount: 198000, audience: '公開初日から広告を出したい方に。', facts: '納期に3営業日を追加', items: ['Metaピクセル、コンバージョンAPI、GA4、Google広告の設定と計測テスト', '広告向けの商品説明文、5商品まで', '広告文3本と動画台本1本', '最初の30日間の広告プラン'] },
+    { name: 'ショップ移転', amount: 148000, audience: 'BASEやSTORES、WooCommerceなどからの移転に。', facts: '納期に3営業日を追加', items: ['商品情報、バリエーション、画像の移行、100商品まで', '顧客リスト', '旧URLから新しいショップへの転送設定'] },
   ],
-  send: 'ご用意いただくもの。',
+  sendTitle: 'ご用意いただくもの', sendLead: '納期は、着手金のお支払いが済み、ご用意いただくものがそろった日から数えます。',
   needs: [
-    ['ロゴ', 'PNGかSVGが理想です。ロゴがなければ、お店に合う書体で店名をお作りします。'],
-    ['商品写真', '1商品につき3枚以上。明るい場所で撮影したものをお願いします。最近のスマホで十分です。'],
-    ['商品情報', '商品名、価格、サイズや色などのバリエーション、重さ、在庫数。グロースは1つの表にまとめてください。'],
-    ['文章', 'スタートは各商品の説明を数行いただければ仕上げます。グロースは商品説明をご用意いただき、トップページとコレクションはこちらで書きます。'],
-    ['お店の紹介', 'どんな方が、なぜその商品を販売しているのかを3〜5行で。'],
-    ['配送とルール', '配送会社と送料、返品条件、特定商取引法の表記に載せる事業者情報。'],
-    ['アカウント', 'ショップはこちらで開設します。ドメインや既存のショップがあれば、ログイン情報をご共有ください。'],
+    ['ロゴ', 'PNGかSVGで。ロゴがなければ、お店に合う書体で店名をロゴにします。'],
+    ['商品写真', '1商品につき3枚以上。明るい場所で撮影したものを。最近のスマホで十分です。'],
+    ['商品情報', '商品名、価格、バリエーション、重さ、在庫数。グロースは1つの表にまとめてください。'],
+    ['文章', 'お店の紹介を数行。スタートは各商品の説明も数行、グロースは完成した商品説明をお願いします。'],
+    ['配送とルール', '配送会社と送料、返品条件、特定商取引法に基づく表記に載せる事業者情報。'],
+    ['アカウント', 'ドメインや既存のショップがあれば、その利用権限を。ほかはこちらで開設します。'],
   ],
-  sendNote: '納期は、着手金のお支払いとご用意いただくものがそろった日から数えます。',
-  after: '公開後のサポート。',
-  subs: [
-    ['保守', '19,800円/月', ['テーマとアプリの更新', '文章、画像、価格の小さな修正、月1時間まで', 'カート、決済、配送の動作確認を毎月', '1営業日以内にお返事']],
-    ['保守+改善', '39,800円/月', ['保守の内容すべて', '毎月の売上分析:お客様はどこで離脱しているか', '商品ページ、カート、キャンペーンなどの改善を月1回、合計3時間まで']],
-  ],
-  afterNote: '契約期間の縛りはありません。ご自身での運営も可能です。',
-  terms: [['お支払い', '着手金として50%、残りはショップ公開前に。'], ['所有権', 'ショップは公開前にお引き渡しするので、すべてお客様のものです。'], ['先着特典', '先着3名様は20%オフ。その代わり、制作事例として掲載させてください。']],
-  questionsTitle: 'よくある質問。',
+  careTitle: '公開後のサポート', careLead: 'ご自身での運営も、保守のご依頼も選べます。保守は月ごとに解約できます。',
+  care: [
+    { name: '保守', amount: 19800, items: ['テーマとアプリの更新', '文章、画像、価格の小さな修正、月1時間まで', 'カート、決済、配送の動作確認', '1営業日以内にお返事'] },
+    { name: '保守と改善', amount: 39800, items: ['保守の内容すべて', '売上の分析と、お客様が離脱する場所の確認', '商品ページ、カート、キャンペーンなどの改善を1回、合計3時間まで'] },
+  ], perMonth: words => `月額${words}`,
+  questionsTitle: 'よくある質問',
   questions: [
-    ['ネットショップ制作の費用相場はいくらですか?', '基本機能のみの小規模なショップで30万〜100万円が一般的な目安です。こちらはプランごとの固定料金で、スタートは税込298,000円からです。'],
-    ['料金は税込ですか?', 'はい。このページの価格はすべて税込です。'],
-    ['制作費のほかに毎月かかる費用はありますか?', 'ショッププラットフォームの月額料金と決済手数料はお客様のご負担です。保守は任意で、必要な場合のみご契約いただけます。'],
-    ['ECサイトの制作期間はどれくらいですか?', 'スタートは7営業日、グロースは12営業日です。着手金のお支払いと、ご用意いただくものがそろった日から数えます。'],
-    ['どのプラットフォームで作りますか?', '主にShopifyで構築します。ご希望があれば、最初の相談でお聞かせください。'],
-    ['ショップの所有権は誰にありますか?', 'お客様です。お客様のアカウントで構築し、公開時点からすべてお客様のものになります。'],
-    ['支払い方法を教えてください。', 'ご注文時に50%、残りをショップ公開前にお支払いいただきます。'],
-    ['修正は何回までできますか?', 'スタートは1回、グロースは2回です。それを超える場合は、作業前にお見積もりをお伝えします。'],
-    ['BASEやSTORESから移転できますか?', 'はい。ショップ移転のオプションで、商品、顧客リスト、旧URLの転送まで対応します。'],
-    ['定期購入のショップは作れますか?', 'はい。定期購入はグロースに含まれています。'],
-    ['公開後の運営はどうなりますか?', 'ご自身で運営できるようお引き渡しします。更新や毎月の確認を任せたい場合は、保守プランをお選びください。'],
-    ['どのプランを選べばよいですか?', '商品数が少なければスタート、商品が多い場合や定期購入を始める場合はグロースが合います。迷ったらお気軽にご相談ください。'],
+    ['いつ支払えばよいですか？', 'ご注文時に着手金として50%、残りをショップ公開前にお支払いいただきます。'],
+    ['ショップの所有権は誰にありますか？', 'お客様です。お客様のアカウントで構築します。'],
+    ['制作費のほかに毎月かかる費用はありますか？', 'ショッププラットフォームの月額料金と決済手数料はお客様のご負担です。'],
+    ['どのプラットフォームで作りますか？', '主にShopifyで構築します。ご希望があれば、最初の相談でお聞かせください。'],
+    ['修正を追加できますか？', 'はい。作業前にお見積もりをお伝えします。'],
+    ['今あるショップを改善できますか？', '多くの場合、可能です。相談の際に一緒に確認します。'],
   ],
-  closing: 'どのプランが合うか、迷ったら。',
-  tagline: '固定料金のネットショップ制作', site: 'サイト', policies: '[{"label":"利用規約","href":"#terms"},{"label":"プライバシーポリシー","href":"#privacy"},{"label":"特定商取引法に基づく表記","href":"#tokushoho"}]', legal: '© 2026 plainshop',
+  bookTitle: '迷ったら、まず相談', bookLead: '販売したい商品をお聞かせください。どのプランが合うか、15分でお答えします。',
+  about: 'プラン', unsure: '未定', time: '日時', times: ['火曜 10:00', '水曜 14:00', '木曜 16:00'], answer: '{about}、{time}を選びました。まだ送信されていません。', footer: 'plainshop。固定料金のネットショップ制作。',
 };
 
-export const PRICING_EXAMPLE: LayoutExample = { name: ENGLISH.name, use: ENGLISH.use, height: 900, library: library('tally'), html: page(ENGLISH) };
+const example = (copy: PricingCopy): LayoutExample => ({ name: copy.name, use: copy.use, height: 900, library: library('tally'), html: page(copy), script: script(copy) });
+
+export const PRICING_EXAMPLE = example(ENGLISH);
 
 const seo = (copy: PricingCopy, title: string, description: string) => ({
   lang: copy.lang!, title, description,
@@ -255,6 +185,6 @@ const seo = (copy: PricingCopy, title: string, description: string) => ({
 });
 
 export const PRICING_JAPANESE_EXAMPLE: LayoutExample = {
-  name: JAPANESE.name, use: JAPANESE.use, height: 900, library: library('tally'), html: page(JAPANESE),
-  seo: seo(JAPANESE, 'ネットショップ制作の料金プラン|固定料金で税込298,000円から|plainshop', 'ネットショップ制作を固定料金で。5商品までのスタートは税込298,000円、7営業日で公開します。時間課金も追加請求もありません。ECサイト制作の費用、納期、公開後の保守までご案内します。'),
+  ...example(JAPANESE),
+  seo: seo(JAPANESE, `ネットショップ制作の料金プラン|固定料金で税込${JAPANESE.money(JAPANESE.plans[0].amount)}から|plainshop`, `ネットショップ制作を固定料金で。5商品までのスタートは税込${JAPANESE.money(JAPANESE.plans[0].amount)}、7営業日で公開します。時間課金はありません。ECサイト制作の費用、納期、公開後の保守までご案内します。`),
 };

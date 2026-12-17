@@ -18,21 +18,3 @@ export const library = (key: keyof typeof LIBRARIES) => {
   const { id, version } = LIBRARIES[key];
   return { ...LIBRARIES[key], href: published(id) ? `https://designsystem1.com/ds1/${id}/v/${version}.css` : `/examples/libraries/${key}.css` };
 };
-
-const STAND_INS: Record<string, string> = {
-  'halo-hero.jpg': 'headphones.jpg', 'halo-colours.jpg': 'cup.jpg', 'halo-shelf.jpg': 'room.jpg', 'halo-fabric.jpg': 'chair.jpg', 'halo-outdoors.jpg': 'forest.webp',
-  'bike-hero.jpg': 'forest.webp', 'bike-city.jpg': 'room.jpg', 'bike-display.jpg': 'chair.jpg', 'bike-gravel.jpg': 'lake.jpg',
-  'tide-stage.jpg': 'lake.jpg', 'tide-sax.jpg': 'headphones.jpg', 'tide-decks.jpg': 'cup.jpg', 'tide-choir.jpg': 'room.jpg', 'tide-strings.jpg': 'chair.jpg', 'tide-map.jpg': 'forest.webp',
-  'relay-waves.jpg': 'lake.jpg',
-  'trip-wing.jpg': 'lake.jpg', 'trip-room.jpg': 'room.jpg', 'city-lisbon.jpg': 'room.jpg', 'city-kyoto.jpg': 'forest.webp', 'city-oslo.jpg': 'lake.jpg', 'city-tokyo.jpg': 'cup.jpg', 'city-copenhagen.jpg': 'chair.jpg',
-  'easel-collage.jpg': 'headphones.jpg', 'easel-file-poster.jpg': 'cup.jpg', 'easel-file-app.jpg': 'room.jpg', 'easel-file-type.jpg': 'chair.jpg', 'easel-file-brand.jpg': 'forest.webp',
-  'atlas-cover.jpg': 'lake.jpg', 'atlas-alps.jpg': 'forest.webp', 'atlas-desert.jpg': 'room.jpg', 'atlas-harbour.jpg': 'cup.jpg', 'atlas-train.jpg': 'chair.jpg',
-};
-export const image = (name: string) => `/examples/images/${STAND_INS[name] ?? name}`;
-
-export const photo = (name: string, alt: string, ratio = '4 / 3', extra = '') => `<ds-image src="${image(name)}" alt="${alt}" ratio="${ratio}" ${extra}></ds-image>`;
-export const text = (words: string, attrs = '') => `<ds-text literal ${attrs}>${words}</ds-text>`;
-export const heading = (words: string, level = 2) => text(words, `size="display" strong wrap role="heading" aria-level="${level}"`);
-export const icon = (type: string) => `<ds-icon type="${type}" aria-hidden="true"></ds-icon>`;
-export const choices = (label: string, attr: string, values: string[]) => `<ds-tabs role="group" aria-label="${label}">${values.map((value, index) => `<ds-button control="host" data-${attr}="${value.toLowerCase()}" aria-pressed="${index === 0}"${index === 0 ? ' active' : ''}>${value}</ds-button>`).join('')}</ds-tabs>`;
-export const choose = `function choose(selector, button){document.querySelectorAll(selector).forEach(item=>{item.toggleAttribute('active',item===button);item.setAttribute('aria-pressed',String(item===button));});}`;

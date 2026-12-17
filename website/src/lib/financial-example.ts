@@ -1,53 +1,88 @@
 import type { LayoutExample } from './layout-examples';
-const text = (words: string, attrs = '') => `<ds-text literal wrap ${attrs}>${words}</ds-text>`;
-const heading = (words: string, level = 2, classes = '') => text(words, `size="display" strong role="heading" aria-level="${level}" class="${classes}"`);
-export const FINANCIAL_EXAMPLE: LayoutExample = {
- name: 'Financial services', use: 'A financial-services marketing site with an interactive product preview, modular products and developer documentation.', height: 900,
- html: `<style>
-.morrow{--ds-accent-color:var(--ds-sharp-blue);--ds-button-primary-fill:var(--ds-sharp-blue);--ds-button-primary-text:var(--ds-white);--ds-button-background-color-primary:var(--ds-sharp-blue);--ds-button-text-color-on-accent:var(--ds-white);color:var(--ds-text-color);background:var(--ds-paper);min-width:0}
-.morrow *{box-sizing:border-box}.morrow [hidden]{display:none!important}.morrow ds-text{max-width:100%}.morrow a{color:inherit}.morrow-frame{max-width:calc(56 * var(--ds-unit));margin-inline:auto;padding-inline:calc(2 * var(--ds-unit));min-width:0}
-.morrow-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-unit);padding-block:var(--ds-unit)}.morrow-brand{font-size:calc(1.5 * var(--ds-unit));line-height:calc(2 * var(--ds-unit));font-weight:500;letter-spacing:-1px;text-decoration:none}.morrow-nav-links,.morrow-actions{display:flex;flex-wrap:wrap;gap:calc(var(--ds-unit)/2);align-items:center}.morrow-nav-links a{font-size:var(--ds-type-size-default);line-height:var(--ds-unit);padding-inline:calc(var(--ds-unit)/2);text-decoration:none}
-.morrow-hero{padding-block:calc(3 * var(--ds-unit));background:linear-gradient(115deg,color-mix(in srgb,var(--ds-palette-sharp-pastel) 35%,var(--ds-paper)) 0%,var(--ds-paper) 65%)}
-.morrow-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(3 * var(--ds-unit));align-items:center}.morrow-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ds-unit);align-content:start;min-width:0}.morrow-tight{display:grid;gap:calc(var(--ds-unit)/2);min-width:0}.morrow-title{--ds-display-text-size:60px;line-height:calc(3 * var(--ds-unit));letter-spacing:calc(-2px * var(--ds-sf))}.morrow-section-title{--ds-display-text-size:40px;--ds-text-leading:40px;max-width:calc(24 * var(--ds-unit))}.morrow-copy{max-width:calc(24 * var(--ds-unit));line-height:var(--ds-unit)}
-.morrow-demo{padding:var(--ds-unit);background:var(--ds-paper);border:1px solid var(--ds-border-color);border-radius:var(--ds-radius);min-width:0}.morrow-demo-head{display:flex;justify-content:space-between;align-items:center;gap:var(--ds-unit);padding-bottom:var(--ds-unit)}.morrow-demo ds-tabs{margin-bottom:var(--ds-unit)}.morrow-demo-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-unit)}.morrow-demo ds-chart{display:block;width:100%;min-width:0}.morrow-demo-row{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-unit);min-height:calc(2 * var(--ds-unit));border-top:1px solid var(--ds-border-color)}.morrow-demo-row ds-text{min-width:0}.morrow-demo-note{font-size:var(--ds-type-size-small);color:var(--ds-text-color-muted);line-height:var(--ds-unit)}
-.morrow-section{padding-block:calc(4 * var(--ds-unit))}.morrow-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:calc(3 * var(--ds-unit));align-items:end;margin-bottom:calc(2 * var(--ds-unit))}.morrow-products{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--ds-unit)}.morrow-products>ds-card:first-child{grid-row:span 2}.morrow-products ds-card{min-width:0}.morrow-products ds-card::part(body){padding-bottom:var(--ds-unit)}.morrow-products ds-card>p{margin:var(--ds-unit) 0;line-height:var(--ds-unit)}.morrow-product-motif{display:grid;gap:var(--ds-unit);padding-top:var(--ds-unit)}.morrow-payment{background:var(--ds-paper);color:var(--ds-black);padding:var(--ds-unit);border-radius:var(--ds-radius);display:grid;gap:var(--ds-unit);max-width:calc(16 * var(--ds-unit))}.morrow-payment-line{display:flex;justify-content:space-between;gap:var(--ds-unit)}
-.morrow-markets{background:var(--ds-slate);color:var(--ds-white);--ds-text-color:var(--ds-white);--ds-text-color-muted:var(--ds-slate-light);--ds-border-color:var(--ds-grey)}.morrow-market-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(3 * var(--ds-unit));align-items:start}.morrow-market-grid ds-list{display:block}.morrow-market-grid ds-row{--ds-row-size:40px}.morrow-market-tag{font-family:var(--ds-typeface-mono);font-size:var(--ds-type-size-default)}
-.morrow-developers{display:grid;grid-template-columns:1fr 1fr;gap:calc(3 * var(--ds-unit));align-items:center}.morrow-code{background:var(--ds-fill);padding:var(--ds-unit);border-radius:var(--ds-radius);min-width:0}.morrow-code pre{font-family:var(--ds-typeface-mono);font-size:var(--ds-type-size-default);line-height:var(--ds-unit);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.morrow-code-title{display:flex;justify-content:space-between;gap:var(--ds-unit);margin-bottom:var(--ds-unit)}
-.morrow-contact{padding:calc(2 * var(--ds-unit));background:var(--ds-palette-sharp-pastel);--ds-text-color-muted:color-mix(in srgb,var(--ds-text-color) 72%,var(--ds-palette-sharp-pastel));display:flex;justify-content:space-between;align-items:center;gap:calc(2 * var(--ds-unit));border-radius:var(--ds-radius)}.morrow-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--ds-unit);padding-block:calc(2 * var(--ds-unit));color:var(--ds-text-color-muted)}
-@media(max-width:900px){.morrow-title{--ds-display-text-size:40px;line-height:calc(2 * var(--ds-unit));letter-spacing:calc(-1px * var(--ds-sf))}.morrow-frame{padding-inline:var(--ds-unit)}.morrow-hero-grid,.morrow-market-grid,.morrow-developers{gap:calc(2 * var(--ds-unit))}.morrow-nav-links{display:none}}
-@media(max-width:600px){.morrow-hero-grid,.morrow-intro,.morrow-products,.morrow-market-grid,.morrow-developers{grid-template-columns:minmax(0,1fr)}.morrow-products>ds-card:first-child{grid-row:auto}.morrow-hero,.morrow-section{padding-block:calc(2 * var(--ds-unit))}.morrow-section-title{--ds-display-text-size:30px;--ds-text-leading:40px}.morrow-contact{padding:var(--ds-unit);align-items:flex-start;flex-direction:column}.morrow-demo-stat{grid-template-columns:minmax(0,1fr)}.morrow-demo-stat ds-stat:last-child{display:none}.morrow-title{--ds-display-text-size:40px;line-height:calc(2 * var(--ds-unit))}.morrow-nav{flex-wrap:wrap}.morrow-market-grid ds-row{--ds-row-size:40px}}
-</style>
-<div class="morrow" data-ds-surface>
- <header class="morrow-frame morrow-nav"><a class="morrow-brand" href="#morrow-top">morrow</a><nav class="morrow-nav-links" aria-label="Main navigation"><a href="#morrow-products">Products</a><a href="#morrow-markets">Markets</a><a href="#morrow-developers">Developers</a></nav><ds-button primary href="#morrow-contact">Let’s talk</ds-button></header>
- <section id="morrow-top" class="morrow-hero"><div class="morrow-frame morrow-hero-grid"><div class="morrow-stack">
- ${heading('A clear path from purchase to payout.',1,'morrow-title')}
- <div class="morrow-copy">${text('Bring payments, subscriptions and marketplace payouts into one place. Build the experience around your business, then see how every part connects.','tone="muted"')}</div>
- <div class="morrow-actions"><ds-button primary href="#morrow-demo">Explore the demo</ds-button><ds-button secondary href="#morrow-products">Find your starting point</ds-button></div>
- ${text('A fictional platform. A working product preview.','size="small" tone="muted"')}
- </div><div class="morrow-demo" id="morrow-demo" aria-label="Morrow product demo"><div class="morrow-demo-head">${text('Riverside studio','strong')}<ds-tag>Demo mode</ds-tag></div>
- <ds-tabs aria-label="Product preview"><ds-button control="host" role="tab" active aria-selected="true" aria-controls="morrow-overview" data-morrow-tab="overview">Overview</ds-button><ds-button control="host" role="tab" aria-selected="false" aria-controls="morrow-checkout" data-morrow-tab="checkout">Checkout</ds-button></ds-tabs>
- <div id="morrow-overview" role="tabpanel"><div class="morrow-demo-stat"><ds-stat literal label="Sales this month" figure="¥1,280,000" caption="Sample activity"></ds-stat><ds-stat literal label="Payments" figure="138" caption="Example orders"></ds-stat></div><ds-chart id="morrow-chart" kind="area" rows="6" color="--ds-palette-sharp" grid="none" aria-label="Illustrative sales activity"></ds-chart><div class="morrow-demo-row">${text('Cotton overshirt')}${text('¥8,400','strong')}<ds-tag>Paid</ds-tag></div><div class="morrow-demo-row">${text('Everyday tote')}${text('¥3,600','strong')}<ds-tag>Paid</ds-tag></div><div class="morrow-demo-row">${text('Next payout','tone="muted"')}${text('¥62,400','strong')}</div></div>
- <div id="morrow-checkout" role="tabpanel" hidden class="morrow-stack">${heading('Riverside studio',3)}<div class="morrow-demo-row">${text('Cotton overshirt')}${text('¥8,400','strong')}</div><div class="morrow-demo-row">${text('Delivery')}${text('Included')}</div><div class="morrow-demo-row">${text('Total','strong')}${text('¥8,400','strong')}</div><ds-button primary id="morrow-preview-payment">Preview payment</ds-button><ds-text literal wrap id="morrow-payment-status" role="status">No card details needed. This is a simulation.</ds-text></div>
- </div></div></section>
- <section class="morrow-frame morrow-section" id="morrow-products"><div class="morrow-intro"><div>${heading('Start with one part. Connect the rest.',2,'morrow-section-title')}</div><div class="morrow-copy">${text('A first purchase, a monthly membership, or a platform that connects people. Choose the tools that fit the way your business works.','tone="muted"')}</div></div>
- <div class="morrow-products"><ds-card tone="sharp" padding="large"><span slot="label">Payments</span><span slot="title">Make the next sale feel simple.</span><p>A checkout that belongs to your business, with a clear view of every payment afterwards.</p><div class="morrow-product-motif"><div class="morrow-payment"><div class="morrow-payment-line"><strong>Riverside studio</strong><span>¥8,400</span></div><ds-tag>Payment confirmed</ds-tag>${text('One order. One clear record.','tone="muted"')}</div></div></ds-card>
- <ds-card tone="pink"><span slot="label">Billing</span><span slot="title">Keep every renewal in view.</span><p>Bring plans, invoices and recurring revenue into the same conversation.</p><ds-tag>Monthly</ds-tag> <ds-tag>Annual</ds-tag> <ds-tag>Usage</ds-tag></ds-card>
- <ds-card tone="apple"><span slot="label">Platforms</span><span slot="title">Connect the people behind each payment.</span><p>Follow the path from a customer’s order to a seller’s payout, without losing the details.</p><ds-tag>Customer</ds-tag> <ds-tag>Platform</ds-tag> <ds-tag>Seller</ds-tag></ds-card></div></section>
- <section class="morrow-markets morrow-section" id="morrow-markets"><div class="morrow-frame morrow-market-grid"><div class="morrow-stack">${heading('Different markets. One shared picture.',2,'morrow-section-title')}<div class="morrow-copy">${text('Explore how a team could keep local currencies and familiar payment experiences together in one workspace.','tone="muted"')}</div>${text('Illustrative markets and currencies, not a claim of service availability.','size="small" tone="muted"')}</div><ds-list aria-label="Illustrative markets"><ds-row>${text('Tokyo','strong')}<span class="morrow-market-tag">JPY</span></ds-row><ds-row>${text('Copenhagen','strong')}<span class="morrow-market-tag">DKK</span></ds-row><ds-row>${text('London','strong')}<span class="morrow-market-tag">GBP</span></ds-row><ds-row>${text('New York','strong')}<span class="morrow-market-tag">USD</span></ds-row></ds-list></div></section>
- <section class="morrow-frame morrow-section morrow-developers" id="morrow-developers"><div class="morrow-stack">${heading('A small beginning. Room to build.',2,'morrow-section-title')}<div class="morrow-copy">${text('Start with a checkout. Add subscriptions when the idea grows. Keep the same clear building blocks as the business changes.','tone="muted"')}</div><div class="morrow-actions"><ds-button primary href="#morrow-demo">Try the product preview</ds-button><ds-button secondary href="#morrow-contact">Plan an integration</ds-button></div></div><div class="morrow-code"><div class="morrow-code-title">${text('A checkout, in outline','strong')}<ds-tag>Example only</ds-tag></div><pre><code>const checkout = {
-  order: "riverside_demo_1042",
-  currency: "jpy",
-  amount: 8400,
-  mode: "preview"
-};
+import { choices, choose, copy, heading, lead, status, templateStyle, text, title } from './template-parts';
 
-// Your business. Your experience.
-// No network request is made.</code></pre></div></section>
- <section class="morrow-frame" id="morrow-contact"><div class="morrow-contact"><div class="morrow-tight">${heading('What would you like to build?')}${text('Start with the experience you want your customers to have.','tone="muted"')}</div><ds-button primary href="#morrow-demo">Explore Morrow</ds-button></div><footer class="morrow-footer">${text('morrow','strong')}${text('Fictional example. No accounts are created and no money moves.','size="small"')}</footer></section>
-</div>`,
- script: `const chart=document.querySelector('#morrow-chart'); if(chart) chart.data=[12,18,16,24,22,31,28,36,34,45,42,51].map((value,index)=>({time:index*86400,value}));
-const tabs=[...document.querySelectorAll('[data-morrow-tab]')];
-function choose(tab){ tabs.forEach(button=>{const current=button===tab;button.toggleAttribute('active',current);button.setAttribute('aria-selected',String(current));document.querySelector('#morrow-'+button.dataset.morrowTab).hidden=!current;}); }
-tabs.forEach(tab=>{tab.addEventListener('click',()=>choose(tab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();const next=tabs[(tabs.indexOf(tab)+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length];choose(next);next.focus();});});
-document.querySelector('#morrow-preview-payment').addEventListener('click',()=>{document.querySelector('#morrow-payment-status').textContent='Demo payment complete. No money moved.';});`,
+const row = (id: string, words: string, value: string) => `<div class="morrow-row">${text(words, `id="morrow-${id}" wrap`)}${text(value, `id="morrow-${id}-value" strong`)}</div>`;
+const way = (kind: string, name: string, words: string, action: string) => `<article class="t-stack">${heading(name, 3)}${copy(words)}<div><ds-button secondary href="#morrow-record" data-morrow-show="${kind}">${action}</ds-button></div></article>`;
+
+export const FINANCIAL_EXAMPLE: LayoutExample = {
+  name: 'Financial services', use: 'A payments site that opens with a working record: choose how to sell, try a payment and see who receives what.', height: 900,
+  html: `${templateStyle}<style>
+.morrow { --ds-accent-color:var(--ds-sharp-blue); --ds-button-primary-fill:var(--ds-sharp-blue); --ds-button-primary-text:var(--ds-white); --ds-button-background-color-primary:var(--ds-sharp-blue); --ds-button-text-color-on-accent:var(--ds-white); }
+.morrow-title { --ds-display-text-size:100px; --ds-display-text-tracking:-3px; line-height:calc(5 * var(--ds-unit)); text-wrap:balance; }
+.morrow-row { --ds-text-size:20px; --ds-text-leading:30px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--ds-unit); }
+.morrow-row > ds-text { line-height:calc(1.5 * var(--ds-unit)); }
+.morrow-payout { --ds-display-text-size:60px; line-height:calc(3 * var(--ds-unit)); }
+.morrow-code { margin:0; min-height:calc(7 * var(--ds-unit)); font-family:var(--ds-typeface-mono); font-size:var(--ds-type-size-default); line-height:var(--ds-unit); white-space:pre-wrap; overflow-wrap:anywhere; }
+@container (width < 60lh) { .morrow-title { --ds-display-text-size:60px; --ds-display-text-tracking:-1px; line-height:calc(3 * var(--ds-unit)); } }
+@container (width < 40lh) {
+ .morrow-title { --ds-display-text-size:40px; line-height:calc(2 * var(--ds-unit)); }
+ .morrow-row { --ds-text-size:16px; }
+ .morrow-code { min-height:calc(8 * var(--ds-unit)); }
+ .morrow-payout { --ds-display-text-size:40px; line-height:calc(2 * var(--ds-unit)); }
+}
+</style><ds-page class="morrow" layout="column" measure="60" data-ds-surface>
+  <div slot="header" class="t-between">${text('Morrow', 'strong')}<nav class="t-row" aria-label="Main"><ds-button href="#morrow-ways">Ways to sell</ds-button><ds-button href="#morrow-developers">Code</ds-button><ds-button href="#morrow-contact">Contact</ds-button></nav></div>
+  <div class="t">
+    <section class="t-section" id="morrow-record">
+      ${title('Take the payment. Follow the money.', '', 'morrow-title')}
+      <div class="t-split">
+        <div class="t-stack">
+          ${lead('One-off payments, subscriptions and marketplace sales meet in one record. Choose one and see who receives what.')}
+          ${choices('Kind of payment', 'morrow-kind', ['One-off', 'Monthly', 'Split'])}
+          <div><ds-button primary data-morrow-try>Try a payment</ds-button></div>
+          ${status('morrow-status')}
+        </div>
+        <div class="t-stack" role="group" aria-label="The record">
+          <div>${row('pays', 'Mika buys an overshirt', '¥8,400')}${row('receives', 'Riverside studio receives', '¥8,400')}${row('next', 'Paid out', 'Friday')}</div>
+          <div class="t-tight">${text('Next payout, before fees')}${text('¥17,200', 'id="morrow-payout" class="morrow-payout" size="display" wrap')}${text('From 3 sales', 'id="morrow-count"')}</div>
+        </div>
+      </div>
+    </section>
+    <section class="t-section" id="morrow-ways">
+      ${heading('Three ways to sell')}
+      <div class="t-columns">
+        ${way('one-off', 'One-off payments', 'A customer buys something once. The order and its payment stay together from checkout to payout.', 'Show a one-off payment')}
+        ${way('monthly', 'Subscriptions', 'A customer pays again each month. The next renewal stands beside the payment before it.', 'Show a subscription')}
+        ${way('split', 'Marketplaces', 'One sale pays two people. The maker and the marketplace each see their own part.', 'Show a split payment')}
+      </div>
+    </section>
+    <section class="t-split" id="morrow-developers">
+      <div class="t-stack">${heading('The same payment, in code')}${copy('An order, a currency and an amount are enough to begin. Add a renewal or a second receiver when the business needs one.')}</div>
+      <pre class="morrow-code"><code id="morrow-code">const payment = {
+  order: "overshirt",
+  currency: "JPY",
+  amount: 8400,
+};</code></pre>
+    </section>
+    <section class="t-split" id="morrow-contact">
+      <div class="t-stack">${heading('Tell us how you sell')}${copy('Describe what your customers buy and who should be paid. We reply with the shortest way to start.')}</div>
+      <div><ds-button secondary href="mailto:hello@morrow.example">Write to Morrow</ds-button></div>
+    </section>
+  </div>
+  <div slot="footer">${text('Morrow. Payments, subscriptions and payouts.', 'wrap')}</div>
+</ds-page>`,
+  script: `${choose}
+const kinds = {
+  'one-off': { pays:['Mika buys an overshirt',8400], receives:['Riverside studio receives',8400], next:['Paid out','Friday'], order:'overshirt' },
+  monthly: { pays:['Mika renews a membership',1200], receives:['Riverside studio receives',1200], next:['Renews','Next month'], order:'membership', extra:'renews: "monthly"' },
+  split: { pays:['Mika buys a tote bag',3600], receives:['The maker receives',3240], next:['The marketplace keeps',360], order:'tote-bag', extra:'split: { maker: 3240, marketplace: 360 }' },
+};
+const yen = value => typeof value === 'number' ? '¥' + value.toLocaleString('en') : value;
+const say = (id, words) => { const target = document.querySelector('#morrow-' + id); if (target) target.textContent = words; };
+let kind = 'one-off', payout = 17200, count = 3;
+function total(){ say('payout', yen(payout)); say('count', 'From ' + count + ' sales'); }
+function show(next){
+  kind = next; const payment = kinds[kind];
+  ['pays','receives','next'].forEach(part => { say(part, payment[part][0]); say(part + '-value', yen(payment[part][1])); });
+  say('code', ['const payment = {', '  order: "' + payment.order + '",', '  currency: "JPY",', '  amount: ' + payment.pays[1] + ',', payment.extra && '  ' + payment.extra, '};'].filter(Boolean).join('\\n'));
+  say('status', '');
+  document.querySelectorAll('[data-morrow-kind]').forEach(button => { if (button.dataset.morrowKind === kind) choose('[data-morrow-kind]', button); });
+}
+document.querySelectorAll('[data-morrow-kind]').forEach(button => button.addEventListener('click', () => show(button.dataset.morrowKind)));
+document.querySelectorAll('[data-morrow-show]').forEach(button => button.addEventListener('click', () => show(button.dataset.morrowShow)));
+document.querySelectorAll('[data-morrow-try]').forEach(button => button.addEventListener('click', () => {
+  const amount = kinds[kind].receives[1]; payout += amount; count++; total();
+  say('status', yen(amount) + ' added to the payout. No money moved.');
+}));
+show(kind); total();`,
 };

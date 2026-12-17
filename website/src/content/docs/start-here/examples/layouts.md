@@ -17,7 +17,7 @@ Switch between Computer, Mobile and Tablet, or open an example full size. Change
 
 ## Sidebar
 
-An app with places to go: navigation stays on the left while the work changes on the right.
+An app with places to go: the sidebar stays put while the work beside it changes.
 
 <doc-layout-example layout="sidebar"></doc-layout-example>
 
@@ -37,7 +37,7 @@ Many things of one kind: pick one from the list and read it in full beside it.
 
 ## Inspector
 
-Making something: pages on the left, the work in the middle, its settings on the right.
+Making something: its pages on the left, the work in the middle and its settings on the right.
 
 <doc-layout-example layout="inspector"></doc-layout-example>
 
@@ -47,7 +47,7 @@ Making something: pages on the left, the work in the middle, its settings on the
 
 ## Column
 
-Something read or filled in from top to bottom: settings, an article, a long form.
+Something read from top to bottom: an article, a guide or a long form.
 
 <doc-layout-example layout="column"></doc-layout-example>
 
@@ -57,7 +57,7 @@ Something read or filled in from top to bottom: settings, an article, a long for
 
 ## Centred
 
-One task and nothing else on the screen: signing in, confirming, a single question.
+One task and nothing else on the screen: signing in, confirming or answering one question.
 
 <doc-layout-example layout="centered"></doc-layout-example>
 
@@ -67,7 +67,7 @@ One task and nothing else on the screen: signing in, confirming, a single questi
 
 ## Tiles
 
-An overview of many numbers at once: each tile is twelve squares wide and the row fills up.
+An overview of several numbers at once: tiles twelve squares wide fill each row and wrap.
 
 <doc-layout-example layout="tiles"></doc-layout-example>
 

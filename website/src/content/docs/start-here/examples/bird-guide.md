@@ -5,7 +5,7 @@ description: One site, seven pages, drawn by the Birdie library.
 
 A whole site drawn by the [Birdie library](/libraries/), page by page.
 
-Birdie gives Design system 1 its own paper, green bands, corners and type, while the components underneath stay the same. The pages run from the front page to the catalogue, a species, a place, a watcher and the editorial Field notes, so together they show how one library carries a whole site. Switch between Computer, Mobile and Tablet, or open an example full size. Changes stay in the preview.
+Birdie gives Design system 1 its own paper, corners and type, while the components underneath stay the same. The pages run from the front page to the catalogue, a species, a place, your own life list and the Field notes, so together they show how one library carries a whole site. Switch between Computer, Mobile and Tablet, or open an example full size. Changes stay in the preview.
 
 <doc-examples-device-switch></doc-examples-device-switch>
 
@@ -15,7 +15,7 @@ Birdie gives Design system 1 its own paper, green bands, corners and type, while
 
 ## Home
 
-The front page of a bird guide kept by its watchers, in the Birdie library: a sentence of live figures, a strip of sightings, stories, life lists and green bands.
+The front page of a bird guide: one bird beside the promise, five from the garden, a marsh to visit and a story to read.
 
 <doc-layout-example layout="birdie"></doc-layout-example>
 
@@ -25,7 +25,7 @@ The front page of a bird guide kept by its watchers, in the Birdie library: a se
 
 ## Discover
 
-Birdie’s catalogue: every species as a square cover, narrowed by habitat and ordered by sightings.
+A guide to twenty birds that you search by colour, mark or name, or narrow by habitat.
 
 <doc-layout-example layout="birdie-discover"></doc-layout-example>
 
@@ -35,7 +35,7 @@ Birdie’s catalogue: every species as a square cover, narrowed by habitat and o
 
 ## A species
 
-One species in Birdie: its songs and calls in a player, what it is like, its measures, and the watchers who met it.
+One species, the European robin: its portrait, a real recording of its song, its measures and how to find it.
 
 <doc-layout-example layout="birdie-species"></doc-layout-example>
 
@@ -45,7 +45,7 @@ One species in Birdie: its songs and calls in a player, what it is like, its mea
 
 ## A place
 
-A place in Birdie: its banner, the birds met there, today’s sightings and its best months.
+A marsh to visit, with what each season brings and five birds to look for.
 
 <doc-layout-example layout="birdie-place"></doc-layout-example>
 
@@ -55,7 +55,7 @@ A place in Birdie: its banner, the birds met there, today’s sightings and its 
 
 ## A watcher
 
-A watcher’s page in Birdie: their life list as covers with the day and place of each first meeting.
+A life list to keep: every bird in the guide by habitat, with the day you first met it.
 
 <doc-layout-example layout="birdie-watcher"></doc-layout-example>
 
@@ -65,7 +65,7 @@ A watcher’s page in Birdie: their life list as covers with the day and place o
 
 ## Field notes
 
-Birdie’s editorial front: a feature, the week’s stories, the bird of the day and a letter to sign up for.
+Field notes led by one story, with six short observations to read on the spot.
 
 <doc-layout-example layout="birdie-notes"></doc-layout-example>
 
@@ -75,7 +75,7 @@ Birdie’s editorial front: a feature, the week’s stories, the bird of the day
 
 ## A story
 
-One story in Birdie’s Field notes: a headline, a wide photograph, the writing in a reading column and the bird it is about.
+One story from the field notes: a headline, a wide photograph and a single column of writing.
 
 <doc-layout-example layout="birdie-story"></doc-layout-example>
 

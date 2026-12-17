@@ -17,7 +17,7 @@ The files load the Design system 1 stylesheet and bundled Lit module from this s
 
 ## What you download
 
-One authored HTML file, including any example-specific script. The Lit module registers the components. The form shows local feedback and prevents submission; it has no backend.
+One authored HTML file, including any example-specific script. The Lit module registers the components. The form writes an invitation on the page and sends nothing.
 
 To work offline, serve a local copy of the library bundle, its chunks, CSS and fonts, then update the URLs in your HTML.
 
