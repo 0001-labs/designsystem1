@@ -132,6 +132,29 @@ CSS-only documents can use `color-scheme: light dark` and the existing `light-da
 
 The corners every component draws, square, rounded or circular, are the reader's choice too, put on by the same head script: see [Shape](/1-root/shape/).
 
+## A design from a few choices
+
+A product that dresses itself in a company's look describes it in six choices and one typeface, and `designTokens()` turns them into public tokens (`ds1/1-root/design.ts`). A choice left at its default writes nothing, so an unset design changes nothing.
+
+```javascript
+import { designTokens } from "@0001-labs/design-system-1";
+
+const tokens = designTokens({ corners: "square", scale: "display", surface: "paper", headingTypeface: "Georgia, serif" });
+for (const [name, value] of Object.entries(tokens)) surface.style.setProperty(name, value);
+```
+
+| Choice | Values | Tokens |
+| --- | --- | --- |
+| `corners` | `square`, `rounded`, `circular` | `--ds-corner-size`, `--ds-card-corner-size`, `--ds-button-inset` |
+| `scale` | `quiet`, `regular`, `display` | `--ds-display-scale`: display text at 0.75, 1 or 1.5 times its size |
+| `spacing` | `tight`, `regular`, `airy` | `--ds-space-scale`: the gaps between blocks of prose at 0.5, 1 or 2 times |
+| `surface` | `flat`, `paper`, `dark` | `--ds-surface-grain`, a grain to lay on a background, or `color-scheme: dark` |
+| `images` | `plain`, `mono`, `soft` | `--ds-image-filter`, which a card's picture reads |
+| `layout` | `minimal`, `grid`, `editorial` | `--ds-design-measure`, the page's measure in squares; `designMeasure()` gives it as a number for `ds-page` |
+| `headingTypeface` | A font stack | `--ds-typeface-heading`, which headings and display text read before `--ds-typeface-medium` |
+
+Colours stay with the colour tokens above, and the product keeps checking their contrast.
+
 ## Component-specific theming
 
 ### Button variants

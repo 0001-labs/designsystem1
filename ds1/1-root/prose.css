@@ -21,16 +21,16 @@
 }
 
 [data-ds-prose] :where(:not(a, abbr, b, bdi, bdo, br, button, cite, code, data, del, dfn, ds-icon, em, i, img, input, ins, kbd, label, mark, q, s, samp, select, small, span, strong, sub, sup, svg, textarea, time, u, var, wbr)) + :where(:not(a, abbr, b, bdi, bdo, br, button, cite, code, data, del, dfn, ds-icon, em, i, img, input, ins, kbd, label, mark, q, s, samp, select, small, span, strong, sub, sup, svg, textarea, time, u, var, wbr, [data-ds-not-prose] *)) {
-  margin-top: var(--ds-unit);
+  margin-top: calc(var(--ds-unit) * var(--ds-space-scale, 1));
 }
 
 [data-ds-prose] :where(:not(h1, h2, h3, h4, h5, h6)) + :where(h1, h2, h3, h4, h5, h6):not(:where([data-ds-not-prose] *)) {
-  margin-top: calc(2 * var(--ds-unit));
+  margin-top: calc(2 * var(--ds-unit) * var(--ds-space-scale, 1));
 }
 
 [data-ds-prose] :where(h1, h2, h3, h4, h5, h6):not(:where([data-ds-not-prose] *)) {
   color: var(--ds-text-color);
-  font-family: "Inter Arrows", var(--ds-typeface-medium);
+  font-family: "Inter Arrows", var(--ds-typeface-heading, var(--ds-typeface-medium));
   font-size: var(--ds-type-size-default);
   font-weight: var(--ds-type-weight-bold);
   line-height: var(--ds-unit);
@@ -38,7 +38,7 @@
 }
 
 [data-ds-prose] :where(h1):not(:where([data-ds-not-prose] *)) {
-  font-size: var(--ds-type-size-display);
+  font-size: calc(var(--ds-type-size-display) * var(--ds-display-scale, 1));
   line-height: calc(2 * var(--ds-unit));
   letter-spacing: calc(var(--ds-display-text-tracking, -0.4px) * var(--ds-sf, 1));
 }

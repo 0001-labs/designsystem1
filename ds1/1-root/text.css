@@ -32,14 +32,14 @@ body {
 }
 
 .ds-text--heading {
-  font-family: "Inter Arrows", var(--ds-typeface-medium);
+  font-family: "Inter Arrows", var(--ds-typeface-heading, var(--ds-typeface-medium));
   font-size: var(--ds-type-size-heading);
   font-weight: var(--ds-type-weight-bold);
 }
 
 .ds-text--display {
-  font-family: "Inter Arrows", var(--ds-typeface-medium);
-  font-size: var(--ds-type-size-display);
+  font-family: "Inter Arrows", var(--ds-typeface-heading, var(--ds-typeface-medium));
+  font-size: calc(var(--ds-type-size-display) * var(--ds-display-scale, 1));
   font-weight: var(--ds-type-weight-bold);
   line-height: calc(2 * var(--ds-unit));
   letter-spacing: calc(var(--ds-display-text-tracking, -0.4px) * var(--ds-sf, 1));

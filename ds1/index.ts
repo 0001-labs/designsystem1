@@ -11,6 +11,7 @@ export * from "./1-root/i18n";
 export * from "./1-root/preferences";
 export * from "./1-root/theme";
 export * from "./1-root/shape";
+export * from "./1-root/design";
 export * from "./1-root/keys";
 
 export * from "./2-core/ds-tag";
