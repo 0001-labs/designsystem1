@@ -1,8 +1,9 @@
 import { constraints, measureConstraints, type Constraint } from './constraints';
 import { calculateScalingFactor, defaultScalingConfig } from '../page-scale';
+import { NARROWEST_PHONE } from './window-shape';
 
 const LANDSCAPE_PHONE = 568;
-export const PHONE_WIDTHS = [320, 375, 390, 393, 430, LANDSCAPE_PHONE];
+export const PHONE_WIDTHS = [NARROWEST_PHONE, 375, 390, 393, 430, LANDSCAPE_PHONE];
 export const VIEWPORT_WIDTHS = [...PHONE_WIDTHS, 599, 600, 768, 959, 960, 1024, 1440, 1920];
 export const PAGES_AT_ONCE = 3;
 

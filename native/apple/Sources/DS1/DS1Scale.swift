@@ -68,7 +68,9 @@ public struct DS1Viewport<Content: View>: View {
     public var body: some View {
         GeometryReader { geometry in
             let scale = scale(width: geometry.size.width)
-            content(geometry, scale).environment(\.ds1Scale, scale)
+            content(geometry, scale)
+                .environment(\.ds1Scale, scale)
+                .font(DS1Font.font(.regular, size: scale.type))
         }
     }
     private func scale(width: CGFloat) -> DS1Scale {

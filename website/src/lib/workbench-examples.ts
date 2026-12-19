@@ -140,7 +140,7 @@ export const MULTITRACK_EXAMPLE: LayoutExample = {
 .wb-file[aria-pressed="true"] { background:color-mix(in srgb, var(--ds-focus-ring) 16%, transparent); }
 .wb-search { min-width:0; width:calc(10 * var(--u)); max-width:100%; }
 
-.wb-strips { display:flex; height:100%; overflow-x:auto; overflow-y:hidden; }
+.wb-strips { display:flex; height:100%; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; }
 .wb-strip { flex:none; width:calc(5 * var(--u)); display:grid; grid-template-rows:var(--u) var(--u) var(--u) minmax(calc(3 * var(--u)), 1fr) var(--u); padding:calc(var(--u) / 2) calc(var(--u) / 2) 0; border-right:var(--hair); }
 .wb-strip-name { display:flex; align-items:center; gap:calc(var(--u) / 4); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:var(--ds-type-size-small); }
 .wb-strip-name::before { content:''; flex:none; width:calc(var(--u) / 4); height:calc(var(--u) / 2); background:var(--tone); }
@@ -193,7 +193,7 @@ export const MULTITRACK_EXAMPLE: LayoutExample = {
       <ds-button split actions literal compact aria-label="History" id="wb-history"></ds-button>
     </div>
   </header>
-  <div class="wb-arrange" id="wb-arrange" role="region" tabindex="0" aria-label="Arrangement">
+  <div class="wb-arrange" id="wb-arrange" role="region" tabindex="0" aria-label="Arrangement" data-ds-sideways>
     <div class="wb-corner"><ds-text literal strong>Tracks</ds-text><ds-text literal tone="muted" id="wb-count"></ds-text></div>
     <div class="wb-ruler" id="wb-ruler">
       <div class="wb-markers" id="wb-markers"></div>
@@ -222,7 +222,7 @@ export const MULTITRACK_EXAMPLE: LayoutExample = {
     </section>
     <section class="wb-pane wb-mixer" aria-label="Mixer">
       <header class="wb-pane-head"><ds-text literal strong>Mixer</ds-text></header>
-      <div class="wb-pane-body"><div class="wb-strips" id="wb-strips"></div></div>
+      <div class="wb-pane-body"><div class="wb-strips" id="wb-strips" data-ds-sideways></div></div>
     </section>
     <section class="wb-pane wb-inspector" aria-label="Clip">
       <header class="wb-pane-head"><ds-text literal strong>Clip</ds-text><div class="wb-end"><ds-text literal tone="muted" id="wb-clip-name"></ds-text></div></header>

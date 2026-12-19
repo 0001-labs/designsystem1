@@ -57,6 +57,7 @@ html, body { background: var(--ds-paper, var(--ds-background)); color: var(--ds-
 #docs-navigation details > :not(summary), .docs-toc [data-depth]:not([data-depth="0"]) { margin-inline-start: calc(var(--ds-unit) / 2); }
 :is(#docs-navigation, .docs-toc) :is(a, summary):hover { background: var(--ds-row-fill-hover); }
 :is(#docs-navigation, .docs-toc) a[aria-current] { background: var(--ds-row-fill-current); font-weight: bold; }
+:is(#docs-navigation, .docs-toc) a:focus-visible { text-decoration: underline solid currentColor 2px; text-underline-offset: 2px; }
 #docs-navigation a.compact-link, .compact-link { display: none; color: inherit; }
 @media (max-width: 62rem) {
   .docs-reader { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: var(--docs-header-height) auto 1fr; }

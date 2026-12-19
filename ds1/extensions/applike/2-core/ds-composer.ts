@@ -1,6 +1,7 @@
 import { LitElement, html, unsafeCSS } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 import { define } from "../../../1-root/define";
+import { adoptSheet } from "../../../1-root/adopt-sheet";
 import styles from "./styles/ds-composer.css?inline";
 import "./styles/ds-composer-frame.css";
 import frameStyles from "./styles/ds-composer-frame.css?inline";
@@ -8,9 +9,7 @@ import frameStyles from "./styles/ds-composer-frame.css?inline";
 const styledRoots = new WeakSet<ShadowRoot>();
 function styleRoot(root: Node) {
   if (!(root instanceof ShadowRoot) || styledRoots.has(root)) return;
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(frameStyles);
-  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  adoptSheet(root, frameStyles);
   styledRoots.add(root);
 }
 

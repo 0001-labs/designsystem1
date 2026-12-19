@@ -39,6 +39,26 @@
 }
 
 .calendar { width: calc(7 * var(--ds-calendar-day)); }
+.unit { position: absolute; width: var(--ds-unit); height: 0; visibility: hidden; pointer-events: none; }
+
+:host([data-narrow]) { --ds-calendar-weekdays: var(--ds-unit); }
+:host([data-narrow]) :is(.calendar, .day-view, .own-view) { width: var(--ds-calendar-width); }
+:host([data-narrow]) :is(.weekdays, .week) { grid-template-columns: var(--ds-calendar-columns); }
+:host([data-narrow]:not([compact])) .weekdays {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+:host([data-narrow]) .weekday { padding-inline: 0; text-align: center; }
+:host([data-narrow]:not([compact])) .grid::after { top: calc(var(--ds-unit) - 0.5px); }
+:host([data-narrow]) .day[data-thin] .date-line { justify-content: center; padding-inline: 0; }
+:host([data-narrow]) .day[data-thin] .date { margin-inline-start: 0; }
+:host([data-narrow]) .day:not([data-wide]) .more,
+:host([data-narrow]) .event[data-thin] > * { visibility: hidden; }
+:host([data-narrow]) .all-day { grid-template-columns: repeat(3, calc(4 * var(--ds-unit))); }
+:host([data-narrow]) :is(.hour-events, .all-day) .event { width: calc(4 * var(--ds-unit) - 1.5px); }
 
 .header {
   box-sizing: border-box;
@@ -266,7 +286,7 @@
   white-space: nowrap;
 }
 .weekday-name { color: var(--_ds-choice-ink, var(--ds-title-color)); }
-.weekday-name[data-today] { color: var(--_ds-choice-ink, var(--ds-calendar-today)); }
+:is(.weekday-name, .weekday)[data-today] { color: var(--_ds-choice-ink, var(--ds-calendar-today)); }
 .week-number { color: var(--ds-text-color-muted); font-family: "Inter Arrows", var(--ds-calendar-week-typeface, var(--ds-typeface-compressed)); }
 .day.outside .date-line { justify-content: flex-start; }
 
@@ -344,7 +364,7 @@
 .event[data-span] {
   position: relative;
   z-index: 1;
-  width: calc(var(--ds-calendar-event-span) * var(--ds-calendar-day));
+  width: var(--ds-calendar-event-width, calc(var(--ds-calendar-event-span) * var(--ds-calendar-day)));
 }
 .line { flex: 0 0 auto; height: var(--ds-unit); }
 .event .time { flex: 0 0 auto; opacity: 0.75; font-variant-numeric: tabular-nums; }
@@ -418,7 +438,7 @@
   text-overflow: clip;
   white-space: nowrap;
 }
-.trigger[data-empty] .text { color: var(--ds-title-color); }
+.trigger[data-empty] .text { color: var(--ds-input-placeholder-color); }
 
 .popover {
   position: fixed;

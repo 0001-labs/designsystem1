@@ -5,7 +5,7 @@ import '../../ds1/extensions/viskit/device-bezel';
 import { BEZELS } from '../../ds1/extensions/viskit/bezels';
 const desktop=document.querySelector('ds-window')!;
 const phone=document.querySelector('ds-device-bezel')!;
-const sample=()=>{const el=document.createElement('section');el.className='sample';el.innerHTML='<h2>Orders</h2><table><thead><tr><th>Customer</th><th class="amount">Total</th></tr></thead><tbody><tr><td>Mia Chen</td><td class="amount">$149</td></tr><tr><td>Tom Berg</td><td class="amount">$298</td></tr><tr><td>Ada Park</td><td class="amount">$149</td></tr></tbody></table>';return el;};
+const sample=()=>{const frame=document.createElement('iframe');frame.src='/private-app/orders.html';frame.title='Orders';frame.loading='lazy';return frame;};
 desktop.append(sample());phone.append(sample());
 const select=document.querySelector<HTMLSelectElement>('#device')!;
 for(const b of BEZELS){select.add(new Option(b.label,b.id));const f=document.createElement('figure');const d=document.createElement('ds-device-bezel');d.device=b.id;d.assetBase='/private-app/';d.chromeAssets='/private-app/';d.append(sample());const caption=document.createElement('figcaption');caption.textContent=b.label;f.append(d,caption);document.querySelector('#catalogue')!.append(f);}
@@ -24,7 +24,8 @@ for (const kind of ['safari', 'chrome', 'edge'] as const) for (const appearance 
   const chrome = document.createElement('ds-app-chrome');
   chrome.kind = kind; chrome.appearance = appearance; chrome.label = 'Example Domain'; chrome.address = kind === 'edge' ? 'https://example.com' : 'example.com'; chrome.interactive = true;
   chrome.style.cssText = 'width:100%;max-width:1000px;border-radius:12px 12px 0 0;overflow:hidden';
-  specimen.append(caption, chrome); document.querySelector('#browsers')!.append(specimen);
+  const strip = document.createElement('div'); strip.append(chrome);
+  specimen.append(caption, strip); document.querySelector('#browsers')!.append(specimen);
 }
 
 document.querySelector<HTMLSelectElement>('#network')!.onchange=e=>phone.network=(e.target as HTMLSelectElement).value;

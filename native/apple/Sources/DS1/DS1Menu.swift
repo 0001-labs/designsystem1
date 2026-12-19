@@ -36,7 +36,7 @@ public struct DS1Select<Value: Hashable>: View {
             HStack(spacing: scale(4)) {
                 if let swatch = current?.swatch { DS1Swatch(swatch) }
                 DS1ControlText(current?.label ?? "", colour: ink).frame(maxWidth: fit || chip ? nil : .infinity, alignment: .leading)
-                DS1Icon(.down, size: .large).foregroundStyle(ink)
+                DS1Icon(.chevronDown, size: .large).foregroundStyle(ink)
             }
             .padding(.leading, scale(4))
             .padding(.trailing, scale(2))

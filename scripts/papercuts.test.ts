@@ -10,6 +10,32 @@ import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { hideHeaderOnScroll } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
+import { arrowTexts, inspectArrowFaces } from "../ds1/1-root/constraints/arrow-face";
+
+test("arrows are drawn in Inter in text, slotted text, generated content and fields", () => {
+  type Fake = { nodeType: number; localName?: string; nodeValue?: string; childNodes: Fake[]; styles?: Record<string, Partial<CSSStyleDeclaration>>; shadowRoot?: Fake; assignedSlot?: Fake; value?: string; placeholder?: string; ownerDocument?: unknown };
+  const inter = '"Inter Arrows", Georgia, serif', serif = "Georgia, serif";
+  const view = { getComputedStyle: (element: Fake, pseudo?: string) => ({ display: "block", visibility: "visible", content: "none", fontFamily: serif, ...element.styles?.[pseudo ?? ""] }) };
+  const doc = { defaultView: view };
+  const text = (nodeValue: string, assignedSlot?: Fake): Fake => ({ nodeType: 3, nodeValue, childNodes: [], assignedSlot });
+  const element = (localName: string, family: string, more: Partial<Fake> = {}, ...childNodes: Fake[]): Fake =>
+    ({ nodeType: 1, localName, childNodes, ownerDocument: doc, ...more, styles: { "": { fontFamily: family }, ...more.styles } });
+  const check = (node: Fake) => {
+    const root = node as unknown as ParentNode;
+    return { counted: arrowTexts(root).length, found: inspectArrowFaces(root).map(finding => finding.message) };
+  };
+  assert.deepEqual(check(element("p", inter, {}, text("Next →"))), { counted: 1, found: [] });
+  assert.deepEqual(check(element("p", serif, {}, text("No arrows here"))), { counted: 0, found: [] });
+  assert.match(check(element("p", serif, {}, text("Back ←"))).found[0]!, /“←” is drawn in Georgia; start this font stack with "Inter Arrows"/);
+  const slot = element("slot", inter);
+  const host = element("ds-button", serif, { shadowRoot: { nodeType: 11, childNodes: [slot] } }, text("Open ↗", slot));
+  assert.deepEqual(check(host), { counted: 1, found: [] });
+  assert.equal(check(element("span", inter, { styles: { "::after": { content: '"→"', fontFamily: serif } } })).found.length, 1);
+  assert.equal(check(element("span", serif, { styles: { "::after": { content: "counter(step)", fontFamily: serif } } })).counted, 0);
+  assert.equal(check(element("input", serif, { value: "a ⟶ b" })).found.length, 1);
+  assert.equal(check(element("textarea", inter, { placeholder: "↓ notes" })).found.length, 0);
+  assert.deepEqual(check(element("div", inter, {}, element("p", serif, { styles: { "": { fontFamily: serif, display: "none" } } }, text("⬆")))), { counted: 0, found: [] });
+});
 
 test("an app in a phone frame on a computer takes the phone scale", () => {
   const host = globalThis as unknown as { window?: unknown; navigator?: unknown };

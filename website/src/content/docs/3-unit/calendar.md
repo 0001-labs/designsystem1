@@ -63,6 +63,10 @@ calendar.addEventListener("change", event => console.log(event.detail.value));
 | Lines | 1px in the line colour, centred on the grid lines. |
 | The frame | Rounded on its four corner days at three times a card's corner, at most a square: 12px on the base card, square where cards are. |
 
+### On a phone
+
+When seven days at their width do not fit where the calendar stands, the month and the week are drawn as a phone draws them: twelve squares across, one day four squares wide, the days on either side of it two (at an edge, the next two), and the rest one. Today's weekday starts wide. The weekday names move to a row of their own over the days, the wide day's shortened and the others a letter, today's in today's red. Pressing a narrow day widens it; pressing the wide day chooses it as usual, and moving by keyboard widens the day it reaches. A narrow day centres its date and keeps its events as bars of their colour, and its `+2` waits until it is widened. Week numbers stand only in a wide first day. The day, the swimlane and a page's own view take the same twelve squares; with less than twelve, each day is one square. The calendar measures the room it stands in, so nothing on the page moves sideways.
+
 A day outside the month is an empty box. `fixed` always draws six weeks, so moving between months never changes the calendar's height. With `views`, it also keeps every view at that height, so nothing under the calendar moves when a person changes the view: the week's days grow to it, the day's hours fill what its untimed events leave, the swimlane's rows fill it under the months and dates and scroll past it, and a page's own view gets it and scrolls inside.
 
 ### The month's title
@@ -157,7 +161,7 @@ The value is ISO 8601: a day, a day with its time, or two of them joined by a sl
 | `2026-10-21/2026-10-24` | Oct 21 – 24, 2026 |
 | `2026-10-21T09:00/2026-10-21T10:00` | Oct 21, 2026, 9:00 – 10:00 AM |
 
-The face writes the value in the current language, a range as the language writes one. `length` writes a day `short`, `medium` (the default) or `long`; before a day is chosen the face reads `placeholder`, the shared words "Choose a date" by default, in the title grey.
+The face writes the value in the current language, a range as the language writes one. `length` writes a day `short`, `medium` (the default) or `long`; before a day is chosen the face reads `placeholder`, the shared words "Choose a date" by default, in the placeholder grey a field uses.
 
 | Measure | Size |
 | --- | --- |

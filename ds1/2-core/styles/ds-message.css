@@ -29,6 +29,10 @@
   margin: 0;
 }
 
+::slotted(a) {
+  color: var(--ds-link-color, currentColor);
+}
+
 ::slotted(img[slot="icon"]) {
   display: block;
   width: 100%;

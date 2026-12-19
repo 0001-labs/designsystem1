@@ -31,6 +31,24 @@ public enum DS1Font {
 
     public static let registered = Set(descriptors.keys)
 
+    private static let faces: [Face: CTFontDescriptor] = {
+        guard let inter = descriptors[Face.arrows.rawValue] else { return [:] }
+        let arrows = CTFontCopyCharacterSet(CTFontCreateWithFontDescriptor(inter, 12, nil)) as CharacterSet
+        var faces = [Face: CTFontDescriptor]()
+        for face in [Face.regular, .medium, .compressed, .mono] where descriptors[face.rawValue] != nil {
+            var attributes: [CFString: Any] = [kCTFontNameAttribute: face.rawValue]
+            if face != .mono {
+                attributes[kCTFontFeatureSettingsAttribute] = [[kCTFontOpenTypeFeatureTag: "ss05", kCTFontOpenTypeFeatureValue: 1]]
+            }
+            var own = CTFontCopyCharacterSet(CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithAttributes(attributes as CFDictionary), 12, nil)) as CharacterSet
+            own.subtract(arrows)
+            attributes[kCTFontCharacterSetAttribute] = own as CFCharacterSet
+            attributes[kCTFontCascadeListAttribute] = [inter]
+            faces[face] = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
+        }
+        return faces
+    }()
+
     public static func isAvailable(_ face: Face) -> Bool { registered.contains(face.rawValue) }
 
     public static func ctFont(_ face: Face, size: CGFloat) -> CTFont {
@@ -42,12 +60,7 @@ public enum DS1Font {
             #endif
             return system as CTFont
         }
-        if face == .arrows { return CTFontCreateWithFontDescriptor(descriptor, size, nil) }
-        var attributes: [CFString: Any] = [kCTFontNameAttribute: face.rawValue]
-        if face == .regular || face == .medium || face == .compressed {
-            attributes[kCTFontFeatureSettingsAttribute] = [[kCTFontOpenTypeFeatureTag: "ss05", kCTFontOpenTypeFeatureValue: 1]]
-        }
-        return CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithAttributes(attributes as CFDictionary), size, nil)
+        return CTFontCreateWithFontDescriptor(faces[face] ?? descriptor, size, nil)
     }
 
     public static func font(_ face: Face, size: CGFloat) -> Font { Font(ctFont(face, size: size)) }

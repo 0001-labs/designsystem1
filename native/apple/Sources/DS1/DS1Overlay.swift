@@ -14,7 +14,8 @@ public struct DS1OverlayBox<Content: View, Footer: View>: View {
     }
 
     public var body: some View {
-        GeometryReader { g in
+        VStack(spacing: 0) {
+            Spacer(minLength: scale.squares(2))
             VStack(alignment: .leading, spacing: scale.unit) {
                 if title != nil || description != nil {
                     VStack(alignment: .leading, spacing: 0) {
@@ -27,17 +28,17 @@ public struct DS1OverlayBox<Content: View, Footer: View>: View {
                 HStack(spacing: scale.half) { Spacer(minLength: 0); footer }.frame(minHeight: scale.unit)
             }
             .padding(scale.unit)
-            .frame(width: min(scale.squares(20), g.size.width - 2 * scale.unit), alignment: .leading)
-            .background(paper)
-            .overlay(Rectangle().strokeBorder(DS1Color.border, lineWidth: DS1Metrics.line))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background { Rectangle().fill(paper).ignoresSafeArea(edges: .bottom) }
+            .overlay(alignment: .top) { Rectangle().fill(DS1Color.border).frame(height: DS1Metrics.line) }
             .overlay(alignment: .topTrailing) {
                 if let onClose {
                     Button(action: onClose) { DS1Icon(.close) }.buttonStyle(.plain).padding(scale.unit)
                         .accessibilityLabel(DS1Words.shared.text("Close"))
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityAddTraits(.isModal)
     }
 }

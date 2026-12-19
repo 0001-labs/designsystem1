@@ -1,6 +1,7 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
 import { LitElement, css, html, unsafeCSS } from "lit";
 import { define } from "../1-root/define";
+import { adoptSheet } from "../1-root/adopt-sheet";
 import "../2-core/ds-button";
 import "../2-core/ds-icon";
 import { bindOverlaySwipe, type OverlayEdge } from "../1-root/overlay-swipe";
@@ -61,9 +62,7 @@ function syncScroll(document: Document) {
 const styledRoots = new WeakSet<ShadowRoot>();
 function styleRoot(root: Node) {
   if (!(root instanceof ShadowRoot) || styledRoots.has(root)) return;
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(dialogStyles);
-  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  adoptSheet(root, dialogStyles);
   styledRoots.add(root);
 }
 

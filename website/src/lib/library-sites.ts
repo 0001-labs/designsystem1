@@ -57,7 +57,7 @@ export const LIBRARY_SITES: Record<string, LayoutExample> = {
 .halo-time { --ds-display-text-size:60px; line-height:calc(3 * var(--ds-unit)); }
 .halo-swatch { display:inline-flex; align-items:flex-end; gap:calc(var(--ds-unit) / 4); }
 .halo-colours { display:flex; flex-wrap:wrap; gap:calc(var(--ds-unit) / 2); }
-.halo-details { display:grid; grid-template-columns:calc(8 * var(--ds-unit)) minmax(0,1fr); gap:0 var(--ds-unit); margin:0; }
+.halo-details { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:0 var(--ds-unit); margin:0; }
 .halo-details dd { margin:0; }
 @container (width < 40lh) {
  .halo-title { --ds-display-text-size:40px; line-height:calc(2 * var(--ds-unit)); }

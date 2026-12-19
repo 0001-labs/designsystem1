@@ -27,9 +27,6 @@
 
 ::slotted([slot="media"]) {
   flex: none;
-}
-
-::slotted(:is(img, picture, video, canvas, svg)[slot="media"]) {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
 }

@@ -34,4 +34,6 @@ body { font-family: "Inter Arrows", Georgia, serif; }
 code { font-family: "Inter Arrows", monospace; }
 ```
 
+The [constraint check](/1-root/constraints/) measures every arrow a page draws, in text, generated content and fields, and names any whose font stack does not start with Inter Arrows. In the Swift package every `DS1Font` face leaves the arrows to the bundled Inter subset, so a `Text`, button label or field draws them in Inter too.
+
 Keep `ds1/1-root/fonts/Inter-LICENSE.md` with redistributed copies of `Inter-Arrows.woff2` (SIL Open Font License 1.1). MailKit embeds the subset in messages. Mail readers that strip web fonts use their own fallback.

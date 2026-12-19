@@ -7,6 +7,9 @@ export const contrastRatio = (a: RGBA, b: RGBA) => {
   const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (high! + .05) / (low! + .05);
 };
+const fading = (element: Element) => element.getAnimations?.().some(animation => animation.playState === 'running'
+  && (animation.effect as KeyframeEffect | null)?.getKeyframes().some(frame => 'opacity' in frame)) ?? false;
+
 export function composite(top: RGBA, bottom: RGBA): RGBA {
   const alpha = top[3] + bottom[3] * (1 - top[3]);
   return alpha ? [...[0, 1, 2].map(i => (top[i]! * top[3] + bottom[i]! * bottom[3] * (1 - top[3])) / alpha), alpha] as RGBA : [...clear];
@@ -181,6 +184,7 @@ export function* scanTextContrast(root: ParentNode): Generator<TextContrastResul
     if (pseudo) chain.push(inkStyle);
     for (let p: Element | null = paintElement; p; p = paintedParent(p)) chain.push(style(p));
     if (Number(inkStyle.opacity) === 0) return;
+    for (let p: Element | null = paintElement; p; p = paintedParent(p)) if (fading(p)) return;
     if (foreground[3] === 0) {
       const otherPaint = (inkStyle.textShadow && inkStyle.textShadow !== 'none')
         || Number.parseFloat(inkStyle.getPropertyValue('-webkit-text-stroke-width')) > 0

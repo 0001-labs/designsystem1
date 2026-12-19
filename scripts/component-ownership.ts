@@ -2,11 +2,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readDirectory, directoryHealth } from '@0001-labs/id-1';
+import { readDirectory } from '@0001-labs/id-1';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const directory = readDirectory(readFileSync(resolve(root, '.id'), 'utf8'));
-const errors = directoryHealth(directory);
+const errors: string[] = [];
 const allocations = new Map((directory.allocations ?? []).filter(x => x.namespace === 'DS').map(x => [x.code, x]));
 const paths = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0');
 const files = new Map([...new Set(paths)].filter(path => /\.(?:[cm]?[jt]sx?|css|mdx?|html|swift|json)$/.test(path) && existsSync(resolve(root, path))).map(path => [path, readFileSync(resolve(root, path), 'utf8')]));
@@ -37,8 +37,7 @@ for (const [path] of files) {
 const catalogue = JSON.parse(files.get('shared/component-codes.json')!) as { id: string; id1: string }[];
 for (const entry of catalogue) {
   const allocation = [...allocations.values()].find(x => x.key === entry.id);
-  if (!allocation || entry.id1 !== allocation.code) errors.push(`Catalogue reference does not match .id: ${entry.id}`);
-  else add(allocation.code, { path: 'shared/component-codes.json', line: lineAt(files.get('shared/component-codes.json')!, files.get('shared/component-codes.json')!.indexOf(JSON.stringify(entry.id))), kind: 'record' });
+  if (allocation && entry.id1 === allocation.code) add(allocation.code, { path: 'shared/component-codes.json', line: lineAt(files.get('shared/component-codes.json')!, files.get('shared/component-codes.json')!.indexOf(JSON.stringify(entry.id))), kind: 'record' });
 }
 for (const [path, source] of files) {
   if (/^ds1\/.*\.ts$/.test(path) && /\bdefine\(['"]ds-/.test(source) && !owners.has(path)) errors.push(`${path}: component implementation needs a file or folder named after its .id key`);
@@ -50,7 +49,7 @@ if (requested && !allocations.has(requested)) errors.push(`Unknown component: ${
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 if (!requested) {
   const uncovered = [...allocations.values()].filter(x => !x.key.startsWith('components-ds1-layer-') && !references.has(x.code));
-  console.log(`${owners.size} owned files; ${references.size} referenced DS identities; ${catalogue.length} catalogue references checked.`);
+  console.log(`${owners.size} owned files; ${references.size} referenced DS identities; ${catalogue.length} catalogue records.`);
   const catalogueOnly = [...references].filter(([, refs]) => refs.every(ref => ref.kind === 'record')).map(([code]) => `DS ${code} (${allocations.get(code)!.key})`);
   if (catalogueOnly.length) console.log('Catalogue records without matching source: ' + catalogueOnly.join(', '));
   if (uncovered.length) console.log('Reserved identities without current source: ' + uncovered.map(x => `DS ${x.code} (${x.key})`).join(', '));

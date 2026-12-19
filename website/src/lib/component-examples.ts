@@ -433,7 +433,7 @@ calendar.events = [
     html: `<ds-card href="#lists" tone="sharp" width="14" height="18" media="center">
   <span slot="label">Lists</span>
   <span slot="title">Everything on one grid</span>
-  <span slot="media" style="display:block;width:calc(var(--ds-unit) * 10);height:calc(var(--ds-unit) * 10);border-radius:var(--ds-radius);background:var(--ds-zenith-blue)"></span>
+  <span slot="media" style="display:block;width:calc(var(--ds-unit) * 10);height:calc(var(--ds-unit) * 10);background:var(--ds-zenith-blue)"></span>
 </ds-card>`,
     height: 420,
   },

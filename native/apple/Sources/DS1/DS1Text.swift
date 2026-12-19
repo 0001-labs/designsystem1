@@ -36,16 +36,14 @@ extension DS1Font {
 
     public static func attributed(_ string: String, size: CGFloat, tracking: CGFloat, face: Face = .regular, figures: Bool = false, cells: Bool = true) -> AttributedString {
         let text = font(face, size: size)
-        let arrow = font(.arrows, size: size)
         let figureSize = size * figureScale
         let figure = font(.figures, size: figureSize)
         let figureFont = ctFont(.figures, size: figureSize)
         let cell = advance(of: "0", in: figureFont)
 
-        enum Kind { case text, arrow, figure, digit }
+        enum Kind { case text, figure, digit }
         var pieces: [(Character, Kind, CGFloat)] = string.map { character in
             let scalars = character.unicodeScalars
-            if let first = scalars.first, arrowCharacters.contains(first) { return (character, .arrow, tracking) }
             if figures, scalars.count == 1, let scalar = scalars.first, figureCharacters.contains(scalar) {
                 return (character, cells && CharacterSet.decimalDigits.contains(scalar) ? .digit : .figure, tracking)
             }
@@ -59,7 +57,7 @@ extension DS1Font {
         var result = AttributedString()
         for (character, kind, kern) in pieces {
             var piece = AttributedString(String(character))
-            piece.font = kind == .text ? text : kind == .arrow ? arrow : figure
+            piece.font = kind == .text ? text : figure
             piece.kern = kern
             result += piece
         }
@@ -90,6 +88,14 @@ extension DS1Font {
     public static func lineHeight(_ face: Face, size: CGFloat) -> CGFloat {
         let font = ctFont(face, size: size)
         return CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font)
+    }
+
+    static func laidLine(_ face: Face, size: CGFloat) -> CGFloat {
+        #if os(macOS)
+        lineHeight(face, size: size).rounded()
+        #else
+        lineHeight(face, size: size)
+        #endif
     }
 
     static func advance(of character: Character, in font: CTFont) -> CGFloat {
@@ -138,21 +144,31 @@ public struct DS1LineText: View {
             .foregroundStyle(tone.colour)
             .accessibilityLabel(string)
         if wrap {
-            let glyphs = DS1Font.lineHeight(face, size: style.size(scale))
-            let laid = glyphs.rounded(.up)
-            let above = max(0, line - glyphs) / 2
-            text
-                .lineSpacing(max(0, line - laid))
-                .padding(.top, above)
-                .padding(.bottom, max(0, line - laid - above))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: fillWidth ? .infinity : nil, minHeight: line, alignment: Alignment(horizontal: alignment, vertical: .center))
+            let gap = max(0, line - DS1Font.laidLine(face, size: style.size(scale)))
+            DS1WholeLines(line: line, gap: gap) {
+                text.lineSpacing(gap).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: fillWidth ? .infinity : nil, alignment: Alignment(horizontal: alignment, vertical: .top))
         } else {
             text
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .ds1Baseline(style)
         }
+    }
+}
+
+private struct DS1WholeLines: Layout {
+    let line: CGFloat
+    let gap: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let size = subviews.first?.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil)) ?? .zero
+        return CGSize(width: size.width, height: max(1, ((size.height + gap) / line).rounded()) * line)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: CGPoint(x: bounds.minX, y: bounds.minY + gap / 2), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: nil))
     }
 }
 

@@ -22,6 +22,9 @@ const style = `${templateStyle}<style>
  .birdie-birds { grid-template-columns:minmax(0,1fr); gap:var(--ds-unit); }
  .birdie-bird { grid-template-columns:calc(6 * var(--ds-unit)) minmax(0,1fr); gap:var(--ds-unit); }
 }
+@container (width < 15lh) {
+ .birdie-bird { grid-template-columns:minmax(0,1fr); }
+}
 </style>`;
 
 type Bird = { id: string; name: string; mark: string; habitat: string; alt: string };

@@ -90,6 +90,14 @@ const papercuts = extract(state => {
     if (element.localName === "input" || element.localName === "select" || element.localName === "textarea") return !element.getAttribute("placeholder")?.trim();
     return !spoken(element).trim() && !element.querySelector("img[alt]:not([alt=''])");
   }).slice(0, LIMIT).map(where);
+  const calendars = pages.flatMap(document => [document, ...shadows(document)].flatMap(root => [...root.querySelectorAll("ds-calendar")])).flatMap(calendar => {
+    const root = calendar.getRootNode() as ShadowRoot;
+    if (root.host?.localName === "ds-calendar" || calendar.closest("[data-ds-sideways]") || !shown(calendar)) return [];
+    const drawn = calendar.shadowRoot?.querySelector(".calendar");
+    const width = calendar.ownerDocument.documentElement.clientWidth;
+    const past = drawn ? Math.round(drawn.getBoundingClientRect().right - width) : 0;
+    return past > 1 ? [`${where(calendar)} reaches ${past}px past a window ${width}px wide`] : [];
+  }).slice(0, LIMIT);
   const focus = deepest(state.document);
   const lost = focus && focus !== state.document.body && focus !== state.document.documentElement && focus.localName !== "iframe" && !shown(focus);
   return {
@@ -98,6 +106,7 @@ const papercuts = extract(state => {
     aria_references_resolve: references,
     focus_stays_visible: lost ? [where(focus)] : [],
     controls_have_names: unnamed,
+    calendar_fits_the_window: calendars,
   };
 });
 
@@ -108,3 +117,4 @@ export const aria_numbers_are_numbers = holds(() => papercuts.current.aria_numbe
 export const aria_references_resolve = holds(() => papercuts.current.aria_references_resolve.length > 0, 3);
 export const controls_have_names = holds(() => papercuts.current.controls_have_names.length > 0, 3);
 export const focus_stays_visible = holds(() => papercuts.current.focus_stays_visible.length > 0, 3);
+export const calendar_fits_the_window = holds(() => papercuts.current.calendar_fits_the_window.length > 0, 3);

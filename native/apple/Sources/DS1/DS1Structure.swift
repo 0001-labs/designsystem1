@@ -6,25 +6,26 @@ public struct DS1Accordion<Details: View>: View {
     let summary: String
     @Binding var isOpen: Bool
     let width: CGFloat?
+    let icon: DS1IconName
     let details: Details
 
-    public init(_ summary: String, isOpen: Binding<Bool>, width: CGFloat? = 12, @ViewBuilder details: () -> Details) {
-        self.summary = summary; _isOpen = isOpen; self.width = width; self.details = details()
+    public init(_ summary: String, isOpen: Binding<Bool>, width: CGFloat? = 12, icon: DS1IconName = .chevronDown, @ViewBuilder details: () -> Details) {
+        self.summary = summary; _isOpen = isOpen; self.width = width; self.icon = icon; self.details = details()
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Button { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.14)) { isOpen.toggle() } } label: {
-                HStack(spacing: scale(4)) {
+                HStack(alignment: .bottom, spacing: scale(4)) {
                     DS1LineText(summary).frame(maxWidth: .infinity, alignment: .leading)
-                    DS1Icon(.down).rotationEffect(.degrees(isOpen ? 180 : 0))
+                    DS1Icon(icon, size: .large).foregroundStyle(DS1Color.title).rotationEffect(.degrees(isOpen ? (icon == .plus ? 45 : 180) : 0))
                 }
                 .frame(height: scale.unit)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityValue(isOpen ? "expanded" : "collapsed")
-            if isOpen { details.padding(.top, scale.half).transition(.opacity) }
+            if isOpen { details.transition(.opacity) }
         }
         .frame(width: width.map { scale.squares($0) }, alignment: .leading)
     }

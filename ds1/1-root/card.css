@@ -117,8 +117,11 @@
 
 .ds-card .ds-card__media > :is(img, picture, video, canvas, svg) {
   filter: var(--ds-image-filter, none);
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+}
+
+.ds-card .ds-card__media > * {
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
 }
 
 .ds-card__media--center {

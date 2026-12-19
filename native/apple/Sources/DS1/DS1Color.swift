@@ -79,3 +79,26 @@ extension View {
         environment(\.ds1Paper, paper)
     }
 }
+
+extension DS1Color {
+    public static func contrast(_ a: DS1Color, _ b: DS1Color, paper: DS1Color = .paper, dark: Bool) -> Double {
+        func solid(_ colour: DS1Color) -> (Double, Double, Double) {
+            let c = colour.value(dark: dark), p = paper.value(dark: dark)
+            return (c.red * c.opacity + p.red * (1 - c.opacity), c.green * c.opacity + p.green * (1 - c.opacity), c.blue * c.opacity + p.blue * (1 - c.opacity))
+        }
+        func luminance(_ rgb: (Double, Double, Double)) -> Double {
+            func linear(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+            return 0.2126 * linear(rgb.0) + 0.7152 * linear(rgb.1) + 0.0722 * linear(rgb.2)
+        }
+        let (x, y) = (luminance(solid(a)), luminance(solid(b)))
+        return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+    }
+
+    public static func readable(_ preferred: DS1Color, on fills: [DS1Color], paper: DS1Color = .paper, dark: Bool) -> DS1Color? {
+        let worst = { (ink: DS1Color) in fills.map { contrast(ink, $0, paper: paper, dark: dark) }.min() ?? .infinity }
+        if worst(preferred) >= 4.5 { return preferred }
+        let (black, white) = (DS1Color(0x000000), DS1Color(0xffffff))
+        let best = worst(black) >= worst(white) ? black : white
+        return worst(best) >= 4.5 ? best : nil
+    }
+}

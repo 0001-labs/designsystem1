@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.57",
+  "version": "0.6.58",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -148,7 +148,8 @@
     "package:check": "node scripts/check-public-package.mjs",
     "visual-kit:build": "node packages/visual-kit/build.mjs",
     "native:build": "vp run native:tokens && cd native/apple && swift build && swift test",
-    "components:check": "vp exec tsx scripts/component-ownership.ts && vp exec tsx scripts/write-component-ids.ts --check",
+    "components:check": "vp exec tsx scripts/component-ownership.ts && vp exec tsx scripts/check-id.ts",
+    "id": "vp exec tsx scripts/check-id.ts --write",
     "templates:check": "tsx scripts/check-templates.ts",
     "components:find": "vp exec tsx scripts/component-ownership.ts"
   },

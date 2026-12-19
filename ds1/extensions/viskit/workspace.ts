@@ -50,7 +50,7 @@ export const workspaceStyles = css`
   .ws-claude .ws-tab .ico { width:18px; height:18px; }
   .ws-favicon { flex:none; width:14px; height:14px; border-radius:3px; background:var(--ws-accent); }
   .ws-claude .ws-url { display:block; height:30px; line-height:30px; border-radius:15px; background:var(--ws-main); }
-  .ws-avatar { display:grid; place-items:center; flex:none; width:22px; height:22px; border-radius:50%; background:var(--ws-accent); color:#fff; font-size:11px; font-weight:600; }
+  .ws-avatar { display:grid; place-items:center; flex:none; width:22px; height:22px; border-radius:50%; background:var(--ds-sharp-blue, #594dff); color:#fff; font-size:11px; font-weight:600; }
   .ws-title { border-bottom:1px solid var(--ws-line); padding-left:16px; }
   .ws-title strong { font-weight:500; }
   .ws-thread { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:16px; padding:20px 24px; font-size:14px; line-height:22px; }

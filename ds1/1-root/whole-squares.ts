@@ -1,4 +1,5 @@
 import type { LitElement, ReactiveController } from "lit";
+import { adoptSheet } from "./adopt-sheet";
 
 const HOST = ":host(:not(#_))";
 const SQUARE = "[data-ds-square]{position:absolute;width:0;height:var(--ds-unit);visibility:hidden;pointer-events:none}";
@@ -60,11 +61,8 @@ export class WholeSquares implements ReactiveController {
     const root = this.host.renderRoot as ShadowRoot;
     if (this.#square.parentNode !== root) root.prepend(this.#square);
     if (!this.#sheet || !root.adoptedStyleSheets.includes(this.#sheet)) {
-      const view = root.ownerDocument.defaultView as (Window & typeof globalThis) | null;
-      if (!view?.CSSStyleSheet) return;
-      const sheet = new view.CSSStyleSheet();
-      sheet.replaceSync(this.#squares ? squaresSheet(this.#squares) : SQUARE);
-      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+      const sheet = adoptSheet(root, this.#squares ? squaresSheet(this.#squares) : SQUARE);
+      if (!sheet) return;
       this.#sheet = sheet;
     }
     this.#refresh();

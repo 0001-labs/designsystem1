@@ -32,9 +32,7 @@ The stylesheet stays the reference, and nothing in the native package is typed b
 
 ## Arrows in SwiftUI
 
-Use `DS1LineText("26.2% → 5.5%")` or `Text(DS1Font.attributed(label, scale: scale, face: .compressed))`. All four text styles assign the bundled Inter face to the arrows at the surrounding point size. The original string stays intact.
-
-A SwiftUI `.font` modifier applies one face to the whole view. A button style cannot read a caller’s label to change individual characters. Use attributed text for custom labels. Field prompts use attributed text, but a live `Binding<String>` cannot hold font runs. Per-character fonts during editing require an attributed editor that preserves the selection. System menus may also discard label styling.
+Every `DS1Font` face leaves the arrows to the bundled Inter subset, as `unicode-range` does on the web: Core Text draws them in Inter at the surrounding point size, in `DS1LineText`, a plain `Text` and a button label. Fields get the same font; their editing view is drawn by the system. `.ds1Scaled()` sets the regular face for everything inside it, so `Text("26.2% → 5.5%")` needs nothing more. Only a view given a font from outside `DS1Font` keeps that font's arrows. System menus may also discard label styling.
 
 ## The pieces
 

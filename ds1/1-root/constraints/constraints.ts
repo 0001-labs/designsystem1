@@ -9,6 +9,7 @@ import { PHONE_WIDTH, READABLE_SCALE, WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, w
 import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
+import { arrowTexts, inspectArrowFaces } from './arrow-face';
 
 export type Finding = { element: Element; message: string; review?: boolean };
 
@@ -36,6 +37,7 @@ const styleOf = (element: Element) => (element.ownerDocument.defaultView ?? wind
 function windows(root: ParentNode) {
   return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless]), ds-app-chrome:is([kind=macos], [kind=macos-compact], [kind=safari], [kind=chrome], [kind=edge], [kind=figma], [kind=codex], [kind=claude])')).flatMap(element => {
     const frame = element.localName === 'ds-window' ? element : element.parentElement;
+    if (frame !== element && frame?.childElementCount === 1) return [];
     const fitted = frame?.hasAttribute('data-fitted') && frame.shadowRoot?.querySelector('[part=frame]');
     const box = (fitted || frame)?.getBoundingClientRect();
     return frame && box?.width && box.height ? [{ frame, box }] : [];
@@ -105,7 +107,7 @@ function drawn(root: ParentNode) {
   });
 }
 
-const SIDEWAYS_BY_DESIGN = '.ds-carousel__track, .ds-carousel, ds-carousel, .ds-table-scroll, .ds-table, ds-table, table, pre';
+const SIDEWAYS_BY_DESIGN = '.ds-carousel__track, .ds-carousel, ds-carousel, .ds-table-scroll, .ds-table, ds-table, table, pre, [data-ds-sideways]';
 
 function sidewaysScrollers(root: ParentNode) {
   return Array.from(root.querySelectorAll<HTMLElement>('body *')).filter(element =>
@@ -144,6 +146,7 @@ function tableType(root: ParentNode) {
 
 function designPage(root: ParentNode) {
   const page = root.querySelector<HTMLElement>('html');
+  if (page && page.ownerDocument.readyState !== 'complete') return null;
   return page && (page.matches('[data-design-system="1"], [data-desktop-aligned]') || page.querySelector('ds-app, ds-view, ds-page') || styleOf(page).getPropertyValue('--ds-grid-unit')) ? page : null;
 }
 
@@ -316,6 +319,15 @@ export const constraints: Constraint[] = [
     measures: ['heading or table header', 'headings and table headers'],
     count: root => wordHeaders(root).length,
     inspect: inspectWordWrap,
+  },
+  {
+    code: 'text.arrow-face',
+    rule: 'Arrows such as → ← ↑ ↓ are drawn in Inter in every design, never in the condensed, serif or mono face around them: every font stack starts with "Inter Arrows".',
+    why: 'The text faces draw their own arrows at other weights, widths and heights, so the same arrow would change with each design. Inter Arrows covers only the arrow blocks, so it leaves every other letter to the face after it. Generated content and field values count too.',
+    components: ['ds-text'],
+    measures: ['piece of text with an arrow', 'pieces of text with arrows'],
+    count: root => arrowTexts(root).length,
+    inspect: inspectArrowFaces,
   },
   {
     code: 'color.text-contrast',
@@ -502,16 +514,24 @@ export const constraints: Constraint[] = [
   },
   {
     code: 'carousel.sideways-scroll',
-    rule: 'Only a carousel scrolls pieces sideways: pieces wider than their column stand in a carousel strip or stack, and nothing else scrolls sideways but a table, a block of code or a matrix in its own frame.',
+    rule: 'Only a carousel scrolls pieces sideways: pieces wider than their column stand in a carousel strip or stack, and nothing else scrolls sideways but a table, a block of code, or a timeline or matrix in its own frame marked data-ds-sideways that keeps the sideways scroll to itself.',
     why: 'A box given overflow auto to keep a page in its window hides what is past its edge with nothing to say it is there, no snap and no controls, and a phone slides it where a finger meant to scroll down; make it a ds-carousel strip (slide-width="auto") or stack it.',
     components: ['ds-carousel'],
     measures: ['box that scrolls sideways', 'boxes that scroll sideways'],
     count: root => sidewaysScrollers(root).length,
     inspect(root) {
-      return sidewaysScrollers(root).filter(element => !element.closest(SIDEWAYS_BY_DESIGN)).map(element => ({
-        element,
-        message: `It holds ${px(element.scrollWidth)} of pieces in ${px(element.clientWidth)} and scrolls them sideways; only a carousel does that.`,
-      }));
+      return sidewaysScrollers(root).flatMap(element => {
+        if (element.matches('[data-ds-sideways]')) {
+          return /contain|none/.test(styleOf(element).overscrollBehaviorX) ? [] : [{
+            element,
+            message: 'It scrolls sideways by design; give it overscroll-behavior-x: contain so the sideways scroll stops at its edge and never moves the page.',
+          }];
+        }
+        return element.closest(SIDEWAYS_BY_DESIGN) ? [] : [{
+          element,
+          message: `It holds ${px(element.scrollWidth)} of pieces in ${px(element.clientWidth)} and scrolls them sideways; only a carousel does that.`,
+        }];
+      });
     },
   },
 ];

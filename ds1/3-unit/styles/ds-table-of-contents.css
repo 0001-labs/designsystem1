@@ -38,4 +38,4 @@ a:hover, ::slotted(a:hover) { color: var(--ds-text-color); text-decoration: unde
 a[aria-current], ::slotted(a[aria-current]) {
   color: var(--ds-toc-current-color, light-dark(var(--ds-sharp-blue), var(--ds-palette-sharp-300, var(--ds-text-color))));
 }
-a:focus-visible, ::slotted(a:focus-visible) { outline: 1px solid var(--ds-focus-ring); outline-offset: 1px; }
+a:focus-visible, ::slotted(a:focus-visible) { outline: none; text-decoration: underline solid currentColor 2px; text-underline-offset: 2px; }

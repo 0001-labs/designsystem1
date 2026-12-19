@@ -232,7 +232,7 @@ render();`,
 .console-commit > :nth-child(3) { order:2; grid-column:1 / -1; }
 .console-service { display:grid; grid-template-columns:minmax(0,1fr) calc(5 * var(--ds-unit)) calc(4 * var(--ds-unit)); column-gap:var(--ds-unit); align-items:end; min-height:var(--ds-unit); }
 .console-service > ds-text:nth-child(2) { justify-self:end; }
-@container (width < 30lh) { .console-service { grid-template-columns:minmax(0,1fr) calc(3 * var(--ds-unit)) calc(3 * var(--ds-unit)); column-gap:calc(var(--ds-unit) / 2); } }
+@container (width < 30lh) { .console-service { grid-template-columns:minmax(0,1fr) calc(3 * var(--ds-unit)) calc(4 * var(--ds-unit)); column-gap:calc(var(--ds-unit) / 2); } }
 @container (width >= 50lh) {
  .console-commit { grid-template-columns:calc(5 * var(--ds-unit)) minmax(0,1fr) calc(8 * var(--ds-unit)) calc(4 * var(--ds-unit)); }
  .console-commit > :nth-child(n) { order:0; grid-column:auto; }

@@ -27,6 +27,7 @@ for (const asset of [...bezels, ...status]) {
   await writeFile(resolve(out, file), bytes);
 }
 await copyFile(resolve(here, 'index.html'), resolve(out, 'visual-kit.html'));
+await copyFile(resolve(here, 'orders.html'), resolve(out, 'orders.html'));
 console.log(`VisKit: ${bezels.length} verified bezels in the owner-only preview.`);
 
 const resources = resolve(dist, 'resources');

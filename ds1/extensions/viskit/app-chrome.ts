@@ -1,7 +1,8 @@
-import { LitElement, adoptStyles, css, html, nothing, type CSSResult, type PropertyValues, type TemplateResult } from 'lit';
+import { LitElement, css, html, nothing, type CSSResult, type PropertyValues, type TemplateResult } from 'lit';
 import { instagramFrame, instagramFrameStyles } from './instagram-frame';
 import { isWorkspace, workspaceFrame, workspaceFrameStyles, type WorkspaceKind } from './workspace-frame';
 import { define } from '../../1-root/define';
+import { adoptSheet } from '../../1-root/adopt-sheet';
 import '../../2-core/ds-icon';
 import { browserStyles } from './browser-styles';
 import { mobileChromeStyles, cellularSignal } from './mobile-chrome';
@@ -84,7 +85,7 @@ export class DsAppChrome extends LitElement {
     .compact .lights button { flex:none; width:calc(10px * var(--compact-scale)); height:calc(10px * var(--compact-scale)); border:0; background:color-mix(in srgb,currentColor 18%,transparent); }
     .compact .title { flex:initial; max-width:calc(100% - 120px * var(--compact-scale)); padding:0 calc(4px * var(--compact-scale)); font-weight:400; color:inherit; text-decoration:none; border-radius:calc(4px * var(--compact-scale)); }
     .compact a.title:hover { background:color-mix(in srgb,currentColor 8%,transparent); }
-    .compact a.title:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+    .compact a.title:focus-visible { outline:none; text-decoration:underline solid currentColor 2px; text-underline-offset:2px; }
     :host([appearance=dark]) .compact { --ds-window-chrome-background:#292a2d; --ds-window-chrome-color:#efefef; }
     .native { height:38px; display:flex; align-items:center; border-bottom:1px solid var(--chrome-line); }
     .title { text-align:center; flex:1; padding-right:72px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:600; }
@@ -109,6 +110,7 @@ export class DsAppChrome extends LitElement {
   `, browserStyles, mobileChromeStyles, instagramFrameStyles, workspaceFrameStyles];
   private drawIcon?: typeof import('./browser-icons').browserIcon;
   private overlay?: Overlay;
+  private overlaySheet?: CSSStyleSheet;
   private overlayFor?: () => Promise<Overlay>;
   private overlayLoading?: Promise<void>;
   private stageObserver?: ResizeObserver;
@@ -121,7 +123,7 @@ export class DsAppChrome extends LitElement {
     if (!load) return;
     const loading: Promise<void> = this.overlayLoading = load().then((overlay) => {
       if (this.overlayFor !== load) return;
-      adoptStyles(this.renderRoot as ShadowRoot, [...DsAppChrome.elementStyles, overlay.styles]);
+      this.overlaySheet = adoptSheet(this.renderRoot as ShadowRoot, overlay.styles.cssText, this.overlaySheet);
       this.overlay = overlay;
       this.requestUpdate();
     }).catch(() => {

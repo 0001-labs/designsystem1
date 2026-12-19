@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { define } from '../../1-root/define';
 import { handheldFrame } from '../../1-root/page-scale';
+import { NARROWEST_PHONE, PHONE_WIDTH, READABLE_SCALE } from '../../1-root/constraints/window-shape';
 import { bezelById, screenGeometry } from './bezels';
 import './app-chrome';
 const BROWSER_HEIGHT = 49;
@@ -52,10 +53,12 @@ export class DsDeviceBezel extends LitElement {
     const b=bezelById(this.device);
     if(!b||!this.assetBase)return html`<div class="missing" role="status">${b?'Set asset-base to your licensed bezel artwork.':'Unknown device bezel.'}</div>`;
     const g=screenGeometry(b,this.measuredWidth);
+    const small=!this.responsive&&g.scale<READABLE_SCALE&&g.width>NARROWEST_PHONE&&typeof matchMedia==='function'&&matchMedia(`(max-width: ${PHONE_WIDTH}px)`).matches;
+    const k=small?g.width/NARROWEST_PHONE:1;
     const compact=this.responsive && !this.staticFrame && this.measuredWidth>0 && this.measuredWidth<320;
     if(compact){g.left=3;g.top=3;g.scale=Math.max(0,this.measuredWidth-6)/g.width;}
     const aspectRatio=compact?`${this.measuredWidth} / ${6+g.height*g.scale}`:`${b.width} / ${b.height}`;
-    const screenStyle={left:g.left+'px',top:g.top+'px',width:g.width*(this.responsive?g.scale:1)+'px',height:g.height*(this.responsive?g.scale:1)+'px',borderRadius:(compact?29:b.screen.radius*(this.responsive?g.scale:1))+'px',transform:this.responsive?'none':`scale(${g.scale})`};
+    const screenStyle={left:g.left+'px',top:g.top+'px',width:g.width*(this.responsive?g.scale:1)/k+'px',height:g.height*(this.responsive?g.scale:1)/k+'px',borderRadius:(compact?29:b.screen.radius*(this.responsive?g.scale:1)/k)+'px',transform:this.responsive?'none':`scale(${g.scale*k})`};
     const chromeStyle=this.responsive?`width:${g.width}px;transform:scale(${g.scale});`:'';
     const path=this.assetBase.replace(/\/?$/,'/')+b.asset.split('/').pop();
     return html`<div class=${compact?'device compact':'device'} style=${styleMap({aspectRatio})}><div class=${this.browser==='safari'?'screen with-browser':'screen'} part="screen" style=${styleMap(screenStyle)}>${this.status?html`<div class="status-wrap" style=${this.responsive?`height:${statusHeight(b.kind)*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} .kind=${b.kind==='phone'?'ios':'ipados'} .time=${this.time} .network=${this.network} .battery=${this.battery} .dualSim=${this.dualSim} .appearance=${this.appearance} .assetBase=${this.chromeAssets}></ds-app-chrome></div>`:nothing}<div class="content" part="viewport" ?inert=${this.staticFrame}><slot @slotchange=${this.nameFrames}></slot></div>${this.browser==='safari'?html`<div class="browser" style=${this.responsive?`height:${BROWSER_HEIGHT*g.scale}px;bottom:${HOME_HEIGHT*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} kind="safari-ios" .address=${this.address} .appearance=${this.appearance} .interactive=${this.interactive&&!this.staticFrame}></ds-app-chrome></div>`:nothing}<div class="home" aria-hidden="true"></div></div><img class="art" loading="lazy" decoding="async" src=${path} alt="" width=${b.width} height=${b.height} @error=${()=>this.dispatchEvent(new CustomEvent('bezel-error',{detail:{device:b.id},bubbles:true,composed:true}))}></div>`;

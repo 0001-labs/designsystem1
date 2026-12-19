@@ -1,5 +1,6 @@
 import { LitElement, html, css, unsafeCSS } from "lit";
 import { define } from "../1-root/define";
+import { adoptSheet } from "../1-root/adopt-sheet";
 import "./styles/ds-color.css";
 import styles from "./styles/ds-color.css?inline";
 import metrics from "../1-root/component-metrics.css?inline";
@@ -19,8 +20,7 @@ export class ColorInput extends LitElement {
     super.connectedCallback();
     const root = this.getRootNode();
     if (root instanceof ShadowRoot && !styledRoots.has(root)) {
-      const sheet = new CSSStyleSheet(); sheet.replaceSync(styles);
-      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+      adoptSheet(root, styles);
       styledRoots.add(root);
     }
   }
