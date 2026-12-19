@@ -18,7 +18,9 @@ Before it works out a scale, the module decides whether the page is on a phone o
 1. **The browser says it is mobile.** The user agent names a phone or tablet: `Mobile`, `Android`, `iPhone`, `iPad`, `iPod`, `Windows Phone`, `Kindle`, `Silk`, `Opera Mini`, `Tablet` and the like.
 2. **Or the screen takes touch and is small enough.** It reports more than one touch point (`navigator.maxTouchPoints > 1`) and the shorter side of the window is at most 820px. An iPad that reports itself as a Mac is caught here when its shorter side is 820px or less, and so is a phone browser asking for the desktop site. A larger iPad in desktop mode, 1024px on its shorter side, counts as a computer.
 
-Either one makes it a phone or a tablet: the page scales, and the root gets `data-mobile`. Otherwise the root gets `data-desktop-aligned` and the desktop scale. A touch-screen laptop whose window is wider and taller than 820px stays a computer, and so does a computer's window made as narrow as a phone's.
+3. **Or it is the screen in a [Device Bezel](/extensions/viskit/#device-bezels).** An iframe named `ds1-handheld` counts as a phone; the bezel names its own, so the app inside draws at the phone's scale on a computer too.
+
+Any one makes it a phone or a tablet: the page scales, and the root gets `data-mobile`. Otherwise the root gets `data-desktop-aligned` and the desktop scale. A touch-screen laptop whose window is wider and taller than 820px stays a computer, and so does a computer's window made as narrow as a phone's.
 
 The check runs again with every resize and turn, so a tablet's split-screen view is decided afresh. The scale itself never tells a phone from a tablet; both follow the same rule, and only the cap at 2 sets a tablet apart.
 

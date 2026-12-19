@@ -71,8 +71,11 @@ export function alignedGrid(width: number, height: number, snap: ScalingSnap = f
   return { factor, columns: count, rows, top };
 }
 
+export const handheldFrame = "ds1-handheld";
+
 export function detectMobileDevice(): boolean {
   if (typeof navigator === "undefined" || typeof window === "undefined") return false;
+  if (window.parent !== window && window.name === handheldFrame) return true;
   const agent = navigator.userAgent || navigator.vendor || "";
   const byAgent = /Mobile|Android|iP(ad|hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)|Windows Phone|Phone|Tablet/i.test(agent);
   const touch = (navigator.maxTouchPoints || 0) > 1;

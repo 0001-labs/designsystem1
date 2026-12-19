@@ -3,12 +3,28 @@ import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { constraints } from "../ds1/1-root/constraints/constraints";
 import { appFrame } from "../ds1/extensions/viskit/app-frame";
+import { detectMobileDevice, handheldFrame } from "../ds1/1-root/page-scale";
 import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { hideHeaderOnScroll } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
+
+test("an app in a phone frame on a computer takes the phone scale", () => {
+  const host = globalThis as unknown as { window?: unknown; navigator?: unknown };
+  const saved = { window: host.window, navigator: Object.getOwnPropertyDescriptor(globalThis, "navigator") };
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { userAgent: "Macintosh", maxTouchPoints: 0 } });
+  const frame = (name: string, framed = true) => { const view = { name, innerWidth: 440, innerHeight: 897 } as { parent?: unknown }; view.parent = framed ? {} : view; host.window = view; return detectMobileDevice(); };
+  try {
+    assert.equal(frame(handheldFrame), true);
+    assert.equal(frame(""), false);
+    assert.equal(frame(handheldFrame, false), false);
+  } finally {
+    host.window = saved.window;
+    if (saved.navigator) Object.defineProperty(globalThis, "navigator", saved.navigator);
+  }
+});
 
 test("a showcase uses the app alone, with no invented controls or inline replicas", () => {
   const rule = constraints.find(item => item.code === "showcase.real-app")!;

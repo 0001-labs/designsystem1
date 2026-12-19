@@ -172,7 +172,7 @@ The catalogue includes 20 colour variants: iPhone 17 Pro Max, iPhone 17 Pro, iPh
 </ds-device-bezel>
 ```
 
-`BEZELS` exports each artwork size, screen rectangle and source node. `screenGeometry` scales the viewport uniformly without changing its logical app dimensions. `asset-base` names the folder containing the artwork filenames in the catalogue. `chrome-assets` optionally supplies the separately licensed status icons. `appearance` changes the screen surroundings; `browser="safari"` adds the mobile toolbar. Set the `status` JavaScript property to `false` when the app content already includes a status bar.
+`BEZELS` exports each artwork size, screen rectangle and source node. `screenGeometry` scales the viewport uniformly without changing its logical app dimensions. `asset-base` names the folder containing the artwork filenames in the catalogue. `chrome-assets` optionally supplies the separately licensed status icons. `appearance` changes the screen surroundings; `browser="safari"` adds the mobile toolbar. Set the `status` JavaScript property to `false` when the app content already includes a status bar. A slotted iframe without a `name` is named `ds1-handheld` and inserted again, since a browser reads the name only on insertion, so a Design system 1 app inside takes the phone scale, as on a real phone.
 
 The inline example is public and includes the iPhone 17 Pro Max Deep Blue artwork and status icons. The remaining artwork is available in the owner preview through its authenticated asset route. Original artwork is not included in npm. Obtain and use artwork under the source terms; importing it does not grant redistribution rights. Missing artwork is reported explicitly rather than replaced with a different device.
 
