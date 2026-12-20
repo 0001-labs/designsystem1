@@ -4,18 +4,30 @@ export function onChoice(host: Element | null, choose: (value: string) => void):
   });
 }
 
+export function whenNearby<T extends Element>(selector: string, load: (target: T) => void): void {
+  const nearby = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      load(target as T);
+    }
+  }, { rootMargin: '160px' });
+  for (const element of document.querySelectorAll(selector)) nearby.observe(element);
+}
+
 const frames = new Set<HTMLIFrameElement>();
 
 function shareTheme() {
   const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
-  function send(target?: Window | null) {
+  function send(target?: HTMLIFrameElement) {
     const selected = root.dataset.theme;
     const dark = selected === 'dark' || (selected !== 'light' && (root.classList.contains('dark-theme') || (!root.classList.contains('light-theme') && system.matches)));
     const scale = parseFloat(getComputedStyle(root).getPropertyValue('--ds-sf')) || 1;
-    const message = { type: 'ds1-example-theme', theme: dark ? 'dark' : 'light', scale };
-    if (target) target.postMessage(message, location.origin);
-    else for (const frame of frames) frame.contentWindow?.postMessage(message, location.origin);
+    for (const frame of target ? [target] : frames) {
+      const theme = frame.closest('ds-window[appearance]')?.getAttribute('appearance') || (dark ? 'dark' : 'light');
+      frame.contentWindow?.postMessage({ type: 'ds1-example-theme', theme, scale }, location.origin);
+    }
   }
   let pending = false;
   const refresh = () => {
@@ -25,7 +37,7 @@ function shareTheme() {
   };
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.data?.type !== 'ds1-example-ready') return;
-    for (const frame of frames) if (event.source === frame.contentWindow) send(frame.contentWindow);
+    for (const frame of frames) if (event.source === frame.contentWindow) send(frame);
   });
   new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   system.addEventListener('change', refresh);
@@ -39,7 +51,7 @@ export function followPageTheme(frame: HTMLIFrameElement): void {
   if (frames.has(frame)) return;
   sendTheme ??= shareTheme();
   frames.add(frame);
-  const update = () => sendTheme(frame.contentWindow);
+  const update = () => sendTheme(frame);
   frame.addEventListener('load', update);
   if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.URL !== 'about:blank') update();
 }

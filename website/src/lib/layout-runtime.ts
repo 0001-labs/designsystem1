@@ -1,11 +1,9 @@
 import './example-preferences';
+import { startScaling } from '../../../ds1/1-root/device';
+import { configureI18n, setLanguage } from '../../../ds1/1-root/i18n';
 import { loadComponents } from './doc-elements';
 import type { GridLineChart } from '../../../ds1/2-core/ds-chart';
 
-const [{ startScaling }, { configureI18n, setLanguage }] = await Promise.all([
-  import('../../../ds1/1-root/device'),
-  import('../../../ds1/1-root/i18n'),
-]);
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true, ...(document.documentElement.lang === 'en' ? {} : { langTarget: false as const }) });
 setLanguage('en');
 

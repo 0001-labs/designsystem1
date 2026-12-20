@@ -4,8 +4,9 @@
   figure { margin: 0 0 var(--site-unit); min-width: 0; }
   .platform-fit { max-width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--ds-line); }
   .window-example { width: 100%; }
-  .chrome-example { width: 100%; background: white; color: black; }
+  .window-example > a, .chrome-example { color: var(--ds-black); background: var(--ds-white); }
+  .chrome-example { width: 100%; }
   .chrome-example.phone { max-width: 393px; }
-  .chrome-example[data-appearance="dark"] { background: #1c1c1e; color: white; }
+  .window-example[appearance="dark"] > a, .chrome-example[data-appearance="dark"] { color: var(--ds-white); background: var(--ds-window-paper, var(--ds-black)); }
   figcaption { display:flex; align-items:center; justify-content:space-between; }
   @media (max-width: 600px) { .platform-fit { aspect-ratio: auto !important; } }
