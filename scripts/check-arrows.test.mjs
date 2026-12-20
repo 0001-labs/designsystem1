@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import test from 'node:test';
 import { build } from 'esbuild';
 import sync from '../sync.exports.mjs';
@@ -55,4 +58,35 @@ test('tokens alone include the face, file and licence, even without studio fonts
   assert.ok(files['fonts/Inter-LICENSE.md']);
   assert.doesNotMatch(portableArrows(face), /url\(["']?\./);
   assert.match(portableArrows(face), /data:font\/woff2/);
+});
+
+test('consumer updates reject drift before writing and keep the ID floor', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'design-check-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  assert.equal(spawnSync('git', ['init', '-q'], { cwd }).status, 0);
+  const file = join(cwd, 'café.astro');
+  const baseline = join(cwd, 'ds1-check.json');
+  const update = () => spawnSync(process.execPath, [resolve('ds1/check/consumer.mjs'), '--update'], { cwd, encoding: 'utf8' });
+  const view = '<ds-app data-id1="pgAbCd"></ds-app>';
+  writeFileSync(file, view + '<button>Open</button>');
+  assert.equal(update().status, 0);
+  assert.equal(JSON.parse(readFileSync(baseline))['native controls'], 1);
+  writeFileSync(file, view);
+  assert.equal(update().status, 0);
+  const saved = readFileSync(baseline, 'utf8');
+  for (const [markup, reason] of [
+    [view + '<input>', /native controls grew/],
+    [view + '<header data-ds-test></header>', /own page chrome grew/],
+    [view + '<footer data-slot="footer"></footer>', /own page chrome grew/],
+    ['<ds-app></ds-app>', /annotations fell/],
+  ]) {
+    writeFileSync(file, markup);
+    const result = update();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, reason);
+    assert.equal(readFileSync(baseline, 'utf8'), saved);
+  }
+  writeFileSync(baseline, '{}');
+  assert.match(update().stderr, /missing limit/);
+  assert.equal(readFileSync(baseline, 'utf8'), '{}');
 });

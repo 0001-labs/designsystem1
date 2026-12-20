@@ -6,17 +6,17 @@ import { typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
 const baselineFile = join(root, 'ds1-check.json');
-const framePart = /\bslot\s*=|\bdata-ds-|\bclass(?:Name)?\s*=[^>]*\bds-(?:header|footer|sidebar|overlay|page|app)(?![a-z0-9])/;
-const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 50_000_000 })
-  .split('\n').filter(path => (typographySource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
+const framePart = /\sslot\s*=\s*["'](?:nav|header|footer|sidebar|actions|brand)["']|\sdata-ds-overlay\s*=\s*["'](?:header|footer)["']|\sclass(?:Name)?\s*=\s*["'](?:[^"']*\s)?ds-(?:header|footer|sidebar|overlay|page|app)(?:__|--|[\s"'])/;
+const files = execFileSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 50_000_000 })
+  .split('\0').filter(path => (typographySource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
 const failures = [];
 const read = pattern => files.filter(path => pattern.test(path)).map(path => {
   const source = readFileSync(join(root, path), 'utf8');
   failures.push(...typographyProblems(path, source));
   return source;
 }).join('\n');
-const css = read(/\.css$/), markup = read(/\.(?:[cm]?[jt]sx?|html)$/), swift = read(/\.swift$/);
-read(/\.(?:astro|vue|svelte|scss|sass|less|svg)$/);
+const css = read(/\.css$/), markup = read(/\.(?:[cm]?[jt]sx?|html?|astro|vue|svelte)$/), swift = read(/\.swift$/);
+read(/\.(?:scss|sass|less|svg)$/);
 const count = (text, pattern) => text.match(pattern)?.length ?? 0;
 const arrows = '\\u{2190}-\\u{21FF}\\u{27F0}-\\u{27FF}\\u{2900}-\\u{297F}\\u{2B00}-\\u{2BFF}';
 const styles = css + markup;
@@ -56,16 +56,20 @@ for (const path of files.filter(path => /\.(?:ya?ml|pbxproj|swift)$/.test(path))
 }
 
 const report = { ...measured, 'id-1 annotations': annotations };
-if (process.argv.includes('--update') && !failures.length) {
+const hasBaseline = existsSync(baselineFile);
+const baseline = hasBaseline ? JSON.parse(readFileSync(baselineFile, 'utf8')) : null;
+if (hasBaseline) {
+  for (const key of Object.keys(report)) {
+    if (!Number.isSafeInteger(baseline?.[key]) || baseline[key] < 0) failures.push(`Invalid or missing limit for ${key}. Restore the recorded count.`);
+  }
+  for (const [key, value] of Object.entries(measured)) if (value > baseline?.[key]) failures.push(`${key} grew from ${baseline[key]} to ${value}. Use a Design system 1 component or token, or add what is missing to Design system 1.`);
+  if (annotations < baseline?.['id-1 annotations']) failures.push(`id-1 annotations fell from ${baseline['id-1 annotations']} to ${annotations}.`);
+}
+for (const failure of failures) console.error('DS1 check: ' + failure);
+if (failures.length) process.exit(1);
+if (process.argv.includes('--update')) {
   writeFileSync(baselineFile, JSON.stringify(report, null, 2) + '\n');
   console.log('DS1 check: baseline written');
   process.exit(0);
 }
-const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')) : null;
-if (baseline) {
-  for (const [key, value] of Object.entries(measured)) if (value > (baseline[key] ?? Infinity)) failures.push(`${key} grew from ${baseline[key]} to ${value}. Use a Design system 1 component or token, or add what is missing to Design system 1.`);
-  if (annotations < (baseline['id-1 annotations'] ?? 0)) failures.push(`id-1 annotations fell from ${baseline['id-1 annotations']} to ${annotations}.`);
-}
-for (const failure of failures) console.error('DS1 check: ' + failure);
-if (failures.length) process.exit(1);
 console.log(baseline ? 'DS1 check: no drift' : 'DS1 check: no baseline yet, run ds1-check --update', JSON.stringify(report));
