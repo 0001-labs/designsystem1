@@ -968,10 +968,10 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     app.cells = snapshots.cells;
     const markdown = markdownScope(root);
     const library = publishedLibrary(root);
-    const tracked = git(root, "ls-files", "-z", "--", ...spec.roots).split("\0").filter(Boolean);
-    const missing = spec.roots.filter(source => !existsSync(join(root, source)) || !tracked.some(file => source === "." || file === source || file.startsWith(source + "/")));
+    const sourcePaths = git(root, "ls-files", "-coz", "--exclude-standard", "--", ...spec.roots).split("\0").filter(Boolean);
+    const missing = spec.roots.filter(source => !existsSync(join(root, source)) || !sourcePaths.some(file => source === "." || file === source || file.startsWith(source + "/")));
     if (missing.length) throw new Error(`Configured source not found: ${missing.join(", ")}.`);
-    const files = tracked.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
+    const files = sourcePaths.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
     const moduleCells = new Map<string, ComponentCell>();
     const moduleEvidence = (path: string): ComponentCell => {
       if (!moduleCells.has(path)) {
@@ -987,10 +987,10 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
       const copy = Object.keys(readLock(root)["Design system 1"]?.files ?? {}).find(path => /(?:^|\/)(?:0-face|1-root)\/tooltips\.ts$/.test(path));
       return copy ? moduleEvidence(copy) : { ...emptyCell(), snapshot: "unverified", current: false, issues: ["No copy of DS1's tooltip script (1-root/tooltips.ts)"] };
     };
-    if (!files.length) throw new Error("No tracked web source was found in the configured scope.");
+    if (!files.length) throw new Error("No web source was found in the configured scope.");
     app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: spec.roots, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
     const roots = rootConnections(root, dsRoot, manifest, direct, installed?.manifest);
-    for (const file of tracked.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
+    for (const file of sourcePaths.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
       roots(file, readFileSync(join(root, file), "utf8"), app.cells);
     }
     const sources = new Map(files.map(file => [file, readFileSync(join(root, file), "utf8")]));
@@ -1062,7 +1062,7 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
         cell.sites.push({ file, line: site.line, tag: site.tag + (site.nativeStyle ? `.${site.nativeStyle}` : site.prose ? "[data-ds-prose]" : ""), kind });
       }
     }
-    for (const [tag, part] of Object.entries(findSharedParts(root, tracked, Object.keys(app.otherCustomElements)))) {
+    for (const [tag, part] of Object.entries(findSharedParts(root, sourcePaths, Object.keys(app.otherCustomElements)))) {
       (app.sharedParts ??= {})[tag] = { uses: app.otherCustomElements[tag]!, ...part };
       delete app.otherCustomElements[tag];
     }
@@ -1100,8 +1100,8 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and View). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",
-      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. Only configured tracked web roots are scanned; native apps, libraries and film recreations remain outside this report.",
-      "Counts are authored source sites in tracked web files, read from the current working tree. A loop counts once. This is not a runtime or production audit; unused tracked source can be included.",
+      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. The scan covers configured web roots. Native apps, libraries and film recreations remain outside this report.",
+      "Counts include tracked web files and new files Git does not ignore. A loop counts once. Unused source can be included.",
       "Markup is read where it is markup: HTML and Astro files, JSX, Lit html templates, strings written into innerHTML, outerHTML, insertAdjacentHTML, React's __html or document.write, and strings that are a whole document. Markup assembled first is followed: a local name's value and later assignments, a function's returned strings, pieces pushed onto an array, and a function another file imports and writes into markup. A plain string or code sample (\"<button>\") is not a site. Markup written into an element created in the same block opens inside it.",
       "Classes and attributes written in code count on an element created in the same lexical block, by document.createElement, an imported h or a local builder: literal className (static parts of a template or concatenation), setAttribute(\"class\") and classList.add; a literal title, data-tooltip, or a table, grid or slider role. A local builder is a function whose first parameter goes straight into document.createElement; calls with a literal tag count like h(), with classes from its options and from the parameter it writes into the class.",
       "Nothing under an element marked data-ds-specimen counts (also set with setAttribute or dataset.dsSpecimen on a created element): it demonstrates native HTML.",
