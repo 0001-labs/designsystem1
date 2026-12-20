@@ -3,6 +3,8 @@
   min-width: 0;
 }
 
+:host([slot="bar"]) { flex: 1 1 auto; }
+
 :host([sticky]),
 :host([hide-on-scroll]) {
   position: sticky;
@@ -56,7 +58,7 @@
 }
 
 .views .ds-header__brand,
-.views [part="actions"] {
+.views [part="actions"]:not([hidden]) {
   display: inline-flex;
   align-items: end;
   min-width: 0;

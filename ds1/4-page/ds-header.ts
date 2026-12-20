@@ -132,7 +132,6 @@ export class Header extends LitElement {
     return this.literal ? value : getText(value) || value;
   }
 
-
   private links(): HTMLAnchorElement[] {
     return [...this.children].filter((child): child is HTMLAnchorElement => child.localName === "a" && !child.hasAttribute("slot"));
   }
@@ -185,11 +184,14 @@ export class Header extends LitElement {
       : this.brand
         ? html`<a class="ds-header__brand" part="brand" href=${this.href || "/"}>${this.words(this.brand)}</a>`
         : html`<slot name="brand" @slotchange=${this.relabel}></slot>`;
-    if (this.views) return html`<header class="ds-header views" part="header">
-      ${brand}
-      <nav part="nav" aria-label=${this.words(this.label || "Navigation")}>${this.views.map(view => this.viewLink(view))}</nav>
-      <div part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>
-    </header>`;
+    if (this.views) {
+      const row = html`${brand}
+        <nav part="nav" aria-label=${this.words(this.label || "Navigation")}>${this.views.map(view => this.viewLink(view))}</nav>
+        <div part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>`;
+      return this.slot === "bar"
+        ? html`<div class="ds-header views" part="header">${row}</div>`
+        : html`<header class="ds-header views" part="header">${row}</header>`;
+    }
     return html`<header class="ds-header${this.variant === "app" ? " ds-header--app" : ""}${this.sticky || this.hideOnScroll ? " ds-header--sticky" : ""}" part="header">
       ${brand}
       <nav class="ds-header__nav" part="nav" id="nav" aria-label=${this.label ? this.words(this.label) : nothing} ?hidden=${!hasNav}><slot @slotchange=${this.onNavChange}></slot></nav>

@@ -321,7 +321,7 @@ VisKit has four files, each a Sync 1 export:
 
 The example is a React app served by a Worker, its kit named `ledger`.
 
-#### 1. Take the build through Sync 1
+#### Take the build through Sync 1
 
 Add VisKit to `sync.json`. Take `serve` as well when a Worker answers requests before the static files.
 
@@ -332,7 +332,7 @@ Add VisKit to `sync.json`. Take `serve` as well when a Worker answers requests b
 }
 ```
 
-#### 2. Export the app's root from its mount
+#### Export the app's root from its mount
 
 The kit imports the real app, so nothing is cut out of the source at build time. Keep the root component in one file and the page mount in another:
 
@@ -346,7 +346,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 
 `src/main.tsx` exports `App` and mounts nothing.
 
-#### 3. Write the kit entry
+#### Write the kit entry
 
 The entry imports the root, answers the app's network from sample records, and sets `window.VisKit`. `mount(element, options)` is all a film must have. Anything else the films drive, such as how many requests are still open, is the product's own.
 
@@ -383,7 +383,7 @@ window.VisKit = { name: "ledger", mount };
 
 Answer a save with the app's own validation and keep the result, so what the app does to its records in a film is the app's own code.
 
-#### 4. Build the kit at the end of every build
+#### Build the kit at the end of every build
 
 Add `film:kit` to `package.json` and run it last, after the app's own build, which empties `dist`:
 
@@ -403,7 +403,7 @@ Add `film:kit` to `package.json` and run it last, after the app's own build, whi
 
 The build prints the kit's name, revision and file count, and says so when the checkout had uncommitted changes.
 
-#### 5. Serve `/kit/` to every origin
+#### Serve `/kit/` to every origin
 
 Films load the kit from another origin, so `/kit/` answers every one: `Access-Control-Allow-Origin: *`, a year's immutable caching for a revision, and no caching for `latest.json`.
 
@@ -423,7 +423,7 @@ export default {
 
 On a static host (Cloudflare Pages, Workers static assets, Amplify), pass `--headers dist/_headers` to the build instead. It adds the same headers for the kit's folder.
 
-#### 6. Deploy, then check
+#### Deploy, then check
 
 ```bash
 curl -s https://<site>/kit/latest.json

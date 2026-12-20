@@ -100,9 +100,10 @@ const papercuts = extract(state => {
   }).slice(0, LIMIT);
   const views = components.filter(root => root.host.localName === "ds-header" && shown(root.host)).flatMap(root => {
     const links = [...root.querySelectorAll<HTMLAnchorElement>('a[part="view"]')];
-    const problems = links.filter(link => !link.href || !spoken(link).trim() || !shown(link)
-      || (link.hasAttribute("aria-current") && link.hasAttribute("data-icon-only")))
+    const problems = links.filter(link => !link.getAttribute("href")?.trim() || !spoken(link).trim() || !shown(link)
+      || (link.hasAttribute("aria-current") && (link.hasAttribute("data-icon-only") || !link.querySelector("span")?.clientWidth)))
       .map(link => `${where(link)} ${link.href} lost its link or label`);
+    if (links.length && root.host.slot === "bar" && root.querySelector("header")) problems.push(`${where(root.host)} nests another header in the app bar`);
     if (links.filter(link => link.hasAttribute("aria-current")).length > 1) problems.push(`${where(root.host)} marks several current views`);
     return problems;
   }).slice(0, LIMIT);

@@ -30,6 +30,8 @@ document.querySelector("ds-header").views = [
 ]
 ```
 
+In an [app frame](/4-page/app/), put the row in `slot="bar"`. The frame owns the header and its actions. The row fills the space between them and exposes one navigation landmark.
+
 For in-app navigation, handle `ds-header-navigate` and call `preventDefault()` when the app takes over. The selected view is in `event.detail`. Modified clicks and middle clicks keep their browser behaviour. Use the actions slot for settings and account controls.
 
 ## Design examples

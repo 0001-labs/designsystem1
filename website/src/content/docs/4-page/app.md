@@ -15,7 +15,7 @@ An application stands in one frame, edge to edge in the window. A bar two square
 
 ```html
 <ds-app name="Notes" home="/" resize-key="notes" grid-anchor="top">
-  <nav slot="bar" aria-label="Breadcrumb">Workspace / Meeting notes</nav>
+  <ds-header slot="bar" literal label="Views"></ds-header>
   <div slot="actions"><ds-button>Share</ds-button></div>
   <ds-sidebar slot="nav" label="Notebooks"></ds-sidebar>
   <article>…the work…</article>
@@ -32,6 +32,13 @@ Load the stylesheet and the frame in your first module.
 ```ts
 import "@0001-labs/design-system-1/styles";
 import "@0001-labs/design-system-1/ds1/4-page/ds-app";
+import "@0001-labs/design-system-1/ds1/4-page/ds-header";
+
+document.querySelector("ds-header")!.views = [
+  { href: "/notes", label: "Notes", icon: "lists", current: true },
+  { href: "/calendar", label: "Calendar", icon: "calendar" },
+  { href: "/archive", label: "Archive", icon: "archive" },
+];
 ```
 
 `one.css` (through `grid.css`) draws the frame before its script has run: the window, the bar's paper and hairline, and what it holds out of sight, so the first paint is already the frame. `await app.updateComplete` settles once the frame and the view under its bar have both drawn, when everything slotted stands in its place and can be measured.
@@ -43,7 +50,7 @@ The frame is a [View](/4-page/page/) in the `inspector` layout under a bar, so i
 | Area | Put it there with | Holds |
 | --- | --- | --- |
 | Brand | `slot="brand"` | The app's mark or name, a link home. Without it, `name` is drawn as a link to `home`. |
-| Bar | `slot="bar"` | What follows the name: a breadcrumb, tabs or a search. |
+| Bar | `slot="bar"` | Use a [row of views](/4-page/header/#a-row-of-views), a breadcrumb, tabs or a search after the name. |
 | Actions | `slot="actions"` | Buttons and the account, at the bar's end; on a phone, in the drawer under the navigation. |
 | Navigation | `slot="nav"` | The app's places, usually one [Sidebar](/3-unit/sidebar/), which takes the pane's width. |
 | Header | `slot="header"` | The work's title and its own actions, above it. |
