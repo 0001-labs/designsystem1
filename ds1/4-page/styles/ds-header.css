@@ -46,3 +46,83 @@
   color: inherit;
   text-decoration: none;
 }
+
+.views {
+  display: flex;
+  align-items: end;
+  height: var(--ds-row-height);
+  padding: 0;
+  gap: calc(var(--ds-unit) / 2);
+}
+
+.views .ds-header__brand,
+.views [part="actions"] {
+  display: inline-flex;
+  align-items: end;
+  min-width: 0;
+  height: var(--ds-row-height);
+  gap: calc(var(--ds-unit) / 2);
+  white-space: nowrap;
+}
+
+.views .ds-header__brand {
+  flex: none;
+  font: inherit;
+  line-height: var(--ds-control-height);
+}
+
+.views nav {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  min-width: 0;
+  height: var(--ds-row-height);
+  gap: calc(8px * var(--ds-sf));
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.views nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--ds-control-height);
+  line-height: var(--ds-control-height);
+  color: var(--ds-text-color-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.views [part="view-label"] {
+  display: block;
+  inline-size: max-content;
+  padding-inline-start: calc(4px * var(--ds-sf));
+}
+
+.views [data-icon-only] > span {
+  inline-size: 0;
+  overflow: hidden;
+}
+
+.views nav a:is([aria-current], :hover) {
+  color: var(--ds-text-color);
+}
+
+.views nav a[aria-current] ds-icon {
+  border-radius: var(--ds-radius);
+  background: var(--ds-fill);
+}
+
+.views a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -1px currentColor;
+}
+
+@media (forced-colors: active) {
+  .views a:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

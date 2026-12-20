@@ -8,7 +8,7 @@ import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/cons
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
 import { menuPointer } from "../ds1/1-root/menu-hover";
-import { hideHeaderOnScroll } from "../ds1/1-root/header";
+import { hideHeaderOnScroll, visibleViewLabels } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
 import { arrowTexts, inspectArrowFaces } from "../ds1/1-root/constraints/arrow-face";
 import { numberingProblems } from "../ds1/check/numbering.js";
@@ -248,6 +248,17 @@ test("a window on a phone stands whole and its app stays readable", () => {
   assert.equal(inspect("window.phone-size", 27, 257, { app: 1120 }), 1);
   assert.equal(unreadable(375, 257, 1120), true);
   assert.equal(unreadable(1440, 257, 1120), false);
+});
+
+test("view labels fold from the end and keep the current name even when it needs scrolling", () => {
+  const widths = [35, 64, 90, 40];
+  assert.deepEqual(visibleViewLabels(widths, 2, 229), [true, true, true, true]);
+  assert.deepEqual(visibleViewLabels(widths, 2, 228), [true, true, true, false]);
+  assert.deepEqual(visibleViewLabels(widths, 2, 125), [true, false, true, false]);
+  assert.deepEqual(visibleViewLabels(widths, 2, 10), [false, false, true, false]);
+  assert.deepEqual(visibleViewLabels(widths, -1, 99), [true, true, false, false]);
+  assert.deepEqual(visibleViewLabels(widths, 3, 74), [false, false, false, true]);
+  assert.deepEqual(visibleViewLabels([], -1, 0), []);
 });
 
 test("a scrolling header returns on upward travel and focus, and stays for a menu", () => {

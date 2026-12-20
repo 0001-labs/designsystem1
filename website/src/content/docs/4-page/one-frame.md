@@ -7,7 +7,8 @@ A family of apps looks like one when each of them stands in the same frame, draw
 
 ## Header and navigation
 
-- An app stands in [App frame](/4-page/app/): its name in an [App switch](/4-page/app-switch/) at the start of the bar, what it puts after the name (a breadcrumb, place tabs, a search) in `slot="bar"`, its actions at the end, and its places in a [Sidebar](/3-unit/sidebar/) in `slot="nav"`.
+- An app with a few destinations can use [a row of views](/4-page/header/#a-row-of-views).
+- An app with a sidebar stands in [App frame](/4-page/app/): its name in an [App switch](/4-page/app-switch/) at the start of the bar, what it puts after the name (a breadcrumb, place tabs, a search) in `slot="bar"`, its actions at the end, and its places in a [Sidebar](/3-unit/sidebar/) in `slot="nav"`.
 - A site uses [Header](/4-page/header/), with the same App switch in its `brand` slot when it belongs to a family, and [Footer](/4-page/footer/).
 - A product never writes its own `<header>`, `<nav>` or `<footer>`. What the frame cannot do yet is added here first.
 

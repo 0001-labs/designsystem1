@@ -98,6 +98,14 @@ const papercuts = extract(state => {
     const past = drawn ? Math.round(drawn.getBoundingClientRect().right - width) : 0;
     return past > 1 ? [`${where(calendar)} reaches ${past}px past a window ${width}px wide`] : [];
   }).slice(0, LIMIT);
+  const views = components.filter(root => root.host.localName === "ds-header" && shown(root.host)).flatMap(root => {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('a[part="view"]')];
+    const problems = links.filter(link => !link.href || !spoken(link).trim() || !shown(link)
+      || (link.hasAttribute("aria-current") && link.hasAttribute("data-icon-only")))
+      .map(link => `${where(link)} ${link.href} lost its link or label`);
+    if (links.filter(link => link.hasAttribute("aria-current")).length > 1) problems.push(`${where(root.host)} marks several current views`);
+    return problems;
+  }).slice(0, LIMIT);
   const focus = deepest(state.document);
   const lost = focus && focus !== state.document.body && focus !== state.document.documentElement && focus.localName !== "iframe" && !shown(focus);
   return {
@@ -107,6 +115,7 @@ const papercuts = extract(state => {
     focus_stays_visible: lost ? [where(focus)] : [],
     controls_have_names: unnamed,
     calendar_fits_the_window: calendars,
+    header_views_keep_names: views,
   };
 });
 
@@ -118,3 +127,4 @@ export const aria_references_resolve = holds(() => papercuts.current.aria_refere
 export const controls_have_names = holds(() => papercuts.current.controls_have_names.length > 0, 3);
 export const focus_stays_visible = holds(() => papercuts.current.focus_stays_visible.length > 0, 3);
 export const calendar_fits_the_window = holds(() => papercuts.current.calendar_fits_the_window.length > 0, 3);
+export const header_views_keep_names = holds(() => papercuts.current.header_views_keep_names.length > 0, 3);

@@ -281,11 +281,25 @@ export const SHOWCASE_EXAMPLES: Record<string, ComponentExample> = {
     "html": "<section class=\"specimen\">\n<ds-carousel label=\"Field journal observations\" literal buttons><blockquote style=\"margin:0;min-height:calc(5 * var(--ds-unit))\"><ds-text literal wrap>The room changes before anyone moves.</ds-text><ds-gap size=\"05\"></ds-gap><ds-text literal size=\"small\" tone=\"muted\">North window, 08:10</ds-text></blockquote><blockquote style=\"margin:0;min-height:calc(5 * var(--ds-unit))\"><ds-text literal wrap>Rain makes the courtyard sound larger.</ds-text><ds-gap size=\"05\"></ds-gap><ds-text literal size=\"small\" tone=\"muted\">Courtyard, 11:45</ds-text></blockquote><blockquote style=\"margin:0;min-height:calc(5 * var(--ds-unit))\"><ds-text literal wrap>By evening the walls have borrowed the sky.</ds-text><ds-gap size=\"05\"></ds-gap><ds-text literal size=\"small\" tone=\"muted\">West room, 17:20</ds-text></blockquote></ds-carousel>\n</section>\n<style>\n.specimen { width: 100%; min-width: 0; --cell: calc(20px * var(--ds-sf, 1)); }\n.specimen .line { width: 100%; }\n.specimen .grow { flex: 1; min-width: 0; }\n.specimen .muted { color: var(--ds-text-color-muted); }\n.specimen .mono { --ds-typeface-regular: var(--ds-typeface-mono); font-variant-numeric: tabular-nums; }\n.specimen .value { width: calc(4 * var(--cell)); text-align: right; }\n.specimen .mark { display: inline-flex; align-items: flex-end; width: var(--cell); height: var(--ds-control-height); flex: 0 0 var(--cell); }\n.specimen .columns { display: flex; flex-wrap: wrap; gap: var(--cell); }\n.specimen .columns > * { min-width: 0; }\n.specimen fieldset { border: 0; padding: 0; margin: 0; }\n.specimen legend { padding: 0; }\n.specimen label { display: flex; align-items: flex-end; gap: calc(var(--cell) / 2); min-height: var(--cell); }\n.specimen ds-panel { height: calc(10 * var(--cell)); }\n</style>",
     "height": 280
   },
+  "header-views": {
+    title: "A row of views",
+    hint: "Narrow the preview. The current view keeps its name while the other links fold to icons.",
+    html: `<ds-header literal brand="Studio" href="#home" label="Views" style="width:100%" data-showcase-props='{"views":[
+      {"href":"#lists","label":"Lists","icon":"lists"},
+      {"href":"#calendar","label":"Calendar","icon":"calendar","current":true},
+      {"href":"#people","label":"People","icon":"people"},
+      {"href":"#archive","label":"Archive","icon":"archive"}
+    ]}'><ds-button slot="actions" secondary href="#settings">Settings</ds-button></ds-header>`,
+    height: 100
+  },
   "header-gallery": {
-    "title": "An exhibition header",
-    "hint": "A short identity, navigation and a single action share the top row.",
-    "html": "<section class=\"specimen\">\n<ds-header brand=\"North Window\" href=\"#home\" literal><a slot=\"nav\" href=\"#exhibitions\">Exhibitions</a><a slot=\"nav\" href=\"#visit\">Visit</a><ds-button slot=\"actions\" primary>Reserve a visit</ds-button></ds-header>\n</section>\n<style>\n.specimen { width: 100%; min-width: 0; --cell: calc(20px * var(--ds-sf, 1)); }\n.specimen .line { width: 100%; }\n.specimen .grow { flex: 1; min-width: 0; }\n.specimen .muted { color: var(--ds-text-color-muted); }\n.specimen .mono { --ds-typeface-regular: var(--ds-typeface-mono); font-variant-numeric: tabular-nums; }\n.specimen .value { width: calc(4 * var(--cell)); text-align: right; }\n.specimen .mark { display: inline-flex; align-items: flex-end; width: var(--cell); height: var(--ds-control-height); flex: 0 0 var(--cell); }\n.specimen .columns { display: flex; flex-wrap: wrap; gap: var(--cell); }\n.specimen .columns > * { min-width: 0; }\n.specimen fieldset { border: 0; padding: 0; margin: 0; }\n.specimen legend { padding: 0; }\n.specimen label { display: flex; align-items: flex-end; gap: calc(var(--cell) / 2); min-height: var(--cell); }\n.specimen ds-panel { height: calc(10 * var(--cell)); }\n</style>",
-    "height": 200
+    title: "An exhibition header",
+    hint: "A short identity, navigation and a single action share the top row.",
+    html: `<ds-header style="width:100%" brand="North Window" href="#home" literal>
+      <a href="#exhibitions">Exhibitions</a><a href="#visit">Visit</a>
+      <ds-button slot="actions" primary>Reserve a visit</ds-button>
+    </ds-header>`,
+    height: 200
   },
   "footer-journal": {
     "title": "A journal footer",
@@ -540,6 +554,7 @@ export const SHOWCASE_PAGES: Record<string, string[]> = {
     "carousel-quotes"
   ],
   "4-page/header": [
+    "header-views",
     "header-gallery"
   ],
   "4-page/footer": [

@@ -39,6 +39,18 @@ export function hideHeaderOnScroll(header: HTMLElement) {
   };
 }
 
+export function visibleViewLabels(widths: readonly number[], current: number, space: number): boolean[] {
+  const visible = widths.map((_, i) => i === current);
+  let remaining = space - (widths[current] ?? 0);
+  for (const [index, width] of widths.entries()) {
+    if (index === current) continue;
+    if (width > remaining) break;
+    visible[index] = true;
+    remaining -= width;
+  }
+  return visible;
+}
+
 function normalise(path: string): string {
   return path.replace(/\/index\.html?$/, "/").replace(/\.html?$/, "").replace(/\/+$/, "") || "/";
 }

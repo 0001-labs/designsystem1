@@ -4,7 +4,7 @@ import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
 import { getText } from "../1-root/words";
 import { define } from "../1-root/define";
 import { attachOverlay, type Drawer } from "../1-root/attach-overlay";
-import { hideHeaderOnScroll, markCurrentLink } from "../1-root/header";
+import { hideHeaderOnScroll, markCurrentLink, visibleViewLabels } from "../1-root/header";
 import "../2-core/ds-icon";
 import metrics from "../1-root/component-metrics.css?inline";
 import overlay from "../1-root/overlay.css?inline";
@@ -13,10 +13,16 @@ import styles from "./styles/ds-header.css?inline";
 
 export const MENU_LABEL = "Menu";
 
-
+export interface HeaderView {
+  href: string;
+  label: string;
+  icon: string;
+  current?: boolean;
+}
 
 export class Header extends LitElement {
   static properties = {
+    views: { attribute: false },
     variant: { type: String, reflect: true },
     brand: { type: String },
     href: { type: String },
@@ -28,6 +34,7 @@ export class Header extends LitElement {
 
   static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
 
+  declare views?: readonly HeaderView[];
   declare variant: "site" | "app";
   declare brand: string | undefined;
   declare href: string;
@@ -36,6 +43,7 @@ export class Header extends LitElement {
   declare sticky: boolean;
   declare hideOnScroll: boolean;
 
+  private viewSize?: ResizeObserver;
   private stopScroll?: () => void;
   private drawer: Drawer | null = null;
   private readonly relabel = () => this.requestUpdate();
@@ -65,6 +73,8 @@ export class Header extends LitElement {
   }
 
   disconnectedCallback() {
+    this.viewSize?.disconnect();
+    this.viewSize = undefined;
     this.stopScroll?.();
     this.stopScroll = undefined;
     window.removeEventListener("language-changed", this.relabel);
@@ -74,8 +84,15 @@ export class Header extends LitElement {
     super.disconnectedCallback();
   }
 
+  protected willUpdate(changed: PropertyValues<this>) {
+    if (changed.has("views") && this.views && this.drawer) {
+      this.drawer.destroy();
+      this.drawer = null;
+    }
+  }
+
   protected firstUpdated() {
-    markCurrentLink(this.links());
+    if (!this.views) markCurrentLink(this.links());
   }
 
   protected updated(changed: PropertyValues<this>) {
@@ -84,6 +101,18 @@ export class Header extends LitElement {
     else if (this.stopScroll) {
       this.stopScroll();
       this.stopScroll = undefined;
+    }
+    this.viewSize?.disconnect();
+    if (this.views) {
+      if (!this.isConnected) return;
+      const nav = this.renderRoot.querySelector<HTMLElement>('[part="nav"]')!;
+      if (typeof ResizeObserver !== "undefined") {
+        this.viewSize ??= new ResizeObserver(this.fitViews);
+        this.viewSize.observe(nav);
+        for (const element of nav.querySelectorAll("ds-icon, [part=view-label]")) this.viewSize.observe(element);
+      }
+      this.fitViews();
+      return;
     }
     if (this.drawer) return;
     const root = this.renderRoot;
@@ -113,6 +142,39 @@ export class Header extends LitElement {
     this.requestUpdate();
   };
 
+  private fitViews = () => {
+    if (!this.isConnected || !this.views) return;
+    const nav = this.renderRoot.querySelector<HTMLElement>('[part="nav"]')!;
+    const links = [...nav.querySelectorAll("a")];
+    if (!links.length || !nav.clientWidth) return;
+    const current = links.findIndex(link => link.hasAttribute("aria-current"));
+    const gap = parseFloat(getComputedStyle(nav).columnGap);
+    const room = nav.clientWidth - gap * (links.length - 1) - links.reduce((sum, link) => sum + link.querySelector("ds-icon")!.offsetWidth, 0);
+    const visible = visibleViewLabels(links.map(link => link.querySelector<HTMLElement>("[part=view-label]")!.offsetWidth), current, room);
+    links.forEach((link, i) => link.toggleAttribute("data-icon-only", !visible[i]));
+    const target = links.find(link => link.matches(":focus")) ?? links[current];
+    if (!target || nav.scrollWidth <= nav.clientWidth) return;
+    const bounds = nav.getBoundingClientRect();
+    const item = target.getBoundingClientRect();
+    if (item.width > bounds.width) {
+      nav.scrollLeft += getComputedStyle(nav).direction === "rtl" ? item.right - bounds.right : item.left - bounds.left;
+    } else if (item.left < bounds.left) nav.scrollLeft += item.left - bounds.left;
+    else if (item.right > bounds.right) nav.scrollLeft += item.right - bounds.right;
+  };
+
+  private openView(event: MouseEvent, view: HeaderView) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (!this.dispatchEvent(new CustomEvent("ds-header-navigate", { detail: view, bubbles: true, composed: true, cancelable: true }))) event.preventDefault();
+  }
+
+  private viewLink(view: HeaderView) {
+    const label = this.words(view.label);
+    return html`<a part="view" href=${view.href} aria-label=${label} aria-current=${view.current ? "page" : nothing}
+      title=${label} @click=${(event: MouseEvent) => this.openView(event, view)}>
+      <ds-icon type=${view.icon} size="large" aria-hidden="true"></ds-icon><span><span part="view-label">${label}</span></span>
+    </a>`;
+  }
+
   render() {
     const menu = getText(MENU_LABEL) || MENU_LABEL;
     const close = getText("Close") || "Close";
@@ -123,6 +185,11 @@ export class Header extends LitElement {
       : this.brand
         ? html`<a class="ds-header__brand" part="brand" href=${this.href || "/"}>${this.words(this.brand)}</a>`
         : html`<slot name="brand" @slotchange=${this.relabel}></slot>`;
+    if (this.views) return html`<header class="ds-header views" part="header">
+      ${brand}
+      <nav part="nav" aria-label=${this.words(this.label || "Navigation")}>${this.views.map(view => this.viewLink(view))}</nav>
+      <div part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>
+    </header>`;
     return html`<header class="ds-header${this.variant === "app" ? " ds-header--app" : ""}${this.sticky || this.hideOnScroll ? " ds-header--sticky" : ""}" part="header">
       ${brand}
       <nav class="ds-header__nav" part="nav" id="nav" aria-label=${this.label ? this.words(this.label) : nothing} ?hidden=${!hasNav}><slot @slotchange=${this.onNavChange}></slot></nav>

@@ -17,6 +17,21 @@ Use `variant="app"` for a simple app title bar: two squares high, one square of 
 
 The matching server-rendered compatibility form is `<header class="ds-header ds-header--app">` with a `ds-header__brand` link. Both forms use the same canonical `header.css` rules.
 
+## A row of views
+
+Set the `views` property for an app with a few destinations. Each link takes an `href`, an `icon` and a `label`. Set `current: true` on the open view. The row is one square high. As space runs out, names disappear from the end. The current name stays visible. Each icon keeps its accessible name and its link.
+
+<doc-component-example example="header-views"></doc-component-example>
+
+```js
+document.querySelector("ds-header").views = [
+  { href: "/lists", icon: "lists", label: "Lists" },
+  { href: "/calendar", icon: "calendar", label: "Calendar", current: true },
+]
+```
+
+For in-app navigation, handle `ds-header-navigate` and call `preventDefault()` when the app takes over. The selected view is in `event.detail`. Modified clicks and middle clicks keep their browser behaviour. Use the actions slot for settings and account controls.
+
 ## Design examples
 
 <doc-component-example example="header-gallery"></doc-component-example>
