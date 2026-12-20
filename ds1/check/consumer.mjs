@@ -2,21 +2,21 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { numberingProblems, numberingSource } from './numbering.js';
+import { typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
 const baselineFile = join(root, 'ds1-check.json');
 const framePart = /\bslot\s*=|\bdata-ds-|\bclass(?:Name)?\s*=[^>]*\bds-(?:header|footer|sidebar|overlay|page|app)(?![a-z0-9])/;
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 50_000_000 })
-  .split('\n').filter(path => (numberingSource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
+  .split('\n').filter(path => (typographySource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
 const failures = [];
 const read = pattern => files.filter(path => pattern.test(path)).map(path => {
   const source = readFileSync(join(root, path), 'utf8');
-  failures.push(...numberingProblems(path, source));
+  failures.push(...typographyProblems(path, source));
   return source;
 }).join('\n');
 const css = read(/\.css$/), markup = read(/\.(?:[cm]?[jt]sx?|html)$/), swift = read(/\.swift$/);
-read(/\.(?:astro|vue|svelte)$/);
+read(/\.(?:astro|vue|svelte|scss|sass|less|svg)$/);
 const count = (text, pattern) => text.match(pattern)?.length ?? 0;
 const arrows = '\\u{2190}-\\u{21FF}\\u{27F0}-\\u{27FF}\\u{2900}-\\u{297F}\\u{2B00}-\\u{2BFF}';
 const styles = css + markup;

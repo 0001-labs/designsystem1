@@ -5,11 +5,9 @@
   .masthead { display: grid; grid-template-columns: repeat(auto-fill, calc(16 * var(--u) + var(--u))); margin-bottom: var(--u); }
   .masthead h1 { grid-column: 1 / -1; margin: 0 0 var(--u); font: calc(96px * var(--ds-sf)) / calc(5 * var(--u)) var(--ds-typeface-compressed); letter-spacing: -0.01em; }
   .masthead p { grid-column: span 2; margin: 0 0 var(--u); max-width: calc(33 * var(--u)); color: #cfcfc8; }
-  .masthead .keys { grid-column: span 1; color: #8d8d86; font-size: calc(12px * var(--ds-sf)); }
 
   .sections { display: flex; flex-wrap: wrap; column-gap: calc(2 * var(--u)); margin-bottom: calc(2 * var(--u)); border-top: 1px solid #2c2c29; padding-top: calc(var(--u) - 1px); }
   .sections a { color: #a3a39c; text-decoration: none; white-space: nowrap; line-height: var(--u); }
-  .sections a span { color: #5f5f59; font-family: var(--ds-typeface-mono); font-size: calc(12px * var(--ds-sf)); }
   .sections a:hover { color: #f2f2ee; }
   .sections a[aria-current='page'] { color: #f2f2ee; text-decoration: underline; text-underline-offset: calc(4px * var(--ds-sf)); }
 
@@ -22,10 +20,8 @@
   .thumb { position: relative; display: block; width: calc(var(--thumb-w) * var(--u)); height: calc(var(--thumb-h) * var(--u)); overflow: hidden; background: #1a1a18; outline: 1px solid #2c2c29; outline-offset: -1px; }
   .thumb iframe { position: absolute; top: 0; left: 0; width: 1440px; height: var(--frame-h, 900px); border: 0; transform-origin: 0 0; transform: scale(var(--thumb-scale, 0.2222)); pointer-events: none; }
   .frames a:hover .thumb { outline: 2px solid #f2f2ee; outline-offset: -2px; }
-  .caption { display: block; height: calc(3 * var(--u)); overflow: hidden; }
+  .caption { display: block; height: var(--u); overflow: hidden; }
   .caption b { display: block; font-family: var(--ds-typeface-medium); font-weight: normal; height: var(--u); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .caption b i { font-style: normal; font-family: var(--ds-typeface-mono); font-size: calc(12px * var(--ds-sf)); color: #8d8d86; display: inline-block; width: calc(2 * var(--u)); }
-  .caption > span { display: block; color: #a3a39c; font-size: calc(12px * var(--ds-sf)); line-height: calc(16px * var(--ds-sf)); padding-left: calc(2 * var(--u)); max-height: calc(32px * var(--ds-sf)); overflow: hidden; }
 
   :root[data-narrow] .sheet { padding-inline: var(--u); }
   :root[data-narrow] .masthead { display: block; }

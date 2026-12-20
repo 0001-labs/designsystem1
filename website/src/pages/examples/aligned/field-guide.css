@@ -16,7 +16,7 @@
   .fg-sans, .fg h1, .fg h2, .fg h3, .fg figcaption, .fg-marks, .fg-folio, .fg-legend, .fg dt { font-family: "Inter Arrows", 'Gill Sans', 'Gill Sans MT', Optima, sans-serif; }
 
   .fg-plate-head { grid-column: 4 / span 28; grid-row: 3 / span 2; display: grid; grid-template-columns: calc(7 * var(--u)) 1fr; align-items: end; }
-  .fg-plate-no { font: 300 calc(15px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Gill Sans', Optima, sans-serif; color: var(--soft); }
+  .fg-plate-no { font: 400 calc(15px * var(--ds-sf)) / var(--u) "Inter Arrows", 'Gill Sans', Optima, sans-serif; color: var(--soft); }
   .fg h1 { font-size: calc(30px * var(--ds-sf)); line-height: calc(2 * var(--u)); font-weight: 400; letter-spacing: -0.01em; }
 
   /* A bird: the photo eight squares a side, its field marks on the five squares to its right. */

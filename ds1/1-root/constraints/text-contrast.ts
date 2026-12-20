@@ -84,7 +84,7 @@ function fullyClipped(style: CSSStyleDeclaration): boolean {
   return top! + bottom! >= 100 || right! + left! >= 100;
 }
 
-function* textSamples(root: ParentNode, style: (e: Element) => CSSStyleDeclaration): Generator<TextSample | undefined> {
+export function* textSamples(root: ParentNode, style: (e: Element) => CSSStyleDeclaration = styleOf, skipDisabled = true): Generator<TextSample | undefined> {
   const seen = new Set<Node>();
   const excluded = new Map<Element, boolean>();
   const visibility = new Map<Element, boolean>();
@@ -102,7 +102,7 @@ function* textSamples(root: ParentNode, style: (e: Element) => CSSStyleDeclarati
     }
     const parent = paintedParent(e);
     const hidden = s.display === 'none' || s.contentVisibility === 'hidden' || Number(s.opacity) === 0 || fullyClipped(s)
-      || e.matches(':disabled, [aria-disabled="true"], [data-ds-constraint-panel]')
+      || e.matches('[data-ds-constraint-panel]') || (skipDisabled && e.matches(':disabled, [aria-disabled="true"]'))
       || (parent !== null && excludedFromPaint(parent));
     excluded.set(e, hidden);
     return hidden;

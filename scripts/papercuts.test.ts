@@ -13,6 +13,59 @@ import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression"
 import { arrowTexts, inspectArrowFaces } from "../ds1/1-root/constraints/arrow-face";
 import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
+import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
+import { foundationTokenIssue } from "../ds1/1-root/foundation";
+
+test("Regular is the minimum in CSS, templates, Swift and live design tokens", () => {
+  const source = [
+    ".title {font-weight: 399.5}", ".label {font: italic 300 2rem Inter}",
+    '<span style={{fontWeight: 100}}>Title</span>', '<text font-weight="200">Title</text>',
+    'a {font-variation-settings: "wght" 260}', "b {font-weight: var(--secondary, 200)}",
+    ":root {--ds-type-weight-default: 300}", "i {font-weight:lighter}",
+    ".thin {font-weight:var(--weight)}", ":root {--weight: 300}",
+    "@font-face {font-family: Inter; font-weight: 100 900}",
+    ".hero {font:400 100px Inter; border: .5px solid; font-weight: normal}",
+    "function size(font = 16) {}", "/* font-weight: 200; */",
+  ].join("\n");
+  assert.deepEqual(weightProblems("web.tsx", source).map(s => s.split(" ")[0]), Array.from({ length: 9 }, (_, i) => "web.tsx:" + (i + 1)));
+  const swift = ['Text("A").fontWeight(.thin)', 'Text("B").font(.system(size: 60, weight: .ultraLight))',
+    'Text("C").font(.body.weight(.light))', 'Text("D").fontWeight(.regular)', 'Image(systemName: "mic").font(.system(size: 48, weight: .light))'];
+  assert.equal(weightProblems("View.swift", swift.join("\n")).length, 3);
+  assert.equal(weightProblems("View.swift", 'Text("Title").font(.custom("Example-UltraLight", size: 26))').length, 1);
+  assert.equal(weightProblems("text.css", 'p {font-family: "Inter Arrows", "Example Hairline", serif}').length, 1);
+  assert.equal(weightProblems("text.css", 'p {font-family: "Example Regular", "Example Thin"}').length, 0);
+  assert.equal(weightProblems("page.ts", 'if (brand.fontFamily === "Example") css = "@font-face{font-family:Example;font-weight:100 900}"').length, 0);
+  assert.equal(typographyProblems("view.html", '<h2 style="font-weight: 200">01. Title</h2>').length, 2);
+  assert.match(foundationTokenIssue("--ds-type-weight-default", "300")!, /Regular/);
+  assert.equal(foundationTokenIssue("--ds-type-weight-default", "400"), undefined);
+  assert.equal(foundationTokenIssue("--ds-row-current-weight", "600"), undefined);
+});
+
+test("visible text uses the resolved weight, including slots, fields and generated text", () => {
+  const rule = constraints.find(rule => rule.code === "text.minimum-weight")!;
+  const rects = () => [{ width: 10, height: 10 }];
+  type Fake = { nodeType: number; localName: string; childNodes: unknown[]; styles: Record<string, object>; parentElement: null; shadowRoot?: object; assignedNodes?: () => unknown[]; placeholder?: string };
+  const doc = {
+    createRange: () => ({ selectNodeContents() {}, getClientRects: rects }),
+    defaultView: { getComputedStyle: (e: Fake, part = "") => ({ display: "block", visibility: "visible", opacity: "1", fontWeight: "400", ...e.styles[part] }) },
+  };
+  const el = (localName: string, styles: Fake["styles"] = {}): Fake => ({
+    localName, nodeType: 1, styles, parentElement: null, childNodes: [],
+    ...{ ownerDocument: doc, getRootNode: () => ({}), getClientRects: rects, matches: () => false },
+  });
+  const text = (parentElement: Fake, assignedSlot?: Fake) => ({ nodeType: 3, parentElement, assignedSlot, textContent: "Label" });
+  const root = el("main"), host = el("ds-text"), slot = el("slot", { "": { display: "contents", fontWeight: "200" } });
+  host.shadowRoot = { nodeType: 11, childNodes: [slot] };
+  slot.assignedNodes = () => [text(host, slot)];
+  const input = el("input", { "::placeholder": { fontWeight: "300" } });
+  input.placeholder = "Name";
+  const label = el("label", { "::before": { content: '"Caption"', fontVariationSettings: '"wght" 250' } });
+  const hidden = el("p", { "": { display: "none", fontWeight: "100" } });
+  hidden.childNodes = [text(hidden)];
+  root.childNodes = [host, input, label, hidden, text(root)];
+  assert.deepEqual(rule.inspect(root as unknown as ParentNode).map(result => result.element), [host, input, label]);
+  assert.equal(rule.count(root as unknown as ParentNode), 4);
+});
 
 test("labels stand alone while dates, values and identifiers stay intact", () => {
   for (const label of ["01", " 02 ", "０３", "01   Dark", "02 · Colour", "03/04", "01 02 03", "01 — Design", "02. Review"]) {

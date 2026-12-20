@@ -76,7 +76,7 @@
   /* The side: weather, most read, bins, planning. */
   .nf-side { grid-column: -18 / -2; grid-row: 8 / -2; overflow: hidden; }
   .nf-weather { display: grid; grid-template-columns: calc(5 * var(--u)) 1fr; grid-template-rows: calc(3 * var(--u)) calc(3 * var(--u)); column-gap: var(--u); background: #eef2ff; padding: var(--u); }
-  .nf-temp { font: 300 calc(56px * var(--ds-sf)) / calc(3 * var(--u)) var(--ds-typeface-regular); letter-spacing: -0.04em; color: var(--blue); }
+  .nf-temp { font: 400 calc(56px * var(--ds-sf)) / calc(3 * var(--u)) var(--ds-typeface-regular); letter-spacing: -0.04em; color: var(--blue); }
   .nf-sky { font-size: calc(12px * var(--ds-sf)); }
   .nf-sky b { display: block; font-family: var(--ds-typeface-medium); font-weight: 400; font-size: calc(13px * var(--ds-sf)); }
   .nf-hours { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; text-align: center; font-size: calc(12px * var(--ds-sf)); }

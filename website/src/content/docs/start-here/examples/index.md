@@ -5,49 +5,9 @@ prev: false
 next: false
 ---
 
-Full pages built with Design system 1, in groups. Open any one full size, or open a group to try its examples with their code.
+[Apps and sites](/start-here/examples/apps/) · [Workbenches](/start-here/examples/workbenches/) · [Library sites](/start-here/examples/library-sites/) · [Library apps](/start-here/examples/library-apps/) · [Bird guide](/start-here/examples/bird-guide/) · [View layouts](/start-here/examples/layouts/) · [HTML examples](/start-here/examples/html/)
 
-## [Apps and sites](/start-here/examples/apps/)
-
-Full pages in Design system 1’s own look.
-
-<doc-example-wall items="settings shop planner finance product financial"></doc-example-wall>
-
-## [Workbenches](/start-here/examples/workbenches/)
-
-Whole tools that fill a computer’s window, drawn Desktop aligned.
-
-<doc-example-wall items="workbench-multitrack"></doc-example-wall>
-
-## [Library sites](/start-here/examples/library-sites/)
-
-Websites, each drawn by a different library.
-
-<doc-example-wall items="booking agency pricing pricing-ja speaker bike festival platform magazine travel cafe"></doc-example-wall>
-
-## [Library apps](/start-here/examples/library-apps/)
-
-Apps and tools, each drawn by a different library.
-
-<doc-example-wall items="issues canvas nook console trails"></doc-example-wall>
-
-## [Bird guide](/start-here/examples/bird-guide/)
-
-One site, seven pages, drawn by Birdie.
-
-<doc-example-wall items="birdie birdie-discover birdie-species birdie-place birdie-watcher birdie-notes birdie-story"></doc-example-wall>
-
-## [View layouts](/start-here/examples/layouts/)
-
-See all six view layouts at full size.
-
-<doc-example-wall items="sidebar split inspector column centered tiles"></doc-example-wall>
-
-## [HTML examples](/start-here/examples/html/)
-
-Complete HTML documents to open, download and edit, with no build step.
-
-<doc-example-wall items="html-article html-form html-report html-reference"></doc-example-wall>
+<doc-example-wall items="planner workbench-multitrack booking canvas birdie split html-article"></doc-example-wall>
 
 ## Photo credits
 

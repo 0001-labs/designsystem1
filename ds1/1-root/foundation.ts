@@ -1,4 +1,5 @@
 import { measures } from './measures';
+import { lightFace, lightWeight, weightMessage, weightToken } from './constraints/weight.js';
 
 export const FOUNDATION_TOKENS: Readonly<Record<string, string>> = {
   '--ds-1': `${measures.square}px`,
@@ -34,6 +35,8 @@ const SCALES: Readonly<Record<string, { allows: (px: number) => boolean; words: 
 export const foundationScale = (name: string) => name in SCALES;
 
 export function foundationTokenIssue(name: string, value: string): string | undefined {
+  if (weightToken(name) && lightWeight(value.trim())) return weightMessage;
+  if (name.startsWith('--ds-typeface-') && lightFace(value)) return weightMessage;
   const expected = FOUNDATION_TOKENS[name];
   if (!expected) return;
   if (value.replace(/\s/g, '') === expected.replace(/\s/g, '')) return;

@@ -3,7 +3,8 @@ import { inspectTagLabels } from './tag-label';
 import { inspectStepLabels, stepRows } from './progress-steps';
 import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } from './fault-lines';
 import { labelledButtons, inspectButtonLabels } from './button-label';
-import { inspectTextContrast, measureTextContrast } from "./text-contrast";
+import { inspectTextContrast, measureTextContrast, textSamples } from './text-contrast';
+import { lightFace, lightWeight, weightMessage } from './weight.js';
 import { inspectWordWrap, wordHeaders } from './word-wrap';
 import { PHONE_WIDTH, READABLE_SCALE, WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
 import { inspectShowcases, showcases } from './showcase';
@@ -34,6 +35,17 @@ function isAvatarInitial(element: Element): boolean {
 const near = (a: number, b: number) => Math.abs(a - b) <= 1;
 const px = (n: number) => `${Math.round(n)}px`;
 const styleOf = (element: Element) => (element.ownerDocument.defaultView ?? window).getComputedStyle(element);
+
+function textWeights(root: ParentNode) {
+  const samples: { element: Element; light: boolean }[] = [];
+  for (const sample of textSamples(root, styleOf, false)) {
+    if (!sample) continue;
+    const { element, paintElement = element, pseudo } = sample;
+    const style = paintElement.ownerDocument.defaultView!.getComputedStyle(paintElement, pseudo);
+    samples.push({ element, light: lightWeight(style.fontWeight, style.fontVariationSettings) || lightFace(style.fontFamily) });
+  }
+  return samples;
+}
 
 function windows(root: ParentNode) {
   return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless]), ds-app-chrome:is([kind=macos], [kind=macos-compact], [kind=safari], [kind=chrome], [kind=edge], [kind=figma], [kind=codex], [kind=claude])')).flatMap(element => {
@@ -320,6 +332,15 @@ export const constraints: Constraint[] = [
     measures: ['heading or table header', 'headings and table headers'],
     count: root => wordHeaders(root).length,
     inspect: inspectWordWrap,
+  },
+  {
+    code: 'text.minimum-weight',
+    rule: weightMessage,
+    why: 'Light strokes make headings, labels and body text harder to read, even at large sizes.',
+    components: ['ds-text', 'ds-button', 'ds-input'],
+    measures: ['text sample', 'text samples'],
+    count: root => textWeights(root).length,
+    inspect: root => textWeights(root).filter(sample => sample.light).map(({ element }) => ({ element, message: weightMessage })),
   },
   {
     code: 'text.decorative-numbering',

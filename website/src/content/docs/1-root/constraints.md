@@ -13,6 +13,10 @@ Everything is counted in squares of 20 pixels, multiplied by `--ds-sf` on every 
 
 Press G five times to inspect the squares. The `page.scaled-grid` check looks for the shortcut and verifies that whole columns fit the desktop window.
 
+## Text weight
+
+Use Regular (400) or heavier for all text, including display type, labels and placeholders. Give secondary text less emphasis with spacing or colour while keeping its contrast. Thin lines are fine for dividers.
+
 ## Decorative numbering
 
 Use the heading or label on its own. Leave sequence numbers off cards, slides and artwork. Dates, amounts, identifiers and real progress indicators carry information and belong with their content.

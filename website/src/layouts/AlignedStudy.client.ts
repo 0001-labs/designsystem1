@@ -21,6 +21,6 @@
           if (target.closest?.('input, textarea, select, [contenteditable="true"], [data-own-keys]')) return;
           const link = chip.querySelector<HTMLAnchorElement>(`[data-key="${event.key}"]`);
           if (link) { window.location.href = link.href; return; }
-          if (event.key === 'i' || event.key === 'I' || (event.key === 'Escape' && !gridVisible)) window.location.href = chip.querySelector<HTMLAnchorElement>('.count')!.href;
+          if (event.key === 'i' || event.key === 'I' || (event.key === 'Escape' && !gridVisible)) window.location.href = chip.querySelector<HTMLAnchorElement>('.all-studies')!.href;
         });
       }

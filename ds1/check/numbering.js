@@ -1,6 +1,6 @@
 import { numberedContent, numberedLabel, numberingMessage } from '../1-root/constraints/numbering.js';
 
-export const numberingSource = path => /\.(?:css|[cm]?[jt]sx?|html?|astro|vue|svelte|swift)$/.test(path)
+export const numberingSource = path => /\.(?:s?css|sass|less|svg|[cm]?[jt]sx?|html?|astro|vue|svelte|swift)$/.test(path)
   && !/(?:^|\/)(?:node_modules|dist|build|vendor|generated|\.pages)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/.test(path);
 
 const tags = /<(h[1-6]|ds-text|ds-card|span|div|small|b|i|em|strong|p|a|button|label|li|figcaption|dt|header|footer|section|article)\b([^<>]*)>\s*([^<\n]*)/gi;
