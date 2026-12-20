@@ -13,6 +13,12 @@ Everything is counted in squares of 20 pixels, multiplied by `--ds-sf` on every 
 
 Press G five times to inspect the squares. The `page.scaled-grid` check looks for the shortcut and verifies that whole columns fit the desktop window.
 
+## Decorative numbering
+
+Use the heading or label on its own. Leave sequence numbers off cards, slides and artwork. Dates, amounts, identifiers and real progress indicators carry information and belong with their content.
+
+The inspector checks visible labels and generated counters. The same rule runs in `ds1-check` before release, even without a baseline.
+
 ## Fault lines
 
 Open Constraints (five presses of **C**, or `?constraints=1` for the owner) to draw Fault lines on the page. Dashed blue lines show the reference edges across the viewport; solid red segments show actual edges that drift, with actual and reference gap labels. Choose **Lines** to collapse the results panel and see the page unobstructed; **Results** brings it back. Narrow viewports start in Lines mode. The overlay follows scrolling and resizing, never intercepts clicks, and disappears when Constraints closes.

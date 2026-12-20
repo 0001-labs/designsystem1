@@ -1,6 +1,7 @@
 import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
+  'text.decorative-numbering': { id: 'C028', tag: 'No decorative numbering' },
   'text.arrow-face': { id: 'C027', tag: 'Inter arrows' },
   'showcase.playback': { id: 'C026', tag: 'Pausable demo' },
   'window.phone-size': { id: 'C025', tag: 'Readable on a phone' },

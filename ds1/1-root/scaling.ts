@@ -30,6 +30,7 @@ export function startScaling(options: ScalingOptions = {}): () => void {
   const { root, surface, ...config } = options;
   if (!surface && (!root || root === document.documentElement)) return startPageScale(config);
   const surfaces = surfacesOf(surface);
+  const view = root?.ownerDocument.defaultView ?? window;
   const apply = () => {
     if (!surface) applyPage(root!, config);
     else for (const element of surfaces) applySurface(element, (surface !== true && root) || element, config);
@@ -37,11 +38,11 @@ export function startScaling(options: ScalingOptions = {}): () => void {
   apply();
   const observer = surfaces.length && typeof ResizeObserver === "function" ? new ResizeObserver(apply) : null;
   for (const element of surfaces) observer?.observe(element);
-  window.addEventListener("resize", apply);
-  window.addEventListener("orientationchange", apply);
+  view.addEventListener("resize", apply);
+  view.addEventListener("orientationchange", apply);
   return () => {
     observer?.disconnect();
-    window.removeEventListener("resize", apply);
-    window.removeEventListener("orientationchange", apply);
+    view.removeEventListener("resize", apply);
+    view.removeEventListener("orientationchange", apply);
   };
 }

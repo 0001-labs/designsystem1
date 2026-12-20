@@ -73,34 +73,35 @@ export function alignedGrid(width: number, height: number, snap: ScalingSnap = f
 
 export const handheldFrame = "ds1-handheld";
 
-export function detectMobileDevice(): boolean {
-  if (typeof navigator === "undefined" || typeof window === "undefined") return false;
-  if (window.parent !== window && window.name === handheldFrame) return true;
+export function detectMobileDevice(view: Window | undefined = typeof window === "undefined" ? undefined : window): boolean {
+  if (typeof navigator === "undefined" || !view) return false;
+  if (view.parent !== view && view.name === handheldFrame) return true;
   const agent = navigator.userAgent || navigator.vendor || "";
   const byAgent = /Mobile|Android|iP(ad|hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)|Windows Phone|Phone|Tablet/i.test(agent);
   const touch = (navigator.maxTouchPoints || 0) > 1;
-  const narrow = Math.min(window.innerWidth || 0, window.innerHeight || 0) <= 820;
+  const narrow = Math.min(view.innerWidth || 0, view.innerHeight || 0) <= 820;
   return byAgent || (touch && narrow);
 }
 
-export function screenWidth(): number {
-  const { width = 0, height = 0 } = window.screen ?? {};
+export function screenWidth(view: Window = window): number {
+  const { width = 0, height = 0 } = view.screen ?? {};
   if (!width || !height) return 0;
-  const turn = window.screen.orientation?.type;
-  const landscape = turn ? turn.startsWith("landscape") : window.matchMedia?.("(orientation: landscape)").matches ?? width > height;
+  const turn = view.screen.orientation?.type;
+  const landscape = turn ? turn.startsWith("landscape") : view.matchMedia?.("(orientation: landscape)").matches ?? width > height;
   return landscape ? Math.max(width, height) : Math.min(width, height);
 }
 
 export function applyPage(root: HTMLElement, config: Partial<ScalingConfig>): number {
-  const mobile = detectMobileDevice();
+  const frame = root.ownerDocument.documentElement, view = root.ownerDocument.defaultView ?? window;
+  const mobile = detectMobileDevice(view);
   root.toggleAttribute("data-mobile", mobile);
   root.toggleAttribute("data-desktop-aligned", !mobile);
-  const page = document.documentElement.clientWidth || window.innerWidth || 0;
-  const held = mobile ? screenWidth() : 0;
+  const page = frame.clientWidth || view.innerWidth || 0;
+  const held = mobile ? screenWidth(view) : 0;
   const width = held ? Math.min(page, held) : page;
   const settings = { ...defaultScalingConfig, ...config };
-  const pixelRatio = window.devicePixelRatio || 1;
-  const aligned = mobile ? null : alignedGrid(width, document.documentElement.clientHeight || window.innerHeight || 0, false, pixelRatio, settings.columns);
+  const pixelRatio = view.devicePixelRatio || 1;
+  const aligned = mobile ? null : alignedGrid(width, frame.clientHeight || view.innerHeight || 0, false, pixelRatio, settings.columns);
   const factor = aligned?.factor ?? calculateScalingFactor(width, settings, pixelRatio);
   root.style.setProperty("--ds-sf", String(factor));
   const top = settings.leftover === "top";

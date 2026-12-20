@@ -2,17 +2,35 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { numberingProblems, numberingSource } from './numbering.js';
 
 const root = process.cwd();
 const baselineFile = join(root, 'ds1-check.json');
-const skip = /(?:^|\/)(?:node_modules|dist|build|vendor|generated|\.pages)\//;
+const framePart = /\bslot\s*=|\bdata-ds-|\bclass(?:Name)?\s*=[^>]*\bds-(?:header|footer|sidebar|overlay|page|app)(?![a-z0-9])/;
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 50_000_000 })
-  .split('\n').filter(path => path && !skip.test(path) && /\.(?:css|[cm]?[jt]sx?|html|swift|ya?ml|pbxproj)$/.test(path) && existsSync(join(root, path)));
-const read = pattern => files.filter(path => pattern.test(path)).map(path => readFileSync(join(root, path), 'utf8')).join('\n');
+  .split('\n').filter(path => (numberingSource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
+const failures = [];
+const read = pattern => files.filter(path => pattern.test(path)).map(path => {
+  const source = readFileSync(join(root, path), 'utf8');
+  failures.push(...numberingProblems(path, source));
+  return source;
+}).join('\n');
 const css = read(/\.css$/), markup = read(/\.(?:[cm]?[jt]sx?|html)$/), swift = read(/\.swift$/);
+read(/\.(?:astro|vue|svelte)$/);
 const count = (text, pattern) => text.match(pattern)?.length ?? 0;
 const arrows = '\\u{2190}-\\u{21FF}\\u{27F0}-\\u{27FF}\\u{2900}-\\u{297F}\\u{2B00}-\\u{2BFF}';
-const stacks = [...(css + markup).matchAll(/font-family\s*:\s*([^;}`\n]+)/g)].map(match => match[1].trim());
+const styles = css + markup;
+const namesFace = index => { const open = styles.lastIndexOf('{', index); return open >= 0 && /@font-face\s*$/.test(styles.slice(Math.max(0, open - 40), open)); };
+const definitions = new Map();
+for (const [, name, value] of styles.matchAll(/(?:^|[;{\s])(--[\w-]+)\s*:\s*([^;}]+)/gm)) definitions.set(name, [...(definitions.get(name) ?? []), value.trim()]);
+const startsWithArrows = (stack, seen = new Set()) => {
+  if (/^(?:(?:\\?["']|&quot;|&#39;)?Inter Arrows\b|var\(--ds-|inherit|initial|unset|monospace)/.test(stack)) return true;
+  const name = stack.match(/^var\((--[\w-]+)/)?.[1];
+  if (!name || seen.has(name) || !definitions.has(name)) return false;
+  seen.add(name);
+  return definitions.get(name).every(value => startsWithArrows(value, seen));
+};
+const stacks = [...styles.matchAll(/font-family\s*:\s*((?:&#?\w+;|[^;}`\n])+)/g)].filter(match => !namesFace(match.index)).map(match => match[1].trim()).filter(stack => !/^(?:\$\{|\\s)/.test(stack));
 
 const measured = {
   'colour values': count(css, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/gi),
@@ -21,14 +39,13 @@ const measured = {
   'own custom properties': count(css, /(?:^|[;{\s])--(?!ds-)[a-z][\w-]*\s*:/gm),
   'overridden ds tokens': count(css, /(?:^|[;{\s])--ds-[\w-]+\s*:/gm),
   'native controls': count(markup, /<(?:button|input|select|textarea|dialog)[\s>]/g),
-  'own page chrome': count(markup, /<(?:header|nav|footer)[\s>]/g),
-  'stacks without inter arrows': stacks.filter(stack => !/^(?:["']Inter Arrows["']|var\(--ds-|inherit|initial|unset|monospace)/.test(stack)).length,
+  'own page chrome': [...markup.matchAll(/<(?:header|nav|footer)(?=[\s>])([^>]*)/g)].filter(([, attributes]) => !framePart.test(attributes)).length,
+  'stacks without inter arrows': stacks.filter(stack => !startsWithArrows(stack)).length,
   'arrows in generated content': count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu')),
   'arrows in swift text': count(swift, new RegExp(`Text\\("[^"]*[${arrows}]`, 'gu')),
 };
 const annotations = count(markup + swift, /\bdata-id1\s*=|\bdataset\.id1\b|\bstatic\s+(?:let\s+)?id1\s*=/g);
 
-const failures = [];
 const manifest = existsSync(join(root, 'package.json')) ? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) : {};
 for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
   const version = manifest[field]?.['@0001-labs/design-system-1'];
@@ -39,10 +56,10 @@ for (const path of files.filter(path => /\.(?:ya?ml|pbxproj|swift)$/.test(path))
 }
 
 const report = { ...measured, 'id-1 annotations': annotations };
-if (process.argv.includes('--update')) {
+if (process.argv.includes('--update') && !failures.length) {
   writeFileSync(baselineFile, JSON.stringify(report, null, 2) + '\n');
   console.log('DS1 check: baseline written');
-  process.exit(failures.length ? 1 : 0);
+  process.exit(0);
 }
 const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')) : null;
 if (baseline) {

@@ -3,7 +3,7 @@ import test from "node:test";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { constraints } from "../ds1/1-root/constraints/constraints";
 import { appFrame } from "../ds1/extensions/viskit/app-frame";
-import { detectMobileDevice, handheldFrame } from "../ds1/1-root/page-scale";
+import { applyPage, detectMobileDevice, handheldFrame } from "../ds1/1-root/page-scale";
 import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
@@ -11,6 +11,47 @@ import { menuPointer } from "../ds1/1-root/menu-hover";
 import { hideHeaderOnScroll } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
 import { arrowTexts, inspectArrowFaces } from "../ds1/1-root/constraints/arrow-face";
+import { numberingProblems } from "../ds1/check/numbering.js";
+import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
+
+test("labels stand alone while dates, values and identifiers stay intact", () => {
+  for (const label of ["01", " 02 ", "０３", "01   Dark", "02 · Colour", "03/04", "01 02 03", "01 — Design", "02. Review"]) {
+    assert.equal(numberedLabel(label), true, label);
+  }
+  for (const data of ["0001", "C028", "01ABcd", "01:30", "01/02/2026", "01.05.2026", "01 May", "02. januar", "01 kg", "01.50", "01%", "1 / 3", "10 people", "10–12", "24 cm", "2026"]) {
+    assert.equal(numberedLabel(data, true), false, data);
+  }
+});
+
+test("the consumer check locates numbering in templates, generated content and Swift", () => {
+  const source = [
+    "<h2>1. Setup</h2>", "<span>01</span>", "<ds-text>02 · Work</ds-text>",
+    "<h3>{String(index + 1).padStart(2, '0')}</h3>",
+    ".title:before { content: counter(section, decimal-leading-zero) }",
+    "ol {list-style-type: decimal-leading-zero}", 'label::after { content: "03" }',
+    "<time>01:03</time>", "<h2>01 June</h2>", "<span>{String(day).padStart(2, '0')}</span>",
+    "<input value='01'>", "<span>01JanX</span>", "<h2>1.5 litres</h2>",
+  ].join("\n");
+  assert.deepEqual(numberingProblems("view.tsx", source).map(s => s.split(" ")[0]), Array.from({ length: 7 }, (_, i) => "view.tsx:" + (i + 1)));
+  assert.equal(numberingProblems("View.swift", 'Text("01")\nText("01:15")\nLabel("02 · Work", systemImage: "x")').length, 2);
+});
+
+test("the inspector sees rendered text, slots and counters, excluding editors and hidden content", () => {
+  const rule = constraints.find(rule => rule.code === "text.decorative-numbering")!;
+  type Fake = { nodeType: number; localName?: string; nodeValue?: string; childNodes: Fake[]; ownerDocument?: unknown; matches?: (s: string) => boolean; shadowRoot?: Fake; assignedNodes?: () => Fake[]; before?: string; hidden?: boolean };
+  const view = { getComputedStyle: (node: Fake, pseudo?: string) => ({ display: node.hidden ? "none" : "block", content: pseudo === "::before" ? node.before ?? "none" : "none" }) };
+  const el = (localName: string, label: string, props: Partial<Fake> = {}): Fake => ({
+    localName, nodeType: 1, ownerDocument: { defaultView: view }, matches: s => s.split(",").includes(localName),
+    childNodes: label ? [{ nodeType: 3, nodeValue: label, childNodes: [] }] : [], ...props,
+  });
+  const title = el("h3", "1. Setup"), badge = el("span", "02"), counter = el("div", "Work", { before: "counter(card, decimal-leading-zero)" });
+  const slot = el("slot", "", { assignedNodes: () => [badge] });
+  const bare = el("slot", "", { assignedNodes: () => [{ nodeType: 3, nodeValue: "03", childNodes: [] }] });
+  const host = el("ds-card", "", { shadowRoot: { nodeType: 11, childNodes: [title, slot, counter, bare] } });
+  const root = el("main", "", { childNodes: [host, el("span", "04", { hidden: true }), el("input", "05"), el("time", "06"), el("code", "07"), el("p", "2001")] });
+  assert.deepEqual(rule.inspect(root as unknown as ParentNode).map(f => f.element), [title, badge, counter, bare]);
+  assert.equal(rule.count(root as unknown as ParentNode), 5);
+});
 
 test("arrows are drawn in Inter in text, slotted text, generated content and fields", () => {
   type Fake = { nodeType: number; localName?: string; nodeValue?: string; childNodes: Fake[]; styles?: Record<string, Partial<CSSStyleDeclaration>>; shadowRoot?: Fake; assignedSlot?: Fake; value?: string; placeholder?: string; ownerDocument?: unknown };
@@ -46,6 +87,29 @@ test("an app in a phone frame on a computer takes the phone scale", () => {
     assert.equal(frame(handheldFrame), true);
     assert.equal(frame(""), false);
     assert.equal(frame(handheldFrame, false), false);
+  } finally {
+    host.window = saved.window;
+    if (saved.navigator) Object.defineProperty(globalThis, "navigator", saved.navigator);
+  }
+});
+
+test("a page drawn in a frame scales to the frame, not to the window around it", () => {
+  const host = globalThis as unknown as { window?: unknown; navigator?: unknown };
+  const saved = { window: host.window, navigator: Object.getOwnPropertyDescriptor(globalThis, "navigator") };
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { userAgent: "Macintosh", maxTouchPoints: 0 } });
+  const outer = { name: "", innerWidth: 1800, innerHeight: 1000, devicePixelRatio: 1 } as { parent?: unknown };
+  outer.parent = outer;
+  host.window = outer;
+  const attributes = new Set<string>(), styles = new Map<string, string>();
+  const root = {
+    ownerDocument: { defaultView: { name: "", parent: outer, innerWidth: 1000, innerHeight: 810, devicePixelRatio: 1 }, documentElement: { clientWidth: 1000, clientHeight: 810 } },
+    toggleAttribute: (name: string, on: boolean) => void (on ? attributes.add(name) : attributes.delete(name)),
+    style: { setProperty: (name: string, value: string) => void styles.set(name, value), removeProperty: (name: string) => void styles.delete(name) },
+  } as unknown as HTMLElement;
+  try {
+    assert.equal(applyPage(root, { desktop: "aligned" }), 1);
+    assert.deepEqual([...attributes], ["data-desktop-aligned"]);
+    assert.deepEqual(Object.fromEntries(styles), { "--ds-sf": "1", "--ds-grid-columns": "50", "--ds-grid-rows": "40", "--ds-grid-bottom": "10px" });
   } finally {
     host.window = saved.window;
     if (saved.navigator) Object.defineProperty(globalThis, "navigator", saved.navigator);

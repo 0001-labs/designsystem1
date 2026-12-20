@@ -1,5 +1,6 @@
 {
   "name": "designsystem1",
+  "minify": true,
   "account_id": "ce6189d5ac975158991e207a3c4e1cd5",
   "main": "./services/src/index.ts",
   "compatibility_date": "2026-07-24",

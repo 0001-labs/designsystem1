@@ -1,4 +1,5 @@
 import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { define } from "../../../1-root/define";
 import styles from "./styles/ds-ask.css?inline";
 
 export type AskPreview =
@@ -232,7 +233,7 @@ export class Ask extends LitElement {
   }
 }
 
-if (!customElements.get("ds-ask")) customElements.define("ds-ask", Ask);
+define("ds-ask", Ask);
 
 declare global {
   interface HTMLElementTagNameMap {

@@ -41,6 +41,10 @@ const problems = [...directoryHealth(directory), ...(directory.unread ?? []).map
 if (text !== writeDirectory(directory)) problems.push('.id holds five shape lines, then the namespace, taxonomies, IDs and junctions, without blank lines');
 if (directory.namespaces.length !== 1) problems.push(`.id declares ${NS} alone: it owns every component ID, and an alias such as DC is not a namespace`);
 for (const [key, what] of componentsByKey) if (!claims.has(key)) problems.push(`${what} has no ID. Run system id allocate ${NS} ${key} ${pattern}, then vp run id`);
+for (const [path, source] of sources) {
+  if (!/^ds1\/.*\.ts$/.test(path) || path === 'ds1/1-root/define.ts') continue;
+  for (const match of source.matchAll(/customElements\.define\(\s*['"](ds-[\w-]+)['"]/g)) problems.push(`${path} registers ${match[1]} itself: call define('${match[1]}', …) from ds1/1-root/define so the element carries its ID on the page`);
+}
 problems.push(...recordHealth(directory, [...componentsByKey.keys()].filter(key => claims.has(key)).map(key => ({ key, code: claims.get(key)!, namespace: NS, pattern }))));
 
 const catalogue = JSON.parse(read('shared/component-codes.json')) as { id: string; id1: string }[];

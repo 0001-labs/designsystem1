@@ -10,6 +10,7 @@ import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
 import { animatedRules, inspectMotion } from './motion';
 import { arrowTexts, inspectArrowFaces } from './arrow-face';
+import { numberLabels, inspectDecorativeNumbers } from './decorative-numbers';
 
 export type Finding = { element: Element; message: string; review?: boolean };
 
@@ -319,6 +320,15 @@ export const constraints: Constraint[] = [
     measures: ['heading or table header', 'headings and table headers'],
     count: root => wordHeaders(root).length,
     inspect: inspectWordWrap,
+  },
+  {
+    code: 'text.decorative-numbering',
+    rule: 'Keep decorative sequence numbers off headings, labels, cards, slides and artwork.',
+    why: 'A title identifies the content. Keep numbers that carry information, such as dates, amounts and identifiers.',
+    components: ['ds-text', 'ds-card'],
+    measures: ['label', 'labels'],
+    count: root => numberLabels(root).length,
+    inspect: inspectDecorativeNumbers,
   },
   {
     code: 'text.arrow-face',

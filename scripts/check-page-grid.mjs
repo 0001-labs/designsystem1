@@ -45,6 +45,7 @@ export async function checkPageGrid(consumer) {
     documentElement: root, readyState: 'loading', createTreeWalker: () => ({}), createElement: () => new Element(), querySelectorAll: () => [],
   });
   const window = Object.assign(new EventTarget(), { location: { search: '' }, matchMedia: () => new EventTarget(), scrollX: 0, scrollY: 0 });
+  Object.assign(root, { ownerDocument: Object.assign(document, { defaultView: window }) });
   const navigator = { userAgent: 'Desktop' };
   class Observer { observe() {} disconnect() {} }
   const context = { document, window, navigator, HTMLElement: Element, CustomEvent, URLSearchParams, performance, ResizeObserver: Observer, MutationObserver: Observer };

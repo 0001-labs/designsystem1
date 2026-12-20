@@ -5,7 +5,7 @@ const styleOf = (element: Element) => element.ownerDocument.defaultView!.getComp
 const parentOf = (node: Node): Element | null => (node as Element).assignedSlot
   ?? node.parentElement ?? ((node.getRootNode() as ShadowRoot).host || null);
 
-function children(node: Node): Node[] {
+export function composedChildren(node: Node): Node[] {
   if (node.nodeType === 1) {
     const element = node as Element;
     if (element.localName === 'slot') {
@@ -29,7 +29,7 @@ export function wordHeaders(root: ParentNode): Element[] {
         inHeader = true;
       }
     }
-    for (const child of children(node)) visit(child, inHeader);
+    for (const child of composedChildren(node)) visit(child, inHeader);
   }
   visit(root as Node);
   return headers;
@@ -62,7 +62,7 @@ export function inspectWordWrap(root: ParentNode): Finding[] {
           const style = styleOf(node as Element);
           if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return;
         }
-        for (const child of children(node)) collect(child);
+        for (const child of composedChildren(node)) collect(child);
       }
     }
     collect(header);
