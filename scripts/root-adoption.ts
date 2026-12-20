@@ -70,7 +70,7 @@ export function rootConnections(root: string, dsRoot: string, manifestPath?: str
     const result: { column: string; verified: boolean; issues: string[] }[] = [];
     const column = columns[name] || modules[name];
     if (column && recognizable) {
-      const original = source?.commit && (historicalSource(dsRoot, source.commit, `ds1/1-root/${name}`) || (modules[name] && historicalSource(dsRoot, source.commit, `ds1/0-face/${name}`)));
+      const original = !own && !(release && source === manifest) && source?.commit && (historicalSource(dsRoot, source.commit, `ds1/1-root/${name}`) || (modules[name] && historicalSource(dsRoot, source.commit, `ds1/0-face/${name}`)));
       const verified = own ? Boolean(directClean) : release && source === manifest ? sha(body) === release.files[manifestFile] : Boolean(!source?.dirty && original && sha(original) === source?.files?.[key] && sha(body) === source.files[key]);
       result.push({ column, verified, issues: verified ? [] : [`Root source not verified: ${path}`] });
     }

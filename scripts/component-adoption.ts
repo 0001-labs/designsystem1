@@ -18,7 +18,7 @@ import { COMPONENT_COLUMNS, IMPLEMENTATION_COLUMNS, catalogueApp, type AdoptionA
 const repository = fileURLToPath(new URL("../", import.meta.url));
 const hash = (body: string | Buffer) => createHash("sha256").update(body).digest("hex");
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
-export const excluded = /^(?:(?:client|src|web)\/)?(?:design|ds1)\/|^src\/pages\/design\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures|stories)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
+export const excluded = /^(?:(?:client|src|web)\/)?ds1\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
 export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
 export function studioId1(studio: string): Record<string, string> {
@@ -627,13 +627,27 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
   const manifest = release ?? JSON.parse(readFileSync(join(root, manifestPath), "utf8")) as SourceManifest;
   if (!/^[a-f0-9]{40}$/.test(manifest.commit) || !Array.isArray(manifest.components) || !manifest.files) throw new Error("Invalid component manifest");
   const snapshot = dirname(join(root, manifestPath));
-  const historical = new Map<string, string | null>();
-  const readHistorical = (file: string) => {
-    if (!historical.has(file)) {
-      try { historical.set(file, (historicalSource(dsRoot, manifest.commit, `ds1/${file}`)?.toString() ?? null)); }
-      catch { historical.set(file, null); }
+  const inspected = new Map<string, { digest: string; current: boolean; verified: boolean; dependencies: (string | undefined)[] }>();
+  const inspect = (file: string) => {
+    const cached = inspected.get(file);
+    if (cached) return cached;
+    const path = resolve(snapshot, file);
+    if (!path.startsWith(snapshot + "/") || !existsSync(path) || !manifest.files[file]) return;
+    const body = readFileSync(path);
+    const digest = hash(body);
+    const latest = join(dsRoot, "ds1", file);
+    const current = existsSync(latest) && hash(readFileSync(latest)) === digest;
+    const dependencies: (string | undefined)[] = [];
+    for (const match of body.toString().matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*|@import\s*)["'](\.[^"']+)["']/gm)) {
+      const base = resolve(dirname(path), match[1]!.split("?")[0]!);
+      const dep = [base, `${base}.ts`, `${base}.json`, join(base, "index.ts")].find(f => existsSync(f) && statSync(f).isFile());
+      dependencies.push(dep ? relative(snapshot, dep) : undefined);
     }
-    return historical.get(file)!;
+    const original = release ? undefined : historicalSource(dsRoot, manifest.commit, `ds1/${file}`);
+    const verified = Boolean(release || (original && hash(original) === manifest.files[file]));
+    const result = { digest, current, verified, dependencies };
+    inspected.set(file, result);
+    return result;
   };
   for (const component of [...manifest.components, ...entryFiles.filter(file => manifest.files[file]).map(file => `@file:${file}`), ...(manifest.files["1-root/controls.css"] ? ["@controls"] : []), ...(manifest.files["1-root/text.css"] ? ["@text"] : []), ...(manifest.files["1-root/prose.css"] ? ["@prose"] : []), ...(manifest.files["react/badge.ts"] ? ["@react-badge"] : []), ...(manifest.files["react/context-menu.ts"] || manifest.files["react/context.ts"] ? ["@react-context-menu"] : []), ...(manifest.files["react/file-picker.ts"] ? ["@react-file-picker"] : []), ...(manifest.files["react/token-field.ts"] ? ["@react-token-field"] : []), ...(manifest.files["react/avatar-group.ts"] ? ["@react-avatar-group"] : []), ...(manifest.files["react/avatar.ts"] ? ["@react-avatar"] : []), ...(manifest.files["react/accordion.ts"] ? ["@react-accordion"] : []), ...(manifest.files["react/menu.ts"] || manifest.files["react/select.ts"] ? ["@react-menu"] : []), ...(manifest.files['react/composer.ts'] ? ['@react-composer'] : []), ...(manifest.files['react/split.ts'] ? ['@react-split'] : []), ...(manifest.files['react/input.ts'] ? ['@react-input'] : []), ...(manifest.files['react/button.ts'] ? ['@react-button'] : []), ...(manifest.files['react/overlay.ts'] || manifest.files['react/dialog.ts'] ? ['@react-overlay'] : []), ...(manifest.files['react/choice.ts'] ? ['@react-choice'] : [])]) {
     const file = component.startsWith("@file:") ? component.slice("@file:".length) : undefined;
@@ -645,18 +659,13 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
     const visit = (file: string) => {
       if (visited.has(file)) return;
       visited.add(file);
-      const path = resolve(snapshot, file);
-      if (!path.startsWith(snapshot + "/") || !existsSync(path) || !manifest.files[file]) { unverifiable = true; cell.issues.push(`Missing dependency: ${file}`); return; }
-      const body = readFileSync(path, "utf8");
-      if (hash(body) !== manifest.files[file]) { modified = true; cell.issues.push(`Locally modified: ${file}`); }
-      const original = release ? undefined : readHistorical(file);
-      if (original === null || (original !== undefined && hash(original) !== manifest.files[file])) { unverifiable = true; cell.issues.push(`Source revision not verified: ${file}`); }
-      const latest = join(dsRoot, "ds1", file);
-      if (!existsSync(latest) || hash(readFileSync(latest)) !== hash(body)) current = false;
-      for (const match of body.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*|@import\s*)["'](\.[^"']+)["']/gm)) {
-        const base = resolve(dirname(path), match[1]!.split("?")[0]!);
-        const dep = [base, `${base}.ts`, `${base}.json`, join(base, "index.ts")].find(f => existsSync(f) && statSync(f).isFile());
-        if (dep) visit(relative(snapshot, dep));
+      const result = inspect(file);
+      if (!result) { unverifiable = true; cell.issues.push(`Missing dependency: ${file}`); return; }
+      if (result.digest !== manifest.files[file]) { modified = true; cell.issues.push(`Locally modified: ${file}`); }
+      if (!result.verified) { unverifiable = true; cell.issues.push(`Source revision not verified: ${file}`); }
+      if (!result.current) current = false;
+      for (const dependency of result.dependencies) {
+        if (dependency) visit(dependency);
         else { unverifiable = true; cell.issues.push(`Unresolved dependency in ${file}`); }
       }
     };
@@ -914,12 +923,7 @@ function importedAdapters(root: string, file: string, source: string): Record<st
 
 const ds1Icons = (dsRoot: string) => readIconMap(join(dsRoot, "ds1/2-core/generated/ds-icon-map.ts")) ?? new Map<string, string>();
 
-const LIVE_BASE_LINK = String.raw`href=["'][^"']*/ds1/base/latest\.css["']`;
-
-export function liveBaseLinks(root: string): string[] {
-  try { return git(root, "grep", "-l", "-E", LIVE_BASE_LINK, "--", ".").split("\n").filter(file => file && !excluded.test(file)); }
-  catch { return []; }
-}
+const liveBaseLink = /href=["'][^"']*\/ds1\/base\/latest\.css["']/;
 
 export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): AdoptionApp {
   const root = join(studio, spec.directory);
@@ -927,8 +931,6 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
   try {
     app.commit = git(root, "rev-parse", "HEAD");
     app.dirty = Boolean(git(root, "status", "--porcelain", "--", "."));
-    const liveBase = liveBaseLinks(root);
-    if (liveBase.length) app.liveBase = liveBase;
     if (spec.source === "direct" && realpathSync(root) !== realpathSync(dsRoot)) throw new Error("Only Design system 1 itself can be scanned as direct source.");
     const installed = spec.source === "package" ? packageSource(root, dsRoot) : undefined;
     if (installed) {
@@ -992,6 +994,8 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
       roots(file, readFileSync(join(root, file), "utf8"), app.cells);
     }
     const sources = new Map(files.map(file => [file, readFileSync(join(root, file), "utf8")]));
+    const liveBase = files.filter(file => liveBaseLink.test(sources.get(file)!));
+    if (liveBase.length) app.liveBase = liveBase;
     const reads = new Map(files.filter(file => !markdown.includes(file)).map(file => [file, readSource(file, sources.get(file)!)]));
     const exportsInMarkup = new Map<string, Set<string>>();
     for (let round = 0; round < 4; round++) {

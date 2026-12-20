@@ -30,21 +30,23 @@ function consumers(studio: string): string[] {
   return [...found].sort();
 }
 
-export function surfaceCoverage(studio: string, apps: { id: string; directory: string }[], excluded: ExcludedSurface[]): Coverage {
+export function surfaceCoverage(studio: string, apps: { directory: string; roots: string[] }[], excluded: ExcludedSurface[]): Coverage {
   const problems: string[] = [];
   const projects = Object.entries(read<{ projects: Record<string, { path: string }> }>(join(studio, "System/server/projects.json")).projects);
   const exceptions = [...excluded];
-  const scanned = (directory: string) => apps.some(app => within(directory, app.directory));
+  const scopes = apps.map(app => ({ owner: app.directory, roots: app.roots.map(root => join(app.directory, root)) }));
+  const scanned = (directory: string, consumer = false) => scopes.some(({ owner, roots }) =>
+    (!consumer || within(directory, owner)) && roots.some(root => within(root, directory)));
   const exempt = (directory: string) => excluded.some(surface => within(directory, surface.directory));
   for (const [id, { path }] of projects) {
     if (archived(path)) exceptions.push({ id, directory: path, reason: "Archived product." });
-    else if (!exempt(path) && !apps.some(app => within(app.directory, path))) problems.push(`${id} (${path}) is a registered project that is neither scanned nor excluded.`);
+    else if (!exempt(path) && !scanned(path)) problems.push(`${id} (${path}) is a registered project that is neither scanned nor excluded.`);
   }
-  for (const directory of consumers(studio)) if (!scanned(directory) && !exempt(directory)) problems.push(`${directory} installs Design system 1 and is neither scanned nor excluded.`);
+  for (const directory of consumers(studio)) if (!scanned(directory, true) && !exempt(directory)) problems.push(`${directory} installs Design system 1 and is neither scanned nor excluded.`);
   for (const surface of excluded) {
     if (!surface.id || !surface.directory || !surface.reason) problems.push(`The exclusion ${surface.id || surface.directory} needs an id, a directory and a reason.`);
     else if (!existsSync(join(studio, surface.directory))) problems.push(`The excluded ${surface.id} (${surface.directory}) does not exist.`);
-    else if (apps.some(app => within(app.directory, surface.directory))) problems.push(`${surface.id} (${surface.directory}) is both scanned and excluded.`);
+    else if (scanned(surface.directory)) problems.push(`${surface.id} (${surface.directory}) is both scanned and excluded.`);
   }
   return { exceptions, problems };
 }

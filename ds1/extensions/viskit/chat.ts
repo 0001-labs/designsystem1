@@ -258,7 +258,7 @@ export function chat(o: ChatOptions) {
           <div class="ch-tools">
             ${!claude && !web ? html`<span class="ws-text">${codex ? 'Approve for me' : ''}</span>${modelLabel}` : nothing}
             ${ico('mic')}${claude ? html`<span class="ch-small">${glyph('dictation')}</span>` : nothing}
-            ${o.busy ? html`<span class="ch-stop" aria-label="Stop">${glyph('stop')}</span>` : o.draft || web ? html`<span class=${o.draft ? 'ch-send' : 'ch-send idle'} aria-label="Send">${glyph('up')}</span>` : ico('wave')}
+            ${o.busy ? html`<span class="ch-stop" role="img" aria-label="Stop">${glyph('stop')}</span>` : o.draft || web ? html`<span class=${o.draft ? 'ch-send' : 'ch-send idle'} role="img" aria-label="Send">${glyph('up')}</span>` : ico('wave')}
           </div>
         </div>
         ${claude ? html`<div class="ch-meta"><span class="ch-chip ch-project">${o.project || 'Project or folder'}${down}</span><span class="ws-fill"></span>${modelLabel}<span class="ch-chip">Auto</span></div>` : nothing}
