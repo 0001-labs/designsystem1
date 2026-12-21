@@ -42,7 +42,7 @@ const created = [...markup.matchAll(/\bcreateElement(?:NS\s*\(\s*[^,()]+,|\s*\()
 const shorthands = [...styles.matchAll(/(?<![-\w])font\s*:\s*((?:\$\{[^}]+\}|[^;{}\x60<>])+)/gi)]
   .map(match => shorthandFamily(match[1])).filter(Boolean);
 const styleCounts = css => ({
-  'colour values': count(css, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/gi),
+  'colour values': count(css, /#[0-9a-f]{3,8}\b(?![^;{}$]*\{)|\b(?:rgba?|hsla?|hwb|(?:ok)?l(?:ab|ch)|color)\(/gi),
   'px values': count(css, /\b\d*\.?\d+px\b/g),
   'font sizes': count(css, /font-size\s*:/g),
   'own custom properties': count(css, /(?:^|[;{\s])--(?!ds-)[a-z][\w-]*\s*:/gm),

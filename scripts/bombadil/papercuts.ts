@@ -84,6 +84,7 @@ const cases = extract(state => {
   const fill = parseFloat(inner("#backwards", ".range-fill")?.style.width ?? "0");
   if (fill <= 1) failing.push(`ds-range#backwards fills ${fill}px from 8 back to 2`);
   if (one("#split")?.getAttribute("aria-label") !== "View") failing.push("ds-button#split has no group name");
+  if (document.body.dataset.disclosure !== "true") failing.push("a native accordion must request each change once and respect a veto");
   const accordion = one("#accordion");
   const details = inner("#accordion", "details") as HTMLDetailsElement | null;
   if (accordion && details && accordion.hasAttribute("open") !== details.open) failing.push("ds-accordion#accordion open attribute disagrees with what is shown");

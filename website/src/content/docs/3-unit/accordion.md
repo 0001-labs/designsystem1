@@ -54,4 +54,4 @@ With `control="slotted"` the product supplies the trigger, the details and optio
 </ds-accordion>
 ```
 
-A press on the trigger sends the cancelable `ds-accordion-toggle` with `{ open }`, the state it asks for. Cancel it to keep the section as it is, and set `open` once the product accepts. DS1 owns visibility, `aria-expanded`, and focus return on collapse.
+Both the native summary and a slotted trigger send the cancelable `ds-accordion-toggle` with `{ open }`, the state it asks for. Cancel it to keep the section as it is, and set `open` once the product accepts. DS1 owns visibility, `aria-expanded`, and focus return on collapse.

@@ -37,9 +37,20 @@ export class Accordion extends LitElement {
       if (this.control !== "slotted") return;
       const trigger = this.querySelector<HTMLButtonElement>(':scope > [slot="trigger"] > button');
       if (!trigger || trigger.disabled || event.defaultPrevented || !event.composedPath().includes(trigger)) return;
-      const request = new CustomEvent("ds-accordion-toggle", {detail: {open: !this.open}, bubbles: true, composed: true, cancelable: true});
-      if (this.dispatchEvent(request)) this.open = !this.open;
+      this.requestToggle(!this.open);
     });
+  }
+
+  private requestToggle(open: boolean) {
+    const request = new CustomEvent("ds-accordion-toggle", { detail: { open }, bubbles: true, composed: true, cancelable: true });
+    if (this.dispatchEvent(request)) this.open = open;
+  }
+
+  private nativeToggle(event: Event) {
+    const panel = event.currentTarget as HTMLDetailsElement;
+    if (panel.open === this.open) return;
+    this.requestToggle(panel.open);
+    if (panel.open !== this.open) panel.open = this.open;
   }
 
   private syncFrame = () => {
@@ -70,7 +81,7 @@ export class Accordion extends LitElement {
   render() {
     if (this.control === "slotted") return html`<div class="header"><slot name="trigger" @slotchange=${this.syncFrame}></slot><slot name="actions"></slot></div><slot name="details" @slotchange=${this.syncFrame}></slot>`;
     return html`
-      <details ?open=${this.open} @toggle=${(event: Event) => { this.open = (event.target as HTMLDetailsElement).open; }}>
+      <details ?open=${this.open} @toggle=${this.nativeToggle}>
         <summary part="summary">
           <span class="summaryRow" part="row">
             <slot class="summaryText" name="summary"><ds-text .text=${this.summary} ?literal=${this.literal}></ds-text></slot>

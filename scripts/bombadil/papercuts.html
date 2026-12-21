@@ -81,6 +81,27 @@
   await filter.updateComplete;
   document.body.dataset.wasPressed = filter.shadowRoot.querySelector("button").getAttribute("aria-pressed");
   filter.pressed = false;
+  const disclosure = document.getElementById("accordion");
+  await disclosure.updateComplete;
+  const panel = disclosure.shadowRoot.querySelector("details");
+  const toggle = async () => {
+    const done = new Promise(resolve => panel.addEventListener("toggle", resolve, { once: true }));
+    panel.querySelector("summary").click();
+    await done;
+    await disclosure.updateComplete;
+  };
+  const changes = [];
+  const listen = event => {
+    changes.push(event.detail.open);
+    if (changes.length === 1) event.preventDefault();
+  };
+  disclosure.addEventListener("ds-accordion-toggle", listen);
+  await toggle();
+  const vetoed = disclosure.open && panel.open;
+  await toggle();
+  await toggle();
+  disclosure.removeEventListener("ds-accordion-toggle", listen);
+  document.body.dataset.disclosure = String(vetoed && changes.join() === "false,false,true" && panel.open && disclosure.open);
   const weeks = document.getElementById("weeks");
   weeks.events = [{ title: "Review", start: "2026-10-03", time: "10:00", color: "var(--ds-zenith-blue)" }];
   const contents = document.getElementById("contents");
