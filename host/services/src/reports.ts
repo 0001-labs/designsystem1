@@ -5,7 +5,6 @@ export interface ReportsEnv {
   LIBRARIES: R2Bucket;
 }
 type OwnedEnv = Pick<ReportsEnv, "LIBRARIES"> & OwnerEnv;
-export const REPORT_KEY = "reports/component-adoption.json";
 const headers = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "private, no-store",
@@ -14,10 +13,6 @@ const headers = {
   "Vary": "Cookie, Authorization",
 };
 const failure = (error: string, status: number) => Response.json({ error }, { status, headers });
-
-export async function componentReport(request: Request, env: OwnedEnv): Promise<Response> {
-  return privateReport(request, env, REPORT_KEY, "No source snapshot has been published yet.");
-}
 
 export const ARCHITECTURE_KEY = "reports/architecture.md";
 export async function architectureDocument(request: Request, env: OwnedEnv): Promise<Response> {

@@ -107,7 +107,6 @@
     "./extensions/*.css": "./ds1/extensions/*.css"
   },
   "scripts": {
-    "reports:scan": "vp exec tsx scripts/component-adoption.ts",
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
     "test": "node --import tsx --test scripts/check-arrows.test.mjs scripts/papercuts.test.ts scripts/mailkit.test.ts",

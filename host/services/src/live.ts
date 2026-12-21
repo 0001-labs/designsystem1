@@ -1,4 +1,4 @@
-import { REPORT_KEY } from './reports';
+import type { FeedbackService } from './dash-site';
 
 const PREFIX = 'live/pages/';
 const PACKAGE = 'https://registry.npmjs.org/@0001-labs/design-system-1';
@@ -48,7 +48,7 @@ async function releases(): Promise<string[]> {
   } catch { return []; }
 }
 
-export async function listLive(request: Request, env: { LIBRARIES: R2Bucket }): Promise<Response> {
+export async function listLive(request: Request, env: { LIBRARIES: R2Bucket; FEEDBACK?: FeedbackService }): Promise<Response> {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { ...reading, Allow: 'GET' } });
   const pages: LivePage[] = [];
   let cursor: string | undefined;
@@ -64,8 +64,6 @@ export async function listLive(request: Request, env: { LIBRARIES: R2Bucket }): 
   const latest = new Map<string, number>();
   for (const page of pages) latest.set(page.origin + page.path, Math.max(latest.get(page.origin + page.path) ?? 0, Date.parse(page.seen) || 0));
   const current = pages.filter(page => (Date.parse(page.seen) || 0) > latest.get(page.origin + page.path)! - 2 * 86_400_000);
-  const snapshot = await env.LIBRARIES.get(REPORT_KEY);
-  const apps = snapshot ? (await snapshot.json() as { apps: { name: string; group?: string; packageVersion?: string }[] }).apps : [];
-  const products = apps.filter(app => app.packageVersion).map(app => ({ name: app.name, group: app.group ?? 'Products', version: app.packageVersion! }));
-  return Response.json({ releases: await releases(), pages: current, products }, { headers: reading });
+  const [versions, products] = await Promise.all([releases(), env.FEEDBACK?.products().catch(() => null)]);
+  return Response.json({ releases: versions, pages: current, products: products ?? null }, { headers: reading });
 }

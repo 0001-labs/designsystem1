@@ -1004,17 +1004,6 @@ body.box-value-scrubbing * {
   min-width: 120px;
 }
 
-.component-matrix {
-  width: max-content;
-  display: grid;
-  align-items: start;
-  margin: 0;
-}
-
-.component-matrix__cell {
-  justify-self: start;
-}
-
 .box-model input[type="number"] {
   appearance: textfield;
 }

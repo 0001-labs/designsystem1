@@ -17,9 +17,8 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { appRoots, checkSnapshots, projectReader, readProject, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
-import { checkCoverage, surfaceIds } from "./adoption-coverage";
-import { moduleImports } from "./root-adoption";
+import { projectReader, readProject, sourceSites } from "./component-source";
+import { appRoots, checkCoverage, checkSnapshots, moduleImports, sourceScope, surfaceIds, verifySharedImports } from "./source-checks";
 
 test("Calendar summary days share whole squares and the twelve-square event grid keeps its wide day", () => {
   for (let column = 0; column < 7; column++) {
@@ -56,7 +55,7 @@ test("views need a verified module that actually registers them", async t => {
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
   const { createHash } = await import("node:crypto");
-  const root = mkdtempSync(join(tmpdir(), "adoption-view-"));
+  const root = mkdtempSync(join(tmpdir(), "registered-view-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const files: Record<string, string> = {};
   const write = (file: string, code: string) => {
@@ -114,7 +113,7 @@ test("range styling requires a native range input and the exact DS1 class", () =
   assert.deepEqual(sites.map(site => site.nativeStyle), ["ds-range", undefined, undefined, undefined]);
 });
 
-test("adoption follows registered package constructors and their native fields", () => {
+test("component use follows registered package constructors and their native fields", () => {
   const sites = sourceSites("page.ts", `
     import { Menu as Choices, Other } from "@0001-labs/design-system-1/ds1/3-unit/ds-menu";
     import { Select } from "@0001-labs/design-system-1/ds1/3-unit/ds-select";
@@ -178,7 +177,7 @@ test("an input belongs to the matching DS1 field only", () => {
   assert.deepEqual(sourceSites("page.html", mismatch).map(site => site.tag), ["ds-checkbox", "input"]);
 });
 
-test("the matrix follows imported markup past four hops and stops at cycles", () => {
+test("component references follow imported markup past four hops and stop at cycles", () => {
   const files = new Map([["page.ts", 'import { view } from "./view0"; root.innerHTML = view();']]);
   for (let i = 0; i < 6; i++) {
     files.set(`view${i}.ts`, `import { view as next } from "./view${i+1}"; export function view() { return next(); }`);
@@ -282,7 +281,7 @@ test("imported Lit frames own only the argument they render directly", () => {
   assert.deepEqual(read("page.ts").sites.map(s => [s.tag, s.line]), [["button", 2], ["dialog", 3], ["dialog", 4]]);
 });
 
-test("the matrix records native landmarks and only absorbs real frame slots", () => {
+test("component references record native landmarks and only absorb real frame slots", () => {
   for (const [tag, role, column] of [["header", "banner", "header"], ["nav", "navigation", "navigation"], ["footer", "contentinfo", "footer"]] as const) {
     const plain = `<${tag} slot="${tag}"></${tag}>`;
     const aria = `<div role="${role}"></div>`;
@@ -756,7 +755,7 @@ test("one app keeps the source and identity of every module", () => {
   for (const gallery of [[], ["src"], ["../outside"]]) assert.throws(() => appRoots({ ...app, modules: { gallery } }));
 });
 
-test("shared adoption roots extend a package without replacing its own scope", () => {
+test("shared source roots extend a package without replacing its own scope", () => {
   const site = { id: "site", name: "Site", directory: "sites/store", roots: ["entry.ts"], source: "package" as const };
   assert.deepEqual(sourceScope({ ...site, sharedRoots: ["common/widgets"] }), ["entry.ts", "../../common/widgets"]);
   assert.deepEqual(sourceScope(site), ["entry.ts"]);

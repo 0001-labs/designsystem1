@@ -10,8 +10,6 @@
     "guides:prepare": "node scripts/guide-assets.mjs",
     "deploy": "node scripts/library-clean.mjs && vp run build && vp run guides:prepare && cd services && vp exec wrangler deploy --config ../wrangler.jsonc && node ../scripts/check-dash-files.mjs",
     "services:dryrun": "cd services && vp run dryrun",
-    "reports:scan": "vp exec tsx \"../scripts/component-adoption.ts\"",
-    "reports:upload": "vp run reports:scan && cd services && vp exec wrangler r2 object put ds-one-libraries/reports/component-adoption.json --file ../.reports/component-adoption.json --remote --config ../wrangler.jsonc",
     "architecture:upload": "cd services && vp exec wrangler r2 object put ds-one-libraries/reports/architecture.md --file ../.reports/architecture.md --content-type text/markdown --remote --config ../wrangler.jsonc",
     "architecture:report": "cd services && vp exec wrangler r2 object put ds-one-libraries/reports/architecture-report.json --file ../.reports/architecture-report.json --content-type application/json --remote --config ../wrangler.jsonc",
     "fonts:seed": "node scripts/seed-font-references.mjs",

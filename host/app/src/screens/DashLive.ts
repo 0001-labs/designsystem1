@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import type { ProductVersion } from '../../../../shared/dash';
 import { AppElement, defineElement } from '../lib/element';
 import { button } from '../lib/ui';
 import { formatDateTime, formatNumber } from '@0001-labs/design-system-1/ds1/1-root/i18n';
@@ -7,8 +8,7 @@ import '@0001-labs/design-system-1/ds1/2-core/ds-tag';
 import '@0001-labs/design-system-1/ds1/2-core/ds-text';
 
 interface LivePage { origin: string; path: string; version: string; components: string[]; first: string; seen: string }
-interface Product { name: string; group: string; version: string }
-interface Live { releases: string[]; pages: LivePage[]; products: Product[] }
+interface Live { releases: string[]; pages: LivePage[]; products: ProductVersion[] | null }
 interface Site { origin: string; versions: string[]; behind: number | null; pages: number; seen: string }
 
 export class DashLive extends AppElement {
@@ -42,6 +42,8 @@ export class DashLive extends AppElement {
   }
   figures({ releases, pages, products }: Live) {
     const latest = releases.at(-1) ?? '';
+    const names = new Set(products?.map(product => product.name));
+    const behind = new Set(products?.filter(product => product.version !== latest).map(product => product.name));
     const sites: Site[] = [...new Set(pages.map(page => page.origin))].map(origin => {
       const own = pages.filter(page => page.origin === origin);
       const paths = new Set(own.map(page => page.path)).size;
@@ -54,16 +56,16 @@ export class DashLive extends AppElement {
     return html`
       <div class="dash-stats">
         <ds-stat label="Latest release" figure=${latest || 'Unknown'}></ds-stat>
-        <ds-stat label="Products" figure=${formatNumber(products.length)} caption=${`${formatNumber(products.filter(product => this.behind(product.version) === 0).length)} on the latest`}></ds-stat>
+        <ds-stat label="Products" figure=${products ? formatNumber(names.size) : '—'} caption=${products && latest ? `${formatNumber(names.size - behind.size)} on the latest` : 'Versions unavailable'}></ds-stat>
         <ds-stat label="Sites reporting" figure=${formatNumber(sites.length)} caption=${`${formatNumber(current)} on the latest`}></ds-stat>
         <ds-stat label="Pages" figure=${formatNumber(new Set(pages.map(page => page.origin + page.path)).size)} caption=${`${formatNumber(new Set(pages.filter(page => this.behind(page.version) === 0).map(page => page.origin + page.path)).size)} on the latest`}></ds-stat>
         <ds-stat label="Components in use" figure=${formatNumber(new Set(pages.flatMap(page => page.components)).size)}></ds-stat>
       </div>
       <ds-text literal size="heading" role="heading" aria-level="2">Products</ds-text>
-      <ds-text literal tone="muted" wrap>The version each product's source asks for, from the adoption snapshot. A product's pages report once it is live on 0.6.22 or later and someone visits it.</ds-text>
+      ${products ? html`<ds-text literal tone="muted" wrap>Versions come from each product’s dependencies. Sites report their running version when someone visits.</ds-text>
       <div class="ds-table-scroll"><table class="ds-table"><thead><tr><th>Product</th><th>Version</th><th>Up to date</th><th>Reports</th></tr></thead><tbody>
-      ${[...products].sort((a, b) => (this.behind(b.version) ?? 99) - (this.behind(a.version) ?? 99) || a.name.localeCompare(b.name)).map(product => html`<tr><td>${product.name}${product.group === 'Clients' ? html` <ds-text literal tone="muted">client</ds-text>` : ''}</td><td>${product.version}</td><td>${this.lag(this.behind(product.version))}</td><td>${releases.indexOf(product.version) >= releases.indexOf('0.6.22') ? 'Yes' : html`<ds-text literal tone="muted">Too old</ds-text>`}</td></tr>`)}
-      </tbody></table></div>
+      ${[...products].sort((a, b) => (this.behind(b.version) ?? 99) - (this.behind(a.version) ?? 99) || a.name.localeCompare(b.name)).map(product => html`<tr><td>${product.name}</td><td>${product.version}</td><td>${this.lag(this.behind(product.version))}</td><td>${this.behind(product.version) === null || !releases.includes('0.6.22') ? 'Unknown' : releases.indexOf(product.version) >= releases.indexOf('0.6.22') ? 'Yes' : html`<ds-text literal tone="muted">Too old</ds-text>`}</td></tr>`)}
+      </tbody></table></div>` : html`<ds-text literal tone="muted" wrap>Product versions are unavailable.</ds-text>`}
       <ds-text literal size="heading" role="heading" aria-level="2">Sites</ds-text>
       ${pages.length ? '' : html`<ds-text literal tone="muted" wrap>No page has reported yet.</ds-text>`}
       <div class="ds-table-scroll"><table class="ds-table"><thead><tr><th>Site</th><th>Version</th><th>Up to date</th><th>Pages</th><th>Last seen</th></tr></thead><tbody>

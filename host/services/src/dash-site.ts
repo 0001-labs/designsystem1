@@ -1,15 +1,18 @@
-import { architectureReport, architectureDocument, componentReport, type ReportsEnv } from './reports';
+import { architectureReport, architectureDocument, type ReportsEnv } from './reports';
 import { ownerOnly, ownerPage, ownerSignIn, protect } from './owner-site';
 import type { OwnerEnv } from './owner';
 import { listExamples, setExample } from './doc-examples';
 import { listLive } from './live';
-import { DASH_PAGES } from '../../../shared/dash';
+import { DASH_PAGES, type ProductVersion } from '../../../shared/dash';
 export { DASH_HOST } from '../../../shared/dash';
 
 const security = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin', Vary: 'Cookie' };
 const feedbackRead = /^\/api\/feedback\/(overview|paths|errors|sessions)$/;
 const snapshot = (path: string) => path === '/api/system/checks' || path === '/api/system/revision' || /^\/system-previews\/[a-z0-9-]+\.png$/.test(path);
-export interface FeedbackService { read(name: string, days: number): Promise<Response> }
+export interface FeedbackService {
+  read(name: string, days: number): Promise<Response>;
+  products(): Promise<ProductVersion[]>;
+}
 type Env = Pick<ReportsEnv, 'LIBRARIES'> & OwnerEnv & { ASSETS: Fetcher; FEEDBACK?: FeedbackService };
 
 export async function dashSite(request: Request, env: Env): Promise<Response> {
@@ -18,7 +21,6 @@ export async function dashSite(request: Request, env: Env): Promise<Response> {
   const reading = request.method === 'GET' || request.method === 'HEAD';
   const signingIn = await ownerSignIn(request, env);
   if (signingIn) return signingIn;
-  if (path === '/api/reports/components') return componentReport(request, env);
   if (path === '/api/reports/architecture') return architectureDocument(request, env);
   if (path === '/api/reports/architecture-report') return architectureReport(request, env);
   if (reading && (/^\/app\/(?:assets|docs)\//.test(url.pathname) || url.pathname === '/icons/design-system-1.svg')) return env.ASSETS.fetch(request);
