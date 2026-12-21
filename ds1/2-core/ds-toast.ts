@@ -1,3 +1,4 @@
+import { ToastFocus } from "../1-root/toast-focus";
 import { LitElement, html, nothing, unsafeCSS } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { define } from "../1-root/define";
@@ -50,6 +51,7 @@ export class Toaster extends LitElement {
   declare private _items: Item[];
   declare private _hovered: boolean;
   declare private _focused: boolean;
+  private toastFocus = new ToastFocus(this, () => this.live.length, value => { this._focused = value; });
   private heights = new Map<ToastId, number>();
   private timers = new Map<ToastId, Timer>();
   private interacting = false;
@@ -78,7 +80,7 @@ export class Toaster extends LitElement {
     super.connectedCallback();
     this.stopListening?.();
     this.stopListening = listenForToasts(this.receive);
-    document.addEventListener("keydown", this.hotkey);
+    document.addEventListener("keydown", this.toastFocus.hotkey);
     document.addEventListener("visibilitychange", this.syncTimers);
     this.requestUpdate();
   }
@@ -87,7 +89,7 @@ export class Toaster extends LitElement {
     super.disconnectedCallback();
     this.stopListening?.();
     this.stopListening = undefined;
-    document.removeEventListener("keydown", this.hotkey);
+    document.removeEventListener("keydown", this.toastFocus.hotkey);
     document.removeEventListener("visibilitychange", this.syncTimers);
     const now = Date.now();
     for (const timer of this.timers.values()) {
@@ -124,6 +126,7 @@ export class Toaster extends LitElement {
     this.clearTimer(id);
     this.heights.delete(id);
     (how === "auto" ? item.data.onAutoClose : item.data.onDismiss)?.(item.data);
+    this.toastFocus.restore(id);
     const removed = { ...item, removed: true, swipeOut: how === "swipe" };
     this._items = this._items.map(entry => entry === item ? removed : entry);
     setTimeout(() => { this._items = this._items.filter(entry => entry !== removed); }, TIME_BEFORE_UNMOUNT);
@@ -151,26 +154,6 @@ export class Toaster extends LitElement {
         timer.handle = setTimeout(() => this.removeToast(id, "auto"), Math.max(0, timer.remaining));
       }
     }
-  };
-
-  private returnFocus?: HTMLElement;
-
-  private hotkey = (event: KeyboardEvent) => {
-    const list = this.renderRoot.querySelector("ol");
-    if (event.altKey && event.code === "KeyT" && this.live.length) {
-      const active = document.activeElement;
-      if (!this._focused) this.returnFocus = active instanceof HTMLElement && active !== document.body ? active : undefined;
-      this._focused = true;
-      list?.focus();
-    } else if (event.key === "Escape" && this._focused) {
-      this._focused = false;
-      this.returnFocus?.focus();
-      this.returnFocus = undefined;
-    }
-  };
-
-  private onFocusOut = (event: FocusEvent) => {
-    if (!(event.relatedTarget instanceof Node && this.renderRoot.contains(event.relatedTarget))) this._focused = false;
   };
 
   private measure() {
@@ -267,7 +250,8 @@ export class Toaster extends LitElement {
     return html`<li
       class="toast"
       role="status"
-      tabindex=${item.index < this.visibleToasts && !item.removed ? "0" : "-1"}
+      tabindex="0"
+      ?inert=${item.removed || item.index >= this.visibleToasts}
       aria-live=${data.important ? "assertive" : "polite"}
       aria-atomic="true"
       data-type=${data.type}
@@ -316,8 +300,8 @@ export class Toaster extends LitElement {
         style=${`--height: ${this.expanded ? offset : frontHeight}px; --gaps: ${this.expanded ? gaps : 0}`}
         @pointerenter=${() => { this._hovered = true; }}
         @pointerleave=${() => { if (!this.interacting) this._hovered = false; }}
-        @focusin=${() => { this._focused = true; }}
-        @focusout=${this.onFocusOut}
+        @focusin=${this.toastFocus.enter}
+        @focusout=${this.toastFocus.leave}
       >
         ${repeat(this._items, item => item.data.id, item => this.renderToast(item, this._items.length, frontHeight))}
       </ol>

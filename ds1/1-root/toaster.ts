@@ -1,3 +1,4 @@
+import { ToastFocus } from "./toast-focus";
 import { feedbackWord } from "./feedback-words";
 import toastStyles from "../2-core/styles/ds-toast.css?inline";
 import bell from "../x-icon/bell.svg?raw";
@@ -74,6 +75,7 @@ class PageToaster {
   private timers = new Map<ToastId, Timer>();
   private hovered = false;
   private focused = false;
+  private focus = new ToastFocus(this.host, () => this.live.length, value => { this.focused = value; this.render(); });
   private interacting = false;
   private mounting = false;
   private rendering = false;
@@ -88,11 +90,9 @@ class PageToaster {
     this.section.appendChild(this.list);
     this.list.addEventListener("pointerenter", () => { this.hovered = true; this.render(); });
     this.list.addEventListener("pointerleave", () => { if (!this.interacting) { this.hovered = false; this.render(); } });
-    this.list.addEventListener("focusin", () => { this.focused = true; this.render(); });
-    this.list.addEventListener("focusout", event => {
-      if (!(event.relatedTarget instanceof Node && root.contains(event.relatedTarget))) { this.focused = false; this.render(); }
-    });
-    document.addEventListener("keydown", this.hotkey);
+    this.list.addEventListener("focusin", this.focus.enter);
+    this.list.addEventListener("focusout", this.focus.leave);
+    document.addEventListener("keydown", this.focus.hotkey);
     document.addEventListener("visibilitychange", this.syncTimers);
     window.addEventListener("language-changed", () => this.render());
     listenForToasts(this.receive, { fallback: true });
@@ -132,6 +132,7 @@ class PageToaster {
     this.clearTimer(id);
     this.heights.delete(id);
     (how === "auto" ? item.data.onAutoClose : item.data.onDismiss)?.(item.data);
+    this.focus.restore(id);
     item.removed = true;
     item.swipeOut = how === "swipe";
     this.render();
@@ -162,17 +163,6 @@ class PageToaster {
         timer.started = now;
         timer.handle = setTimeout(() => this.removeToast(id, "auto"), Math.max(0, timer.remaining));
       }
-    }
-  };
-
-  private hotkey = (event: KeyboardEvent) => {
-    if (event.altKey && event.code === "KeyT" && this.live.length) {
-      this.focused = true;
-      this.list.focus();
-      this.render();
-    } else if (event.key === "Escape" && this.focused) {
-      this.focused = false;
-      this.render();
     }
   };
 
@@ -330,6 +320,7 @@ class PageToaster {
     const visible = settings.visibleToasts ?? VISIBLE_TOASTS;
     for (const item of this.items) {
       const toast = item.element!;
+      toast.inert = item.removed || item.index >= visible;
       toast.setAttribute("aria-live", item.data.important ? "assertive" : "polite");
       Object.assign(toast.dataset, {
         type: item.data.type,

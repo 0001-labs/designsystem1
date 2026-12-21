@@ -124,8 +124,11 @@ export class NumberField extends LitElement {
     if (read !== null) this.set(read, "change");
   }
 
-  private onFocus = () => {
-    void this.updateComplete.then(() => this.input?.select());
+  private selectValue = () => {
+    void this.updateComplete.then(() => {
+      const input = this.input;
+      if (input && this.shadowRoot?.activeElement === input) input.select();
+    });
   };
 
   private onBlur = () => {
@@ -137,7 +140,7 @@ export class NumberField extends LitElement {
     if (event.key === "Enter") {
       event.preventDefault();
       this.commitText();
-      void this.updateComplete.then(() => this.input?.select());
+      this.selectValue();
     } else if (event.key === "Escape") {
       event.preventDefault();
       this._text = undefined;
@@ -148,7 +151,7 @@ export class NumberField extends LitElement {
       const size = event.shiftKey ? (this.bigStep ?? this.step * 10) : this.step;
       this.set(this.stepped(from, event.key === "ArrowUp" ? 1 : -1, size), "change");
       this._text = undefined;
-      void this.updateComplete.then(() => this.input?.select());
+      this.selectValue();
     }
   };
 
@@ -308,7 +311,7 @@ export class NumberField extends LitElement {
         .value=${live(this._text ?? this.written)}
         ?disabled=${this.disabled || this._fieldsetDisabled}
         ?readonly=${this.readonly}
-        @focus=${this.onFocus}
+        @focus=${this.selectValue}
         @blur=${this.onBlur}
         @keydown=${this.onKeydown}
         @input=${this.onText}
