@@ -61,6 +61,34 @@ test('tokens alone include the face, file and licence, even without studio fonts
   assert.match(portableArrows(face), /data:font\/woff2/);
 });
 
+test('typed element factories count local controls and named imports separately from direct calls', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'design-check-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  assert.equal(spawnSync('git', ['init', '-q'], { cwd }).status, 0);
+  const update = () => spawnSync(process.execPath, [resolve('ds1/check/consumer.mjs'), '--update'], { cwd, encoding: 'utf8' });
+  writeFileSync(join(cwd, 'package.json'), JSON.stringify({ dependencies: { '@0001-labs/design-system-1': '0.6.72' } }));
+  const view = join(cwd, 'view.ts');
+  const factory = 'export function node<K extends keyof HTMLElementTagNameMap>(tag: K, props = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] { const el = document.createElement(tag); el.append(...children); return el; }';
+  writeFileSync(join(cwd, 'dom.ts'), factory + ' node("input", {}); node("ds-button");');
+  writeFileSync(join(cwd, 'unrelated.ts'), 'function node(key: string) { return key; } node("input");');
+  const source = 'import { node as build } from "./dom.js"; build("button", {}); other.build("textarea"); build("header"); document.createElement("select");';
+  writeFileSync(view, source);
+  assert.equal(update().status, 0);
+  const baseline = join(cwd, 'ds1-check.json');
+  const saved = readFileSync(baseline, 'utf8');
+  const counts = JSON.parse(saved);
+  assert.equal(counts['native controls in script'], 1);
+  assert.equal(counts['native controls in typed helpers'], 2);
+  assert.equal(counts['page chrome in typed helpers'], 1);
+  for (const [tag, label] of [['dialog', 'native controls'], ['nav', 'page chrome']]) {
+    writeFileSync(view, source + ` build("${tag}");`);
+    const result = update();
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes(label + ' in typed helpers grew'));
+    assert.equal(readFileSync(baseline, 'utf8'), saved);
+  }
+});
+
 test('consumer updates reject drift before writing and keep the ID floor', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'design-check-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));

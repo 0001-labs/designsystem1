@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { shorthandFamily, typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
@@ -13,9 +13,43 @@ const failures = [];
 const embedded = [];
 const markupFile = /\.(?:[cm]?[jt]sx?|html?|astro|vue|svelte)$/;
 const sheets = /(?<![\w.-])css\s*`((?:\\[\s\S]|[^\\`])*)`|<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
+const factories = new Map();
+const callers = new Map();
+const elementCalls = /(?<![.\w$])([\w$]+)\s*\(\s*(["'\x60])(button|input|select|textarea|dialog|header|nav|footer)\2\s*[,)]/g;
+function readFactories(path, source) {
+  const typedTag = /(?:^|\n)\s*(export\s+)?function\s+([\w$]+)\s*<\s*(\w+)\s+extends\s+keyof\s+HTMLElementTagNameMap\s*>\s*\(\s*([\w$]+)\s*:\s*\3\b/g;
+  for (const match of source.matchAll(typedTag)) {
+    const [, exported, name, , parameter] = match;
+    const body = source.slice(match.index + match[0].length);
+    const first = /^[^;]*?\)\s*(?::\s*HTMLElementTagNameMap\[\w+\]\s*)?\{\s*(?:(?:const|let)\s+[\w$]+\s*=\s*|return\s+)document\.createElement\(\s*([\w$]+)\s*\)/.exec(body);
+    if (first?.[1] !== parameter) continue;
+    if (!factories.has(path)) factories.set(path, new Map());
+    factories.get(path).set(name, Boolean(exported));
+  }
+  const calls = [...source.matchAll(elementCalls)].filter(match => match[1] !== 'createElement');
+  if (calls.length) callers.set(path, { source, calls });
+}
+function factoryTags() {
+  const tags = [];
+  for (const [file, { source, calls }] of callers) {
+    const names = new Set(factories.get(file)?.keys());
+    for (const [, members, relative] of source.matchAll(/\bimport\s*\{([^{}]*)\}\s*from\s*["'](\.[^"']+)["']/g)) {
+      const path = posix.join(posix.dirname(file), relative.replace(/\.js$/, '.ts'));
+      const helpers = factories.get(path) ?? factories.get(path + '.ts') ?? factories.get(path + '.tsx') ?? factories.get(path + '/index.ts');
+      if (!helpers) continue;
+      for (const member of members.split(',')) {
+        const [name, alias = name] = member.trim().split(/\s+as\s+/);
+        if (helpers.get(name)) names.add(alias);
+      }
+    }
+    for (const [, name, , tag] of calls) if (names.has(name)) tags.push(tag);
+  }
+  return tags;
+}
 const read = pattern => files.filter(path => pattern.test(path)).map(path => {
   const source = readFileSync(join(root, path), 'utf8');
   failures.push(...typographyProblems(path, source));
+  if (/\.[cm]?[jt]sx?$/.test(path)) readFactories(path, source);
   if (markupFile.test(path)) {
     for (const [, literal, block] of source.matchAll(sheets)) embedded.push((literal ?? block).replace(/\/\*[\s\S]*?\*\//g, ""));
   }
@@ -50,11 +84,16 @@ const styleCounts = css => ({
 });
 const inline = embedded.join('\n');
 const generated = css => count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu'));
+const isNativeControl = tag => /^(?:button|input|select|textarea|dialog)$/.test(tag);
+const isPageChrome = tag => /^(?:header|nav|footer)$/.test(tag);
+const viaHelpers = factoryTags();
 const additionalMeasures = {
+  'native controls in typed helpers': viaHelpers.filter(isNativeControl).length,
+  'page chrome in typed helpers': viaHelpers.filter(isPageChrome).length,
   'arrows in embedded generated content': generated(inline),
   ...Object.fromEntries(Object.entries(styleCounts(inline)).map(([name, value]) => [name + ' in embedded styles', value])),
-  'native controls in script': created.filter(tag => /^(?:button|input|select|textarea|dialog)$/.test(tag)).length,
-  'page chrome in script': created.filter(tag => /^(?:header|nav|footer)$/.test(tag)).length,
+  'native controls in script': created.filter(isNativeControl).length,
+  'page chrome in script': created.filter(isPageChrome).length,
   'font shorthands without inter arrows': shorthands.filter(stack => !startsWithArrows(stack)).length,
 };
 const measured = {
