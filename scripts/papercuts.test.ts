@@ -151,6 +151,40 @@ test("data attributes never get credit for a DS1 class or native role", () => {
   assert.equal(sourceSites("page.html", '<button class=ds-button>Open</button>')[0]?.nativeStyle, "ds-button");
 });
 
+test("the matrix records native landmarks and only absorbs real frame slots", () => {
+  for (const [tag, role, column] of [["header", "banner", "header"], ["nav", "navigation", "navigation"], ["footer", "contentinfo", "footer"]] as const) {
+    const plain = `<${tag} slot="${tag}"></${tag}>`;
+    const aria = `<div role="${role}"></div>`;
+    for (const [file, source] of [
+      ["page.html", plain + aria], ["page.tsx", `<>${plain}${aria}</>`],
+      ["page.ts", 'html`' + plain + aria + '`'],
+      ["page.ts", `document.createElement("${tag}"); const box = document.createElement("div"); box.setAttribute("role", "${role}");`],
+    ] as const) {
+      assert.deepEqual(sourceSites(file, source).map(site => site.column), [column, column], file + " " + tag);
+    }
+    for (const host of ["ds-app", "ds-page"]) {
+      const frame = `<${host}>${plain}<${tag} data-slot="${tag}"></${tag}></${host}>`;
+      const calls = `const parent = document.createElement("${host}");
+        const child = document.createElement("${tag}");
+        child.slot = "${tag}";
+        parent.append(child);
+        document.createElement("${tag}");`;
+      for (const [file, source] of [["page.html", frame], ["page.tsx", frame], ["page.ts", "html`" + frame + "`"], ["page.ts", calls]] as const) {
+        assert.deepEqual(sourceSites(file, source).map(site => site.tag), [host, tag], file + " " + frame);
+      }
+    }
+  }
+  const foot = '<footer class="ds-footer"><nav class="ds-footer__columns"></nav><div><nav class="ds-footer__preferences"></nav></div><nav></nav></footer>';
+  for (const file of ["page.html", "page.tsx"]) {
+    assert.deepEqual(sourceSites(file, foot).filter(site => site.column === "navigation").map(site => site.tag), ["nav"]);
+    assert.equal(sourceSites(file, '<nav class="ds-footer__columns"></nav>')[0]?.column, "navigation");
+  }
+  const attrs = 'html`<header${attr("id", name)} class="link-bar"></header><ds-${tag}></ds-${tag}>`';
+  assert.deepEqual(sourceSites("page.ts", attrs).map(site => site.tag), ["header"]);
+  assert.equal(sourceSites("page.html", '<header class="ds-header"></header>')[0]?.nativeStyle, "ds-header");
+  assert.equal(sourceSites("page.ts", 'part.setAttribute("role", "navigation")')[0]?.column, "navigation");
+});
+
 test("only slotted button hosts own their native children in HTML, JSX and DOM calls", () => {
   for (const tag of ["a", "button"]) {
     for (const slotted of [true, false]) {

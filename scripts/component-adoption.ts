@@ -67,7 +67,22 @@ const tooltipSites = (tag: string, line: number, title: string | undefined, tool
   ...(title?.trim() && !untitled.has(tag) ? [{ tag: `${tag}[title]`, line, column: "tooltip" }] : []),
   ...(tooltip?.trim() ? [{ tag: `${tag}[data-tooltip]`, line, column: "tooltip", module: "tooltips" as const }] : []),
 ];
-const roleColumn = (tag: string, role: string | undefined) => (role === "table" || role === "grid") && tag !== "table" && !tag.includes("-") ? "table" : undefined;
+function structureColumn(tag: string, role?: string) {
+  if (tag.includes("-")) return;
+  if (tag === "header" || role === "banner") return "header";
+  if (tag === "nav" || role === "navigation") return "navigation";
+  if (tag === "footer" || role === "contentinfo") return "footer";
+  if (tag !== "table" && (role === "table" || role === "grid")) return "table";
+}
+function frameSlot(host: string, tag: string, slot?: string) {
+  return (host === "ds-app" || host === "ds-page") && slot === tag && (tag === "header" || tag === "nav" || tag === "footer");
+}
+function navigationOwner(tag: string, className: string) {
+  if (tag !== "nav") return;
+  const classes = className.split(/\s+/);
+  if (classes.includes("ds-header__nav")) return "ds-header";
+  if (classes.includes("ds-footer__columns") || classes.includes("ds-footer__preferences")) return "ds-footer";
+}
 const isRange = (tag: string, role: string | undefined, type: string | undefined) => (role === "slider" && !tag.includes("-")) || (tag === "input" && type === "range");
 function inputKind(tag: string, role?: string, type?: string): TagSite["controlKind"] {
   if (role === "switch") return "switch";
@@ -241,6 +256,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const later = markupAttribute(attributes, "class");
       const pending = stack.pending;
       if (pending?.tag === "ds-button") pending.control ??= markupAttribute(attributes, "control");
+      if (pending?.site && frameSlot(stack.at(-2)?.tag ?? "", pending.tag, markupAttribute(attributes, "slot"))) dropped.add(pending.site);
       if (pending?.tag === "input" && pending.site) {
         const type = markupAttribute(attributes, "type")?.toLowerCase();
         const host = stack.at(-1);
@@ -280,7 +296,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const attributes = clean.slice(match.index! + match[0].length).split(">")[0]!;
       const type = markupAttribute(attributes, "type")?.toLowerCase();
       const fileFrame = tag === "input" && parent === "label" && type === "file" ? fileFrameClass(parentElement!.className) : undefined;
-      const frame = framedControl(parent, tag, parentElement?.control, type) || Boolean(fileFrame);
+      const frame = framedControl(parent, tag, parentElement?.control, type) || frameSlot(parent, tag, markupAttribute(attributes, "slot")) || Boolean(fileFrame);
       const inProse = proseTags.has(tag) && [...stack].reverse().find(open => open.prose !== undefined)?.prose === true;
       const prose = /(?:^|\s)data-ds-not-prose(?=[\s=/]|$)/.test(attributes) ? false : /(?:^|\s)data-ds-prose(?=[\s=/]|$)/.test(attributes) ? true : undefined;
       const className = markupAttribute(attributes, "class") ?? /(?:^|\s)class\s*=\s*["']([^"']*)$/.exec(attributes)?.[1] ?? "";
@@ -295,12 +311,13 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       found.push(...tooltipSites(tag, at, markupAttribute(attributes, "title"), markupAttribute(attributes, "data-tooltip")));
       if (fileFrame) claimFileFrame(parentElement!.site, fileFrame);
       const dialogPart = markupFlag(attributes, "data-ds-overlay") && stack.some(element => element !== open && dialogFrame(element));
-      if (frame || dialogPart) continue;
+      const owner = navigationOwner(tag, className);
+      if (frame || dialogPart || (owner && stack.some(item => item !== open && item.site?.nativeStyle === owner))) continue;
       const role = markupAttribute(attributes, "role");
       const dialogRole = role === "dialog" || role === "alertdialog";
-      const column = roleColumn(tag, role);
+      const column = structureColumn(tag, role);
       const controlKind = inputKind(tag, role, type);
-      const site: TagSite = { tag: column ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+      const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
       open.site = site;
       found.push(site);
     }
@@ -371,7 +388,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     if (isDocumentCreate(node)) return tag.text;
     return ts.isIdentifier(node.expression) && builderFor(node.expression) ? tag.text : undefined;
   };
-  type Created = { tag: string; call: Creation; classes: string[]; control?: string; type?: string; title?: string; tooltip?: string; role?: string; specimen?: boolean };
+  type Created = { tag: string; call: Creation; classes: string[]; slot?: string; control?: string; type?: string; title?: string; tooltip?: string; role?: string; specimen?: boolean };
   const created = new Map<Creation, Created>();
   const assignedTarget = (node: ts.Node) => ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
     && node.expression.name.text === "assign" && ts.isIdentifier(node.expression.expression)
@@ -398,8 +415,8 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     if (!tag) return;
     const existing = created.get(call);
     if (existing) return existing;
-    const { className, type, control, role, title } = call !== node && ts.isCallExpression(node) ? literalProperties(node.arguments.slice(1)) : {};
-    const element: Created = { tag, call, type, control, role, title, classes: className ? [className] : [] };
+    const { className, type, control, role, slot, title } = call !== node && ts.isCallExpression(node) ? literalProperties(node.arguments.slice(1)) : {};
+    const element: Created = { tag, call, type, control, role, slot, title, classes: className ? [className] : [] };
     created.set(call, element);
     return element;
   }
@@ -425,7 +442,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
               if (node.operatorToken.kind === ts.SyntaxKind.EqualsToken) element.classes = [];
               element.classes.push(staticClasses(node.right) ?? "");
             }
-            if (element && (name === "type" || name === "control")) element[name] = literal;
+            if (element && (name === "type" || name === "control" || name === "slot")) element[name] = literal;
             if (element && name === "title" && literal !== undefined) element.title = literal;
             if (element && name === "role" && literal !== undefined) element.role = literal;
             if (element && name === "innerHTML") markupTargets.set(node.right, element.call);
@@ -444,10 +461,10 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
             const literal = value && ts.isStringLiteralLike(value) ? value.text : undefined;
             if (name.text === "class") element.classes = [staticClasses(value) ?? ""];
             if (name.text === "data-ds-specimen") element.specimen = true;
-            if (name.text === "type" || name.text === "control") element[name.text] = literal;
+            if (name.text === "type" || name.text === "control" || name.text === "slot") element[name.text] = literal;
             if (literal !== undefined && name.text === "title") { element.title = literal; consumed.add(node); }
             if (literal !== undefined && name.text === "data-tooltip") { element.tooltip = literal; consumed.add(node); }
-            if (literal !== undefined && name.text === "role" && ["table", "grid", "slider"].includes(literal)) { element.role = literal; consumed.add(node); }
+            if (literal !== undefined && name.text === "role" && (structureColumn("", literal) || literal === "slider")) { element.role = literal; consumed.add(node); }
           }
           if (element && method === "insertAdjacentHTML" && name && value && ts.isStringLiteralLike(name) && ["afterbegin", "beforeend"].includes(name.text)) markupTargets.set(value, element.call);
           if (method === "add" && ts.isPropertyAccessExpression(owner) && owner.name.text === "classList") {
@@ -480,7 +497,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         if (!host) continue;
         for (const arg of call.arguments) {
           const child = ts.isIdentifier(arg) ? creations.get(arg.text) : undefined;
-          if (child && framedControl(host.tag, child.tag, host.control, child.type)) frameHosts.set(child.call, host.tag);
+          if (child && (framedControl(host.tag, child.tag, host.control, child.type) || frameSlot(host.tag, child.tag, child.slot))) frameHosts.set(child.call, host.tag);
         }
       }
     }
@@ -581,6 +598,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     return stack;
   };
   const boundAttribute = (piece: string, next?: ts.TemplateSpan) => {
+    if (next && ts.isCallExpression(next.expression) && ts.isIdentifier(next.expression.expression) && next.expression.expression.text === "attr" && /<[a-z][\w-]*$/i.test(piece)) return piece + " ";
     if (!next || !ts.isStringLiteralLike(next.expression) || !/=\s*$/.test(piece) || /["<>]/.test(next.expression.text)) return piece;
     const parent = next.parent.parent;
     if (ts.isTaggedTemplateExpression(parent) && ts.isIdentifier(parent.tag) && parent.tag.text === "html") {
@@ -658,17 +676,20 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const parentElement = ts.isJsxOpeningElement(node) ? node.parent.parent : node.parent;
       const host = parentElement && ts.isJsxElement(parentElement) ? parentElement.openingElement : undefined;
       const type = jsxLiteral(jsxAttribute(node, "type"));
-      const sharedFrame = host && framedControl(host.tagName.getText(ast), tag, jsxLiteral(jsxAttribute(host, "control")), type);
+      const parent = host?.tagName.getText(ast) ?? "";
+      const sharedFrame = host && (framedControl(parent, tag, jsxLiteral(jsxAttribute(host, "control")), type) || frameSlot(parent, tag, jsxLiteral(jsxAttribute(node, "slot"))));
       const controlKind = inputKind(tag, role, type);
-      const column = roleColumn(tag, role);
+      const column = structureColumn(tag, role);
       const prose = proseTags.has(tag) && jsxInProse(node);
       const label = controlKind === "file-picker" && parentElement && ts.isJsxElement(parentElement) && parentElement.openingElement.tagName.getText(ast) === "label" ? elementSites.get(parentElement.openingElement) : undefined;
       const fileFrame = label && fileFrameClass(label.className);
       const dialogPart = Boolean(jsxAttribute(node, "data-ds-overlay")) && jsxAncestors(node).some(element => dialogFrame({ tag: jsxTag(element), className: jsxClassName(jsxAttribute(element, "className")?.initializer ?? jsxAttribute(element, "class")?.initializer) }));
       const wrapper = ts.isJsxOpeningElement(node) && (({ children, content }) => wrapsDs1(tag, children, content))(jsxChildren(node.parent));
+      const owner = navigationOwner(tag, className);
+      const navigationPart = owner && jsxAncestors(node).some(element => elementSites.get(element)?.site?.nativeStyle === owner);
       if (fileFrame) claimFileFrame(label.site, fileFrame);
-      else if (!sharedFrame && !dialogPart && !wrapper) {
-        const site: TagSite = { tag: column ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(prose ? { prose } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+      else if (!sharedFrame && !dialogPart && !wrapper && !navigationPart) {
+        const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(prose ? { prose } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
         elementSites.set(node, { tag, className, site });
         found.push(site);
       }
@@ -691,7 +712,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         if (!element?.specimen && !Object.hasOwn(strings, "data-ds-specimen") && !jsxAncestors(node).some(parent => jsxAttribute(parent, "data-ds-specimen"))) {
           const role = strings.role ?? element?.role;
           const controlKind = inputKind(arg.text, role, strings.type ?? element?.type);
-          const column = roleColumn(arg.text, role);
+          const column = structureColumn(arg.text, role);
           const className = [strings.className ?? strings.class, builder?.classParam ? staticClasses(node.arguments[builder.classParam]) : undefined, ...(element?.classes ?? [])].filter(Boolean).join(" ");
           const style = nativeStyle(arg.text, className);
           const at = line(arg.getStart(ast));
@@ -700,7 +721,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
           const fileFrame = label?.tag === "label" ? fileFrameClass(label.className) : undefined;
           if (fileFrame) claimFileFrame(label!.site, fileFrame);
           else {
-            const site: TagSite = { tag: column ? `${arg.text}[role=${role}]` : controlKind === "range" ? rangeTag(arg.text) : arg.text, line: at, ...(style ? { nativeStyle: style } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+            const site: TagSite = { tag: column && role ? `${arg.text}[role=${role}]` : controlKind === "range" ? rangeTag(arg.text) : arg.text, line: at, ...(style ? { nativeStyle: style } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
             elementSites.set(node, { tag: arg.text, className, site });
             found.push(site);
           }
@@ -714,7 +735,8 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         found.push({ tag: "role-dialog", line: at, dialogRole: true });
       }
       if (name && value && ts.isStringLiteral(name) && ts.isStringLiteralLike(value)) {
-        if (name.text === "role" && roleColumn("", value.text)) found.push({ tag: `[role=${value.text}]`, line: at, column: "table" });
+        const column = name.text === "role" && structureColumn("", value.text);
+        if (column) found.push({ tag: `[role=${value.text}]`, line: at, column });
         if (name.text === "role" && value.text === "slider") found.push({ tag: "[role=slider]", line: at, controlKind: "range" });
         if (name.text === "title") found.push(...tooltipSites("", at, value.text, undefined));
         if (name.text === "data-tooltip") found.push(...tooltipSites("", at, undefined, value.text));
@@ -1264,6 +1286,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
       "Local means recognized ezo-/c9y- components or native button, input/select/textarea, p/headings, ul/ol, table, form, details, meter, dialog and kbd (a kbd with the menu's ds-menu__shortcut class counts as DS1 styles), plus literal dialog/alertdialog roles, including explicit setAttribute sites, title tooltips, table and grid roles and the browser's dialogs. Native semantics can be intentional; these counts are review leads, not automatic defects.",
       "Tests, demos in preview/dev directories, generated files, vendored implementations and shared sign-in internals are excluded. Link's inspected TabPill, TabPillRow and Tooltip/Tooltop adapters and DS1's verified React FilePicker, Input, Textarea, Composer, Menu, ContextMenuContent/SubContent and their Button, Text and FilePicker entries, Checkbox, Radio, Switch, Select, ColorInput, Button, ButtonLink, Token, TokenField, Avatar, Logo, AvatarGroup, Accordion, Split, OverlayContent, Empty, Notice, Kbd, Stat, Meter and Steps adapters count at imported JSX uses, without counting their inner DS1 tags again.",
       "Icons: ds-icon with a literal type in markup, Lit, JSX or h/createElement calls counts as a use of that name; a type set by an expression is a dynamic use, and inline <svg> drawings are counted apart. An app with a copied icon map beside its DS1 snapshot is compared drawing by drawing with today's DS1 map: Differs marks a copy that is not DS1's drawing, or a DS1 name missing from the copy; Local only is a name DS1 does not draw. Apps without a copy resolve names from DS1 itself. Icons drawn other ways count too, each as its own kind: SVG files used as CSS masks or backgrounds, imported or in <img>, compared with DS1 by geometry; icon-font classes (local only); a control whose whole text is one symbol glyph, mapped to the DS1 icon it stands for; SVG built with createElementNS; components from a product's own icon set, recognised by shape; and inline drawings that match a DS1 icon, named after it.",
+      "Header, Navigation and Footer include native header, nav and footer elements and their corresponding ARIA landmarks. Direct matching slots in ds-app and ds-page belong to the frame. A source location can be a section inside a page.",
       "Native dialog/input/button/select/textarea children directly inside ds-overlay/ds-file-picker/ds-checkbox/ds-radio/ds-color/ds-switch/ds-select/ds-composer count as their shared frames, not as extra local controls. Literal file, color, checkbox and radio types have their own columns; switch roles are grouped as Toggle; dynamic types stay in Input. Direct const document.createElement plus append composition, local builders and direct named imports of inspected DOM builders are also recognized. Other React abstractions, dynamic tag names, CSS-only controls, spans and inline SVGs are not inferred. Native apps are outside this scan. A zero means no recognized source site, not that a capability is absent.",
       "A product that installs the published package is verified against the release it installs: each installed source file must match the release tag's file, and a file that differs counts as needing review. A linked package is verified against the canonical source's commit. A match with today's source is judged file by file. Installed source is not evidence of what is deployed.",
       "Every registered project and every checkout that installs Design system 1 is scanned or listed here. Not scanned: " + exceptions.map(surface => `${surface.id} (${surface.directory}): ${surface.reason}`).join(" "),
