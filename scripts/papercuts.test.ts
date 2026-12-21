@@ -16,7 +16,7 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { sourceSites } from "./component-adoption";
+import { projectReader, sourceSites } from "./component-adoption";
 import { moduleImports } from "./root-adoption";
 
 test("a fieldset disables the host without overwriting its own state or tab order", () => {
@@ -100,6 +100,29 @@ test("an input belongs to the matching DS1 field only", () => {
   }
   const mismatch = '<ds-checkbox><input data-type="checkbox" type="text"></ds-checkbox>';
   assert.deepEqual(sourceSites("page.html", mismatch).map(site => site.tag), ["ds-checkbox", "input"]);
+});
+
+test("moving a DOM builder into a named import preserves local and shared sites", () => {
+  const helper = "export function el(tag, classes) { const node = document.createElement(tag); node.className = classes; return node; }";
+  const calls = 'el("button", "ds-button"); el("input"); el("ds-carousel"); el(dynamic);';
+  const read = projectReader("/app", new Map([
+    ["src/elements.ts", helper],
+    ["src/dom.ts", 'export const h = name => name;'],
+    ["src/pages/home.ts", "import {el as make} from '../elements.js'; " + calls.replaceAll("el(", "make(")],
+    ["src/other.ts", "import { h } from './dom'; h('button');"],
+    ["src/hidden.ts", "import type { el } from './elements'; el('button');"],
+    ["src/missing.ts", "import { el } from './missing-file'; el('button');"],
+    ["src/shadow.ts", "import { el } from './elements'; el('input'); function run(el) { el('button'); }"],
+    ["src/alt.ts", "export const build = tag => document.createElement(tag);"],
+    ["src/alt-view.ts", "import { build } from '@/alt'; build('ds-header');"],
+  ]));
+  const sites = read("src/pages/home.ts").sites;
+  assert.deepEqual(sites, sourceSites("home.ts", helper + calls));
+  assert.deepEqual(sites.map(site => site.tag), ["button", "input", "ds-carousel"]);
+  assert.equal(sites[0]?.nativeStyle, "ds-button");
+  for (const file of ["other", "hidden", "missing"]) assert.deepEqual(read("src/" + file + ".ts").sites, []);
+  assert.deepEqual(read("src/alt-view.ts").sites.map(site => site.tag), ["ds-header"]);
+  assert.deepEqual(read("src/shadow.ts").sites.map(site => site.tag), ["input"]);
 });
 
 test("literal DOM properties distinguish assigned controls from element creation options", () => {

@@ -154,10 +154,80 @@ function registeredTag(binding: { module: string; name: string } | undefined) {
   return registrations.get(entry)!.get(binding.name);
 }
 
+interface Builder { classParam?: number }
+type BuilderLookup = (module: string, name: string) => Builder | undefined;
+
+function isDocumentCreate(node: ts.CallExpression) {
+  const callee = node.expression;
+  return ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) && callee.expression.text === "document" && callee.name.text === "createElement";
+}
+
+function script(file: string, source: string) {
+  return ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+}
+
+function domBuilders(ast: ts.SourceFile, exportsOnly = false) {
+  const builders = new Map<string, Builder>();
+  const findBuilders = (node: ts.Node) => {
+    const definition = ts.isFunctionDeclaration(node) && node.name ? { name: node.name.text, fn: node as ts.FunctionLikeDeclaration }
+      : ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) ? { name: node.name.text, fn: node.initializer as ts.FunctionLikeDeclaration } : undefined;
+    const [first, ...rest] = definition?.fn.parameters ?? [];
+    if (definition?.fn.body && first && ts.isIdentifier(first.name)) {
+      const tag = first.name.text;
+      const params = rest.map(parameter => ts.isIdentifier(parameter.name) ? parameter.name.text : "");
+      const classParam = (name: ts.Expression | undefined) => name && ts.isIdentifier(name) && params.includes(name.text) ? params.indexOf(name.text) + 1 : undefined;
+      let creates = false, element: string | undefined, classes: number | undefined;
+      const inspect = (inner: ts.Node) => {
+        if (ts.isFunctionLike(inner)) return;
+        if (ts.isCallExpression(inner) && isDocumentCreate(inner) && inner.arguments[0] && ts.isIdentifier(inner.arguments[0]) && inner.arguments[0].text === tag) {
+          creates = true;
+          if (ts.isVariableDeclaration(inner.parent) && ts.isIdentifier(inner.parent.name)) element = inner.parent.name.text;
+        }
+        if (element && ts.isBinaryExpression(inner) && inner.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(inner.left) && inner.left.name.text === "className" && inner.left.expression.getText(ast) === element) classes ??= classParam(inner.right);
+        if (element && ts.isCallExpression(inner) && ts.isPropertyAccessExpression(inner.expression)) {
+          const owner = inner.expression.expression;
+          if (inner.expression.name.text === "setAttribute" && owner.getText(ast) === element && inner.arguments[0] && ts.isStringLiteralLike(inner.arguments[0]) && inner.arguments[0].text === "class") classes ??= classParam(inner.arguments[1]);
+          if (inner.expression.name.text === "add" && ts.isPropertyAccessExpression(owner) && owner.name.text === "classList" && owner.expression.getText(ast) === element) classes ??= classParam(inner.arguments[0]);
+        }
+        ts.forEachChild(inner, inspect);
+      };
+      inspect(definition.fn.body);
+      if (creates) builders.set(definition.name, classes === undefined ? {} : { classParam: classes });
+    }
+    if (!exportsOnly) ts.forEachChild(node, findBuilders);
+  };
+  if (exportsOnly) {
+    for (const statement of ast.statements) {
+      if (!ts.canHaveModifiers(statement) || !ts.getModifiers(statement)?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      if (ts.isVariableStatement(statement)) statement.declarationList.declarations.forEach(findBuilders);
+      else findBuilders(statement);
+    }
+  } else findBuilders(ast);
+  return builders;
+}
+
+export function projectReader(root: string, sources: ReadonlyMap<string, string>) {
+  const exports = new Map<string, Map<string, Builder>>();
+  for (const [file, source] of sources) {
+    if (!/\.[cm]?[jt]sx?$/.test(file) || !/\bexport\b/.test(source) || !/\bcreateElement\s*\(\s*[$\w]/.test(source)) continue;
+    for (const [name, builder] of domBuilders(script(file, source), true)) {
+      const modules = exports.get(name) ?? new Map<string, Builder>();
+      modules.set(resolve(root, file), builder);
+      exports.set(name, modules);
+    }
+  }
+  return (file: string, names?: ReadonlySet<string>) => readSource(file, sources.get(file)!, names, (module, name) => {
+    const modules = exports.get(name);
+    if (!modules || !(module.startsWith(".") || module.startsWith("@/"))) return;
+    const target = resolveImport(root, resolve(root, file), module, sources);
+    return target ? modules.get(target) : undefined;
+  });
+}
+
 export function sourceSites(file: string, source: string, exported?: ReadonlySet<string>): TagSite[] {
   return readSource(file, source, exported).sites;
 }
-export function readSource(file: string, source: string, exported?: ReadonlySet<string>): { sites: TagSite[]; markupImports: { module: string; name: string }[] } {
+export function readSource(file: string, source: string, exported?: ReadonlySet<string>, lookup?: BuilderLookup): { sites: TagSite[]; markupImports: { module: string; name: string }[] } {
   const found: TagSite[] = [];
   const markupImports: { module: string; name: string }[] = [];
   const dropped = new Set<TagSite>();
@@ -243,15 +313,14 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     markup(body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, match => match.replace(/[^\n]/g, " ")), 0);
     for (const match of source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
       const start = match.index! + match[0].indexOf(">") + 1;
-      const embedded = readSource("embedded.ts", match[1]!);
+      const embedded = readSource("embedded.ts", match[1]!, undefined, lookup);
       found.push(...embedded.sites.map(site => ({ ...site, line: site.line + line(start) - 1 })));
       markupImports.push(...embedded.markupImports);
     }
     return kept();
   }
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const ast = script(file, source);
   const reactFactories = new Set<string>();
-  const domFactories = new Set<string>();
   const importSources = new Map<string, { module: string; name: string }>();
   for (const statement of ast.statements) {
     if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || statement.importClause?.isTypeOnly) continue;
@@ -262,7 +331,6 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const name = (binding.propertyName ?? binding.name).text;
       importSources.set(binding.name.text, { module, name });
       if (module === "react" && name === "createElement") reactFactories.add(binding.name.text);
-      if (/(?:^|\/)dom(?:\.[cm]?[jt]s)?$/.test(module) && name === "h") domFactories.add(binding.name.text);
     }
   }
   const declared = new Set<string>();
@@ -275,36 +343,25 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     ts.forEachChild(node, findNames);
   };
   findNames(ast);
-  const isDocumentCreate = (node: ts.CallExpression) => ts.isPropertyAccessExpression(node.expression) && node.expression.expression.getText(ast) === "document" && node.expression.name.text === "createElement";
-  const builders = new Map<string, { classParam?: number }>();
-  const findBuilders = (node: ts.Node) => {
-    const definition = ts.isFunctionDeclaration(node) && node.name ? { name: node.name.text, fn: node as ts.FunctionLikeDeclaration }
-      : ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) ? { name: node.name.text, fn: node.initializer as ts.FunctionLikeDeclaration } : undefined;
-    const [first, ...rest] = definition?.fn.parameters ?? [];
-    if (definition?.fn.body && first && ts.isIdentifier(first.name)) {
-      const tag = first.name.text;
-      const params = rest.map(parameter => ts.isIdentifier(parameter.name) ? parameter.name.text : "");
-      const classParam = (name: ts.Expression | undefined) => name && ts.isIdentifier(name) && params.includes(name.text) ? params.indexOf(name.text) + 1 : undefined;
-      let creates = false, element: string | undefined, classes: number | undefined;
-      const inspect = (inner: ts.Node) => {
-        if (ts.isCallExpression(inner) && isDocumentCreate(inner) && inner.arguments[0] && ts.isIdentifier(inner.arguments[0]) && inner.arguments[0].text === tag) {
-          creates = true;
-          if (ts.isVariableDeclaration(inner.parent) && ts.isIdentifier(inner.parent.name)) element = inner.parent.name.text;
-        }
-        if (element && ts.isBinaryExpression(inner) && inner.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(inner.left) && inner.left.name.text === "className" && inner.left.expression.getText(ast) === element) classes ??= classParam(inner.right);
-        if (element && ts.isCallExpression(inner) && ts.isPropertyAccessExpression(inner.expression)) {
-          const owner = inner.expression.expression;
-          if (inner.expression.name.text === "setAttribute" && owner.getText(ast) === element && inner.arguments[0] && ts.isStringLiteralLike(inner.arguments[0]) && inner.arguments[0].text === "class") classes ??= classParam(inner.arguments[1]);
-          if (inner.expression.name.text === "add" && ts.isPropertyAccessExpression(owner) && owner.name.text === "classList" && owner.expression.getText(ast) === element) classes ??= classParam(inner.arguments[0]);
-        }
-        ts.forEachChild(inner, inspect);
-      };
-      inspect(definition.fn.body);
-      if (creates) builders.set(definition.name, classes === undefined ? {} : { classParam: classes });
+  const builders = domBuilders(ast);
+  const fromImport = new Map<string, Builder>();
+  if (lookup) for (const [local, { module, name }] of importSources) {
+    const builder = lookup(module, name);
+    if (builder) fromImport.set(local, builder);
+  }
+  let checker: ts.TypeChecker | undefined;
+  const builderFor = (id: ts.Identifier) => {
+    const importedBuilder = fromImport.get(id.text);
+    if (!importedBuilder) return builders.get(id.text);
+    if (!declared.has(id.text)) return importedBuilder;
+    if (!checker) {
+      const options = { noLib: true, noResolve: true, allowJs: true, types: [] };
+      const host = ts.createCompilerHost(options);
+      host.getSourceFile = path => path === file ? ast : undefined;
+      checker = ts.createProgram([file], options, host).getTypeChecker();
     }
-    ts.forEachChild(node, findBuilders);
+    return checker.getSymbolAtLocation(id)?.declarations?.some(ts.isImportSpecifier) ? importedBuilder : builders.get(id.text);
   };
-  findBuilders(ast);
   type Creation = ts.CallExpression | ts.NewExpression;
   const createdTag = (node: ts.Node): string | undefined => {
     if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && !declared.has(node.expression.text)) return registeredTag(importSources.get(node.expression.text));
@@ -312,7 +369,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     const tag = node.arguments[0];
     if (!tag || !ts.isStringLiteralLike(tag)) return undefined;
     if (isDocumentCreate(node)) return tag.text;
-    return ts.isIdentifier(node.expression) && (builders.has(node.expression.text) || domFactories.has(node.expression.text)) ? tag.text : undefined;
+    return ts.isIdentifier(node.expression) && builderFor(node.expression) ? tag.text : undefined;
   };
   type Created = { tag: string; call: Creation; classes: string[]; control?: string; type?: string; title?: string; tooltip?: string; role?: string; specimen?: boolean };
   const created = new Map<Creation, Created>();
@@ -624,13 +681,13 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         found.push({ tag, line: at }, ...tooltipSites(tag, at, element?.title, element?.tooltip));
       }
     }
-    if (ts.isCallExpression(node) && ((ts.isPropertyAccessExpression(node.expression) && ["createElement", "createElementNS"].includes(node.expression.name.text)) || (ts.isIdentifier(node.expression) && (reactFactories.has(node.expression.text) || domFactories.has(node.expression.text) || builders.has(node.expression.text))))) {
+    if (ts.isCallExpression(node) && ((ts.isPropertyAccessExpression(node.expression) && ["createElement", "createElementNS"].includes(node.expression.name.text)) || (ts.isIdentifier(node.expression) && (reactFactories.has(node.expression.text) || builderFor(node.expression))))) {
       const arg = node.arguments[ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "createElementNS" ? 1 : 0];
       if (arg && ts.isStringLiteralLike(arg) && !frameHosts.has(node)) {
         const props = isDocumentCreate(node) ? undefined : node.arguments[1];
         const strings = props ? literalProperties([props]) : {};
         const element = created.get(node) ?? (assignedTarget(node.parent) === node ? creation(node.parent) : undefined);
-        const builder = ts.isIdentifier(node.expression) ? builders.get(node.expression.text) : undefined;
+        const builder = ts.isIdentifier(node.expression) ? builderFor(node.expression) : undefined;
         if (!element?.specimen && !Object.hasOwn(strings, "data-ds-specimen") && !jsxAncestors(node).some(parent => jsxAttribute(parent, "data-ds-specimen"))) {
           const role = strings.role ?? element?.role;
           const controlKind = inputKind(arg.text, role, strings.type ?? element?.type);
@@ -854,7 +911,7 @@ export function checkLockedModule(root: string, dsRoot: string, path: string): C
   return cell;
 }
 
-function resolveImport(root: string, from: string, name: string): string | undefined {
+function resolveImport(root: string, from: string, name: string, sources?: ReadonlyMap<string, string>): string | undefined {
   if (name.startsWith("@0001-labs/design-system-1/")) {
     const file = packageFile(root, name);
     if (file) return file;
@@ -863,7 +920,7 @@ function resolveImport(root: string, from: string, name: string): string | undef
   if (!name.startsWith(".") && !name.startsWith("@/")) return undefined;
   const base = name.startsWith("@/") ? resolve(root, "src", name.slice(2)) : resolve(dirname(from), name);
   if (!base.startsWith(resolve(root) + "/")) return undefined;
-  return [base, `${base}.ts`, `${base}.tsx`, base.replace(/\.js$/, ".ts"), join(base, "index.ts")].find(path => existsSync(path) && statSync(path).isFile());
+  return [base, `${base}.ts`, `${base}.tsx`, base.replace(/\.js$/, ".ts"), join(base, "index.ts")].find(path => sources ? sources.has(relative(root, path)) : existsSync(path) && statSync(path).isFile());
 }
 export function importedDialogs(root: string, file: string, source: string): Map<string, string> {
   const found = new Map<string, string>();
@@ -1083,7 +1140,8 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     const sources = new Map(files.map(file => [file, readFileSync(join(root, file), "utf8")]));
     const liveBase = files.filter(file => liveBaseLink.test(sources.get(file)!));
     if (liveBase.length) app.liveBase = liveBase;
-    const reads = new Map(files.filter(file => !markdown.includes(file)).map(file => [file, readSource(file, sources.get(file)!)]));
+    const read = projectReader(root, sources);
+    const reads = new Map(files.filter(file => !markdown.includes(file)).map(file => [file, read(file)]));
     const exportsInMarkup = new Map<string, Set<string>>();
     for (let round = 0; round < 4; round++) {
       let grown = false;
@@ -1095,7 +1153,7 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
         if (!names.has(name)) { names.add(name); exportsInMarkup.set(path, names); grown = true; }
       }
       if (!grown) break;
-      for (const [path, names] of exportsInMarkup) reads.set(path, readSource(path, sources.get(path)!, names));
+      for (const [path, names] of exportsInMarkup) reads.set(path, read(path, names));
     }
     for (const file of files) {
       app.files++;
@@ -1206,7 +1264,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
       "Local means recognized ezo-/c9y- components or native button, input/select/textarea, p/headings, ul/ol, table, form, details, meter, dialog and kbd (a kbd with the menu's ds-menu__shortcut class counts as DS1 styles), plus literal dialog/alertdialog roles, including explicit setAttribute sites, title tooltips, table and grid roles and the browser's dialogs. Native semantics can be intentional; these counts are review leads, not automatic defects.",
       "Tests, demos in preview/dev directories, generated files, vendored implementations and shared sign-in internals are excluded. Link's inspected TabPill, TabPillRow and Tooltip/Tooltop adapters and DS1's verified React FilePicker, Input, Textarea, Composer, Menu, ContextMenuContent/SubContent and their Button, Text and FilePicker entries, Checkbox, Radio, Switch, Select, ColorInput, Button, ButtonLink, Token, TokenField, Avatar, Logo, AvatarGroup, Accordion, Split, OverlayContent, Empty, Notice, Kbd, Stat, Meter and Steps adapters count at imported JSX uses, without counting their inner DS1 tags again.",
       "Icons: ds-icon with a literal type in markup, Lit, JSX or h/createElement calls counts as a use of that name; a type set by an expression is a dynamic use, and inline <svg> drawings are counted apart. An app with a copied icon map beside its DS1 snapshot is compared drawing by drawing with today's DS1 map: Differs marks a copy that is not DS1's drawing, or a DS1 name missing from the copy; Local only is a name DS1 does not draw. Apps without a copy resolve names from DS1 itself. Icons drawn other ways count too, each as its own kind: SVG files used as CSS masks or backgrounds, imported or in <img>, compared with DS1 by geometry; icon-font classes (local only); a control whose whole text is one symbol glyph, mapped to the DS1 icon it stands for; SVG built with createElementNS; components from a product's own icon set, recognised by shape; and inline drawings that match a DS1 icon, named after it.",
-      "Native dialog/input/button/select/textarea children directly inside ds-overlay/ds-file-picker/ds-checkbox/ds-radio/ds-color/ds-switch/ds-select/ds-composer count as their shared frames, not as extra local controls. Literal file, color, checkbox and radio types have their own columns; switch roles are grouped as Toggle; dynamic types stay in Input. Direct const document.createElement plus append composition, statically imported h factories from inspected DOM helpers and local builders are also recognized. Other React abstractions, dynamic tag names, CSS-only controls, spans and inline SVGs are not inferred. Native apps are outside this scan. A zero means no recognized source site, not that a capability is absent.",
+      "Native dialog/input/button/select/textarea children directly inside ds-overlay/ds-file-picker/ds-checkbox/ds-radio/ds-color/ds-switch/ds-select/ds-composer count as their shared frames, not as extra local controls. Literal file, color, checkbox and radio types have their own columns; switch roles are grouped as Toggle; dynamic types stay in Input. Direct const document.createElement plus append composition, local builders and direct named imports of inspected DOM builders are also recognized. Other React abstractions, dynamic tag names, CSS-only controls, spans and inline SVGs are not inferred. Native apps are outside this scan. A zero means no recognized source site, not that a capability is absent.",
       "A product that installs the published package is verified against the release it installs: each installed source file must match the release tag's file, and a file that differs counts as needing review. A linked package is verified against the canonical source's commit. A match with today's source is judged file by file. Installed source is not evidence of what is deployed.",
       "Every registered project and every checkout that installs Design system 1 is scanned or listed here. Not scanned: " + exceptions.map(surface => `${surface.id} (${surface.directory}): ${surface.reason}`).join(" "),
       ...libraryMethod,
