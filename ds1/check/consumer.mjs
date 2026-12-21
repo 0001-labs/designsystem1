@@ -46,8 +46,38 @@ function factoryTags() {
   }
   return tags;
 }
+const calcLengths = new Set(`
+  01 025 05 08 1 12 2 4 8 app-bar app-top ask-left ask-start avatar-size bento-inset-bottom
+  bento-inset-end bento-inset-start bento-inset-top bento-padding bento-reach bento-unit button-inset
+  calendar-day calendar-day-height calendar-mark calendar-week calendar-weekdays card-corner-size
+  card-media-height card-padding card-padding-override card-side-padding card-side-padding-override
+  card-text-inset-min card-text-padding card-text-side-padding carousel-after carousel-before chart-unit
+  choice-unit code-text-size color-unit context-row control-height control-size corner-size
+  display-text-size display-text-tracking flag-box flag-size gap-row-space gap-size grid-line-offset
+  grid-origin-x grid-origin-y grid-scroll-x grid-scroll-y grid-top grid-unit heading-text-size icon-box
+  icon-size item-height item-width menu-row overlay-gap overlay-handle-height overlay-inner overlay-line
+  overlay-padding overlay-safe-side overlay-sheet-gap overlay-viewport-height overlay-width
+  overlay-within page-bleed page-gap page-measure prose-h2-size prose-h2-tracking prose-h3-size
+  radius-card row-fill-overhang row-height row-overhang row-padding row-size select-unit small-text-size
+  stat-size stroke table-cell table-index table-row text-leading text-size text-tracking toast-gap
+  toast-offset tooltip-shift type-lineheight-default type-size-display unit
+`.trim().split(/\s+/));
+const cssLengths = /(?:^|[;{\x60]|\bstyle\s*=\s*["'])\s*(--ds-[\w-]+)\s*:\s*([^;}"'\x60]*)/gm;
+const scriptLengths = /(?:\.setProperty\(\s*|[{,]\s*)["'](--ds-[\w-]+)["']\s*[:,]\s*["'\x60]?([^,;})"'\x60]+)/gm;
+const unitlessZero = /^[+-]?(?:0+|0*\.0+)(?:e[+-]?\d+)?\s*(?:!\s*important)?$/i;
+function checkLengths(path, source) {
+  if (!source.includes('--ds-') || path.endsWith('.swift')) return;
+  const text = source.replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '));
+  for (const match of [...text.matchAll(cssLengths), ...text.matchAll(scriptLengths)]) {
+    const [, token, value] = match;
+    if (!calcLengths.has(token.slice(5)) || !unitlessZero.test(value.trim())) continue;
+    const line = text.slice(0, match.index + match[0].indexOf(token)).split('\n').length;
+    failures.push(`${path}:${line} Set ${token} to 0px. DS1 uses this length in calc().`);
+  }
+}
 const read = pattern => files.filter(path => pattern.test(path)).map(path => {
   const source = readFileSync(join(root, path), 'utf8');
+  checkLengths(path, source);
   failures.push(...typographyProblems(path, source));
   if (/\.[cm]?[jt]sx?$/.test(path)) readFactories(path, source);
   if (markupFile.test(path)) {
