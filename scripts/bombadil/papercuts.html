@@ -36,11 +36,13 @@
 </section>
 
 <section id="choices">
+  <ds-row id="filter" interactive pressed>Favorites</ds-row>
+  <ds-row id="disclosure" interactive open>Details</ds-row>
   <ds-select id="listed"><select aria-label="Paper"><option>Natural</option><option>Bright white</option></select></ds-select>
   <ds-button id="split" split label="View" options="List,Grid"></ds-button>
   <ds-button id="iconic" icon aria-label="Play"><ds-icon type="play" aria-hidden="true"></ds-icon></ds-button>
   <ds-number id="labelled" label="X" value="21"></ds-number>
-  <ds-number id="composing" label="Count" value="5"></ds-number>
+  <form><ds-number id="composing" name="count" label="Count" value="5"></ds-number></form>
   <fieldset disabled><ds-number id="fenced" label="Fenced" value="3"></ds-number></fieldset>
   <ds-file-picker id="picker" label="Choose artwork"><input type="file"></ds-file-picker>
   <ds-radio id="matte" choice label="Matte"><input type="radio" name="finish" value="matte"></ds-radio>
@@ -61,7 +63,7 @@
   <ds-table id="moved" sheet reorderable label="Moved"></ds-table>
 </section>
 
-<section id="moved">
+<section>
   <div id="from">
     <ds-header id="header"><a href="#numbers">Numbers</a></ds-header>
     <ds-carousel id="carousel" loop><div>A</div><div>B</div><div>C</div></ds-carousel>
@@ -73,6 +75,10 @@
 </main>
 <script type="module">
   import { inspectInFrame, toast, watchTableColumns } from "/ds1.js";
+  const filter = document.getElementById("filter");
+  await filter.updateComplete;
+  document.body.dataset.wasPressed = filter.shadowRoot.querySelector("button").getAttribute("aria-pressed");
+  filter.pressed = false;
   const weeks = document.getElementById("weeks");
   weeks.events = [{ title: "Review", start: "2026-10-03", time: "10:00", color: "var(--ds-zenith-blue)" }];
   const contents = document.getElementById("contents");
@@ -111,6 +117,25 @@
   await composing.updateComplete;
   document.body.dataset.composedValue = String(composing.value);
   field.blur();
+  field.focus();
+  composing.value = 9;
+  await composing.updateComplete;
+  field.blur();
+  document.body.dataset.externalValue = String(composing.value);
+  field.focus();
+  field.value = "17";
+  field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  const counts = composing.closest("form");
+  counts.reset();
+  field.blur();
+  await composing.updateComplete;
+  document.body.dataset.resetValue = new FormData(counts).get("count");
+  field.focus();
+  composing.value = 21;
+  await composing.updateComplete;
+  field.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }));
+  field.blur();
+  document.body.dataset.steppedValue = String(composing.value);
   const passing = document.getElementById("passing");
   await passing.updateComplete;
   passing.shadowRoot.querySelector("button").focus();

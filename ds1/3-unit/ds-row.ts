@@ -20,6 +20,7 @@ export class Row extends LitElement {
     disabled: { type: Boolean, reflect: true },
     current: { type: String, reflect: true },
     open: { type: Boolean, reflect: true },
+    pressed: { type: Boolean, reflect: true },
     nav: { type: Boolean, reflect: true },
     label: { type: String },
     target: { type: String },
@@ -38,6 +39,7 @@ export class Row extends LitElement {
   declare disabled: boolean;
   declare current: string | null | undefined;
   declare open: boolean | undefined;
+  declare pressed: boolean | undefined;
   declare nav: boolean;
   declare label: string | undefined;
   declare target: string | undefined;
@@ -57,6 +59,7 @@ export class Row extends LitElement {
     this.disabled = false;
     this.current = undefined;
     this.open = undefined;
+    this.pressed = undefined;
     this.nav = false;
     this.label = undefined;
     this.target = undefined;
@@ -92,14 +95,16 @@ export class Row extends LitElement {
     if (!this.href && !this.interactive) return html`<slot @slotchange=${this.measureNames}></slot>`;
     const current = this.currentValue;
     const label = this.label || undefined;
+    const expanded = this.open === undefined ? undefined : String(this.open);
     const content = html`<slot @slotchange=${this.measureNames}></slot>`;
     const target = this.href
       ? this.disabled
         ? html`<a class="target" part="target" role="link" aria-disabled="true" aria-label=${ifDefined(label)}>${content}</a>`
         : html`<a class="target" part="target" href=${this.href} target=${ifDefined(this.target || undefined)} rel=${ifDefined(this.rel || undefined)}
-            aria-expanded=${ifDefined(this.open === undefined ? undefined : String(this.open))} aria-current=${ifDefined(current)} aria-label=${ifDefined(label)} @click=${this.press}>${content}</a>`
+            aria-expanded=${ifDefined(expanded)} aria-current=${ifDefined(current)} aria-label=${ifDefined(label)} @click=${this.press}>${content}</a>`
       : html`<button class="target" part="target" type="button" ?disabled=${this.disabled}
-          aria-expanded=${ifDefined(this.open === undefined ? undefined : String(this.open))} aria-current=${ifDefined(current)} aria-label=${ifDefined(label)} @click=${this.press}>${content}</button>`;
+          aria-pressed=${ifDefined(this.pressed === undefined ? undefined : String(this.pressed))}
+          aria-expanded=${ifDefined(expanded)} aria-current=${ifDefined(current)} aria-label=${ifDefined(label)} @click=${this.press}>${content}</button>`;
     return html`${target}<slot name="end"></slot>`;
   }
 }

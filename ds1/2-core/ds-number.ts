@@ -31,7 +31,6 @@ export class NumberField extends LitElement {
     readonly: { type: Boolean, reflect: true },
     ariaLabel: { type: String, attribute: "aria-label" },
     _text: { state: true },
-    _editing: { state: true },
     _scrubbing: { state: true },
     _fieldsetDisabled: { state: true },
   };
@@ -52,8 +51,7 @@ export class NumberField extends LitElement {
   declare disabled: boolean;
   declare readonly: boolean;
   declare ariaLabel: string | null;
-  declare _text: string;
-  declare _editing: boolean;
+  declare _text: string | undefined;
   declare _scrubbing: boolean;
   declare _fieldsetDisabled: boolean;
 
@@ -72,8 +70,7 @@ export class NumberField extends LitElement {
     this.name = "";
     this.disabled = false;
     this.readonly = false;
-    this._text = "";
-    this._editing = false;
+    this._text = undefined;
     this._scrubbing = false;
     this._fieldsetDisabled = false;
   }
@@ -120,22 +117,19 @@ export class NumberField extends LitElement {
   }
 
   private commitText() {
-    const read = readNumberExpression(this._text, this.value);
-    this._editing = false;
-    if (read === null) return this.requestUpdate();
-    const before = this.value;
-    this.value = this.clamp(read);
-    if (this.value !== before) this.emit("change");
+    const draft = this._text;
+    this._text = undefined;
+    if (draft === undefined) return;
+    const read = readNumberExpression(draft, this.value);
+    if (read !== null) this.set(read, "change");
   }
 
   private onFocus = () => {
-    this._editing = true;
-    this._text = this.written;
     void this.updateComplete.then(() => this.input?.select());
   };
 
   private onBlur = () => {
-    if (this._editing) this.commitText();
+    this.commitText();
   };
 
   private onKeydown = (event: KeyboardEvent) => {
@@ -143,19 +137,17 @@ export class NumberField extends LitElement {
     if (event.key === "Enter") {
       event.preventDefault();
       this.commitText();
-      this._editing = true;
-      this._text = this.written;
       void this.updateComplete.then(() => this.input?.select());
     } else if (event.key === "Escape") {
       event.preventDefault();
-      this._editing = false;
+      this._text = undefined;
       this.input?.blur();
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       event.preventDefault();
-      const from = readNumberExpression(this._text, this.value) ?? this.value;
+      const from = this._text === undefined ? this.value : readNumberExpression(this._text, this.value) ?? this.value;
       const size = event.shiftKey ? (this.bigStep ?? this.step * 10) : this.step;
       this.set(this.stepped(from, event.key === "ArrowUp" ? 1 : -1, size), "change");
-      this._text = this.written;
+      this._text = undefined;
       void this.updateComplete.then(() => this.input?.select());
     }
   };
@@ -168,11 +160,11 @@ export class NumberField extends LitElement {
   private onLeadDown = (event: PointerEvent) => {
     if (this.locked || event.button !== 0 || this.drag) return;
     const vertical = this.dragMode === "value";
-    if (vertical && this._editing) return;
+    if (vertical && this.shadowRoot?.activeElement === this.input) return;
     event.preventDefault();
     event.stopPropagation();
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    if (this._editing) this.commitText();
+    this.commitText();
     this.drag = { id: event.pointerId, at: vertical ? -event.clientY : event.clientX, from: this.value, moved: false, rest: 0, vertical };
   };
 
@@ -212,7 +204,8 @@ export class NumberField extends LitElement {
 
   private onLeadDouble = () => {
     if (this.locked || this.defaultValue === undefined) return;
-    if (this._editing) { this._editing = false; this.input?.blur(); }
+    this._text = undefined;
+    this.input?.blur();
     if (this.value !== this.clamp(this.defaultValue)) this.set(this.defaultValue, "change");
   };
 
@@ -266,6 +259,9 @@ export class NumberField extends LitElement {
   }
 
   formResetCallback() {
+    this._text = undefined;
+    this.drag = null;
+    this._scrubbing = false;
     const initial = Number(this.getAttribute("value") ?? 0);
     this.value = Number.isFinite(initial) ? initial : 0;
   }
@@ -309,7 +305,7 @@ export class NumberField extends LitElement {
         aria-valuemin=${this.min ?? nothing}
         aria-valuemax=${this.max ?? nothing}
         aria-valuetext=${valueText}
-        .value=${live(this._editing ? this._text : this.written)}
+        .value=${live(this._text ?? this.written)}
         ?disabled=${this.disabled || this._fieldsetDisabled}
         ?readonly=${this.readonly}
         @focus=${this.onFocus}

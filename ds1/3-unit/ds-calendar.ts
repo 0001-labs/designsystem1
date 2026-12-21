@@ -405,11 +405,12 @@ export class Calendar extends CalendarBase {
       style = box ? getComputedStyle(box) : undefined;
     } while (box && style && /^(contents|inline)$/.test(style.display));
     const view = document.documentElement.clientWidth || window.innerWidth || 0;
-    let space = Math.max(0, view - Math.max(0, own.left));
+    const inset = this.rtl ? view - own.right : own.left;
+    let space = Math.max(0, view - Math.max(0, inset));
     if (box && style) {
       const inner = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const wraps = /^inline-/.test(style.display) || style.float !== "none" || style.position === "absolute" || style.position === "fixed";
-      if (inner > 0 && !(wraps && Math.abs(inner - own.width) < 1)) space = inner;
+      if (inner > 0 && !(wraps && Math.abs(inner - own.width) < 1)) space = Math.min(space, inner);
     }
     const watch = [box, this.renderRoot.querySelector(".unit"), document.documentElement].filter((node): node is Element => Boolean(node));
     if (this.roomObserver && watch.some((node, index) => node !== this.roomWatched[index])) {

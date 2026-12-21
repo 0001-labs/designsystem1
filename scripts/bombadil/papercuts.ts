@@ -25,6 +25,10 @@ const cases = extract(state => {
   for (const id of ["negative-places", "many-places", "not-a-number"]) {
     if (!(inner(`#${id}`, "input") as HTMLInputElement | null)?.value) failing.push(`ds-number#${id} shows no value`);
   }
+  const filter = inner("#filter", "button");
+  const disclosure = inner("#disclosure", "button");
+  if (document.body.dataset.wasPressed !== "true" || filter?.getAttribute("aria-pressed") !== "false" || filter.hasAttribute("aria-expanded")) failing.push("a toggle row must report both pressed states without expanding");
+  if (disclosure?.getAttribute("aria-expanded") !== "true" || disclosure.hasAttribute("aria-pressed")) failing.push("a disclosure row must report expansion without toggling");
   const lead = inner("#labelled", ".lead");
   const face = inner("#labelled", ".face");
   if (lead && face) {
@@ -46,6 +50,9 @@ const cases = extract(state => {
   if (squares > 200) failing.push(`ds-bento#squares is ${squares}px wide in a 200px measure`);
   const themeName = one("#theme")?.shadowRoot?.querySelector("ds-button")?.shadowRoot?.querySelector("button")?.getAttribute("aria-label") ?? "";
   if (one("#theme")?.shadowRoot?.querySelector("ds-button") && !themeName.startsWith("Theme: ")) failing.push(`ds-cycle#theme is named "${themeName}" without saying what it changes`);
+  if (document.body.dataset.externalValue !== "9") failing.push("ds-number restored an old value on blur");
+  if (document.body.dataset.resetValue !== "5") failing.push("ds-number restored a draft after form reset");
+  if (document.body.dataset.steppedValue !== "22") failing.push("ds-number stepped from a stale value");
   if (document.body.dataset.composedValue !== "5") failing.push(`ds-number#composing took ${document.body.dataset.composedValue} from an Enter that only ended an IME word`);
   const fenced = inner("#fenced", "input") as HTMLInputElement | null;
   if (fenced && !fenced.disabled) failing.push("ds-number#fenced stays editable inside a disabled fieldset");

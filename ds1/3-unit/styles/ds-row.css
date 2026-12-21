@@ -104,7 +104,7 @@
   --ds-type-weight-default: var(--ds-row-current-weight, 500);
   font-weight: var(--ds-row-current-weight, 500);
 }
-.target[aria-current]::after { background: var(--ds-row-fill-current, var(--ds-fill-hover)); }
+.target:is([aria-current], [aria-pressed="true"])::after,
 :host([open]) .target::after { background: var(--ds-row-fill-current, var(--ds-fill-hover)); }
 .target:focus-visible::after { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
 
@@ -144,7 +144,7 @@
 
 @media (forced-colors: active) {
   :host([open]) .target::after,
-  .target[aria-current]::after { outline: 1px solid Highlight; outline-offset: -1px; }
+  .target:is([aria-current], [aria-pressed="true"])::after { outline: 1px solid Highlight; outline-offset: -1px; }
   .target:focus-visible::after { outline-color: Highlight; }
 }
 

@@ -29,6 +29,8 @@ A row is one square high. It arranges pieces horizontally with one of three alig
 | `href` | string | | Makes the whole row one link to this address. |
 | `interactive` | boolean | false | Makes the whole row one button. |
 | `disabled` | boolean | false | Keeps the row from being pressed and dims it. A disabled link has no `href` and stays a link with `aria-disabled="true"`. |
+| `pressed` | boolean | | Set the property to true or false on an interactive row to expose a toggle with `aria-pressed`. Leave it undefined for an ordinary button. |
+| `open` | boolean | | Set the property to true or false when a row shows or hides details. The target reports `aria-expanded`. |
 | `current` | string | | Marks the destination being shown: `aria-current="page"`, or the value given (`step`, `location`, `date`, `time`). |
 | `nav` | boolean | false | Draws a navigation row, with the sidebar's two-pixel corners. |
 | `label` | string | | The press target's accessible name, when the row's words do not say what it does. |
