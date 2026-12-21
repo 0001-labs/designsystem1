@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { inspectPage } from '../../packages/docs-kit/src/inspect.ts';
@@ -9,8 +9,8 @@ import { inspectPage } from '../../packages/docs-kit/src/inspect.ts';
 const dist = join(import.meta.dirname, '../dist');
 const routes = JSON.parse(readFileSync(join(dist, 'docs-pages/pages.json'), 'utf8'));
 const site = 'https://designsystem1.com';
-const entries = new Set();
-const services = new Set(['/_c9y/flair.js']);
+const entries = new Set(['/_c9y/flair.js']);
+const services = new Set();
 
 async function download(url, type) {
   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) });
@@ -36,13 +36,8 @@ for (const { path } of routes) {
 }
 
 for (const file of services) {
-  const flair = file === '/_c9y/flair.js';
-  const response = await download((flair ? 'https://wood-whip-black.c9y.site' : site) + file, file.endsWith('.css') ? 'text/css' : 'javascript');
-  if (flair) {
-    mkdirSync(join(dist, '_c9y'), { recursive: true });
-    writeFileSync(join(dist, file), await response.text());
-    entries.add(file.slice(1));
-  } else await response.body.cancel();
+  const response = await download(site + file, 'text/css');
+  await response.body.cancel();
 }
 
 const { metafile } = await build({
@@ -52,7 +47,15 @@ const { metafile } = await build({
     name: 'guide-files',
     setup(builder) {
       builder.onResolve({ filter: /^\// }, ({ path }) => ({ path: join(dist, path) }));
-      builder.onLoad({ filter: /\.js$/ }, ({ path }) => {
+      builder.onLoad({ filter: /\.js$/ }, async ({ path }) => {
+        const file = relative(dist, path);
+        if (file.startsWith('_c9y/')) {
+          if (!/^_c9y\/(?:[\w-]+\/)*[\w.-]+\.js$/.test(file)) throw new Error(`Invalid service asset: ${file}`);
+          const response = await download('https://wood-whip-black.c9y.site/' + file, 'javascript');
+          mkdirSync(dirname(path), { recursive: true });
+          writeFileSync(path, await response.text());
+          services.add('/' + file);
+        }
         const contents = readFileSync(path, 'utf8');
         const styles = Array.from(contents.matchAll(/["'](assets\/[\w.-]+\.css)["']/g), match => `import "/${match[1]}";`);
         return { contents: styles.join('') + contents };
