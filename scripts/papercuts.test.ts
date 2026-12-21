@@ -16,9 +16,64 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { appRoots, projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
+import { appRoots, checkSnapshots, projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
 import { checkCoverage, surfaceIds } from "./adoption-coverage";
 import { moduleImports } from "./root-adoption";
+
+test("Vite HTML transforms count inserted UI and ignore search strings and unused helpers", () => {
+  const tags = (code: string) => sourceSites("vite.config.ts", code).map(site => site.tag);
+  assert.deepEqual(tags(`
+    const unused = "<ds-badge></ds-badge>";
+    const header = "<ds-header></ds-header>";
+    function shell(input: string) {
+      return input.replace("<ds-button></ds-button>", header).replace(/<body>/, "<body><ds-view>");
+    }
+    export default { plugins: [{ transformIndexHtml: { order: "pre", handler: shell } }] };
+  `), ["ds-header", "body", "ds-view"]);
+  assert.deepEqual(tags(`
+    export default { transformIndexHtml(html) { return html.replaceAll("<button>", "<ds-button>"); } };
+  `), ["ds-button"]);
+  assert.deepEqual(tags(`
+    export default { transformIndexHtml: { handler: html => html.replace("</body>", "<input></body>") } };
+  `), ["input"]);
+  assert.deepEqual(tags(`
+    const unrelated = { handler: text => text.replace("x", "<button>") };
+  `), []);
+});
+
+test("views need a verified module that actually registers them", async t => {
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createHash } = await import("node:crypto");
+  const root = mkdtempSync(join(tmpdir(), "adoption-view-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const files: Record<string, string> = {};
+  const write = (file: string, code: string) => {
+    writeFileSync(join(root, "ds1", file), code);
+    files[file] = createHash("sha256").update(code).digest("hex");
+  };
+  const inspect = () => checkSnapshots(root, "ds1/components-manifest.json", root, {
+    commit: "0".repeat(40), components: ["page"], files,
+  }).cells.view!;
+  for (const dir of ["1-root", "4-page"]) mkdirSync(join(root, "ds1", dir), { recursive: true });
+  const owner = "4-page/ds-page.ts";
+  const page = 'import { define } from "../1-root/define";\ndefine("ds-page", Page);\n';
+  const view = 'define("ds-view", View);';
+  write("1-root/component-tokens.css", "");
+  write("1-root/define.ts", "export function define() {}");
+  write(owner, page + view);
+  assert.equal(inspect().snapshot, "verified");
+  writeFileSync(join(root, "ds1/1-root/define.ts"), "changed");
+  assert.equal(inspect().snapshot, "modified");
+  rmSync(join(root, "ds1/1-root/define.ts"));
+  assert.equal(inspect().snapshot, "unverified");
+  write("1-root/define.ts", "export function define() {}");
+  write(owner, page + JSON.stringify(view));
+  assert.notEqual(inspect().snapshot, "verified");
+  rmSync(join(root, "ds1", owner));
+  assert.notEqual(inspect().snapshot, "verified");
+});
 
 test("a fieldset disables the host without overwriting its own state or tab order", () => {
   class Host extends Control {

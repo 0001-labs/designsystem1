@@ -578,6 +578,11 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
   const markupStrings = new Map<ts.Node, Creation | undefined>();
   const followed = new Set<ts.Node>();
   const collect = (node: ts.Node, target: Creation | undefined) => {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && ["replace", "replaceAll"].includes(node.expression.name.text)) {
+      collect(node.expression.expression, target);
+      if (node.arguments[1]) collect(node.arguments[1], target);
+      return;
+    }
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node)) && !markupStrings.has(node)) markupStrings.set(node, target);
     if (ts.isIdentifier(node) && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) && !(ts.isPropertyAssignment(node.parent) && node.parent.name === node)) {
       const declaration = declarationOf(node);
@@ -593,7 +598,18 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     if (ts.isFunctionDeclaration(statement) && statement.name && exported?.has(statement.name.text)) collect(statement.name, undefined);
     if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) if (ts.isIdentifier(declaration.name) && exported?.has(declaration.name.text)) collect(declaration.name, undefined);
   }
+  const collectTransform = (node: ts.Node) => {
+    if (ts.isObjectLiteralExpression(node)) {
+      for (const property of node.properties) {
+        if (property.name?.getText(ast).replace(/["']/g, "") === "handler") collectTransform(property);
+      }
+    } else if (ts.isPropertyAssignment(node)) collectTransform(node.initializer);
+    else if (ts.isMethodDeclaration(node) || ts.isArrowFunction(node) || ts.isFunctionExpression(node)) {
+      for (const value of returned(node)) collect(value, undefined);
+    } else if (ts.isIdentifier(node)) collect(node, undefined);
+  };
   const findMarkup = (node: ts.Node) => {
+    if ((ts.isPropertyAssignment(node) || ts.isMethodDeclaration(node)) && node.name.getText(ast).replace(/["']/g, "") === "transformIndexHtml") collectTransform(node);
     if (ts.isTaggedTemplateExpression(node) && ts.isIdentifier(node.tag) && node.tag.text === "html") markupStrings.set(node.template, undefined);
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && /^\s*<(?:!doctype\s+html|html)[\s>]/i.test(node.text)) collect(node, undefined);
     if (ts.isTemplateExpression(node) && /^\s*<(?:!doctype\s+html|html)[\s>]/i.test(node.head.text)) collect(node, undefined);
@@ -809,6 +825,29 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
 
 function emptyCell(): ComponentCell { return { shared: 0, styled: 0, local: 0, unverified: 0, sites: [], snapshot: "none", current: null, issues: [] }; }
 
+function registeredComponents(root: string, files: string[], cells: Record<string, ComponentCell>) {
+  for (const file of files) {
+    const name = /^[234]-[a-z]+\/ds-([a-z-]+)\.ts$/.exec(file)?.[1];
+    if (!name || !cells[name] || cells[name].snapshot === "none" || !existsSync(join(root, file))) continue;
+    const text = readFileSync(join(root, file), "utf8");
+    if (![...text.matchAll(/\bdefine\s*\(\s*["']ds-([a-z-]+)["']/g)].some(m => m[1] !== name)) continue;
+    const { statements } = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
+    if (!statements.some(node => ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) &&
+      node.moduleSpecifier.text === "../1-root/define" && !node.importClause?.isTypeOnly && node.importClause?.namedBindings &&
+      ts.isNamedImports(node.importClause.namedBindings) && node.importClause.namedBindings.elements.some(e => !e.isTypeOnly && !e.propertyName && e.name.text === "define"))) continue;
+    for (const node of statements) {
+      if (!ts.isExpressionStatement(node) || !ts.isCallExpression(node.expression)) continue;
+      const { expression, arguments: [tag, implementation] } = node.expression;
+      if (!ts.isIdentifier(expression) || expression.text !== "define" || !tag || !ts.isStringLiteral(tag) || !implementation) continue;
+      const child = tag.text.startsWith("ds-") && cells[tag.text.slice(3)];
+      if (child && child.snapshot === "none") {
+        const { snapshot, current, issues } = cells[name];
+        Object.assign(child, { snapshot, current, issues: [...issues] });
+      }
+    }
+  }
+}
+
 export function checkSnapshots(root: string, manifestPath: string | undefined, dsRoot: string, release?: SourceManifest): { commit: string | null; cells: Record<string, ComponentCell>; controls: ComponentCell; text: ComponentCell; prose: ComponentCell; reactInput: ComponentCell; reactButton: ComponentCell; reactOverlay: ComponentCell; reactChoice: ComponentCell; reactSplit: ComponentCell; reactComposer: ComponentCell; reactMenu: ComponentCell; reactAccordion: ComponentCell; reactAvatar: ComponentCell; reactAvatarGroup: ComponentCell; reactToken: ComponentCell; reactFilePicker: ComponentCell; reactContextMenu: ComponentCell; reactBadge: ComponentCell; entries: Record<string, ComponentCell> } {
   const cells = Object.fromEntries(IMPLEMENTATION_COLUMNS.map(c => [c.id, emptyCell()]));
   const entries: Record<string, ComponentCell> = {};
@@ -855,6 +894,7 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
     inspected.set(file, result);
     return result;
   };
+  const owners: string[] = [];
   for (const component of [...manifest.components, ...entryFiles.filter(file => manifest.files[file]).map(file => `@file:${file}`), ...(manifest.files["1-root/controls.css"] ? ["@controls"] : []), ...(manifest.files["1-root/text.css"] ? ["@text"] : []), ...(manifest.files["1-root/prose.css"] ? ["@prose"] : []), ...(manifest.files["react/badge.ts"] ? ["@react-badge"] : []), ...(manifest.files["react/context-menu.ts"] || manifest.files["react/context.ts"] ? ["@react-context-menu"] : []), ...(manifest.files["react/file-picker.ts"] ? ["@react-file-picker"] : []), ...(manifest.files["react/token-field.ts"] ? ["@react-token-field"] : []), ...(manifest.files["react/avatar-group.ts"] ? ["@react-avatar-group"] : []), ...(manifest.files["react/avatar.ts"] ? ["@react-avatar"] : []), ...(manifest.files["react/accordion.ts"] ? ["@react-accordion"] : []), ...(manifest.files["react/menu.ts"] || manifest.files["react/select.ts"] ? ["@react-menu"] : []), ...(manifest.files['react/composer.ts'] ? ['@react-composer'] : []), ...(manifest.files['react/split.ts'] ? ['@react-split'] : []), ...(manifest.files['react/input.ts'] ? ['@react-input'] : []), ...(manifest.files['react/button.ts'] ? ['@react-button'] : []), ...(manifest.files['react/overlay.ts'] || manifest.files['react/dialog.ts'] ? ['@react-overlay'] : []), ...(manifest.files['react/choice.ts'] ? ['@react-choice'] : [])]) {
     const file = component.startsWith("@file:") ? component.slice("@file:".length) : undefined;
     const cell = file ? (entries[file] = emptyCell()) : component === "@text" ? text : component === "@prose" ? prose : component === "@react-badge" ? reactBadge : component === "@react-context-menu" ? reactContextMenu : component === "@react-file-picker" ? reactFilePicker : component === "@react-token-field" ? reactToken : component === "@react-avatar-group" ? reactAvatarGroup : component === "@react-avatar" ? reactAvatar : component === "@react-accordion" ? reactAccordion : component === "@controls" ? controls : component === "@react-menu" ? reactMenu : component === "@react-composer" ? reactComposer : component === '@react-input' ? reactInput : component === '@react-button' ? reactButton : component === '@react-overlay' ? reactOverlay : component === '@react-choice' ? reactChoice : component === '@react-split' ? reactSplit : cells[component];
@@ -875,12 +915,14 @@ export function checkSnapshots(root: string, manifestPath: string | undefined, d
         else { unverifiable = true; cell.issues.push(`Unresolved dependency in ${file}`); }
       }
     };
+    if (entry && !component.startsWith("@")) owners.push(entry);
     if (entry) visit(entry); else { unverifiable = true; cell.issues.push("Component entry missing"); }
     visit("1-root/component-tokens.css");
     if (manifest.files["1-root/controls.css"]) visit("1-root/controls.css");
     cell.snapshot = modified ? "modified" : unverifiable ? "unverified" : "verified";
     cell.current = current && !unverifiable;
   }
+  registeredComponents(snapshot, owners, cells);
   if (!manifest.components.includes("context") && manifest.components.includes("menu") && cells.context && cells.menu) Object.assign(cells.context, { snapshot: cells.menu.snapshot, current: cells.menu.current, issues: [...cells.menu.issues] });
   return { commit: manifest.commit, cells, controls, text, prose, reactInput, reactButton, reactOverlay, reactChoice, reactSplit, reactComposer, reactMenu, reactAccordion, reactAvatar, reactAvatarGroup, reactToken, reactFilePicker, reactContextMenu, reactBadge, entries };
 }
@@ -1022,6 +1064,7 @@ function directSnapshots(dsRoot: string): ReturnType<typeof checkSnapshots> {
     : { ...emptyCell(), snapshot: "verified", current: true };
   const files = git(dsRoot, "ls-files", "--", "ds1").split("\n");
   const cells = Object.fromEntries(IMPLEMENTATION_COLUMNS.map(c => [c.id, files.some(f => f.endsWith(`/ds-${c.id}.ts`)) ? source() : emptyCell()]));
+  registeredComponents(join(dsRoot, "ds1"), files.map(file => file.slice("ds1/".length)), cells);
   return { commit: git(dsRoot, "rev-parse", "HEAD"), cells, controls: source(), text: source(), prose: source(), reactInput: source(), reactButton: source(), reactOverlay: source(), reactChoice: source(), reactSplit: source(), reactComposer: source(), reactMenu: source(), reactAccordion: source(), reactAvatar: source(), reactAvatarGroup: source(), reactToken: source(), reactFilePicker: source(), reactContextMenu: source(), reactBadge: source(), entries: Object.fromEntries(entryFiles.map(file => [file, source()])) };
 }
 const directManifest = "ds1/components-manifest.json";
