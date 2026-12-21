@@ -15,6 +15,116 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
+import { sourceSites } from "./component-adoption";
+import { moduleImports } from "./root-adoption";
+
+test("adoption follows registered package constructors and their native fields", () => {
+  const sites = sourceSites("page.ts", `
+    import { Menu as Choices, Other } from "@0001-labs/design-system-1/ds1/3-unit/ds-menu";
+    import { Select } from "@0001-labs/design-system-1/ds1/3-unit/ds-select";
+    import { Sidebar } from "./controls";
+    import type { Row } from "@0001-labs/design-system-1/ds1/3-unit/ds-row";
+    new Choices();
+    new Other();
+    new Sidebar();
+    new Row();
+    const field = new Select();
+    const select = document.createElement("select");
+    field.append(select);
+    const demo = new Choices();
+    demo.dataset.dsSpecimen = "";
+    const range = document.createElement("input");
+    range.type = "range";
+    const check = document.createElement("input");
+    check.setAttribute("type", "checkbox");
+  `);
+  assert.deepEqual(sites.map(site => [site.tag, site.controlKind]), [
+    ["ds-menu", undefined], ["ds-select", undefined], ["input[type=range]", "range"], ["input", "checkbox"],
+  ]);
+  assert.deepEqual(sourceSites("page.ts", `
+    import { Menu } from "@0001-labs/design-system-1/ds1/3-unit/ds-menu";
+    function preview(Menu) { return new Menu(); }
+  `), []);
+});
+
+test("type-only dependencies do not load root styles and settings", () => {
+  const sites = moduleImports("test.ts", `
+    import type { Input } from "./types";
+    export type { Device } from "./types";
+    import { type Input as Field } from "./types";
+    export { type Theme } from "./types";
+    import { control, type Choice } from "./controls";
+    export { label, type Text } from "./labels";
+    import "./theme";
+    import setup, { type Options } from "./setup";
+    type Lazy = typeof import("./types");
+    const load = () => import("./languages");
+    const other = (name) => import(name);
+  `);
+  assert.deepEqual(sites.map(site => site.address), ["./controls", "./labels", "./theme", "./setup", "./languages"]);
+});
+
+test("an input belongs to the matching DS1 field only", () => {
+  for (const [host, kind] of [["ds-file-picker", "file"], ["ds-checkbox", "checkbox"], ["ds-radio", "radio"], ["ds-color", "color"]]) {
+    for (const type of [kind, "text"]) {
+      const expected = type === kind ? [host] : [host, "input"];
+      const markup = `<${host}><input type="${type}"/></${host}>`;
+      const lit = 'html`<' + host + '><input ?disabled=${locked} .type=${"' + type + '"}></' + host + '>`';
+      const calls = `const field = document.createElement("${host}");
+        const child = Object.assign(document.createElement("input"), { type: "${type}" });
+        field.append(child);`;
+      for (const [file, source] of [["page.ts", lit], ["page.html", markup], ["page.tsx", markup], ["page.ts", calls]] as const) {
+        assert.deepEqual(sourceSites(file, source).map(site => site.tag), expected, file + " " + markup);
+      }
+    }
+  }
+  const mismatch = '<ds-checkbox><input data-type="checkbox" type="text"></ds-checkbox>';
+  assert.deepEqual(sourceSites("page.html", mismatch).map(site => site.tag), ["ds-checkbox", "input"]);
+});
+
+test("literal DOM properties distinguish assigned controls from element creation options", () => {
+  const sites = sourceSites("page.ts", `
+    const file = Object.assign(document.createElement("input"), { type: "file" });
+    list.append(Object.assign(document.createElement("p"), { className: "ds-text" }));
+    const check = Object.assign(document.createElement("input"), { type: "file" });
+    check.type = "checkbox";
+    document.createElement("button", { className: "ds-button" });
+    Object.assign(document.createElement("input"), {type: "file", ...options});
+    Object.assign(document.createElement("input"), {type: "radio"}, options);
+    const assigned = Object.assign(document.createElement("button"), {className: "ds-button"});
+    assigned.className = "plain";
+  `);
+  assert.deepEqual(sites.map(site => [site.tag, site.controlKind, site.nativeStyle]), [
+    ["input", "file-picker", undefined], ["p", undefined, "ds-text"], ["input", "checkbox", undefined],
+    ["button", undefined, undefined], ["input", undefined, undefined],
+    ["input", undefined, undefined], ["button", undefined, undefined],
+  ]);
+});
+
+test("data attributes never get credit for a DS1 class or native role", () => {
+  const [button] = sourceSites("page.html", '<button data-class="ds-button" data-role="dialog">Open</button>');
+  assert.equal(button?.nativeStyle, undefined);
+  assert.equal(button?.dialogRole, undefined);
+  assert.equal(sourceSites("page.html", '<button class=ds-button>Open</button>')[0]?.nativeStyle, "ds-button");
+});
+
+test("only slotted button hosts own their native children in HTML, JSX and DOM calls", () => {
+  for (const tag of ["a", "button"]) {
+    for (const slotted of [true, false]) {
+      const markup = `<ds-button${slotted ? ' control="slotted"' : ""}><${tag}>Open</${tag}></ds-button>`;
+      const expected = slotted ? ["ds-button"] : ["ds-button", tag];
+      const calls = `const host = document.createElement("ds-button");
+        ${slotted ? 'host.control = "slotted";' : ""}
+        const child = document.createElement("${tag}");
+        host.append(child);`;
+      const lit = 'html`<ds-button .control=${' + (slotted ? '"slotted"' : 'mode') + '}><' + tag + '>Open</' + tag + '></ds-button>`';
+      const wrapper = 'function frame(child) { return html`<ds-button .control=${' + (slotted ? '"slotted"' : 'mode') + '}>${child}</ds-button>`; } frame(html`<' + tag + '>Open</' + tag + '>`);';
+      for (const [file, source] of [["page.ts", lit], ["page.ts", wrapper], ["page.html", markup], ["page.tsx", markup], ["page.ts", calls]] as const) {
+        assert.deepEqual(sourceSites(file, source).map(site => site.tag), expected, file + " " + markup);
+      }
+    }
+  }
+});
 
 test("Regular is the minimum in CSS, templates, Swift and live design tokens", () => {
   const source = [

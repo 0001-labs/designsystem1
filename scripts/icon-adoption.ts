@@ -348,7 +348,8 @@ function jsxAttributes(element: ts.JsxOpeningLikeElement): Record<string, string
   for (const property of element.attributes.properties) {
     if (!ts.isJsxAttribute(property)) continue;
     const value = property.initializer;
-    found[property.name.getText()] = !value ? "true" : ts.isStringLiteral(value) ? value.text : value.expression && ts.isStringLiteralLike(value.expression) ? value.expression.text : value.expression?.kind === ts.SyntaxKind.TrueKeyword ? "true" : "\u0000dynamic";
+    const literal = value && ts.isJsxExpression(value) ? value.expression : value;
+    found[property.name.getText()] = !value || literal?.kind === ts.SyntaxKind.TrueKeyword ? "true" : literal && ts.isStringLiteralLike(literal) ? literal.text : "\u0000dynamic";
   }
   return found;
 }

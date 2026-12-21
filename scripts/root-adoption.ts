@@ -14,12 +14,24 @@ const modules: Record<string, string> = {
   'theme-bootstrap.js': 'root-theming', 'device.ts': 'root-device',
   'preferences.ts': 'root-preferences', 'preference-options.ts': 'root-preferences',
 };
-function moduleImports(file: string, source: string): { address: string; at: number }[] {
+export function moduleImports(file: string, source: string): { address: string; at: number }[] {
   const result: { address: string; at: number }[] = [];
   const syntax = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const walk = (node: ts.Node) => {
     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+      if (ts.isImportDeclaration(node)) {
+        const clause = node.importClause;
+        const names = clause?.namedBindings;
+        if (clause?.isTypeOnly || (!clause?.name && names && ts.isNamedImports(names) && names.elements.length && names.elements.every(item => item.isTypeOnly))) return;
+      } else {
+        const names = node.exportClause;
+        if (node.isTypeOnly || (names && ts.isNamedExports(names) && names.elements.length && names.elements.every(item => item.isTypeOnly))) return;
+      }
       result.push({ address: node.moduleSpecifier.text, at: node.getStart(syntax) });
+    }
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      const address = node.arguments[0];
+      if (address && ts.isStringLiteralLike(address)) result.push({ address: address.text, at: node.getStart(syntax) });
     }
     ts.forEachChild(node, walk);
   };
@@ -43,8 +55,10 @@ export function historicalSource(dsRoot: string, commit: string, path: string): 
 export function rootConnections(root: string, dsRoot: string, manifestPath?: string, direct = false, release?: SourceManifest) {
   const read = (path: string): RecordSource => existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
   const lock = existsSync(join(root, 'sync.lock.json')) ? JSON.parse(readFileSync(join(root, 'sync.lock.json'), 'utf8'))['Design system 1'] as RecordSource | undefined : undefined;
-  const manifest = release ?? (manifestPath ? read(join(root, manifestPath)) : undefined) as RecordSource | undefined;
-  const cache = new Map<string, { column: string; verified: boolean; issues: string[] }[]>();
+  const manifest: RecordSource | undefined = release ?? (manifestPath ? read(join(root, manifestPath)) : undefined);
+  type Evidence = { column: string; verified: boolean; issues: string[] };
+  const modulesByPath = new Map<string, { evidence: Evidence[]; imports: string[] }>();
+  const cache = new Map<string, Evidence[]>();
   const directClean = direct && !execFileSync('git', ['status', '--porcelain', '--', 'ds1'], { cwd: dsRoot, encoding: 'utf8' }).trim();
   const localPath = (from: string, address: string) => {
     if (direct && address.startsWith('@0001-labs/design-system-1/')) {
@@ -57,29 +71,38 @@ export function rootConnections(root: string, dsRoot: string, manifestPath?: str
     const full = path.startsWith('/') ? resolve(root, 'public', '.' + path) : resolve(dirname(from), path);
     return [full, full + '.ts', full + '.tsx', full + '.js', join(full, 'index.ts')].find(candidate => (candidate.startsWith(resolve(root) + '/') || (direct && candidate.startsWith(resolve(dsRoot, 'ds1') + '/'))) && existsSync(candidate) && statSync(candidate).isFile());
   };
-  const visit = (full: string, active = new Set<string>()): { column: string; verified: boolean; issues: string[] }[] => {
-    if (active.has(full)) return [];
-    if (cache.has(full)) return cache.get(full)!;
-    active.add(full);
+  const inspect = (full: string) => {
+    const known = modulesByPath.get(full);
+    if (known) return known;
     const body = readFileSync(full), path = relative(root, full), name = basename(full);
     const manifestFile = manifestPath ? relative(dirname(join(root, manifestPath)), full) : '';
     const source = lock?.files?.[path] ? lock : manifest?.files?.[manifestFile] ? manifest : undefined;
     const key = source === lock ? path : manifestFile;
     const own = direct && full.startsWith(resolve(dsRoot, 'ds1') + '/');
     const recognizable = own || Boolean(source) || /(?:^|\/)(?:ds1|design|design-system-1|1-root)(?:\/|$)/i.test(path);
-    const result: { column: string; verified: boolean; issues: string[] }[] = [];
+    const evidence: Evidence[] = [];
     const column = columns[name] || modules[name];
     if (column && recognizable) {
       const original = !own && !(release && source === manifest) && source?.commit && (historicalSource(dsRoot, source.commit, `ds1/1-root/${name}`) || (modules[name] && historicalSource(dsRoot, source.commit, `ds1/0-face/${name}`)));
       const verified = own ? Boolean(directClean) : release && source === manifest ? sha(body) === release.files[manifestFile] : Boolean(!source?.dirty && original && sha(original) === source?.files?.[key] && sha(body) === source.files[key]);
-      result.push({ column, verified, issues: verified ? [] : [`Root source not verified: ${path}`] });
+      evidence.push({ column, verified, issues: verified ? [] : [`Root source not verified: ${path}`] });
     }
     const dependencies = full.endsWith('.css') ? [...uncomment(body.toString()).matchAll(cssImports)].map(match => ({ address: match[1]! })) : moduleImports(full, body.toString());
-    for (const dependency of dependencies) {
-      const next = localPath(full, dependency.address);
-      if (next) result.push(...visit(next, active));
+    const imports = dependencies.map(item => localPath(full, item.address)).filter((path): path is string => Boolean(path));
+    const entry = { evidence, imports };
+    modulesByPath.set(full, entry);
+    return entry;
+  };
+  const visit = (full: string) => {
+    const known = cache.get(full);
+    if (known) return known;
+    const result: Evidence[] = [];
+    const reachable = new Set([full]);
+    for (const path of reachable) {
+      const entry = inspect(path);
+      result.push(...entry.evidence);
+      for (const next of entry.imports) reachable.add(next);
     }
-    active.delete(full);
     cache.set(full, result);
     return result;
   };

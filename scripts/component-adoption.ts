@@ -58,7 +58,7 @@ const rowPart = /^ds-row__/;
 const entryFiles = ["1-root/context.css", "1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
 const native: Record<string, string> = { a: "link", button: "button", input: "input", select: "select", textarea: "textarea", p: "text", h1: "text", h2: "text", h3: "text", h4: "text", h5: "text", h6: "text", ul: "list", ol: "list", table: "table", form: "form", dialog: "overlay", details: "accordion", meter: "progress", progress: "progress", kbd: "kbd" };
 export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
-type OpenElement = { tag: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
+type OpenElement = { tag: string; control?: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
 type Stack = OpenElement[] & { inTag?: boolean; pending?: OpenElement };
 const textTags = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6"]);
 const untitled = new Set(["abbr", "iframe", "link", "style", "meta", "title"]);
@@ -69,8 +69,28 @@ const tooltipSites = (tag: string, line: number, title: string | undefined, tool
 ];
 const roleColumn = (tag: string, role: string | undefined) => (role === "table" || role === "grid") && tag !== "table" && !tag.includes("-") ? "table" : undefined;
 const isRange = (tag: string, role: string | undefined, type: string | undefined) => (role === "slider" && !tag.includes("-")) || (tag === "input" && type === "range");
+function inputKind(tag: string, role?: string, type?: string): TagSite["controlKind"] {
+  if (role === "switch") return "switch";
+  if (isRange(tag, role, type)) return "range";
+  if (tag !== "input") return;
+  if (type === "file") return "file-picker";
+  if (type === "checkbox" || type === "radio" || type === "color") return type;
+}
+function framedControl(host: string, tag: string, control?: string, type?: string) {
+  if (host === "ds-button") return control === "slotted" && (tag === "button" || tag === "a");
+  if (tag === "input") {
+    if (host === "ds-token-field") return true;
+    const kind = inputKind(tag, undefined, type?.toLowerCase());
+    return kind !== undefined && kind !== "range" && host === `ds-${kind}`;
+  }
+  return (host === "ds-switch" && tag === "button") || (host === "ds-overlay" && tag === "dialog")
+    || (host === "ds-select" && tag === "select") || (host === "ds-composer" && tag === "textarea");
+}
 const rangeTag = (tag: string) => tag === "input" ? "input[type=range]" : `${tag}[role=slider]`;
-const markupAttribute = (attributes: string, name: string) => { const match = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(attributes); return match ? match[1] ?? match[2] : undefined; };
+function markupAttribute(attributes: string, name: string) {
+  const match = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([\\w-]+)(?=\\s|/?$))`, "i").exec(attributes);
+  return match?.[1] ?? match?.[2] ?? match?.[3];
+}
 const markupFlag = (attributes: string, name: string) => new RegExp(`(?:^|\\s)${name}(?=[\\s=/]|$)`).test(attributes);
 const dialogFrame = (open: { tag: string; className?: string }) => open.tag === "ds-overlay" || (open.tag === "dialog" && /(?:^|\s)ds-overlay(?:\s|$)/.test(open.className ?? ""));
 function wrapsDs1(tag: string, children: { tag: string; content?: boolean; children?: { tag: string }[] }[], content: boolean | undefined): boolean {
@@ -121,6 +141,19 @@ function jsxClassName(initializer: ts.JsxAttributeValue | undefined): string {
   return "";
 }
 
+const registrations = new Map<string, Map<string, string>>();
+function registeredTag(binding: { module: string; name: string } | undefined) {
+  const entry = binding && /^@0001-labs\/design-system-1\/(ds1\/[234]-[a-z]+\/ds-[a-z-]+)(?:\.js)?$/.exec(binding.module)?.[1];
+  if (!binding || !entry) return;
+  if (!registrations.has(entry)) {
+    const file = join(repository, entry + ".ts");
+    const source = existsSync(file) ? readFileSync(file, "utf8") : "";
+    const definitions = source.matchAll(/^define\(["'](ds-[\w-]+)["'],\s*(\w+)\)/gm);
+    registrations.set(entry, new Map(Array.from(definitions, match => [match[2]!, match[1]!])));
+  }
+  return registrations.get(entry)!.get(binding.name);
+}
+
 export function sourceSites(file: string, source: string, exported?: ReadonlySet<string>): TagSite[] {
   return readSource(file, source, exported).sites;
 }
@@ -134,8 +167,18 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     let cursor = 0;
     if (stack.inTag) {
       const end = clean.indexOf(">");
-      const later = /\bclass\s*=\s*["']([^"']*)["']/.exec(clean.slice(0, end < 0 ? clean.length : end))?.[1];
+      const attributes = clean.slice(0, end < 0 ? clean.length : end);
+      const later = markupAttribute(attributes, "class");
       const pending = stack.pending;
+      if (pending?.tag === "ds-button") pending.control ??= markupAttribute(attributes, "control");
+      if (pending?.tag === "input" && pending.site) {
+        const type = markupAttribute(attributes, "type")?.toLowerCase();
+        const host = stack.at(-1);
+        if (type && host && framedControl(host.tag, "input", host.control, type)) dropped.add(pending.site);
+        const kind = inputKind("input", markupAttribute(attributes, "role"), type);
+        if (kind) pending.site.controlKind = kind;
+        if (kind === "range") pending.site.tag = rangeTag("input");
+      }
       if (later && pending) {
         pending.className = [pending.className, later].filter(Boolean).join(" ");
         if (pending.site) pending.site.nativeStyle = nativeStyle(pending.tag, pending.className);
@@ -165,13 +208,15 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const parentElement = stack.at(-1);
       const parent = parentElement?.tag ?? "";
       const attributes = clean.slice(match.index! + match[0].length).split(">")[0]!;
-      const fileFrame = tag === "input" && parent === "label" && /\btype\s*=\s*["']file["']/.test(attributes) ? fileFrameClass(parentElement!.className) : undefined;
-      const frame = (tag === "a" && parent === "ds-button") || (tag === "dialog" && parent === "ds-overlay") || (tag === "input" && ["ds-checkbox", "ds-radio", "ds-color", "ds-token-field", "ds-file-picker"].includes(parent)) || (tag === "button" && ["ds-switch", "ds-button"].includes(parent)) || (tag === "select" && parent === "ds-select") || (tag === "textarea" && parent === "ds-composer") || Boolean(fileFrame);
+      const type = markupAttribute(attributes, "type")?.toLowerCase();
+      const fileFrame = tag === "input" && parent === "label" && type === "file" ? fileFrameClass(parentElement!.className) : undefined;
+      const frame = framedControl(parent, tag, parentElement?.control, type) || Boolean(fileFrame);
       const inProse = proseTags.has(tag) && [...stack].reverse().find(open => open.prose !== undefined)?.prose === true;
       const prose = /(?:^|\s)data-ds-not-prose(?=[\s=/]|$)/.test(attributes) ? false : /(?:^|\s)data-ds-prose(?=[\s=/]|$)/.test(attributes) ? true : undefined;
-      const className = /\bclass\s*=\s*["']([^"']*)["']/.exec(attributes)?.[1] ?? /\bclass\s*=\s*["']([^"']*)$/.exec(attributes)?.[1] ?? "";
+      const className = markupAttribute(attributes, "class") ?? /(?:^|\s)class\s*=\s*["']([^"']*)$/.exec(attributes)?.[1] ?? "";
       const specimen = markupFlag(attributes, "data-ds-specimen") || stack.some(open => open.specimen);
       const open: OpenElement = { tag, prose, className, children: [], ...(specimen ? { specimen } : {}) };
+      if (tag === "ds-button") open.control = markupAttribute(attributes, "control");
       parentElement?.children?.push(open);
       stack.pending = stack.inTag ? open : undefined;
       if (!/\/\s*$/.test(attributes) && !/^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) stack.push(open);
@@ -181,11 +226,10 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       if (fileFrame) claimFileFrame(parentElement!.site, fileFrame);
       const dialogPart = markupFlag(attributes, "data-ds-overlay") && stack.some(element => element !== open && dialogFrame(element));
       if (frame || dialogPart) continue;
-      const dialogRole = /\brole\s*=\s*["'](?:alertdialog|dialog)["']/.test(attributes);
       const role = markupAttribute(attributes, "role");
+      const dialogRole = role === "dialog" || role === "alertdialog";
       const column = roleColumn(tag, role);
-      const type = /\btype\s*=\s*["']([\w-]+)["']/.exec(attributes)?.[1];
-      const controlKind = role === "switch" ? "switch" : isRange(tag, role, type) ? "range" : tag === "input" && ["checkbox", "radio", "color"].includes(type ?? "") ? type as "checkbox" | "radio" | "color" : tag === "input" && type === "file" ? "file-picker" : undefined;
+      const controlKind = inputKind(tag, role, type);
       const site: TagSite = { tag: column ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
       open.site = site;
       found.push(site);
@@ -208,14 +252,17 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const reactFactories = new Set<string>();
   const domFactories = new Set<string>();
+  const importSources = new Map<string, { module: string; name: string }>();
   for (const statement of ast.statements) {
-    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
+    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || statement.importClause?.isTypeOnly) continue;
     const module = statement.moduleSpecifier.text;
-    if (module !== "react" && !/(?:^|\/)dom(?:\.[cm]?[jt]s)?$/.test(module)) continue;
     const bindings = statement.importClause?.namedBindings;
     if (bindings && ts.isNamedImports(bindings)) for (const binding of bindings.elements) {
-      if (module === "react" && (binding.propertyName ?? binding.name).text === "createElement") reactFactories.add(binding.name.text);
-      if (module !== "react" && (binding.propertyName ?? binding.name).text === "h") domFactories.add(binding.name.text);
+      if (binding.isTypeOnly) continue;
+      const name = (binding.propertyName ?? binding.name).text;
+      importSources.set(binding.name.text, { module, name });
+      if (module === "react" && name === "createElement") reactFactories.add(binding.name.text);
+      if (/(?:^|\/)dom(?:\.[cm]?[jt]s)?$/.test(module) && name === "h") domFactories.add(binding.name.text);
     }
   }
   const declared = new Set<string>();
@@ -228,7 +275,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     ts.forEachChild(node, findNames);
   };
   findNames(ast);
-  const isDocumentCreate = (node: ts.Node): node is ts.CallExpression => ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.expression.getText(ast) === "document" && node.expression.name.text === "createElement";
+  const isDocumentCreate = (node: ts.CallExpression) => ts.isPropertyAccessExpression(node.expression) && node.expression.expression.getText(ast) === "document" && node.expression.name.text === "createElement";
   const builders = new Map<string, { classParam?: number }>();
   const findBuilders = (node: ts.Node) => {
     const definition = ts.isFunctionDeclaration(node) && node.name ? { name: node.name.text, fn: node as ts.FunctionLikeDeclaration }
@@ -240,7 +287,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const classParam = (name: ts.Expression | undefined) => name && ts.isIdentifier(name) && params.includes(name.text) ? params.indexOf(name.text) + 1 : undefined;
       let creates = false, element: string | undefined, classes: number | undefined;
       const inspect = (inner: ts.Node) => {
-        if (isDocumentCreate(inner) && inner.arguments[0] && ts.isIdentifier(inner.arguments[0]) && inner.arguments[0].text === tag) {
+        if (ts.isCallExpression(inner) && isDocumentCreate(inner) && inner.arguments[0] && ts.isIdentifier(inner.arguments[0]) && inner.arguments[0].text === tag) {
           creates = true;
           if (ts.isVariableDeclaration(inner.parent) && ts.isIdentifier(inner.parent.name)) element = inner.parent.name.text;
         }
@@ -258,35 +305,70 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     ts.forEachChild(node, findBuilders);
   };
   findBuilders(ast);
+  type Creation = ts.CallExpression | ts.NewExpression;
   const createdTag = (node: ts.Node): string | undefined => {
+    if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && !declared.has(node.expression.text)) return registeredTag(importSources.get(node.expression.text));
     if (!ts.isCallExpression(node)) return undefined;
     const tag = node.arguments[0];
     if (!tag || !ts.isStringLiteralLike(tag)) return undefined;
     if (isDocumentCreate(node)) return tag.text;
     return ts.isIdentifier(node.expression) && (builders.has(node.expression.text) || domFactories.has(node.expression.text)) ? tag.text : undefined;
   };
-  type Created = { tag: string; call: ts.CallExpression; classes: string[]; title?: string; tooltip?: string; role?: string; specimen?: boolean };
-  const created = new Map<ts.CallExpression, Created>();
+  type Created = { tag: string; call: Creation; classes: string[]; control?: string; type?: string; title?: string; tooltip?: string; role?: string; specimen?: boolean };
+  const created = new Map<Creation, Created>();
+  const assignedTarget = (node: ts.Node) => ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+    && node.expression.name.text === "assign" && ts.isIdentifier(node.expression.expression)
+    && node.expression.expression.text === "Object" && !declared.has("Object") && !imported.has("Object")
+    && node.arguments[0] && ts.isCallExpression(node.arguments[0]) && isDocumentCreate(node.arguments[0])
+    ? node.arguments[0] : undefined;
+  function literalProperties(sources: readonly ts.Expression[]) {
+    let props: Record<string, string> = {};
+    for (const source of sources) {
+      if (!ts.isObjectLiteralExpression(source)) { props = {}; continue; }
+      for (const property of source.properties) {
+        if (!property.name || ts.isComputedPropertyName(property.name)) { props = {}; continue; }
+        const name = property.name.getText(ast).replace(/["']/g, "");
+        if (ts.isPropertyAssignment(property) && ts.isStringLiteralLike(property.initializer)) props[name] = property.initializer.text;
+        else delete props[name];
+      }
+    }
+    return props;
+  }
+  function creation(node: ts.Node): Created | undefined {
+    const call = assignedTarget(node) ?? node;
+    if (!ts.isCallExpression(call) && !ts.isNewExpression(call)) return;
+    const tag = createdTag(call);
+    if (!tag) return;
+    const existing = created.get(call);
+    if (existing) return existing;
+    const { className, type, control, role, title } = call !== node && ts.isCallExpression(node) ? literalProperties(node.arguments.slice(1)) : {};
+    const element: Created = { tag, call, type, control, role, title, classes: className ? [className] : [] };
+    created.set(call, element);
+    return element;
+  }
   const consumed = new Set<ts.Node>();
-  const markupTargets = new Map<ts.Node, ts.CallExpression>();
+  const markupTargets = new Map<ts.Node, Creation>();
   const trackCreated = (scope: ts.Node) => {
     if (ts.isSourceFile(scope) || ts.isBlock(scope)) {
       const elements = new Map<string, Created>();
-      const record = (name: string, call: ts.CallExpression, tag: string) => { const element = { tag, call, classes: [] }; created.set(call, element); elements.set(name, element); };
       const inspect = (node: ts.Node) => {
         if (node !== scope && (ts.isBlock(node) || ts.isFunctionLike(node))) return;
         if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
-          const tag = createdTag(node.initializer);
-          if (tag) record(node.name.text, node.initializer as ts.CallExpression, tag);
+          const item = creation(node.initializer);
+          if (item) elements.set(node.name.text, item);
         }
         if (ts.isBinaryExpression(node) && [ts.SyntaxKind.EqualsToken, ts.SyntaxKind.PlusEqualsToken].includes(node.operatorToken.kind)) {
-          const tag = node.operatorToken.kind === ts.SyntaxKind.EqualsToken ? createdTag(node.right) : undefined;
-          if (tag) record(node.left.getText(ast), node.right as ts.CallExpression, tag);
+          const item = node.operatorToken.kind === ts.SyntaxKind.EqualsToken ? creation(node.right) : undefined;
+          if (item) elements.set(node.left.getText(ast), item);
           else if (ts.isPropertyAccessExpression(node.left)) {
             const name = node.left.name.text;
             const element = elements.get(node.left.expression.getText(ast));
             const literal = ts.isStringLiteralLike(node.right) ? node.right.text : undefined;
-            if (element && name === "className") { const classes = staticClasses(node.right); if (classes !== undefined) element.classes.push(classes); }
+            if (element && name === "className") {
+              if (node.operatorToken.kind === ts.SyntaxKind.EqualsToken) element.classes = [];
+              element.classes.push(staticClasses(node.right) ?? "");
+            }
+            if (element && (name === "type" || name === "control")) element[name] = literal;
             if (element && name === "title" && literal !== undefined) element.title = literal;
             if (element && name === "role" && literal !== undefined) element.role = literal;
             if (element && name === "innerHTML") markupTargets.set(node.right, element.call);
@@ -303,8 +385,9 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
           const [name, value] = node.arguments;
           if (element && method === "setAttribute" && name && ts.isStringLiteralLike(name)) {
             const literal = value && ts.isStringLiteralLike(value) ? value.text : undefined;
-            if (name.text === "class") { const classes = staticClasses(value); if (classes !== undefined) element.classes.push(classes); }
+            if (name.text === "class") element.classes = [staticClasses(value) ?? ""];
             if (name.text === "data-ds-specimen") element.specimen = true;
+            if (name.text === "type" || name.text === "control") element[name.text] = literal;
             if (literal !== undefined && name.text === "title") { element.title = literal; consumed.add(node); }
             if (literal !== undefined && name.text === "data-tooltip") { element.tooltip = literal; consumed.add(node); }
             if (literal !== undefined && name.text === "role" && ["table", "grid", "slider"].includes(literal)) { element.role = literal; consumed.add(node); }
@@ -322,27 +405,25 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     ts.forEachChild(scope, trackCreated);
   };
   trackCreated(ast);
-  const frameHosts = new Map<ts.CallExpression, string>();
+  const frameHosts = new Map<Creation, string>();
   const findFrames = (scope: ts.Node) => {
     if (ts.isSourceFile(scope) || ts.isBlock(scope)) {
-      const creations = new Map<string, { tag: string; call: ts.CallExpression }>();
+      const creations = new Map<string, Created>();
       for (const statement of scope.statements) {
         if (ts.isVariableStatement(statement) && (statement.declarationList.flags & ts.NodeFlags.Const)) {
           for (const declaration of statement.declarationList.declarations) {
-            const tag = declaration.initializer && createdTag(declaration.initializer);
-            if (tag && ts.isIdentifier(declaration.name)) creations.set(declaration.name.text, { tag, call: declaration.initializer as ts.CallExpression });
+            const item = declaration.initializer && creation(declaration.initializer);
+            if (item && ts.isIdentifier(declaration.name)) creations.set(declaration.name.text, item);
           }
         }
         if (!ts.isExpressionStatement(statement) || !ts.isCallExpression(statement.expression)) continue;
         const call = statement.expression;
         if (!ts.isPropertyAccessExpression(call.expression) || !ts.isIdentifier(call.expression.expression) || !["append", "appendChild"].includes(call.expression.name.text)) continue;
-        const host = creations.get(call.expression.expression.text)?.tag;
-        const frameTags: Record<string, string> = { "ds-overlay": "dialog", "ds-select": "select", "ds-token-field": "input", "ds-file-picker": "input", "ds-composer": "textarea", "ds-checkbox": "input", "ds-radio": "input", "ds-color": "input", "ds-switch": "button", "ds-button": "button" };
-        const frameTag = host && frameTags[host];
-        if (!frameTag) continue;
+        const host = creations.get(call.expression.expression.text);
+        if (!host) continue;
         for (const arg of call.arguments) {
           const child = ts.isIdentifier(arg) ? creations.get(arg.text) : undefined;
-          if (child && (child.tag === frameTag || (host === "ds-button" && child.tag === "a"))) frameHosts.set(child.call, host);
+          if (child && framedControl(host.tag, child.tag, host.control, child.type)) frameHosts.set(child.call, host.tag);
         }
       }
     }
@@ -390,15 +471,9 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     const initial = !value ? [] : ts.isArrowFunction(value) || ts.isFunctionExpression(value) ? returned(value) : ts.isObjectLiteralExpression(value) ? [] : [value];
     return [...initial, ...(assignedValues.get(declaration) ?? [])];
   };
-  const importSources = new Map<string, { module: string; name: string }>();
-  for (const statement of ast.statements) {
-    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || statement.importClause?.isTypeOnly) continue;
-    const bindings = statement.importClause?.namedBindings;
-    if (bindings && ts.isNamedImports(bindings)) for (const binding of bindings.elements) importSources.set(binding.name.text, { module: statement.moduleSpecifier.text, name: (binding.propertyName ?? binding.name).text });
-  }
-  const markupStrings = new Map<ts.Node, ts.CallExpression | undefined>();
+  const markupStrings = new Map<ts.Node, Creation | undefined>();
   const followed = new Set<ts.Node>();
-  const collect = (node: ts.Node, target: ts.CallExpression | undefined) => {
+  const collect = (node: ts.Node, target: Creation | undefined) => {
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node)) && !markupStrings.has(node)) markupStrings.set(node, target);
     if (ts.isIdentifier(node) && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) && !(ts.isPropertyAssignment(node.parent) && node.parent.name === node)) {
       const declaration = declarationOf(node);
@@ -425,14 +500,14 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     ts.forEachChild(node, findMarkup);
   };
   findMarkup(ast);
-  const seed = (call: ts.CallExpression | undefined): Stack => {
+  const seed = (call: Creation | undefined): Stack => {
     const element = call && created.get(call);
     if (!element) return [];
     const host = frameHosts.get(element.call);
-    return [...(host ? [{ tag: host, children: [] }] : []), { tag: element.tag, className: element.classes.join(" "), children: [], ...(element.specimen ? { specimen: true } : {}) }];
+    return [...(host ? [{ tag: host, children: [] }] : []), { tag: element.tag, control: element.control, className: element.classes.join(" "), children: [], ...(element.specimen ? { specimen: true } : {}) }];
   };
   const templateStacks = new Map<ts.Node, Stack>();
-  const copyStack = (stack: OpenElement[]): Stack => stack.map(open => ({ tag: open.tag, className: open.className, prose: open.prose, ...(open.specimen ? { specimen: true } : {}), children: [] }));
+  const copyStack = (stack: OpenElement[]): Stack => stack.map(open => ({ tag: open.tag, control: open.control, className: open.className, prose: open.prose, ...(open.specimen ? { specimen: true } : {}), children: [] }));
   const openTags = (text: string): Stack => {
     const stack: Stack = [];
     let cursor = 0;
@@ -444,11 +519,19 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const tag = match[2]!;
       if (match[1]) { const at = stack.map(open => open.tag).lastIndexOf(tag); if (at >= 0) stack.length = at; continue; }
       if (/\/\s*$/.test(attributes) || /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) continue;
-      stack.push({ tag, className: /\bclass\s*=\s*["']([^"']*)["']/.exec(attributes)?.[1] ?? "", children: [] });
+      stack.push({ tag, control: markupAttribute(attributes, "control"), className: markupAttribute(attributes, "class") ?? "", children: [] });
     }
     return stack;
   };
-  const before = (template: ts.TemplateExpression, span: ts.TemplateSpan) => [template.head, ...template.templateSpans.slice(0, template.templateSpans.indexOf(span)).map(part => part.literal)].map(part => part.text).join("x").replace(/<!--[\s\S]*?-->/g, "");
+  const boundAttribute = (piece: string, next?: ts.TemplateSpan) => {
+    if (!next || !ts.isStringLiteralLike(next.expression) || !/=\s*$/.test(piece) || /["<>]/.test(next.expression.text)) return piece;
+    const parent = next.parent.parent;
+    if (ts.isTaggedTemplateExpression(parent) && ts.isIdentifier(parent.tag) && parent.tag.text === "html") {
+      piece = piece.replace(/(\s)\.(control|type)(\s*=\s*)$/, "$1 $2$3");
+    }
+    return piece + `"${next.expression.text}"`;
+  };
+  const before = (template: ts.TemplateExpression, span: ts.TemplateSpan) => [template.head, ...template.templateSpans.slice(0, template.templateSpans.indexOf(span)).map(part => part.literal)].map((part, i) => boundAttribute(part.text, template.templateSpans[i])).join("x").replace(/<!--[\s\S]*?-->/g, "");
   const wrapperStack = (callee: ts.Identifier, index: number, seen: Set<ts.Node>): Stack => {
     const declaration = declarationOf(callee);
     const fn = declaration && (ts.isFunctionDeclaration(declaration) ? declaration : ts.isVariableDeclaration(declaration) && declaration.initializer && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer)) ? declaration.initializer : undefined);
@@ -516,10 +599,10 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const role = jsxLiteral(jsxAttribute(node, "role"));
       const dialogRole = role === "dialog" || role === "alertdialog";
       const parentElement = ts.isJsxOpeningElement(node) ? node.parent.parent : node.parent;
-      const frameHostTags: Record<string, string> = { a: "ds-button", dialog: "ds-overlay", input: "ds-checkbox", button: "ds-switch", select: "ds-select", textarea: "ds-composer" };
-      const sharedFrame = parentElement && ts.isJsxElement(parentElement) && (parentElement.openingElement.tagName.getText(ast) === frameHostTags[tag] || (tag === "input" && ["ds-radio", "ds-color", "ds-token-field", "ds-file-picker"].includes(parentElement.openingElement.tagName.getText(ast))));
+      const host = parentElement && ts.isJsxElement(parentElement) ? parentElement.openingElement : undefined;
       const type = jsxLiteral(jsxAttribute(node, "type"));
-      const controlKind = role === "switch" ? "switch" : isRange(tag, role, type) ? "range" : tag === "input" && ["checkbox", "radio", "color"].includes(type ?? "") ? type as "checkbox" | "radio" | "color" : tag === "input" && type === "file" ? "file-picker" : undefined;
+      const sharedFrame = host && framedControl(host.tagName.getText(ast), tag, jsxLiteral(jsxAttribute(host, "control")), type);
+      const controlKind = inputKind(tag, role, type);
       const column = roleColumn(tag, role);
       const prose = proseTags.has(tag) && jsxInProse(node);
       const label = controlKind === "file-picker" && parentElement && ts.isJsxElement(parentElement) && parentElement.openingElement.tagName.getText(ast) === "label" ? elementSites.get(parentElement.openingElement) : undefined;
@@ -533,19 +616,24 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         found.push(site);
       }
     }
+    if (ts.isNewExpression(node)) {
+      const tag = createdTag(node);
+      const element = created.get(node);
+      if (tag && !element?.specimen && !jsxAncestors(node).some(parent => jsxAttribute(parent, "data-ds-specimen"))) {
+        const at = line(node.getStart(ast));
+        found.push({ tag, line: at }, ...tooltipSites(tag, at, element?.title, element?.tooltip));
+      }
+    }
     if (ts.isCallExpression(node) && ((ts.isPropertyAccessExpression(node.expression) && ["createElement", "createElementNS"].includes(node.expression.name.text)) || (ts.isIdentifier(node.expression) && (reactFactories.has(node.expression.text) || domFactories.has(node.expression.text) || builders.has(node.expression.text))))) {
       const arg = node.arguments[ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "createElementNS" ? 1 : 0];
       if (arg && ts.isStringLiteralLike(arg) && !frameHosts.has(node)) {
-        const props = node.arguments[1];
-        const strings: Record<string, string> = {};
-        if (props && ts.isObjectLiteralExpression(props)) for (const property of props.properties) {
-          if (ts.isPropertyAssignment(property) && property.name && ts.isStringLiteralLike(property.initializer)) strings[property.name.getText(ast).replace(/["']/g, "")] = property.initializer.text;
-        }
-        const element = created.get(node);
+        const props = isDocumentCreate(node) ? undefined : node.arguments[1];
+        const strings = props ? literalProperties([props]) : {};
+        const element = created.get(node) ?? (assignedTarget(node.parent) === node ? creation(node.parent) : undefined);
         const builder = ts.isIdentifier(node.expression) ? builders.get(node.expression.text) : undefined;
         if (!element?.specimen && !Object.hasOwn(strings, "data-ds-specimen") && !jsxAncestors(node).some(parent => jsxAttribute(parent, "data-ds-specimen"))) {
           const role = strings.role ?? element?.role;
-          const controlKind = role === "switch" ? "switch" : isRange(arg.text, role, strings.type) ? "range" : arg.text === "input" && ["checkbox", "radio", "color", "file"].includes(strings.type ?? "") ? strings.type === "file" ? "file-picker" : strings.type as "checkbox" | "radio" | "color" : undefined;
+          const controlKind = inputKind(arg.text, role, strings.type ?? element?.type);
           const column = roleColumn(arg.text, role);
           const className = [strings.className ?? strings.class, builder?.classParam ? staticClasses(node.arguments[builder.classParam]) : undefined, ...(element?.classes ?? [])].filter(Boolean).join(" ");
           const style = nativeStyle(arg.text, className);
@@ -591,8 +679,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
         const piece = node.getText(ast).slice(1, followed ? -2 : -1);
         const spans = ts.isTemplateExpression(template) ? template.templateSpans : undefined;
         const next = spans && (ts.isTemplateHead(node) ? spans[0] : ts.isTemplateMiddle(node) ? spans[spans.indexOf(node.parent as ts.TemplateSpan) + 1] : undefined);
-        const value = next && ts.isStringLiteralLike(next.expression) && /=\s*$/.test(piece) ? `"${next.expression.text.replace(/["<>]/g, "")}"` : "";
-        markup(piece + value, node.getStart(ast) + 1, stack, followed);
+        markup(boundAttribute(piece, next), node.getStart(ast) + 1, stack, followed);
       }
     }
     ts.forEachChild(node, walk);
@@ -1100,11 +1187,13 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and View). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",
-      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. The scan covers configured web roots. Native apps, libraries and film recreations remain outside this report.",
+      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. The scan covers configured web roots. Root connections follow static imports, re-exports and literal dynamic imports, excluding type-only references. Native apps, libraries and film recreations remain outside this report.",
       "Counts include tracked web files and new files Git does not ignore. A loop counts once. Unused source can be included.",
       "Markup is read where it is markup: HTML and Astro files, JSX, Lit html templates, strings written into innerHTML, outerHTML, insertAdjacentHTML, React's __html or document.write, and strings that are a whole document. Markup assembled first is followed: a local name's value and later assignments, a function's returned strings, pieces pushed onto an array, and a function another file imports and writes into markup. A plain string or code sample (\"<button>\") is not a site. Markup written into an element created in the same block opens inside it.",
+      "A named package constructor counts when its import matches the registered tag and no local definition shares its name.",
       "Classes and attributes written in code count on an element created in the same lexical block, by document.createElement, an imported h or a local builder: literal className (static parts of a template or concatenation), setAttribute(\"class\") and classList.add; a literal title, data-tooltip, or a table, grid or slider role. A local builder is a function whose first parameter goes straight into document.createElement; calls with a literal tag count like h(), with classes from its options and from the parameter it writes into the class.",
       "Nothing under an element marked data-ds-specimen counts (also set with setAttribute or dataset.dsSpecimen on a created element): it demonstrates native HTML.",
+      "A native button or link inside ds-button needs an explicit slotted control. Checkbox, radio, color and file picker inputs need the matching type. Literal properties assigned to a new DOM element with Object.assign count too.",
       "Native frames of a DS1 site count once, as that site: a heading or paragraph holding only a ds-text, a list whose items hold only ds-row, and data-ds-overlay parts inside ds-overlay or dialog.ds-overlay. A form around DS1 controls stays a local Form lead: DS1 has ds-form, and no DS1 sheet draws a native form.",
       "Tooltip counts each literal, non-empty title attribute as local (not on abbr, iframe or head elements, nor on React components, where title is a prop) and each data-tooltip as DS1, verified through the copied tooltip script (1-root/tooltips.ts). Accordion counts each native details once. Overlay counts the browser's alert, confirm and prompt, called globally or on window, as local; DS1's own, imported by name from its feedback module, count as DS1 once that copy and its imports are verified. Table counts a literal table or grid role on an element that is not a table. Attribute values set by an expression are not inferred.",
       "DS1 has no range control: range inputs and slider roles are kept out of Input and listed as a known gap in the app record. Custom elements defined in a copied shared folder (signIn/, vendor/) are listed as shared parts, with the Sync 1 lock source when it verifies the copy, not as product-local elements.",
