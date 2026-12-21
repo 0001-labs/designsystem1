@@ -7,6 +7,7 @@ import { applyPage, detectMobileDevice, handheldFrame } from "../ds1/1-root/page
 import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
+import { dayColumns } from "../ds1/1-root/calendar";
 import { Control } from "../ds1/1-root/control";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { hideHeaderOnScroll, visibleViewLabels } from "../ds1/1-root/header";
@@ -19,6 +20,15 @@ import { foundationTokenIssue } from "../ds1/1-root/foundation";
 import { appRoots, checkSnapshots, projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
 import { checkCoverage, surfaceIds } from "./adoption-coverage";
 import { moduleImports } from "./root-adoption";
+
+test("Calendar summary days share whole squares and the twelve-square event grid keeps its wide day", () => {
+  for (let column = 0; column < 7; column++) {
+    for (const squares of [1, 2, 3, 4]) assert.deepEqual(dayColumns(7 * squares, column), Array(7).fill(squares));
+    const widths = dayColumns(12, column);
+    assert.equal(widths[column], 4);
+    assert.deepEqual(widths.sort(), [1, 1, 1, 1, 2, 2, 4]);
+  }
+});
 
 test("Vite HTML transforms count inserted UI and ignore search strings and unused helpers", () => {
   const tags = (code: string) => sourceSites("vite.config.ts", code).map(site => site.tag);

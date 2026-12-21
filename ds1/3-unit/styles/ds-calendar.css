@@ -331,6 +331,13 @@
 .day[data-heat="4"]:not([data-today], [data-selected]) .date { background: var(--ds-calendar-heat-4); color: var(--ds-calendar-heat-ink-4); }
 :host([compact]) .day[data-heat]:not([data-today], [data-selected]) .date-line { padding: 0; }
 
+.summary {
+  display: block;
+  max-block-size: calc(var(--ds-calendar-lines, 2) * var(--ds-unit));
+  overflow: hidden;
+  line-height: var(--ds-unit);
+  overflow-wrap: anywhere;
+}
 .events {
   display: flex;
   flex-direction: column;

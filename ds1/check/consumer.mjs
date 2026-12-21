@@ -10,12 +10,18 @@ const framePart = /\sslot\s*=\s*["'](?:nav|header|footer|sidebar|actions|brand)[
 const files = execFileSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 50_000_000 })
   .split('\0').filter(path => (typographySource(path) || /\.(?:ya?ml|pbxproj)$/.test(path)) && existsSync(join(root, path)));
 const failures = [];
+const embedded = [];
+const markupFile = /\.(?:[cm]?[jt]sx?|html?|astro|vue|svelte)$/;
+const sheets = /(?<![\w.-])css\s*`((?:\\[\s\S]|[^\\`])*)`|<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
 const read = pattern => files.filter(path => pattern.test(path)).map(path => {
   const source = readFileSync(join(root, path), 'utf8');
   failures.push(...typographyProblems(path, source));
+  if (markupFile.test(path)) {
+    for (const [, literal, block] of source.matchAll(sheets)) embedded.push((literal ?? block).replace(/\/\*[\s\S]*?\*\//g, ""));
+  }
   return source;
 }).join('\n');
-const css = read(/\.css$/), markup = read(/\.(?:[cm]?[jt]sx?|html?|astro|vue|svelte)$/), swift = read(/\.swift$/);
+const css = read(/\.css$/), markup = read(markupFile), swift = read(/\.swift$/);
 read(/\.(?:scss|sass|less|svg)$/);
 const count = (text, pattern) => text.match(pattern)?.length ?? 0;
 const arrows = '\\u{2190}-\\u{21FF}\\u{27F0}-\\u{27FF}\\u{2900}-\\u{297F}\\u{2B00}-\\u{2BFF}';
@@ -35,22 +41,29 @@ const stacks = [...styles.matchAll(/font-family\s*:\s*((?:&#?\w+;|[^;}`\n])+)/g)
 const created = [...markup.matchAll(/\bcreateElement(?:NS\s*\(\s*[^,()]+,|\s*\()\s*(["'\x60])([a-z]+)\1\s*[,)]/g)].map(match => match[2]);
 const shorthands = [...styles.matchAll(/(?<![-\w])font\s*:\s*((?:\$\{[^}]+\}|[^;{}\x60<>])+)/gi)]
   .map(match => shorthandFamily(match[1])).filter(Boolean);
+const styleCounts = css => ({
+  'colour values': count(css, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/gi),
+  'px values': count(css, /\b\d*\.?\d+px\b/g),
+  'font sizes': count(css, /font-size\s*:/g),
+  'own custom properties': count(css, /(?:^|[;{\s])--(?!ds-)[a-z][\w-]*\s*:/gm),
+  'overridden ds tokens': count(css, /(?:^|[;{\s])--ds-[\w-]+\s*:/gm),
+});
+const inline = embedded.join('\n');
+const generated = css => count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu'));
 const additionalMeasures = {
+  'arrows in embedded generated content': generated(inline),
+  ...Object.fromEntries(Object.entries(styleCounts(inline)).map(([name, value]) => [name + ' in embedded styles', value])),
   'native controls in script': created.filter(tag => /^(?:button|input|select|textarea|dialog)$/.test(tag)).length,
   'page chrome in script': created.filter(tag => /^(?:header|nav|footer)$/.test(tag)).length,
   'font shorthands without inter arrows': shorthands.filter(stack => !startsWithArrows(stack)).length,
 };
 const measured = {
   ...additionalMeasures,
-  'colour values': count(css, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/gi),
-  'px values': count(css, /\b\d*\.?\d+px\b/g),
-  'font sizes': count(css, /font-size\s*:/g),
-  'own custom properties': count(css, /(?:^|[;{\s])--(?!ds-)[a-z][\w-]*\s*:/gm),
-  'overridden ds tokens': count(css, /(?:^|[;{\s])--ds-[\w-]+\s*:/gm),
+  ...styleCounts(css),
   'native controls': count(markup, /<(?:button|input|select|textarea|dialog)(?=[\s/>])/g),
   'own page chrome': [...markup.matchAll(/<(?:header|nav|footer)(?=[\s/>])([^>]*)/g)].filter(([, attributes]) => !framePart.test(attributes)).length,
   'stacks without inter arrows': stacks.filter(stack => !startsWithArrows(stack)).length,
-  'arrows in generated content': count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu')),
+  'arrows in generated content': generated(css),
   'arrows in swift text': count(swift, new RegExp(`Text\\("[^"]*[${arrows}]`, 'gu')),
 };
 const annotations = count(markup + swift, /\bdata-id1\s*=|\bdataset\.id1\b|\bstatic\s+(?:let\s+)?id1\s*=/g);
@@ -103,6 +116,6 @@ if (update) {
   process.exit(0);
 }
 if (baseline && Object.keys(additionalMeasures).some(key => !Object.hasOwn(baseline, key))) {
-  console.warn('DS1 check: new script and shorthand counts need a first baseline. Review the counts and run ds1-check --update.');
+  console.warn('DS1 check: new style or script counts need a first baseline. Review the counts and run ds1-check --update.');
 }
 console.log(baseline ? 'DS1 check: no drift' : 'DS1 check: no baseline yet, run ds1-check --update', JSON.stringify(report));

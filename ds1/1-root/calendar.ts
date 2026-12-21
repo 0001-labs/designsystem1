@@ -84,6 +84,15 @@ export function readWeekday(value: unknown): Weekday | undefined {
   return index >= 0 ? (index as Weekday) : undefined;
 }
 
+export function dayColumns(across: number, wide: number): number[] {
+  if (across !== 12) return Array.from({ length: 7 }, () => Math.max(1, Math.floor(across / 7)));
+  const edge = wide === 0 || wide === 6;
+  return Array.from({ length: 7 }, (_, column) => {
+    const distance = Math.abs(column - wide);
+    return distance === 0 ? 4 : distance === 1 || (edge && distance === 2) ? 2 : 1;
+  });
+}
+
 export function monthWeeks(day: Day, weekStart: Weekday, fixed = false): Day[][] {
   const first = startOfMonth(day);
   const lead = (weekdayOf(first) - weekStart + 7) % 7;

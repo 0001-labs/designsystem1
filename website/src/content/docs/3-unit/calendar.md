@@ -195,6 +195,12 @@ Both calendars take the same events, as a property:
 
 A day lists its events longest first, then by time. An event over several days keeps one line through its week and is one bar, its name written once across the days; it breaks at the week's end and where a day's last line is given to "+N". A name its bar cuts fades out over the bar's last square, never with an ellipsis.
 
+### Daily summaries
+
+For a total or a short note under each date, set `daySummaries` to a new map from `YYYY-MM-DD` to plain text. With summaries alone, month and week grids keep seven equal columns on small screens. Adding events restores the usual phone layout. Events take priority on their dates. Compact calendars and days with no lines omit summaries.
+
+A child with `slot="day-2026-10-14"` can show a shorter version or a picture for that date. Keep the full meaning in the map. The calendar reads it with the date. Leave controls outside the slot.
+
 ## Week and day
 
 `view="week"` shows the week `date` falls in (today's by default), with every event of each day: the week is as many lines deep as its fullest day, and nothing folds behind "+N". `view="day"` shows one day: its events without a `time` across the top, a day wide each, then its hours, one square each in an area twelve squares high that scrolls, each timed event at its hour beside the others of that hour; it opens an hour before the first one, or at seven. The arrows move a week or a day, Today goes to today's, and the title still travels up to the months and years.

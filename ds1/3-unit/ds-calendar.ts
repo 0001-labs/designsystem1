@@ -12,6 +12,7 @@ import {
   compareDays,
   dateNumber,
   dayLabel,
+  dayColumns,
   dayOf,
   eventsByDay,
   heatLevels,
@@ -226,6 +227,7 @@ export class Calendar extends CalendarBase {
     unfolded: { state: true },
     embedded: { attribute: false },
     monthHeading: { attribute: false },
+    daySummaries: { attribute: false },
     level: { state: true },
     browseYear: { state: true },
     pickFocus: { state: true },
@@ -237,6 +239,7 @@ export class Calendar extends CalendarBase {
   protected readonly cuts = new CutFades(this, { selector: ".title:not(.title-button), .title-text, .weekday, .trigger .text, .event .name, .swimlane-month" });
 
   declare month: string | undefined;
+  declare daySummaries: ReadonlyMap<Day, string> | undefined;
   declare monthHeading: ((month: Date, view: string) => string) | undefined;
   declare compact: boolean;
   declare dayWidth: number | undefined;
@@ -359,8 +362,13 @@ export class Calendar extends CalendarBase {
     return !this.compact && !this.picker && !this.activity;
   }
 
+  private get summaryGrid() {
+    return this.daySummaries && !this.events?.length && this.eventLines > 0 && (this.shownView === "month" || this.shownView === "week");
+  }
+
   private get narrowSquares(): number {
     if (!this.measuresRoom || !this.room || 7 * this.squaresPerDay <= this.room) return 0;
+    if (this.summaryGrid) return 7 * Math.max(1, Math.floor(this.room / 7));
     return this.room >= 12 ? 12 : 7;
   }
 
@@ -380,13 +388,7 @@ export class Calendar extends CalendarBase {
     const across = this.narrowSquares;
     const view = this.shownView;
     if (!across || this.level !== "days" || (view !== "month" && view !== "week")) return null;
-    if (across < 12) return Array.from({ length: 7 }, () => 1);
-    const wide = this.shownWide;
-    const edge = wide === 0 || wide === 6;
-    return Array.from({ length: 7 }, (_, column) => {
-      const distance = Math.abs(column - wide);
-      return distance === 0 ? 4 : distance === 1 || (edge && distance === 2) ? 2 : 1;
-    });
+    return dayColumns(across, this.shownWide);
   }
 
   private measureRoom = () => {
@@ -789,9 +791,10 @@ export class Calendar extends CalendarBase {
   private pageCommitting = false;
 
   private get pagedView() {
+    if (this.noHeader || this.level !== "days") return false;
+    if (!this.ownView) return this.shownView === "month" || (this.shownView === "swimlane" && !this.swimlaneAll);
     const slots = new Set(Array.from(this.children, child => child.getAttribute("slot")));
-    return !this.noHeader && this.level === "days" && (this.shownView === "month" || (this.shownView === "swimlane" && !this.swimlaneAll)
-      || this.ownView && slots.has(`${this.shownView}-previous`) && slots.has(`${this.shownView}-next`));
+    return slots.has(`${this.shownView}-previous`) && slots.has(`${this.shownView}-next`);
   }
 
   private canSwipe(direction: -1 | 1) {
@@ -977,7 +980,7 @@ export class Calendar extends CalendarBase {
       if (event) this.pressEvent(event, day);
       return;
     }
-    if (this.dayColumns && !this.inner && this.columnOf(day) !== this.shownWide) {
+    if (!this.summaryGrid && this.dayColumns && !this.inner && this.columnOf(day) !== this.shownWide) {
       this.wideColumn = this.columnOf(day);
       this.focusDay = day;
       return;
@@ -989,7 +992,7 @@ export class Calendar extends CalendarBase {
 
   private onFocusIn = (event: FocusEvent) => {
     const cell = (event.composedPath() as HTMLElement[]).find(node => node instanceof HTMLElement && node.dataset?.day);
-    if (!cell || !this.dayColumns || !cell.matches(":focus-visible")) return;
+    if (!cell || this.summaryGrid || !this.dayColumns || !cell.matches(":focus-visible")) return;
     this.wideColumn = this.columnOf(cell.dataset.day as Day);
   };
 
@@ -1084,6 +1087,7 @@ export class Calendar extends CalendarBase {
     }
     const events = this.eventsOn(day);
     const lines = this.eventLines;
+    const summary = lines && !events.length ? this.daySummaries?.get(day)?.trim() : undefined;
     const isToday = day === this.todayDay;
     const { selected, inside, first, last } = this.selection(day);
     const allowed = this.allowed(day);
@@ -1102,7 +1106,7 @@ export class Calendar extends CalendarBase {
       part=${parts}
       data-day=${day}
       tabindex=${!outside && day === tabDay ? 0 : -1}
-      aria-label=${this.cellLabel(day, events)}
+      aria-label=${summary ? `${dayLabel(day)}, ${summary}` : this.cellLabel(day, events)}
       aria-selected=${this.selectable ? String(selected || inside) : nothing}
       aria-current=${isToday ? "date" : nothing}
       aria-disabled=${allowed ? nothing : "true"}
@@ -1122,6 +1126,7 @@ export class Calendar extends CalendarBase {
         ${label ? this.renderLabel(label) : nothing}
         <span class="date">${dateNumber(day)}</span>
       </span>
+      ${summary ? html`<span class="summary" part="summary" aria-hidden="true"><slot name=${`day-${day}`}>${summary}</slot></span>` : nothing}
       ${lines > 0 && events.length
         ? html`<span class="events" aria-hidden="true">
             ${unfolded
@@ -1514,7 +1519,7 @@ export class Calendar extends CalendarBase {
         .view=${this.shownView} .views=${[this.shownView]} .lines=${this.lines} .weekNumbers=${this.weekNumbers}
         .dayWidth=${this.dayWidth} .weekStart=${this.weekStart} .today=${this.today} .room=${this.room} .wideColumn=${this.shownWide}
         .month=${addMonths(this.shownMonth, direction)} .value=${this.value}
-        .selectable=${this.selectable} .events=${this.events}></ds-calendar>`}</div>`;
+        .selectable=${this.selectable} .events=${this.events} .daySummaries=${this.daySummaries}></ds-calendar>`}</div>`;
     return html`<div class="month-swipe"><div class="month-track">${neighbour(-1)}${grid}${neighbour(1)}</div></div>`;
   }
 

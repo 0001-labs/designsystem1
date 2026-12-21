@@ -81,6 +81,12 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
   const saved = readFileSync(baseline, 'utf8');
   for (const [markup, reason] of [
     [view + '<input>', /native controls grew/],
+    [view + 'static styles = css`div { color: #bad; }`', /colour values in embedded styles grew/],
+    [view + 'css`div { width: 12px; }`', /px values in embedded styles grew/],
+    [view + '<style scoped>p { font-size: var(--size) }</style>', /font sizes in embedded styles grew/],
+    [view + '<style>:root{--local: 1}</style>', /own custom properties in embedded styles grew/],
+    [view + 'css`:host{--ds-sf: 1}`', /overridden ds tokens in embedded styles grew/],
+    [view + '<style>b::before{content: "→"}</style>', /arrows in embedded generated content grew/],
     [view + '<style>b {font: 400 calc(14px * var(--sf)) / var(--lh, calc(20px * var(--sf))) serif}</style>', /font shorthands without inter arrows grew/],
     [view + '<input/>', /native controls grew/],
     [view + '<nav/>', /own page chrome grew/],
@@ -100,7 +106,9 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
     assert.match(result.stderr, reason);
     assert.equal(readFileSync(baseline, 'utf8'), saved);
   }
-  writeFileSync(file, view + '<style>h1 {font: italic 500 24px/1.5 "Inter Arrows", Georgia}</style>');
+  writeFileSync(file, view + '<style>h1 {font: italic 500 var(--ds-type-size-default)/1.5 "Inter Arrows", Georgia}</style>');
+  assert.equal(update().status, 0);
+  writeFileSync(file, view + 'const url = `path.css`; const drawing = "#123"; const sizes = `12px`; const styles = css`/* remove 7px */ b{color: var(--ds-text-color)}`');
   assert.equal(update().status, 0);
   const old = JSON.parse(saved);
   delete old['native controls in script'];
