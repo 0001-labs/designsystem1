@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { typographyProblems, typographySource } from './typography.js';
+import { shorthandFamily, typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
 const baselineFile = join(root, 'ds1-check.json');
@@ -24,7 +24,7 @@ const namesFace = index => { const open = styles.lastIndexOf('{', index); return
 const definitions = new Map();
 for (const [, name, value] of styles.matchAll(/(?:^|[;{\s])(--[\w-]+)\s*:\s*([^;}]+)/gm)) definitions.set(name, [...(definitions.get(name) ?? []), value.trim()]);
 const startsWithArrows = (stack, seen = new Set()) => {
-  if (/^(?:(?:\\?["']|&quot;|&#39;)?Inter Arrows\b|var\(--ds-|inherit|initial|unset|monospace)/.test(stack)) return true;
+  if (/^(?:(?:\\?["']|&quot;|&#39;)?Inter Arrows(?:\\?["']|&quot;|&#39;)?(?=\s*(?:,|!|$))|var\(--ds-typeface-(?:regular(?:-jp|-zh-hans|-zh-hant)?|medium|compressed|mono|canon|display|heading)(?=\s*[,)])|(?:inherit|initial|unset|monospace)\b)/.test(stack)) return true;
   const name = stack.match(/^var\((--[\w-]+)/)?.[1];
   if (!name || seen.has(name) || !definitions.has(name)) return false;
   seen.add(name);
@@ -32,14 +32,23 @@ const startsWithArrows = (stack, seen = new Set()) => {
 };
 const stacks = [...styles.matchAll(/font-family\s*:\s*((?:&#?\w+;|[^;}`\n])+)/g)].filter(match => !namesFace(match.index)).map(match => match[1].trim()).filter(stack => !/^(?:\$\{|\\s)/.test(stack));
 
+const created = [...markup.matchAll(/\bcreateElement(?:NS\s*\(\s*[^,()]+,|\s*\()\s*(["'\x60])([a-z]+)\1\s*[,)]/g)].map(match => match[2]);
+const shorthands = [...styles.matchAll(/(?<![-\w])font\s*:\s*((?:\$\{[^}]+\}|[^;{}\x60<>])+)/gi)]
+  .map(match => shorthandFamily(match[1])).filter(Boolean);
+const additionalMeasures = {
+  'native controls in script': created.filter(tag => /^(?:button|input|select|textarea|dialog)$/.test(tag)).length,
+  'page chrome in script': created.filter(tag => /^(?:header|nav|footer)$/.test(tag)).length,
+  'font shorthands without inter arrows': shorthands.filter(stack => !startsWithArrows(stack)).length,
+};
 const measured = {
+  ...additionalMeasures,
   'colour values': count(css, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/gi),
   'px values': count(css, /\b\d*\.?\d+px\b/g),
   'font sizes': count(css, /font-size\s*:/g),
   'own custom properties': count(css, /(?:^|[;{\s])--(?!ds-)[a-z][\w-]*\s*:/gm),
   'overridden ds tokens': count(css, /(?:^|[;{\s])--ds-[\w-]+\s*:/gm),
-  'native controls': count(markup, /<(?:button|input|select|textarea|dialog)[\s>]/g),
-  'own page chrome': [...markup.matchAll(/<(?:header|nav|footer)(?=[\s>])([^>]*)/g)].filter(([, attributes]) => !framePart.test(attributes)).length,
+  'native controls': count(markup, /<(?:button|input|select|textarea|dialog)(?=[\s/>])/g),
+  'own page chrome': [...markup.matchAll(/<(?:header|nav|footer)(?=[\s/>])([^>]*)/g)].filter(([, attributes]) => !framePart.test(attributes)).length,
   'stacks without inter arrows': stacks.filter(stack => !startsWithArrows(stack)).length,
   'arrows in generated content': count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu')),
   'arrows in swift text': count(swift, new RegExp(`Text\\("[^"]*[${arrows}]`, 'gu')),
@@ -47,9 +56,14 @@ const measured = {
 const annotations = count(markup + swift, /\bdata-id1\s*=|\bdataset\.id1\b|\bstatic\s+(?:let\s+)?id1\s*=/g);
 
 const manifest = existsSync(join(root, 'package.json')) ? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) : {};
-for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
-  const version = manifest[field]?.['@0001-labs/design-system-1'];
-  if (version && !/^\d+\.\d+\.\d+$/.test(version)) failures.push(`${field} takes @0001-labs/design-system-1 as "${version}": install an exact npm version.`);
+const design = '@0001-labs/design-system-1';
+const fields = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+if (!fields.some(field => Object.hasOwn(manifest[field] ?? {}, design))) failures.push('Declare an exact npm version of ' + design + ' in package.json.');
+for (const field of fields) {
+  for (const [name, version] of Object.entries(manifest[field] ?? {})) {
+    if (name !== design && !/^@0001-labs\/(?:aa|drag|id-1|private)$/.test(name)) continue;
+    if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) failures.push(`${field} takes ${name} as "${version}": install an exact npm version.`);
+  }
 }
 for (const path of files.filter(path => /\.(?:ya?ml|pbxproj|swift)$/.test(path))) {
   if (/Open source\/Design system 1/.test(readFileSync(join(root, path), 'utf8'))) failures.push(`${path} points at the Design system 1 source folder: take native/apple from node_modules/@0001-labs/design-system-1.`);
@@ -58,18 +72,37 @@ for (const path of files.filter(path => /\.(?:ya?ml|pbxproj|swift)$/.test(path))
 const report = { ...measured, 'id-1 annotations': annotations };
 const hasBaseline = existsSync(baselineFile);
 const baseline = hasBaseline ? JSON.parse(readFileSync(baselineFile, 'utf8')) : null;
+const update = process.argv.includes('--update');
+const revision = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD:./ds1-check.json'], { cwd: root, encoding: 'utf8' });
+if (revision.status !== 0 && revision.status !== 1) throw revision.error ?? new Error(revision.stderr);
+const previous = revision.status === 0
+  ? JSON.parse(execFileSync('git', ['cat-file', 'blob', revision.stdout.trim()], { cwd: root, encoding: 'utf8' }))
+  : null;
+if (previous && !hasBaseline) failures.push('Restore the committed ds1-check.json baseline.');
 if (hasBaseline) {
-  for (const key of Object.keys(report)) {
-    if (!Number.isSafeInteger(baseline?.[key]) || baseline[key] < 0) failures.push(`Invalid or missing limit for ${key}. Restore the recorded count.`);
+  for (const [key, value] of Object.entries(report)) {
+    const last = previous?.[key];
+    const limit = baseline?.[key];
+    if (Object.hasOwn(additionalMeasures, key) && last === undefined && limit === undefined) continue;
+    if (!Number.isSafeInteger(limit) || limit < 0) {
+      failures.push(`Invalid or missing limit for ${key}. Restore the recorded count.`);
+      continue;
+    }
+    const floor = key === 'id-1 annotations';
+    const worse = (a, b) => floor ? a < b : a > b;
+    const strict = last !== undefined && worse(limit, last) ? last : limit;
+    if (worse(value, strict)) failures.push(`${key} ${floor ? 'fell' : 'grew'} from ${strict} to ${value}. ${floor ? 'Keep the ID-1 annotations.' : 'Use a DS1 component or token, or add what is missing to DS1.'}`);
+    else if (!update && strict !== limit) failures.push(`${key} loosened from ${strict} to ${limit}. Run ds1-check --update.`);
   }
-  for (const [key, value] of Object.entries(measured)) if (value > baseline?.[key]) failures.push(`${key} grew from ${baseline[key]} to ${value}. Use a Design system 1 component or token, or add what is missing to Design system 1.`);
-  if (annotations < baseline?.['id-1 annotations']) failures.push(`id-1 annotations fell from ${baseline['id-1 annotations']} to ${annotations}.`);
 }
 for (const failure of failures) console.error('DS1 check: ' + failure);
 if (failures.length) process.exit(1);
-if (process.argv.includes('--update')) {
+if (update) {
   writeFileSync(baselineFile, JSON.stringify(report, null, 2) + '\n');
   console.log('DS1 check: baseline written');
   process.exit(0);
+}
+if (baseline && Object.keys(additionalMeasures).some(key => !Object.hasOwn(baseline, key))) {
+  console.warn('DS1 check: new script and shorthand counts need a first baseline. Review the counts and run ds1-check --update.');
 }
 console.log(baseline ? 'DS1 check: no drift' : 'DS1 check: no baseline yet, run ds1-check --update', JSON.stringify(report));

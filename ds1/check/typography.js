@@ -6,6 +6,23 @@ export { numberingSource as typographySource };
 const declarations = /@font-face\s*\{(?:[^{}]|\{[^{}]*\})*\}|\/\*[\s\S]*?\*\/|(?:\b(font-?weight|font-?family|font-?variation-?settings|font)|(--[\w-]+))["']?\s*[:=](?!=)\s*([^;\n}<>]+)/gi;
 const thin = /^(?:["'{\s]*)([0-9]+(?:\.[0-9]+)?|lighter|hairline|thin|(?:extra|ultra)?light)(?![\w.%])/i;
 
+function afterMetric(text) {
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(' || text[i] === '{') depth++;
+    if (text[i] === ')' || text[i] === '}') depth--;
+    if (!depth && /[\s/]/.test(text[i])) return text.slice(i).trimStart();
+  }
+  return '';
+}
+
+export function shorthandFamily(value) {
+  const sized = value.trim().replace(/^(?:(?:normal|italic|oblique|small-caps|bold(?:er)?|lighter|\d+|var\(--[\w-]*weight[\w-]*\))\s+)+/i, '');
+  if (!/^(?:[\d.]+(?:px|[cr]?em|mm|pt|vw|vh|%)|(?:calc|clamp|min|max|var)\(|\$\{)/i.test(sized)) return '';
+  const rest = afterMetric(sized);
+  return rest.startsWith('/') ? afterMetric(rest.slice(1).trimStart()) : rest;
+}
+
 function lightDeclaration(name, raw, variables) {
   const value = raw.replace(/^var\((--[\w-]+)(?:,\s*([^)]*))?\)/, (ref, key, fallback) => variables.get(key) ?? fallback ?? ref);
   if (/^font-?variation/i.test(name)) return lightWeight('', value);

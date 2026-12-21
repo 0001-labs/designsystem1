@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -16,6 +16,7 @@ test('face descriptors and inherited strings are not font stacks', () => {
   checkStacks(sheet, face);
   checkStacks('ds1/example.ts', `@font-face{font-family:Example;src:local("Example")}
     :host {font:inherit; font-family:"Inter Arrows",var(--ds-typeface-regular)}
+    h2 {font:400 calc(14px * var(--sf)) / var(--line, calc(20px * var(--sf))) "Inter Arrows", Georgia}
     h1 {font:500 calc(2 * var(--size)) / 1 "Inter Arrows", Georgia, serif}`);
 });
 
@@ -64,6 +65,10 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
   const cwd = mkdtempSync(join(tmpdir(), 'design-check-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   assert.equal(spawnSync('git', ['init', '-q'], { cwd }).status, 0);
+  const manifest = join(cwd, 'package.json');
+  const dependency = '@0001-labs/design-system-1';
+  const install = version => writeFileSync(manifest, JSON.stringify({ dependencies: { [dependency]: version } }));
+  install('0.6.60');
   const file = join(cwd, 'café.astro');
   const baseline = join(cwd, 'ds1-check.json');
   const update = () => spawnSync(process.execPath, [resolve('ds1/check/consumer.mjs'), '--update'], { cwd, encoding: 'utf8' });
@@ -76,6 +81,15 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
   const saved = readFileSync(baseline, 'utf8');
   for (const [markup, reason] of [
     [view + '<input>', /native controls grew/],
+    [view + '<style>b {font: 400 calc(14px * var(--sf)) / var(--lh, calc(20px * var(--sf))) serif}</style>', /font shorthands without inter arrows grew/],
+    [view + '<input/>', /native controls grew/],
+    [view + '<nav/>', /own page chrome grew/],
+    [view + 'document.createElement("button")', /native controls in script grew/],
+    [view + 'document.createElementNS(ns, "textarea")', /native controls in script grew/],
+    [view + 'doc.createElement ("nav")', /page chrome in script grew/],
+    [view + '<style>h1 {font: italic 500 24px/1.5 Georgia, serif}</style>', /font shorthands without inter arrows grew/],
+    [view + '<style>h2 {font-family:var(--ds-made-up, serif)}</style>', /stacks without inter arrows grew/],
+    [view + '<style>p {font-family:Inter Arrows Fake, serif}</style>', /stacks without inter arrows grew/],
     [view + '<header data-ds-test></header>', /own page chrome grew/],
     [view + '<footer data-slot="footer"></footer>', /own page chrome grew/],
     ['<ds-app></ds-app>', /annotations fell/],
@@ -86,7 +100,49 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
     assert.match(result.stderr, reason);
     assert.equal(readFileSync(baseline, 'utf8'), saved);
   }
+  writeFileSync(file, view + '<style>h1 {font: italic 500 24px/1.5 "Inter Arrows", Georgia}</style>');
+  assert.equal(update().status, 0);
+  const old = JSON.parse(saved);
+  delete old['native controls in script'];
+  writeFileSync(baseline, JSON.stringify(old));
+  assert.equal(update().status, 0);
+  assert.equal(readFileSync(baseline, 'utf8'), saved);
+  for (const version of [undefined, '', '^0.6.60', 'file:local']) {
+    install(version);
+    assert.match(update().stderr, /exact npm version/);
+    assert.equal(readFileSync(baseline, 'utf8'), saved);
+  }
+  install('0.6.60');
   writeFileSync(baseline, '{}');
   assert.match(update().stderr, /missing limit/);
   assert.equal(readFileSync(baseline, 'utf8'), '{}');
+});
+
+test('a nested consumer cannot reset the committed ceilings or ID floor', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'design-check-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => assert.equal(spawnSync('git', args, { cwd }).status, 0);
+  git('init', '-q');
+  mkdirSync(join(cwd, 'app'));
+  const app = join(cwd, 'app');
+  const check = (...args) => spawnSync(process.execPath, [resolve('ds1/check/consumer.mjs'), ...args], { cwd: app, encoding: 'utf8' });
+  const file = join(app, 'view.ts');
+  const baseline = join(app, 'ds1-check.json');
+  writeFileSync(join(app, 'package.json'), JSON.stringify({ dependencies: { '@0001-labs/design-system-1': '0.6.60' } }));
+  writeFileSync(file, 'const view = `<ds-app data-id1="pgAbCd"></ds-app>`');
+  assert.equal(check('--update').status, 0);
+  const saved = JSON.parse(readFileSync(baseline, 'utf8'));
+  git('add', 'app');
+  git('-c', 'user.name=Example', '-c', 'user.email=example@example.org', '-c', 'commit.gpgSign=false', 'commit', '-qm', 'record initial limits');
+  const { 'native controls in script': count, ...partial } = saved;
+  assert.equal(count, 0);
+  writeFileSync(baseline, JSON.stringify(partial));
+  assert.match(check('--update').stderr, /missing limit/);
+  writeFileSync(baseline, JSON.stringify({ ...saved, 'native controls': 5, 'id-1 annotations': 0 }));
+  assert.equal(check().status, 1);
+  writeFileSync(file, 'const view = `<button>New</button>`');
+  assert.equal(check('--update').status, 1);
+  rmSync(baseline);
+  assert.equal(check('--update').status, 1);
+  assert.equal(existsSync(baseline), false);
 });

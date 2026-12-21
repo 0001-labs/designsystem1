@@ -1,3 +1,4 @@
+import { shorthandFamily } from '../ds1/check/typography.js';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -9,14 +10,6 @@ const arrows = /^["']?Inter Arrows["']?\s*(?:,|$)/i;
 const token = /^var\(--(?:ds-typeface-(?:regular(?:-jp|-zh(?:-hans|-hant)?)?|medium|compressed|mono|canon)|docs-font(?:-mono)?|docs-code-mono|dial-sans|serif|hand|typewriter|ch-serif)\)$/;
 const declaration = /(?<![\w/-])(font-family|font|--[\w-]*typeface[\w-]*|--[\w-]*font(?:-family)?|--font-(?:regular|medium|mono)|--docs-font-mono|--docs-code-mono|--(?:ch-)?serif|--hand|--typewriter|--dial-sans)\s*:\s*((?:\$\{[^}]*\}|[^;{}<>`])+)/gi;
 const assignment = /(?:\b(fontFamily|font-family|\.font)["']?\s*[:=]|\.setProperty\(\s*["'](font-family|font|--[\w-]*typeface[\w-]*)["']\s*,)\s*(["'`])([^\n]*?)\3/g;
-
-function family(value) {
-  const parts = value.match(/\$\{[^}]+\}px|[\w-]+\((?:[^()]|\([^()]*\))*\)|"[^"]*"|'[^']*'|\/|[^\s/]+/g) ?? [];
-  while (/^(?:normal|italic|oblique|small-caps|bold(?:er)?|lighter|\d+|var\(--[\w-]*weight[\w-]*\))$/i.test(parts[0])) parts.shift();
-  parts.shift();
-  if (parts[0] === '/') parts.splice(0, 2);
-  return parts.join(' ');
-}
 
 function arrowFaces(css) {
   return [...css.matchAll(faces)].map(match => match[1]).filter(body => /font-family\s*:\s*["']?Inter Arrows["']?\s*;/i.test(body));
@@ -44,7 +37,7 @@ export function checkStacks(file, source) {
   function check(index, key, value) {
     const raw = value.trim().replace(/\s*!important$/i, '');
     if (raw === 'inherit' || (raw === 'Record' && key === 'font')) return;
-    const stack = key === 'font' ? family(raw) : raw;
+    const stack = key === 'font' ? shorthandFamily(raw) : raw;
     if (arrows.test(stack)) return;
     if (token.test(stack) && (!file.startsWith('ds1/') || key.startsWith('--') || stack === 'var(--ch-serif)')) return;
     if (file === 'ds1/extensions/mailkit/index.ts' && stack === '${font}') return;
