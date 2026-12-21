@@ -1312,11 +1312,11 @@ export function adoptionStudio(start = repository): string {
   }
 }
 
-export function scanReport(studio = adoptionStudio()): AdoptionReport {
+export function scanReport(studio = adoptionStudio(), previous: string[] = []): AdoptionReport {
   const dsRoot = dirname(git(repository, "rev-parse", "--path-format=absolute", "--git-common-dir"));
   const apps = loadAppSpecs(studio), glossary = studioId1(studio);
   const { excludedSurfaces = [] } = JSON.parse(readFileSync(adoptionConfig(studio), "utf8")) as { excludedSurfaces?: ExcludedSurface[] };
-  const { exceptions, problems } = surfaceCoverage(studio, apps, excludedSurfaces);
+  const { exceptions, problems } = surfaceCoverage(studio, apps, excludedSurfaces, previous);
   if (problems.length) throw new Error(`The adoption configuration is incomplete:\n${problems.join("\n")}`);
   return {
     exceptions,
@@ -1350,7 +1350,7 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
       "Header, Navigation and Footer include native header, nav and footer elements and their corresponding ARIA landmarks. Direct matching slots in ds-app and ds-page belong to the frame. A source location can be a section inside a page.",
       "Native dialog/input/button/select/textarea children directly inside ds-overlay/ds-file-picker/ds-checkbox/ds-radio/ds-color/ds-switch/ds-select/ds-composer count as their shared frames, not as extra local controls. Literal file, color, checkbox and radio types have their own columns; switch roles are grouped as Toggle; dynamic types stay in Input. Direct const document.createElement plus append composition, local builders and direct named imports of inspected DOM builders are also recognized. Other React abstractions, dynamic tag names, CSS-only controls, spans and inline SVGs are not inferred. Native apps are outside this scan. A zero means no recognized source site, not that a capability is absent.",
       "A product that installs the published package is verified against the release it installs: each installed source file must match the release tag's file, and a file that differs counts as needing review. A linked package is verified against the canonical source's commit. A match with today's source is judged file by file. Installed source is not evidence of what is deployed.",
-      "Every registered project and every checkout that installs Design system 1 is scanned or listed here. Not scanned: " + exceptions.map(surface => `${surface.id} (${surface.directory}): ${surface.reason}`).join(" "),
+      "Each registered project, deployed site and package consumer needs its own source in the scan. The previous report guards against dropped surfaces. Not scanned: " + exceptions.map(surface => `${surface.id} (${surface.directory}): ${surface.reason}`).join(" "),
       ...libraryMethod,
       ...markdownMethod,
     ],
@@ -1358,8 +1358,9 @@ export function scanReport(studio = adoptionStudio()): AdoptionReport {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const report = scanReport(process.env.ADOPTION_STUDIO_ROOT ?? adoptionStudio());
   const output = resolve(process.env.ADOPTION_OUTPUT ?? ".reports/component-adoption.json");
+  const previous: AdoptionReport | undefined = existsSync(output) ? JSON.parse(readFileSync(output, "utf8")) : undefined;
+  const report = scanReport(process.env.ADOPTION_STUDIO_ROOT ?? adoptionStudio(), previous?.apps.map(app => app.id));
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
   for (const app of report.apps) console.log(`${app.name}: ${app.status}, ${app.files} files, ${Object.values(app.cells).reduce((sum, c) => sum + c.shared + c.styled + c.local + c.unverified, 0)} source sites`);

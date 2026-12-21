@@ -17,6 +17,7 @@ import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
 import { projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
+import { checkCoverage } from "./adoption-coverage";
 import { moduleImports } from "./root-adoption";
 
 test("a fieldset disables the host without overwriting its own state or tab order", () => {
@@ -621,6 +622,23 @@ test("a missing viewport measurement cannot pass", async () => {
   });
   assert.equal(results[0]?.error, undefined);
   assert.ok(results[1]?.error);
+});
+
+test("a nested site cannot stand in for the app or an earlier scan", () => {
+  const app = { id: "studio", directory: "Studio" };
+  const site = { id: "library", directory: "Studio/library" };
+  const web = { ...app, roots: ["src"] };
+  const library = { ...site, directory: app.directory, roots: ["library/web"] };
+  const coverage = (apps: typeof web[], previous: string[] = []) =>
+    checkCoverage(apps, [app, site], ["Studio"], [], previous).problems.join("\n");
+  assert.equal(coverage([web, library]), "");
+  assert.match(coverage([library]), /studio .*own source/);
+  assert.match(coverage([library]), /Studio installs/);
+  assert.match(coverage([web]), /library .*own source/);
+  assert.match(coverage([web, library], ["partner"]), /partner was scanned previously/);
+  const exempt = { ...site, reason: "Offline assets only." };
+  assert.deepEqual(checkCoverage([web], [app, site], [], [exempt], [site.id]).problems, []);
+  assert.match(checkCoverage([web, library], [app, site], [], [exempt], []).problems.join(), /both scanned and excluded/);
 });
 
 test("shared adoption roots extend a package without replacing its own scope", () => {
