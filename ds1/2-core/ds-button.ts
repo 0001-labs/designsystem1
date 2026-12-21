@@ -35,7 +35,6 @@ export class Button extends Control {
     literal: { type: Boolean, reflect: true },
     compact: { type: Boolean, reflect: true },
     plain: { type: Boolean, reflect: true },
-    _fieldsetDisabled: { state: true },
     primary: { type: Boolean, reflect: true },
     secondary: { type: Boolean, reflect: true },
     control: { type: String, reflect: true, noAccessor: true },
@@ -67,11 +66,10 @@ export class Button extends Control {
   declare literal: boolean;
   declare compact: boolean;
   declare plain: boolean;
-  declare private _fieldsetDisabled: boolean;
   private splitRole = false;
   private splitName = false;
-  get splitDisabled(): boolean { return this.disabled || this._fieldsetDisabled; }
-  private splitLanguageChanged = () => { if (this.split) this.requestUpdate(); };
+  get splitDisabled(): boolean { return this.controlDisabled; }
+  private translations?: AbortController;
 
   declare primary: boolean;
   declare secondary: boolean;
@@ -107,10 +105,7 @@ export class Button extends Control {
     if (needsWholeSquares()) new WholeSquares(this, UNROUNDED);
     if (typeof this.attachInternals === "function") this.attachInternals();
     this.split = false; this.options = ""; this.value = "";
-    this.actions = false; this.labelled = false; this.literal = false; this.compact = false; this.plain = false; this._fieldsetDisabled = false;
-    this.addEventListener("click", event => {
-      if (this._fieldsetDisabled) { event.preventDefault(); event.stopImmediatePropagation(); }
-    }, { capture: true });
+    this.actions = false; this.labelled = false; this.literal = false; this.compact = false; this.plain = false;
     this.active = false;
     this.choice = false;
     this.icon = false;
@@ -141,10 +136,19 @@ export class Button extends Control {
     this.toggleAttribute('icon', !!icon);
   }
 
+  private disabledChild?: HTMLButtonElement;
   private syncSlottedControl() {
-    if (this.control !== "slotted" || this.split) return;
-    const button = this.querySelector<HTMLButtonElement>(":scope > button");
-    if (button) button.disabled = this.splitDisabled;
+    const button = this.control === "slotted" && !this.split && this.controlDisabled
+      ? this.querySelector<HTMLButtonElement>(":scope > button")
+      : null;
+    if (this.disabledChild && this.disabledChild !== button) {
+      this.disabledChild.disabled = false;
+      this.disabledChild = undefined;
+    }
+    if (button && !button.disabled) {
+      button.disabled = true;
+      this.disabledChild = button;
+    }
   }
 
   private syncSplitRole() {
@@ -155,8 +159,21 @@ export class Button extends Control {
     else if (!name && this.splitName) { this.removeAttribute("aria-label"); this.splitName = false; }
   }
 
+  private syncTranslations() {
+    const needed = this.isConnected && this.split && !this.literal && !this.labelled;
+    if (needed === Boolean(this.translations)) return;
+    this.translations?.abort();
+    this.translations = needed ? new AbortController() : undefined;
+    if (!this.translations) return;
+    const { signal } = this.translations;
+    const update = () => this.requestUpdate();
+    window.addEventListener("language-changed", update, { signal });
+    window.addEventListener("translations-loaded", update, { signal });
+  }
+
   private choiceContrast?: ChoiceContrast;
   updated() {
+    this.syncTranslations();
     const joinedChoice = this.split && !this.plain && !this.actions || this.hasAttribute("segment") && this.active;
     if (joinedChoice) {
       this.choiceContrast ??= new ChoiceContrast(this, () => [...this.renderRoot.querySelectorAll<HTMLElement>(this.split ? 'button[aria-pressed="true"]' : '[part="control"]')]);
@@ -201,17 +218,16 @@ export class Button extends Control {
     }
     this._reflectIcon();
     this.syncSlottedControl();
-    window.addEventListener("language-changed", this.splitLanguageChanged);
-    window.addEventListener("translations-loaded", this.splitLanguageChanged);
+    if (this.split && this.hasUpdated) this.requestUpdate();
   }
 
   disconnectedCallback() {
     this.choiceContrast?.disconnect();
-    window.removeEventListener("language-changed", this.splitLanguageChanged);
-    window.removeEventListener("translations-loaded", this.splitLanguageChanged);
+    this.translations?.abort();
+    this.translations = undefined;
     super.disconnectedCallback();
   }
-  formDisabledCallback(disabled: boolean) { this._fieldsetDisabled = disabled; this.syncSlottedControl(); }
+  formDisabledCallback(disabled: boolean) { super.formDisabledCallback(disabled); this.syncSlottedControl(); }
 
   protected scheduleUpdate() {
     return this.split && !splitModule ? loadSplit().then(() => super.scheduleUpdate()) : super.scheduleUpdate();

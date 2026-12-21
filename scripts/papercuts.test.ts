@@ -7,6 +7,7 @@ import { applyPage, detectMobileDevice, handheldFrame } from "../ds1/1-root/page
 import { PHONE_WINDOW_RATIO, unreadable, WINDOW_RATIO } from "../ds1/1-root/constraints/window-shape";
 import { inspectFaultLines } from "../ds1/1-root/constraints/fault-lines";
 import { heavyMotion, transitioned } from "../ds1/1-root/constraints/motion";
+import { Control } from "../ds1/1-root/control";
 import { menuPointer } from "../ds1/1-root/menu-hover";
 import { hideHeaderOnScroll, visibleViewLabels } from "../ds1/1-root/header";
 import { formatNumberValue, wholePlaces } from "../ds1/2-core/number-expression";
@@ -17,6 +18,25 @@ import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
 import { sourceSites } from "./component-adoption";
 import { moduleImports } from "./root-adoption";
+
+test("a fieldset disables the host without overwriting its own state or tab order", () => {
+  class Host extends Control {
+    get isConnected() { return true; }
+  }
+  const button = new Host();
+  button.setAttribute("tabindex", "3");
+  button.formDisabledCallback(true);
+  assert.equal(button.disabled, false);
+  assert.equal(button.hasAttribute("disabled"), false);
+  assert.equal(button.getAttribute("aria-disabled"), "true");
+  assert.equal(button.getAttribute("tabindex"), "-1");
+  button.disabled = true;
+  button.formDisabledCallback(false);
+  assert.equal(button.getAttribute("tabindex"), "-1");
+  button.disabled = false;
+  assert.equal(button.hasAttribute("aria-disabled"), false);
+  assert.equal(button.getAttribute("tabindex"), "3");
+});
 
 test("adoption follows registered package constructors and their native fields", () => {
   const sites = sourceSites("page.ts", `

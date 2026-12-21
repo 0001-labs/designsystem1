@@ -112,10 +112,7 @@
   --ds-button-color: var(--ds-text-color);
 }
 
-:host([control="host"][role="option"]),
-:host([control="host"][role="menuitem"]),
-:host([control="host"][role="menuitemradio"]),
-:host([control="host"][role="menuitemcheckbox"]) {
+:host([control="host"]:is([role="option"], [role^="menuitem"])) {
   --ds-button-height: auto;
   --ds-button-padding: calc(4px * var(--ds-sf)) calc(6px * var(--ds-sf));
   width: var(--ds-button-width, 100%) !important;
@@ -123,16 +120,7 @@
   border-radius: var(--ds-radius) !important;
 }
 
-:host([control="host"][role="option"]:hover),
-:host([control="host"][role="menuitem"]:hover),
-:host([control="host"][role="menuitemradio"]:hover),
-:host([control="host"][role="menuitemcheckbox"]:hover),
-:host([control="host"][role="option"]:focus-visible),
-:host([control="host"][role="menuitem"]:focus-visible) {
-  --ds-button-background: var(--ds-fill);
-  outline: none !important;
-}
-
+:host([control="host"]:is([role="option"], [role^="menuitem"]):is(:hover, :focus-visible)),
 :host([control="host"][role="option"][active]) {
   --ds-button-background: var(--ds-fill);
 }
@@ -143,7 +131,7 @@
   outline-offset: 1px !important;
 }
 
-:host([control="host"][disabled]),
+:host([control="host"]:is([disabled], [aria-disabled="true"])),
 :host([control="slotted"]) ::slotted(:is(button:disabled, a[aria-disabled="true"])) {
   cursor: default !important;
   opacity: 0.5 !important;
@@ -215,6 +203,7 @@
 :host([menu-item]:is(:hover, :focus-within):not([disabled])) {
   --ds-button-background: var(--ds-fill);
 }
+:host([control="host"][role^="menuitem"][aria-checked="true"]),
 :host([menu-item][control="slotted"]) ::slotted([aria-checked="true"]) {
   box-shadow: inset 0 0 0 1px var(--ds-focus-ring) !important;
 }

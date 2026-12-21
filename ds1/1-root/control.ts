@@ -6,9 +6,18 @@ export abstract class Control extends LitElement {
     };
 
     #disabled = false;
+    #formDisabled = false;
     #enabledTabIndex: string | null | undefined;
     protected get hostControl(): boolean { return true; }
     protected syncControl(): void { if (this.isConnected) this.#syncDisabled(); }
+
+    protected get controlDisabled(): boolean { return this.#disabled || this.#formDisabled; }
+
+    formDisabledCallback(disabled: boolean) {
+      this.#formDisabled = disabled;
+      this.syncControl();
+      this.requestUpdate();
+    }
 
     get disabled(): boolean {
       return this.#disabled;
@@ -30,7 +39,6 @@ export abstract class Control extends LitElement {
 
     connectedCallback(): void {
       super.connectedCallback();
-      if (this.hostControl && !this.hasAttribute("role")) this.setAttribute("role", "button");
       this.#syncDisabled();
     }
 
@@ -38,7 +46,7 @@ export abstract class Control extends LitElement {
       this.toggleAttribute("disabled", this.#disabled);
       if (!this.hostControl) return;
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
-      if (this.#disabled) {
+      if (this.controlDisabled) {
         if (this.#enabledTabIndex === undefined) this.#enabledTabIndex = this.getAttribute("tabindex");
         this.setAttribute("aria-disabled", "true");
         this.setAttribute("tabindex", "-1");
@@ -53,13 +61,13 @@ export abstract class Control extends LitElement {
     }
 
     #onClick = (event: Event): void => {
-      if (!this.disabled) return;
+      if (!this.controlDisabled) return;
       event.preventDefault();
       event.stopImmediatePropagation();
     };
 
     #onKeyDown = (event: KeyboardEvent): void => {
-      if (!this.hostControl || this.disabled || event.target !== this) return;
+      if (!this.hostControl || this.controlDisabled || event.target !== this) return;
       if (event.key === "Enter") {
         event.preventDefault();
         this.click();
@@ -69,7 +77,7 @@ export abstract class Control extends LitElement {
     };
 
     #onKeyUp = (event: KeyboardEvent): void => {
-      if (!this.hostControl || this.disabled || event.target !== this) return;
+      if (!this.hostControl || this.controlDisabled || event.target !== this) return;
       if (event.key === " ") {
         event.preventDefault();
         this.click();
