@@ -1,4 +1,6 @@
 import './example-preferences';
+import '../../../ds1/1-root/device';
+import { configureI18n, loadTranslations, setLanguage } from '../../../ds1/1-root/i18n';
 import { mountShowcase } from "./showcase-runtime";
 import { mountChartExample } from './chart-example';
 import { fillSheetExample } from './sheet-example';
@@ -15,8 +17,6 @@ const followDocumentScale = () => {
 };
 followDocumentScale();
 window.addEventListener('resize', followDocumentScale);
-await import('../../../ds1/1-root/device');
-const { configureI18n, loadTranslations, setLanguage } = await import('../../../ds1/1-root/i18n');
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true });
 loadTranslations({ en: { Save: 'Save' }, da: { Save: 'Gem' }, ja: { Save: '保存' } });
 setLanguage('en');
