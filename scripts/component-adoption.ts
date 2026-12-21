@@ -71,6 +71,10 @@ const native: Record<string, string> = { a: "link", button: "button", input: "in
 export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
 type OpenElement = { tag: string; control?: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
 type Stack = OpenElement[] & { inTag?: boolean; pending?: OpenElement };
+const styleClasses = new Set([...entryFiles, "1-root/text.css"].filter(file => file.endsWith(".css")).flatMap(file => {
+  const css = readFileSync(join(repository, "ds1", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  return Array.from(css.matchAll(/\.(ds-[\w-]+)/g), match => match[1]);
+}));
 const textTags = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6"]);
 const untitled = new Set(["abbr", "iframe", "link", "style", "meta", "title"]);
 const browserDialogs = new Set(["alert", "confirm", "prompt"]);
@@ -145,10 +149,10 @@ function nativeStyle(tag: string, className: string): string | undefined {
   const classes = className.split(/\s+/);
   const block = classes.find(name => Object.hasOwn(blockClasses, name));
   if (block) return block;
-  if (classes.some(name => rowPart.test(name))) return "block-part";
-  if (textTags.has(tag) && classes.some(name => blockPart.test(name))) return "block-part";
+  if (classes.some(name => rowPart.test(name) && styleClasses.has(name))) return "block-part";
+  if (textTags.has(tag) && classes.some(name => blockPart.test(name) && styleClasses.has(name))) return "block-part";
   if (tag === "button" && classes.includes("ds-progress__dot")) return "block-part";
-  if (textTags.has(tag)) return classes.some(name => name === "ds-text" || name.startsWith("ds-text--")) ? "ds-text" : fieldParts.find(name => classes.includes(name));
+  if (textTags.has(tag)) return classes.some(name => name === "ds-text" || (name.startsWith("ds-text--") && styleClasses.has(name))) ? "ds-text" : fieldParts.find(name => classes.includes(name));
   const supported = tag === "a" ? ["ds-button", "ds-link"] : tag === "button" ? ["ds-toggle", "ds-button", "ds-switch"] : ["input", "select", "textarea"].includes(tag) ? ["ds-input", "ds-textarea", "ds-select", "ds-checkbox", "ds-radio"] : tag === "dialog" ? ["ds-overlay"] : tag === "kbd" ? ["ds-menu__shortcut"] : [];
   return supported.find(name => classes.includes(name)) ?? (native[tag] ? undefined : Object.keys(nativePieces).find(name => classes.includes(name)));
 }
@@ -269,6 +273,30 @@ export function projectReader(root: string, sources: ReadonlyMap<string, string>
   });
 }
 
+export function readProject(root: string, sources: ReadonlyMap<string, string>, files = [...sources.keys()]) {
+  const read = projectReader(root, sources);
+  const reads = new Map<string, ReturnType<typeof read>>();
+  const exportsInMarkup = new Map<string, Set<string>>();
+  const pending = new Set(files);
+  for (const file of pending) {
+    pending.delete(file);
+    const result = read(file, exportsInMarkup.get(file));
+    reads.set(file, result);
+    for (const { module, name } of result.markupImports) {
+      if (!module.startsWith(".") && !module.startsWith("@/")) continue;
+      const target = resolveImport(root, resolve(root, file), module, sources);
+      const path = target && relative(root, target);
+      if (!path || !(reads.has(path) || pending.has(path))) continue;
+      const names = exportsInMarkup.get(path) ?? new Set<string>();
+      if (names.has(name)) continue;
+      names.add(name);
+      exportsInMarkup.set(path, names);
+      pending.add(path);
+    }
+  }
+  return reads;
+}
+
 export function sourceSites(file: string, source: string, exported?: ReadonlySet<string>): TagSite[] {
   return readSource(file, source, exported).sites;
 }
@@ -355,7 +383,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     if (followed && !stack.inTag && stack.length) stack.at(-1)!.content = true;
   };
   const kept = () => ({ sites: found.filter(site => !dropped.has(site)), markupImports });
-  if (/\.(html|astro)$/.test(file)) {
+  if (/\.(html?|astro)$/.test(file)) {
     const body = source.replace(/^---[\s\S]*?\n---/, match => match.replace(/[^\n]/g, " "));
     markup(body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, match => match.replace(/[^\n]/g, " ")), 0);
     for (const match of source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -1024,7 +1052,10 @@ function resolveImport(root: string, from: string, name: string, sources?: Reado
   if (!name.startsWith(".") && !name.startsWith("@/")) return undefined;
   const base = name.startsWith("@/") ? resolve(root, "src", name.slice(2)) : resolve(dirname(from), name);
   if (!base.startsWith(resolve(root) + "/")) return undefined;
-  return [base, `${base}.ts`, `${base}.tsx`, base.replace(/\.js$/, ".ts"), join(base, "index.ts")].find(path => sources ? sources.has(relative(root, path)) : existsSync(path) && statSync(path).isFile());
+  const paths = [base];
+  if (/\.[cm]?js$/.test(base)) paths.push(base.replace(/js$/, "ts"));
+  else for (const path of [base, join(base, "index")]) for (const ext of [".ts", ".tsx", ".js", ".jsx"]) paths.push(path + ext);
+  return paths.find(path => sources ? sources.has(relative(root, path)) : existsSync(path) && statSync(path).isFile());
 }
 export function importedDialogs(root: string, file: string, source: string): Map<string, string> {
   const found = new Map<string, string>();
@@ -1252,7 +1283,7 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     const sourcePaths = git(root, "ls-files", "-coz", "--exclude-standard", "--", ...scope).split("\0").filter(Boolean);
     const missing = scope.filter(source => !existsSync(join(root, source)) || !sourcePaths.some(file => source === "." || file === source || file.startsWith(source + "/")));
     if (missing.length) throw new Error(`Configured source not found: ${missing.join(", ")}.`);
-    const files = sourcePaths.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
+    const files = sourcePaths.filter(f => (/\.([jt]sx?|[cm][jt]s|html?|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
     const moduleCells = new Map<string, ComponentCell>();
     const moduleEvidence = (path: string): ComponentCell => {
       if (!moduleCells.has(path)) {
@@ -1274,28 +1305,14 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     }
     app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: scope, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
     const roots = rootConnections(root, dsRoot, manifest, direct, installed?.manifest);
-    for (const file of sourcePaths.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
+    for (const file of sourcePaths.filter(f => /\.(css|[jt]sx?|[cm][jt]s|html?|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
       roots(file, readFileSync(join(root, file), "utf8"), app.cells);
     }
     const sources = new Map(files.map(file => [file, readFileSync(join(root, file), "utf8")]));
     if (shared.length) verifySharedImports(shared, sources);
     const liveBase = files.filter(file => liveBaseLink.test(sources.get(file)!));
     if (liveBase.length) app.liveBase = liveBase;
-    const read = projectReader(root, sources);
-    const reads = new Map(files.filter(file => !markdown.includes(file)).map(file => [file, read(file)]));
-    const exportsInMarkup = new Map<string, Set<string>>();
-    for (let round = 0; round < 4; round++) {
-      let grown = false;
-      for (const [file, read] of reads) for (const { module, name } of read.markupImports) {
-        const target = resolveImport(root, resolve(root, file), module);
-        const path = target && relative(root, target);
-        if (!path || !reads.has(path)) continue;
-        const names = exportsInMarkup.get(path) ?? new Set<string>();
-        if (!names.has(name)) { names.add(name); exportsInMarkup.set(path, names); grown = true; }
-      }
-      if (!grown) break;
-      for (const [path, names] of exportsInMarkup) reads.set(path, read(path, names));
-    }
+    const reads = readProject(root, sources, files.filter(file => !markdown.includes(file)));
     for (const file of files) {
       app.files++;
       const source = sources.get(file)!;
@@ -1400,7 +1417,7 @@ export function scanReport(studio = adoptionStudio(), previous: string[] = []): 
       "DS1 styles counts native controls with literal ds-button, ds-switch, ds-input, ds-textarea, ds-select, ds-checkbox, ds-radio or ds-overlay classes and verified shared control styles: from a component manifest, or for a product that copies only the tokens and controls.css, from its sync.lock.json (the files match the lock and the lock matches DS1 at its revision). These are not Lit components. Dynamic class expressions are not inferred.",
       "DS1 styles also counts the pieces controls.css draws on any element: ds-field in Form (with ds-field__label, ds-field__hint and ds-field__error on native text in Text), ds-avatar in Avatar, ds-badge in Badge, ds-icon in Icon and the ds-drop zone in File picker, and a button with ds-toggle in Toggle. Each counts only when the verified copy of controls.css defines its class; an older copy that does not is needs review. A native input type=file directly inside label.ds-drop or label.ds-button is that label's frame: the label counts once as a DS1-styled file picker and the input is not counted again.",
       "DS1 styles also counts any element with a literal ds-empty, ds-notice, ds-stat or ds-progress class in Empty state, Notice, Stat or Progress, a native table with a literal ds-table class in Table, any element with a literal ds-row class in Row, verified through the sheet that draws it (empty.css, notice.css, figures.css, progress.css, table.css, row.css or kbd.css with the component tokens), from a component manifest or the sync.lock.json. Native p and h1-h6 marked with one of their ds-empty__, ds-notice__, ds-stat__ or ds-progress__ parts belong to the block and are not counted again as text; buttons and links inside stay their own sites, except a row's ds-row__target, which is the row's own.",
-      "DS1 styles also counts native p and h1-h6 with a literal ds-text class (ds-text or a ds-text-- size or tone), verified through text.css (or, in an older copy, the one.css that held .ds-text), and native p, h1-h6, ul, ol, table and kbd inside an element marked data-ds-prose, verified through prose.css. The nearest data-ds-prose or data-ds-not-prose ancestor in the same markup or JSX decides; prose is not inferred across components or from DOM creation.",
+      "DS1 styles also counts native p and h1-h6 with a literal ds-text class (ds-text or a ds-text-- modifier defined in the sheet), verified through text.css (or, in an older copy, the one.css that held .ds-text), and native p, h1-h6, ul, ol, table and kbd inside an element marked data-ds-prose, verified through prose.css. The nearest data-ds-prose or data-ds-not-prose ancestor in the same markup or JSX decides; prose is not inferred across components or from DOM creation.",
       "Design system 1's own app and site import ds1/ directly at the same commit, so their DS1 sites count as DS1 when ds1/ has no uncommitted changes; there is no copied snapshot to verify. A checkout is dirty when the app's own folder has uncommitted changes, not the repository around it.",
       "Local means recognized ezo-/c9y- components or native button, input/select/textarea, p/headings, ul/ol, table, form, details, meter, dialog and kbd (a kbd with the menu's ds-menu__shortcut class counts as DS1 styles), plus literal dialog/alertdialog roles, including explicit setAttribute sites, title tooltips, table and grid roles and the browser's dialogs. Native semantics can be intentional; these counts are review leads, not automatic defects.",
       "Tests, demos in preview/dev directories, generated files, vendored implementations and shared sign-in internals are excluded. Link's inspected TabPill, TabPillRow and Tooltip/Tooltop adapters and DS1's verified React FilePicker, Input, Textarea, Composer, Menu, ContextMenuContent/SubContent and their Button, Text and FilePicker entries, Checkbox, Radio, Switch, Select, ColorInput, Button, ButtonLink, Token, TokenField, Avatar, Logo, AvatarGroup, Accordion, Split, OverlayContent, Empty, Notice, Kbd, Stat, Meter and Steps adapters count at imported JSX uses, without counting their inner DS1 tags again.",

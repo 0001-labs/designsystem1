@@ -17,7 +17,7 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { appRoots, checkSnapshots, projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
+import { appRoots, checkSnapshots, projectReader, readProject, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
 import { checkCoverage, surfaceIds } from "./adoption-coverage";
 import { moduleImports } from "./root-adoption";
 
@@ -166,6 +166,35 @@ test("an input belongs to the matching DS1 field only", () => {
   }
   const mismatch = '<ds-checkbox><input data-type="checkbox" type="text"></ds-checkbox>';
   assert.deepEqual(sourceSites("page.html", mismatch).map(site => site.tag), ["ds-checkbox", "input"]);
+});
+
+test("the matrix follows imported markup past four hops and stops at cycles", () => {
+  const files = new Map([["page.ts", 'import { view } from "./view0"; root.innerHTML = view();']]);
+  for (let i = 0; i < 6; i++) {
+    files.set(`view${i}.ts`, `import { view as next } from "./view${i+1}"; export function view() { return next(); }`);
+  }
+  files.set("view6.ts", 'import { view as first } from "./view0"; export const view = () => ok ? "<button>Open</button><ds-input></ds-input>" : first(); export const unused = "<input>";');
+  const reads = readProject("/sample", files);
+  assert.deepEqual(reads.get("view6.ts")?.sites.map(site => site.tag), ["button", "ds-input"]);
+});
+
+test("markup imports resolve typed and extensionless web modules in scope", () => {
+  for (const [name, file] of [["./part.mjs", "part.mts"], ["./part.cjs", "part.cts"], ["./part", "part.js"], ["./part", "part/index.tsx"]] as const) {
+    const result = readProject("/app", new Map([
+      ["page.ts", `import { fragment } from "${name}"; panel.innerHTML = fragment;`],
+      [file, 'export const fragment = "<textarea></textarea>";'],
+    ]));
+    assert.deepEqual(result.get(file)?.sites.map(site => site.tag), ["textarea"], file);
+  }
+});
+
+test("made-up DS1 modifiers do not hide local text or controls", () => {
+  for (const name of ["ds-text--typo", "ds-card__fake", "ds-row__missing"]) {
+    const sites = sourceSites("index.html", `<p class="${name}">Open</p><button class="${name}">Close</button>`);
+    assert.deepEqual(sites.map(site => site.nativeStyle), [undefined, undefined], name);
+  }
+  const real = sourceSites("index.html", '<p class="ds-text--muted">Open</p><h2 class="ds-card__title">Heading</h2>');
+  assert.deepEqual(real.map(site => site.nativeStyle), ["ds-text", "block-part"]);
 });
 
 test("moving a DOM builder into a named import preserves local and shared sites", () => {
