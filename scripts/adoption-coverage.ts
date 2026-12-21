@@ -32,7 +32,11 @@ function consumers(studio: string): string[] {
 }
 
 type Surface = { id: string; directory: string };
-type Scope = Surface & { roots: string[] };
+type Scope = Surface & { roots: string[]; modules?: Record<string, string[]> };
+
+export function surfaceIds(apps: Pick<Scope, "id" | "modules">[]): string[] {
+  return apps.flatMap(app => [app.id, ...Object.keys(app.modules ?? {})]);
+}
 
 export function surfaceCoverage(studio: string, apps: Scope[], excluded: ExcludedSurface[], previous: string[] = []): Coverage {
   const { projects } = read<{ projects: Record<string, { path: string }> }>(join(studio, "System/server/projects.json"));
@@ -70,7 +74,7 @@ export function checkCoverage(apps: Scope[], required: Surface[], packages: stri
     if (!surface.id || !surface.directory || !surface.reason?.trim()) problems.push(`The exclusion ${surface.id || surface.directory} needs an id, a directory and a reason.`);
     else if (apps.some(app => app.id === surface.id) || scopes.some(({ roots }) => roots.some(root => within(root, surface.directory)))) problems.push(`${surface.id} (${surface.directory}) is both scanned and excluded.`);
   }
-  const covered = new Set([...apps, ...exceptions].map(surface => surface.id));
+  const covered = new Set([...surfaceIds(apps), ...exceptions.map(surface => surface.id)]);
   for (const id of previous) if (!covered.has(id)) problems.push(`${id} was scanned previously and is now missing without an exclusion.`);
   return { exceptions, problems };
 }

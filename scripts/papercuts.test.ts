@@ -16,8 +16,8 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
-import { checkCoverage } from "./adoption-coverage";
+import { appRoots, projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
+import { checkCoverage, surfaceIds } from "./adoption-coverage";
 import { moduleImports } from "./root-adoption";
 
 test("a fieldset disables the host without overwriting its own state or tab order", () => {
@@ -639,6 +639,17 @@ test("a nested site cannot stand in for the app or an earlier scan", () => {
   const exempt = { ...site, reason: "Offline assets only." };
   assert.deepEqual(checkCoverage([web], [app, site], [], [exempt], [site.id]).problems, []);
   assert.match(checkCoverage([web, library], [app, site], [], [exempt], []).problems.join(), /both scanned and excluded/);
+});
+
+test("one app keeps the source and identity of every module", () => {
+  const app = { id: "editor", name: "Editor", directory: "Editor", roots: ["src"], modules: { gallery: ["gallery/ui", "gallery/index.html"] } };
+  const previous = surfaceIds([app]);
+  const combined = { ...app, roots: appRoots(app) };
+  assert.deepEqual(previous, ["editor", "gallery"]);
+  assert.deepEqual(combined.roots, ["src", "gallery/ui", "gallery/index.html"]);
+  assert.deepEqual(checkCoverage([combined], [], [], [], previous).problems, []);
+  assert.match(checkCoverage([{ ...app, modules: {} }], [], [], [], previous).problems.join(), /gallery was scanned previously/);
+  for (const gallery of [[], ["src"], ["../outside"]]) assert.throws(() => appRoots({ ...app, modules: { gallery } }));
 });
 
 test("shared adoption roots extend a package without replacing its own scope", () => {

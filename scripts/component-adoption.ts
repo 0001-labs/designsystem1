@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { rootConnections, historicalSource, moduleImports } from "./root-adoption";
 import { readIconMap, scanIcons } from "./icon-adoption";
 import { packageFile, packageManifest, packageSource, type SourceManifest } from "./package-provenance";
-import { surfaceCoverage, type ExcludedSurface } from "./adoption-coverage";
+import { surfaceCoverage, surfaceIds, type ExcludedSurface } from "./adoption-coverage";
 import { countLibrarySite, libraryMethod, publishedLibrary } from "./library-provenance";
 import { markdownMethod, markdownScope } from "./markdown-sites";
 import componentCodes from "../shared/component-codes.json";
@@ -20,7 +20,7 @@ const hash = (body: string | Buffer) => createHash("sha256").update(body).digest
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
 export const excluded = /^(?:(?:client|src|web)\/)?ds1\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
-export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; sharedRoots?: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; modules?: AdoptionApp["modules"]; sharedRoots?: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
 export function studioId1(studio: string): Record<string, string> {
   const codes = Object.fromEntries([join(studio, "System/.id"), join(repository, ".id")].flatMap(file => {
     const directory = readDirectory(readFileSync(file, "utf8"));
@@ -32,13 +32,24 @@ export function studioId1(studio: string): Record<string, string> {
   return codes;
 }
 const adoptionConfig = (studio: string) => process.env.ADOPTION_CONFIG ? resolve(process.env.ADOPTION_CONFIG) : join(studio, "System/server/component-adoption.config.json");
+export function appRoots(app: AppSpec): string[] {
+  const groups = [app.roots, ...Object.values(app.modules ?? {})];
+  if (groups.some(group => !Array.isArray(group) || !group.length)) throw new Error("Each app and module needs source roots.");
+  const roots = groups.flat();
+  if (roots.some(path => !path || path.startsWith("/") || path.split("/").includes("..")) || new Set(roots).size !== roots.length) {
+    throw new Error("Invalid or duplicate adoption source root.");
+  }
+  return roots;
+}
+
 export function loadAppSpecs(studio: string, configPath = adoptionConfig(studio)): AppSpec[] {
   const config = JSON.parse(readFileSync(configPath, "utf8")) as { apps: AppSpec[] };
   if (!Array.isArray(config.apps) || !config.apps.length) throw new Error("The studio adoption configuration has no apps.");
-  const ids = new Set<string>();
+  const ids = surfaceIds(config.apps);
+  if (ids.some(id => !id) || new Set(ids).size !== ids.length) throw new Error("Invalid or duplicate adoption app or module id.");
   for (const app of config.apps) {
-    if (!app.id || ids.has(app.id) || !app.name || !app.directory || !app.roots?.length || app.directory.startsWith("/") || app.roots.some(path => path.startsWith("/") || path.split("/").includes(".."))) throw new Error("Invalid or duplicate adoption app scope.");
-    ids.add(app.id);
+    if (!app.name || !app.directory || app.directory.startsWith("/")) throw new Error("Invalid adoption app scope.");
+    app.roots = appRoots(app);
   }
   const inventoryPath = join(studio, "System/server/system-inventory.json");
   const nodes = existsSync(inventoryPath) ? (JSON.parse(readFileSync(inventoryPath, "utf8")) as { nodes: { id: string; version?: string; instructions?: { path: string }[] }[] }).nodes : [];
@@ -1154,6 +1165,7 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
   try {
     const scope = sourceScope(spec);
     app.scope = scope;
+    if (spec.modules) app.modules = spec.modules;
     const shared = scope.slice(spec.roots.length);
     app.commit = git(root, "rev-parse", "HEAD");
     app.dirty = Boolean(git(root, "status", "--porcelain", "--", ".", ...shared));
@@ -1214,6 +1226,9 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
       return copy ? moduleEvidence(copy) : { ...emptyCell(), snapshot: "unverified", current: false, issues: ["No copy of DS1's tooltip script (1-root/tooltips.ts)"] };
     };
     if (!files.length) throw new Error("No web source was found in the configured scope.");
+    for (const [id, paths] of Object.entries(spec.modules ?? {})) {
+      if (!files.some(file => paths.some(path => file === path || file.startsWith(path + "/")))) throw new Error(`No web source was found for module ${id}.`);
+    }
     app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: scope, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
     const roots = rootConnections(root, dsRoot, manifest, direct, installed?.manifest);
     for (const file of sourcePaths.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
@@ -1328,7 +1343,7 @@ export function scanReport(studio = adoptionStudio(), previous: string[] = []): 
     method: [
       "Root counts authored stylesheet connections to Styling, Colours and Fonts, including their local CSS imports. Each foundation sheet is verified against its recorded source; these are connections, not rendered elements or individual token uses.",
       "Names and layers follow the shared DS1 catalogue (Root, Core, Unit and View). Split compatibility uses are included under Button, and Switch uses under Toggle; original source tags remain in drilldowns. Specialist implementation components retain their source names. Internal Spacing handle and Loading are included in this private audit, not the public picker.",
-      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. The scan covers configured web roots. Root connections follow static imports, re-exports and literal dynamic imports, excluding type-only references. Native apps, libraries and film recreations remain outside this report.",
+      "Products and Clients have separate row groups. Deferred products remain measured but are excluded from migration recommendations. Modules share one app row. Each module needs web source and keeps its own paths in the report. Root connections follow static imports, re-exports and literal dynamic imports, excluding type-only references. Native apps, libraries and film recreations remain outside this report.",
       "Counts include tracked web files and new files Git does not ignore. A loop counts once. Unused source can be included.",
       "Markup is read where it is markup: HTML and Astro files, JSX, Lit html templates, strings written into innerHTML, outerHTML, insertAdjacentHTML, React's __html or document.write, and strings that are a whole document. Markup assembled first is followed: a local name's value and later assignments, a function's returned strings, pieces pushed onto an array, and a function another file imports and writes into markup. A plain string or code sample (\"<button>\") is not a site. Markup written into an element created in the same block opens inside it.",
       "A named package constructor counts when its import matches the registered tag and no local definition shares its name.",
@@ -1360,7 +1375,7 @@ export function scanReport(studio = adoptionStudio(), previous: string[] = []): 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const output = resolve(process.env.ADOPTION_OUTPUT ?? ".reports/component-adoption.json");
   const previous: AdoptionReport | undefined = existsSync(output) ? JSON.parse(readFileSync(output, "utf8")) : undefined;
-  const report = scanReport(process.env.ADOPTION_STUDIO_ROOT ?? adoptionStudio(), previous?.apps.map(app => app.id));
+  const report = scanReport(process.env.ADOPTION_STUDIO_ROOT ?? adoptionStudio(), previous ? surfaceIds(previous.apps) : []);
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
   for (const app of report.apps) console.log(`${app.name}: ${app.status}, ${app.files} files, ${Object.values(app.cells).reduce((sum, c) => sum + c.shared + c.styled + c.local + c.unverified, 0)} source sites`);

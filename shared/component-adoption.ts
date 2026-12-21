@@ -47,6 +47,7 @@ export interface AdoptionApp {
   dirty: boolean;
   files: number;
   scope: string[];
+  modules?: Record<string, string[]>;
   snapshotCommit: string | null;
   packageVersion?: string;
   linked?: true;
