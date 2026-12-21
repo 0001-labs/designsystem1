@@ -104,6 +104,16 @@ test("a fieldset disables the host without overwriting its own state or tab orde
   assert.equal(button.getAttribute("tabindex"), "3");
 });
 
+test("range styling requires a native range input and the exact DS1 class", () => {
+  const sites = sourceSites("controls.html", `
+    <input type="range" class="wide ds-range">
+    <input class="ds-range-fake" type="range">
+    <input type="text" class="ds-range">
+    <div role="slider" class="ds-range"></div>
+  `);
+  assert.deepEqual(sites.map(site => site.nativeStyle), ["ds-range", undefined, undefined, undefined]);
+});
+
 test("adoption follows registered package constructors and their native fields", () => {
   const sites = sourceSites("page.ts", `
     import { Menu as Choices, Other } from "@0001-labs/design-system-1/ds1/3-unit/ds-menu";

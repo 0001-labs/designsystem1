@@ -69,7 +69,7 @@ const rowPart = /^ds-row__/;
 const entryFiles = ["1-root/context.css", "1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
 const native: Record<string, string> = { a: "link", button: "button", input: "input", select: "select", textarea: "textarea", p: "text", h1: "text", h2: "text", h3: "text", h4: "text", h5: "text", h6: "text", ul: "list", ol: "list", table: "table", form: "form", dialog: "overlay", details: "accordion", meter: "progress", progress: "progress", kbd: "kbd" };
 export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
-type OpenElement = { tag: string; control?: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
+type OpenElement = { tag: string; type?: string; control?: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
 type Stack = OpenElement[] & { inTag?: boolean; pending?: OpenElement };
 const styleClasses = new Set([...entryFiles, "1-root/text.css"].filter(file => file.endsWith(".css")).flatMap(file => {
   const css = readFileSync(join(repository, "ds1", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -144,8 +144,9 @@ const proseTags = new Set([...textTags, "ul", "ol", "table", "kbd"]);
 export const nativePieces: Record<string, string> = { "ds-field": "form", "ds-avatar": "avatar", "ds-badge": "badge", "ds-icon": "icon", "ds-drop": "file-picker" };
 const nativeColumns: Record<string, string> = { ...nativePieces, "ds-toggle": "toggle", "ds-link": "link" };
 const fieldParts = ["ds-field__label", "ds-field__hint", "ds-field__error"];
-export const definedNativeClasses = new Set([...Object.keys(nativeColumns), ...fieldParts]);
-function nativeStyle(tag: string, className: string): string | undefined {
+export const definedNativeClasses = new Set([...Object.keys(nativeColumns), ...fieldParts, "ds-range"]);
+function nativeStyle(tag: string, className: string, type?: string): string | undefined {
+  if (tag === "input" && type === "range") return className.split(/\s+/).includes("ds-range") ? "ds-range" : undefined;
   const classes = className.split(/\s+/);
   const block = classes.find(name => Object.hasOwn(blockClasses, name));
   if (block) return block;
@@ -317,15 +318,19 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       if (pending?.site && frameSlot(stack.at(-2)?.tag ?? "", pending.tag, markupAttribute(attributes, "slot"))) dropped.add(pending.site);
       if (pending?.tag === "input" && pending.site) {
         const type = markupAttribute(attributes, "type")?.toLowerCase();
+        pending.type ??= type;
         const host = stack.at(-1);
         if (type && host && framedControl(host.tag, "input", host.control, type)) dropped.add(pending.site);
         const kind = inputKind("input", markupAttribute(attributes, "role"), type);
         if (kind) pending.site.controlKind = kind;
-        if (kind === "range") pending.site.tag = rangeTag("input");
+        if (kind === "range") {
+          pending.site.tag = rangeTag("input");
+          pending.site.nativeStyle = nativeStyle("input", pending.className ?? "", pending.type);
+        }
       }
       if (later && pending) {
         pending.className = [pending.className, later].filter(Boolean).join(" ");
-        if (pending.site) pending.site.nativeStyle = nativeStyle(pending.tag, pending.className);
+        if (pending.site) pending.site.nativeStyle = nativeStyle(pending.tag, pending.className, pending.type);
       }
       if (end < 0) return;
       cursor = end + 1;
@@ -359,7 +364,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const prose = /(?:^|\s)data-ds-not-prose(?=[\s=/]|$)/.test(attributes) ? false : /(?:^|\s)data-ds-prose(?=[\s=/]|$)/.test(attributes) ? true : undefined;
       const className = markupAttribute(attributes, "class") ?? /(?:^|\s)class\s*=\s*["']([^"']*)$/.exec(attributes)?.[1] ?? "";
       const specimen = markupFlag(attributes, "data-ds-specimen") || stack.some(open => open.specimen);
-      const open: OpenElement = { tag, prose, className, children: [], ...(specimen ? { specimen } : {}) };
+      const open: OpenElement = { tag, type, prose, className, children: [], ...(specimen ? { specimen } : {}) };
       if (tag === "ds-button") open.control = markupAttribute(attributes, "control");
       parentElement?.children?.push(open);
       stack.pending = stack.inTag ? open : undefined;
@@ -375,7 +380,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const dialogRole = role === "dialog" || role === "alertdialog";
       const column = structureColumn(tag, role);
       const controlKind = inputKind(tag, role, type);
-      const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+      const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
       open.site = site;
       found.push(site);
     }
@@ -773,7 +778,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const navigationPart = owner && jsxAncestors(node).some(element => elementSites.get(element)?.site?.nativeStyle === owner);
       if (fileFrame) claimFileFrame(label.site, fileFrame);
       else if (!sharedFrame && !dialogPart && !wrapper && !navigationPart) {
-        const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className), ...(prose ? { prose } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+        const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(prose ? { prose } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
         elementSites.set(node, { tag, className, site });
         found.push(site);
       }
@@ -798,7 +803,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
           const controlKind = inputKind(arg.text, role, strings.type ?? element?.type);
           const column = structureColumn(arg.text, role);
           const className = [strings.className ?? strings.class, builder?.classParam ? staticClasses(node.arguments[builder.classParam]) : undefined, ...(element?.classes ?? [])].filter(Boolean).join(" ");
-          const style = nativeStyle(arg.text, className);
+          const style = nativeStyle(arg.text, className, strings.type ?? element?.type);
           const at = line(arg.getStart(ast));
           found.push(...tooltipSites(arg.text, at, strings.title ?? element?.title, strings["data-tooltip"] ?? element?.tooltip));
           const label = controlKind === "file-picker" ? elementSites.get(node.parent) : undefined;
@@ -1329,7 +1334,12 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
         if (adapterTags.has(site.tag) || site.nativeStyle === "block-part") continue;
         const viaLibrary = libraryFile?.site(site);
         if (viaLibrary !== undefined) { if (viaLibrary) countLibrarySite(app.cells[viaLibrary.component]!, file, site, library!); continue; }
-        if (site.controlKind === "range") { ((app.gaps ??= {}).range ??= []).push({ file, line: site.line, tag: site.tag, kind: "local" }); continue; }
+        if (site.controlKind === "range") {
+          const styled = site.nativeStyle === "ds-range";
+          const kind = !styled ? "local" : controlsFor("ds-range").snapshot === "verified" ? "styled" : "unverified";
+          ((app.gaps ??= {}).range ??= []).push({ file, line: site.line, tag: site.tag + (styled ? ".ds-range" : ""), kind });
+          continue;
+        }
         if (site.column && !site.nativeStyle) {
           if (site.imported && !dialogs.has(site.imported)) continue;
           const evidence = site.module === "tooltips" ? tooltipScript() : site.imported ? moduleEvidence(dialogs.get(site.imported)!) : undefined;
@@ -1412,7 +1422,7 @@ export function scanReport(studio = adoptionStudio(), previous: string[] = []): 
       "A native button or link inside ds-button needs an explicit slotted control. Checkbox, radio, color and file picker inputs need the matching type. Literal properties assigned to a new DOM element with Object.assign count too.",
       "Native frames of a DS1 site count once, as that site: a heading or paragraph holding only a ds-text, a list whose items hold only ds-row, and data-ds-overlay parts inside ds-overlay or dialog.ds-overlay. A form around DS1 controls stays a local Form lead: DS1 has ds-form, and no DS1 sheet draws a native form.",
       "Tooltip counts each literal, non-empty title attribute as local (not on abbr, iframe or head elements, nor on React components, where title is a prop) and each data-tooltip as DS1, verified through the copied tooltip script (1-root/tooltips.ts). Accordion counts each native details once. Overlay counts the browser's alert, confirm and prompt, called globally or on window, as local; DS1's own, imported by name from its feedback module, count as DS1 once that copy and its imports are verified. Table counts a literal table or grid role on an element that is not a table. Attribute values set by an expression are not inferred.",
-      "DS1 has no range control: range inputs and slider roles are kept out of Input and listed as a known gap in the app record. Custom elements defined in a copied shared folder (signIn/, vendor/) are listed as shared parts, with the Sync 1 lock source when it verifies the copy, not as product-local elements.",
+      "Range inputs and slider roles are tracked separately from Input. Only native range inputs with a verified .ds-range style count as styled. Custom elements defined in a copied shared folder (signIn/, vendor/) are listed as shared parts, with the Sync 1 lock source when it verifies the copy, not as product-local elements.",
       "DS1 means the component and its imported dependencies match a recorded DS1 Git revision. An older verified snapshot still counts as DS1; the detail view shows whether it matches today's source. Modified or unverifiable DS1 is counted separately.",
       "DS1 styles counts native controls with literal ds-button, ds-switch, ds-input, ds-textarea, ds-select, ds-checkbox, ds-radio or ds-overlay classes and verified shared control styles: from a component manifest, or for a product that copies only the tokens and controls.css, from its sync.lock.json (the files match the lock and the lock matches DS1 at its revision). These are not Lit components. Dynamic class expressions are not inferred.",
       "DS1 styles also counts the pieces controls.css draws on any element: ds-field in Form (with ds-field__label, ds-field__hint and ds-field__error on native text in Text), ds-avatar in Avatar, ds-badge in Badge, ds-icon in Icon and the ds-drop zone in File picker, and a button with ds-toggle in Toggle. Each counts only when the verified copy of controls.css defines its class; an older copy that does not is needs review. A native input type=file directly inside label.ds-drop or label.ds-button is that label's frame: the label counts once as a DS1-styled file picker and the input is not counted again.",
