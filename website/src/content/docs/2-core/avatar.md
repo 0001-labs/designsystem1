@@ -26,6 +26,8 @@ to `var(--ds-type-size-small)` to match a single compact initial.
 <ds-avatar icon="globe" outlined label="Public"></ds-avatar>
 ```
 
+Set `referrerpolicy="no-referrer"` on a photo to pass that policy to its image request. CSS masks follow the page policy.
+
 ## Design examples
 
 <doc-component-example example="avatar-credits"></doc-component-example>

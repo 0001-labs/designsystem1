@@ -24,7 +24,7 @@ A row is one square high. It arranges pieces horizontally with one of three alig
 | `fill` | boolean | false | Pushes content to opposite ends. |
 | `centered` | boolean | false | Centres the group with small gaps. |
 | `end` | boolean | false | Places the group at the end. |
-| `auto` | boolean | false | Takes the content's height instead of one square. |
+| `auto` | boolean | false | Fits the content’s height, including with `fill`, `centered` or `end`. |
 | `stacked` | boolean | false | Stacks the content, each line one square: a tile or a card. |
 | `href` | string | | Makes the whole row one link to this address. |
 | `interactive` | boolean | false | Makes the whole row one button. |

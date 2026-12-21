@@ -12,10 +12,6 @@
 }
 :host([hidden]) { display: none !important; }
 
-:host([auto]) {
-  height: auto;
-}
-
 :host([fill]) {
   justify-content: space-between;
   width: 100%;
@@ -34,6 +30,10 @@
 }
 :host([centered]), :host([end]) {
   gap: var(--ds-row-packed-gap, var(--ds-row-gap, calc(4px * var(--ds-sf))));
+}
+
+:host([auto]) {
+  height: auto;
 }
 
 :host([stacked]) {

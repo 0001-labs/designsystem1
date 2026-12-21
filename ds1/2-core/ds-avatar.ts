@@ -65,6 +65,7 @@ export class Avatar extends LitElement {
     initial: { type: String },
     initials: { type: String },
     src: { type: String },
+    referrerPolicy: { type: String },
     icon: { type: String },
     color: { type: String },
     ink: { type: String },
@@ -83,6 +84,7 @@ export class Avatar extends LitElement {
   declare initial: string | undefined;
   declare initials: "single" | "pair" | undefined;
   declare src: string;
+  declare referrerPolicy: ReferrerPolicy | undefined;
   declare icon: string;
   declare color: string;
   declare ink: string;
@@ -122,7 +124,7 @@ export class Avatar extends LitElement {
     this.inkFrame = 0;
   }
   protected willUpdate(changed: PropertyValues<this>) {
-    if (changed.has("src")) {
+    if (changed.has("src") || changed.has("referrerPolicy")) {
       this.loaded = false;
       this.failed = false;
       const ratio = knownImageRatio(this.src);
@@ -162,7 +164,7 @@ export class Avatar extends LitElement {
     }
   }
   render() {
-    const src = this.src;
+    const { src, referrerPolicy } = this;
     const names = this.initials ? (this.label || "").trim().split(/\s+/).filter(Boolean) : [];
     const first = Array.from(names[0] ?? "")[0] ?? "";
     const last = this.initials === "pair" && names.length > 1 ? Array.from(names[names.length - 1])[0] : "";
@@ -186,15 +188,16 @@ export class Avatar extends LitElement {
       ${
         src && !this.failed
           ? keyed(
-              src,
+              referrerPolicy ? `${referrerPolicy}:${src}` : src,
               html`<img
+                referrerpolicy=${referrerPolicy || nothing}
                 src=${src}
                 alt=""
                 aria-hidden="true"
                 draggable="false"
                 ?data-visible=${this.loaded && !this.mask}
                 @load=${(event: Event) => {
-                  if (this.src === src) {
+                  if (this.src === src && this.referrerPolicy === referrerPolicy) {
                     const image = event.currentTarget as HTMLImageElement;
                     const ratio = rememberImageRatio(src, image.naturalWidth, image.naturalHeight);
                     if (ratio) this.style.setProperty("--ds-avatar-intrinsic-ratio", ratio);
@@ -202,7 +205,7 @@ export class Avatar extends LitElement {
                   }
                 }}
                 @error=${() => {
-                  if (this.src === src) {
+                  if (this.src === src && this.referrerPolicy === referrerPolicy) {
                     this.failed = true;
                     this.loaded = false;
                   }

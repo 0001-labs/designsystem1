@@ -25,6 +25,9 @@ const cases = extract(state => {
   for (const id of ["negative-places", "many-places", "not-a-number"]) {
     if (!(inner(`#${id}`, "input") as HTMLInputElement | null)?.value) failing.push(`ds-number#${id} shows no value`);
   }
+  const row = one("#wrapping");
+  if (!row || row.offsetHeight < (one("#wrapping span")?.offsetHeight ?? Infinity)) failing.push("an aligned auto row must fit both lines");
+  if (inner("#photo", "img")?.getAttribute("referrerpolicy") !== "no-referrer") failing.push("avatar photos must use the supplied referrer policy");
   const filter = inner("#filter", "button");
   const disclosure = inner("#disclosure", "button");
   if (document.body.dataset.wasPressed !== "true" || filter?.getAttribute("aria-pressed") !== "false" || filter.hasAttribute("aria-expanded")) failing.push("a toggle row must report both pressed states without expanding");
