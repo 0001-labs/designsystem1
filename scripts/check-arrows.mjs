@@ -52,12 +52,17 @@ export function checkStacks(file, source) {
   if (file.endsWith('/mailkit/index.ts')) check(0, 'font-family', text.match(/export const font = "([^"]+)"/)?.[1] ?? '');
 }
 
-export function checkBuiltArrows(css, bytes) {
+export function checkBuiltFace(css, bytes) {
   const definitions = arrowFaces(css);
   assert.equal(definitions.length, 1, 'Expected one Inter Arrows face in the built CSS');
   const ranges = checkFace(definitions[0]).map(block => block.slice(2).split('-').map(hex => parseInt(hex, 16)));
   const data = definitions[0].match(/src:\s*url\(["']?data:font\/woff2;base64,([\w+/=]+)/)?.[1];
   assert.equal(data, bytes.toString('base64'), 'The CSS must embed the packaged Inter subset');
+  return ranges;
+}
+
+export function checkBuiltArrows(css, bytes) {
+  const ranges = checkBuiltFace(css, bytes);
   for (const [name, face] of [['compressed', 'GT-America-Compressed-Regular'], ['canon', 'GT-Canon-M-Standard-Medium']]) {
     const value = css.match(new RegExp(`--ds-typeface-${name}:\\s*([^;}]+)`))?.[1];
     assert.ok(value, `Missing ${name} stack`);

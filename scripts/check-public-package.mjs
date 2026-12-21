@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { build as viteBuild } from 'vite';
 import { checkPageGrid } from './check-page-grid.mjs';
-import { checkBuiltArrows } from './check-arrows.mjs';
+import { checkBuiltArrows, checkBuiltFace } from './check-arrows.mjs';
 import { publicModules } from './public-modules.mjs';
 execFileSync(process.execPath, ['scripts/fonts/embed-arrows.mjs', '--check'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'scripts/check-autoload.test.mjs'], { stdio: 'inherit' });
@@ -119,6 +119,19 @@ try {
   assert.strictEqual(icons, (await import(pathToFileURL(installedFile(chunk)).href)).icons, 'Two copies of the deferred icon table');
   assert.deepEqual(icons, (await import(pathToFileURL(resolve(iconModule)).href)).icons, 'Deferred icon data changed in the package');
 
+  const subset = readFileSync(join(installed, 'ds1/1-root/fonts/Inter-Arrows.woff2'));
+  const portable = await import(pathToFileURL(join(installed, 'dist/1-root/portable.js')).href);
+  checkBuiltFace(portable.page, subset);
+  assert.match(portable.page, /--ds-typeface-regular:\s*["']?Inter Arrows/);
+  assert.match(portable.controls, /\.ds-button:focus-visible/);
+  assert.match(portable.controls, /\.ds-input/);
+  assert.match(portable.controls, /\.ds-select/);
+  assert.match(portable.table, /\.ds-table-scroll/);
+  assert.match(portable.header, /\.ds-header__brand/);
+  for (const sheet of Object.values(portable)) {
+    assert.doesNotMatch(sheet, /@import|url\((?!["']?data:)|<\/style/i, 'Static pages must work offline');
+  }
+
   const modules = publicModules('ds1');
   for (const module of modules) {
     for (const file of [`${module}.js`, `${module}.d.ts`]) {
@@ -162,7 +175,6 @@ try {
     writeFileSync(join(consumer, `${name}.ts`), imports.map(path => `import '@0001-labs/design-system-1${path ? `/${path}` : ''}';`).join('\n'));
     const result = await build({ absWorkingDir: consumer, entryPoints: [`${name}.ts`], bundle: true, write: false, metafile: true, format: 'esm', outdir: 'out', external: ['lit', 'lit/*', '@lit-labs/signals'], loader: { '.woff': 'file', '.woff2': 'file', '.svg': 'file' } });
     if (name === 'button') {
-      const subset = readFileSync(join(installed, 'ds1/1-root/fonts/Inter-Arrows.woff2'));
       checkBuiltArrows(result.outputFiles.find(file => file.path.endsWith('.css')).text, subset);
       if (!subset.equals(readFileSync(join(installed, 'native/apple/Sources/DS1/Resources/Fonts/Inter-Arrows.woff2')))) throw new Error('Swift and web arrow fonts differ');
     }

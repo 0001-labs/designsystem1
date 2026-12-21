@@ -1,6 +1,7 @@
 import { defineConfig } from "vite-plus";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, posix, relative, resolve } from "path";
+import { portableArrows } from "./scripts/public-fonts.mjs";
 import { filesUnder, publicModuleFiles } from "./scripts/public-modules.mjs";
 
 const isFeedback = process.env.FEEDBACK === "true";
@@ -33,11 +34,20 @@ const plainSheets = {
 
 const modules = defineConfig({
   plugins: [plainSheets],
+  css: {
+    postcss: {
+      plugins: [{
+        postcssPlugin: "ds1-portable-fonts",
+        Declaration: { src(node) { node.value = portableArrows(node.value); } },
+      }],
+    },
+  },
   build: {
     outDir,
     emptyOutDir: false,
     lib: { entry: Object.fromEntries(publicModuleFiles(source).map((file: string) => [file.replace(/\.(ts|js)$/, ""), resolve(source, file)])), formats: ["es"] },
     minify: false,
+    cssMinify: "esbuild",
     target: "es2020",
     rolldownOptions: {
       external: [/^lit(\/|$)/, /^@lit-labs\//],
