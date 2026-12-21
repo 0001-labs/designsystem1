@@ -16,7 +16,7 @@ import { numberingProblems } from "../ds1/check/numbering.js";
 import { numberedLabel } from "../ds1/1-root/constraints/numbering.js";
 import { typographyProblems, weightProblems } from "../ds1/check/typography.js";
 import { foundationTokenIssue } from "../ds1/1-root/foundation";
-import { projectReader, sourceSites } from "./component-adoption";
+import { projectReader, sourceScope, sourceSites, verifySharedImports } from "./component-adoption";
 import { moduleImports } from "./root-adoption";
 
 test("a fieldset disables the host without overwriting its own state or tab order", () => {
@@ -621,4 +621,25 @@ test("a missing viewport measurement cannot pass", async () => {
   });
   assert.equal(results[0]?.error, undefined);
   assert.ok(results[1]?.error);
+});
+
+test("shared adoption roots extend a package without replacing its own scope", () => {
+  const site = { id: "site", name: "Site", directory: "sites/store", roots: ["entry.ts"], source: "package" as const };
+  assert.deepEqual(sourceScope({ ...site, sharedRoots: ["common/widgets"] }), ["entry.ts", "../../common/widgets"]);
+  assert.deepEqual(sourceScope(site), ["entry.ts"]);
+  for (const path of ["/etc", "../other", "sites", "sites/store/extra", "shared/*", "shared/../other"]) {
+    assert.throws(() => sourceScope({ ...site, sharedRoots: [path] }));
+  }
+  assert.throws(() => sourceScope({ ...site, source: "direct", sharedRoots: ["common"] }));
+});
+
+test("only a live import of a scanned shared file admits the additional source", () => {
+  const check = (source: string) => verifySharedImports(["../common"], new Map([
+    ["entry.ts", source],
+    ["../common/field.ts", "export class Field {}"],
+  ]));
+  check('import "../common/field.ts"');
+  assert.throws(() => check('import type { Field } from "../common/field.ts"'));
+  assert.throws(() => check('const example = `import "../common/field.ts"`'));
+  assert.throws(() => check('import "../common/missing.ts"'));
 });

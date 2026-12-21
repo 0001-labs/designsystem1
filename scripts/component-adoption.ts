@@ -6,7 +6,7 @@ import { basename, dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { createRequire } from "node:module";
-import { rootConnections, historicalSource } from "./root-adoption";
+import { rootConnections, historicalSource, moduleImports } from "./root-adoption";
 import { readIconMap, scanIcons } from "./icon-adoption";
 import { packageFile, packageManifest, packageSource, type SourceManifest } from "./package-provenance";
 import { surfaceCoverage, type ExcludedSurface } from "./adoption-coverage";
@@ -20,7 +20,7 @@ const hash = (body: string | Buffer) => createHash("sha256").update(body).digest
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20_000_000 }).trim();
 export const excluded = /^(?:(?:client|src|web)\/)?ds1\/|(?:^|\/)(?:vendor|signIn|_generated|generated|node_modules|dist|__surface|design-lab|designLab|dev|experiments|previews|__tests__|tests|test|fixtures)(?:\/|$)|(?:\.test|\.spec|\.stories|\.d)\.[^.]+$/i;
 
-export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
+export interface AppSpec { id1?: string; version?: string; id: string; name: string; directory: string; roots: string[]; sharedRoots?: string[]; manifest?: string; source?: "direct" | "package"; group?: "Products" | "Clients"; excludes?: string[]; migration?: "deferred"; migrationReason?: string }
 export function studioId1(studio: string): Record<string, string> {
   const codes = Object.fromEntries([join(studio, "System/.id"), join(repository, ".id")].flatMap(file => {
     const directory = readDirectory(readFileSync(file, "utf8"));
@@ -1120,12 +1120,43 @@ const ds1Icons = (dsRoot: string) => readIconMap(join(dsRoot, "ds1/2-core/genera
 
 const liveBaseLink = /href=["'][^"']*\/ds1\/base\/latest\.css["']/;
 
+export function sourceScope(spec: AppSpec): string[] {
+  const scope = [...spec.roots];
+  for (const path of spec.sharedRoots ?? []) {
+    if (spec.source !== "package" || !/^[\w .-]+(?:\/[\w .-]+)*$/.test(path) || path.split("/").some(part => part === "." || part === "..")) {
+      throw new Error("Shared source must be a studio-relative path for an installed package.");
+    }
+    const source = relative(spec.directory, path);
+    if (!source.startsWith("../") || source === ".." || source.endsWith("/..")) throw new Error("Shared source must be outside the app.");
+    scope.push(source);
+  }
+  return scope;
+}
+
+export function verifySharedImports(shared: string[], sources: ReadonlyMap<string, string>): void {
+  const missing = new Set(shared);
+  for (const [file, source] of sources) {
+    if (file.startsWith("../") || !/\.[cm]?[jt]sx?$/.test(file)) continue;
+    for (const { address } of moduleImports(file, source)) {
+      if (!address.startsWith(".")) continue;
+      const target = posix.join(dirname(file), address);
+      if (!sources.has(target)) continue;
+      for (const path of missing) if (target.startsWith(path + "/")) missing.delete(path);
+    }
+    if (!missing.size) return;
+  }
+  throw new Error(`No direct source import from ${[...missing].join(", ")}.`);
+}
+
 export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): AdoptionApp {
   const root = join(studio, spec.directory);
   const app: AdoptionApp = { id: spec.id, name: spec.name, version: spec.version, status: "unavailable", commit: null, dirty: false, files: 0, scope: spec.roots, snapshotCommit: null, cells: {}, otherCustomElements: {}, group: spec.group ?? "Products", ...(spec.migration ? { migration: spec.migration, migrationReason: spec.migrationReason } : {}) };
   try {
+    const scope = sourceScope(spec);
+    app.scope = scope;
+    const shared = scope.slice(spec.roots.length);
     app.commit = git(root, "rev-parse", "HEAD");
-    app.dirty = Boolean(git(root, "status", "--porcelain", "--", "."));
+    app.dirty = Boolean(git(root, "status", "--porcelain", "--", ".", ...shared));
     if (spec.source === "direct" && realpathSync(root) !== realpathSync(dsRoot)) throw new Error("Only Design system 1 itself can be scanned as direct source.");
     const installed = spec.source === "package" ? packageSource(root, dsRoot) : undefined;
     if (installed) {
@@ -1163,8 +1194,8 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
     app.cells = snapshots.cells;
     const markdown = markdownScope(root);
     const library = publishedLibrary(root);
-    const sourcePaths = git(root, "ls-files", "-coz", "--exclude-standard", "--", ...spec.roots).split("\0").filter(Boolean);
-    const missing = spec.roots.filter(source => !existsSync(join(root, source)) || !sourcePaths.some(file => source === "." || file === source || file.startsWith(source + "/")));
+    const sourcePaths = git(root, "ls-files", "-coz", "--exclude-standard", "--", ...scope).split("\0").filter(Boolean);
+    const missing = scope.filter(source => !existsSync(join(root, source)) || !sourcePaths.some(file => source === "." || file === source || file.startsWith(source + "/")));
     if (missing.length) throw new Error(`Configured source not found: ${missing.join(", ")}.`);
     const files = sourcePaths.filter(f => (/\.(tsx?|jsx?|[cm]js|html|astro|php)$/.test(f) || markdown.includes(f)) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)));
     const moduleCells = new Map<string, ComponentCell>();
@@ -1183,12 +1214,13 @@ export function scanApp(spec: AppSpec, studio: string, dsRoot = repository): Ado
       return copy ? moduleEvidence(copy) : { ...emptyCell(), snapshot: "unverified", current: false, issues: ["No copy of DS1's tooltip script (1-root/tooltips.ts)"] };
     };
     if (!files.length) throw new Error("No web source was found in the configured scope.");
-    app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: spec.roots, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
+    app.icons = scanIcons(root, canonical ? undefined : spec.manifest, files, ds1Icons(dsRoot), join(dsRoot, "ds1/x-icon"), { roots: scope, include: file => !excluded.test(file) && !(spec.excludes ?? []).some(prefix => file === prefix || file.startsWith(prefix + "/")) });
     const roots = rootConnections(root, dsRoot, manifest, direct, installed?.manifest);
     for (const file of sourcePaths.filter(f => /\.(css|tsx?|jsx?|[cm]js|html|astro)$/.test(f) && !excluded.test(f) && !(spec.excludes ?? []).some(prefix => f === prefix || f.startsWith(prefix + "/")) && existsSync(join(root, f)))) {
       roots(file, readFileSync(join(root, file), "utf8"), app.cells);
     }
     const sources = new Map(files.map(file => [file, readFileSync(join(root, file), "utf8")]));
+    if (shared.length) verifySharedImports(shared, sources);
     const liveBase = files.filter(file => liveBaseLink.test(sources.get(file)!));
     if (liveBase.length) app.liveBase = liveBase;
     const read = projectReader(root, sources);
