@@ -151,6 +151,32 @@ test("data attributes never get credit for a DS1 class or native role", () => {
   assert.equal(sourceSites("page.html", '<button class=ds-button>Open</button>')[0]?.nativeStyle, "ds-button");
 });
 
+test("imported Lit frames own only the argument they render directly", () => {
+  const read = projectReader("/sample", new Map([
+    ["controls.ts", [
+      'export function face(options, child) { return html`<ds-button .control=${"slotted"}>${child}</ds-button>`; }',
+      'export class Sheet { drawer(close, body) { return html`<ds-overlay @ds-close-request=${close}>${body}</ds-overlay>`; } }',
+      'export function maybe(child) { if (own) return child; return html`<ds-button control="slotted">${child}</ds-button>`; }',
+    ].join("\n")],
+    ["actions.ts", [
+      'import {face as button, maybe} from "./controls";',
+      'button({}, html`<button>Open</button>`);',
+      'button(html`<button>Wrong position</button>`, nothing);',
+      'button({}, html`<div><button>Nested</button></div>`);',
+      'function other(button) { button({}, html`<button>Shadow</button>`); }',
+      'maybe(html`<button>Conditional</button>`);',
+    ].join("\n")],
+    ["page.ts", [
+      'import {Sheet as Base} from "./controls";',
+      'class Page extends Base { render() { return this.drawer(close, html`<dialog><header data-ds-overlay="header">Title</header><button>Own</button></dialog>`); } }',
+      'class Local extends Base { drawer(a,b) {return b;} render() { return this.drawer(close, html`<dialog></dialog>`); } }',
+      'other.drawer(close, html`<dialog></dialog>`);',
+    ].join("\n")],
+  ]));
+  assert.deepEqual(read("actions.ts").sites.filter(s => s.tag === "button").map(s => s.line), [3, 4, 5, 6]);
+  assert.deepEqual(read("page.ts").sites.map(s => [s.tag, s.line]), [["button", 2], ["dialog", 3], ["dialog", 4]]);
+});
+
 test("the matrix records native landmarks and only absorbs real frame slots", () => {
   for (const [tag, role, column] of [["header", "banner", "header"], ["nav", "navigation", "navigation"], ["footer", "contentinfo", "footer"]] as const) {
     const plain = `<${tag} slot="${tag}"></${tag}>`;

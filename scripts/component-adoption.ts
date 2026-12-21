@@ -170,7 +170,18 @@ function registeredTag(binding: { module: string; name: string } | undefined) {
 }
 
 interface Builder { classParam?: number }
-type BuilderLookup = (module: string, name: string) => Builder | undefined;
+type Binding = { builder?: Builder; frame?: ts.FunctionDeclaration | ts.ClassDeclaration };
+type BindingLookup = (module: string, name: string) => Binding | undefined;
+
+function returnedTemplate(fn: ts.FunctionLikeDeclaration) {
+  let body = fn.body;
+  if (body && ts.isBlock(body)) {
+    const first = body.statements[0];
+    if (body.statements.length !== 1 || !first || !ts.isReturnStatement(first)) return;
+    body = first.expression;
+  }
+  if (body && ts.isTaggedTemplateExpression(body) && ts.isIdentifier(body.tag) && body.tag.text === "html" && ts.isTemplateExpression(body.template)) return body.template;
+}
 
 function isDocumentCreate(node: ts.CallExpression) {
   const callee = node.expression;
@@ -222,13 +233,21 @@ function domBuilders(ast: ts.SourceFile, exportsOnly = false) {
 }
 
 export function projectReader(root: string, sources: ReadonlyMap<string, string>) {
-  const exports = new Map<string, Map<string, Builder>>();
+  const exports = new Map<string, Map<string, Binding>>();
   for (const [file, source] of sources) {
-    if (!/\.[cm]?[jt]sx?$/.test(file) || !/\bexport\b/.test(source) || !/\bcreateElement\s*\(\s*[$\w]/.test(source)) continue;
-    for (const [name, builder] of domBuilders(script(file, source), true)) {
-      const modules = exports.get(name) ?? new Map<string, Builder>();
-      modules.set(resolve(root, file), builder);
+    if (!/\.[cm]?[jt]sx?$/.test(file) || !/\bexport\b/.test(source) || !/\bcreateElement\s*\(\s*[$\w]|<ds-/.test(source)) continue;
+    const ast = script(file, source);
+    const register = (name: string, binding: Binding) => {
+      const modules = exports.get(name) ?? new Map<string, Binding>();
+      modules.set(resolve(root, file), binding);
       exports.set(name, modules);
+    };
+    for (const [name, builder] of domBuilders(ast, true)) register(name, { builder });
+    for (const node of ast.statements) {
+      if (!(ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) || !node.name || !node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      if (ts.isClassDeclaration(node) ? node.members.some(m => ts.isMethodDeclaration(m) && returnedTemplate(m)) : returnedTemplate(node)) {
+        register(node.name.text, { frame: node });
+      }
     }
   }
   return (file: string, names?: ReadonlySet<string>) => readSource(file, sources.get(file)!, names, (module, name) => {
@@ -242,7 +261,7 @@ export function projectReader(root: string, sources: ReadonlyMap<string, string>
 export function sourceSites(file: string, source: string, exported?: ReadonlySet<string>): TagSite[] {
   return readSource(file, source, exported).sites;
 }
-export function readSource(file: string, source: string, exported?: ReadonlySet<string>, lookup?: BuilderLookup): { sites: TagSite[]; markupImports: { module: string; name: string }[] } {
+export function readSource(file: string, source: string, exported?: ReadonlySet<string>, lookup?: BindingLookup): { sites: TagSite[]; markupImports: { module: string; name: string }[] } {
   const found: TagSite[] = [];
   const markupImports: { module: string; name: string }[] = [];
   const dropped = new Set<TagSite>();
@@ -361,24 +380,24 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
   };
   findNames(ast);
   const builders = domBuilders(ast);
-  const fromImport = new Map<string, Builder>();
+  const fromImport = new Map<string, Binding>();
   if (lookup) for (const [local, { module, name }] of importSources) {
-    const builder = lookup(module, name);
-    if (builder) fromImport.set(local, builder);
+    const binding = lookup(module, name);
+    if (binding) fromImport.set(local, binding);
   }
   let checker: ts.TypeChecker | undefined;
-  const builderFor = (id: ts.Identifier) => {
-    const importedBuilder = fromImport.get(id.text);
-    if (!importedBuilder) return builders.get(id.text);
-    if (!declared.has(id.text)) return importedBuilder;
+  const bindingFor = (id: ts.Identifier) => {
+    const binding = fromImport.get(id.text);
+    if (!binding || !declared.has(id.text)) return binding;
     if (!checker) {
       const options = { noLib: true, noResolve: true, allowJs: true, types: [] };
       const host = ts.createCompilerHost(options);
       host.getSourceFile = path => path === file ? ast : undefined;
       checker = ts.createProgram([file], options, host).getTypeChecker();
     }
-    return checker.getSymbolAtLocation(id)?.declarations?.some(ts.isImportSpecifier) ? importedBuilder : builders.get(id.text);
+    return checker.getSymbolAtLocation(id)?.declarations?.some(ts.isImportSpecifier) ? binding : undefined;
   };
+  const builderFor = (id: ts.Identifier) => bindingFor(id)?.builder ?? builders.get(id.text);
   type Creation = ts.CallExpression | ts.NewExpression;
   const createdTag = (node: ts.Node): string | undefined => {
     if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && !declared.has(node.expression.text)) return registeredTag(importSources.get(node.expression.text));
@@ -607,28 +626,38 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     return piece + `"${next.expression.text}"`;
   };
   const before = (template: ts.TemplateExpression, span: ts.TemplateSpan) => [template.head, ...template.templateSpans.slice(0, template.templateSpans.indexOf(span)).map(part => part.literal)].map((part, i) => boundAttribute(part.text, template.templateSpans[i])).join("x").replace(/<!--[\s\S]*?-->/g, "");
-  const wrapperStack = (callee: ts.Identifier, index: number, seen: Set<ts.Node>): Stack => {
-    const declaration = declarationOf(callee);
-    const fn = declaration && (ts.isFunctionDeclaration(declaration) ? declaration : ts.isVariableDeclaration(declaration) && declaration.initializer && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer)) ? declaration.initializer : undefined);
-    const parameter = fn?.parameters[index];
-    if (!fn?.body || !parameter || !ts.isIdentifier(parameter.name) || seen.has(fn)) return [];
-    seen.add(fn);
-    const name = parameter.name.text;
-    let found: Stack = [];
-    const visit = (node: ts.Node) => {
-      if (found.length) return;
-      if (ts.isTemplateSpan(node) && ts.isIdentifier(node.expression) && node.expression.text === name && markupStrings.has(node.parent)) found = [...enclosing(node.parent, seen), ...openTags(before(node.parent, node))];
-      else ts.forEachChild(node, visit);
-    };
-    visit(fn.body);
-    return found;
+  const wrapper = (callee: ts.Expression): ts.FunctionLikeDeclaration | undefined => {
+    if (ts.isIdentifier(callee)) {
+      const declaration = declarationOf(callee) ?? bindingFor(callee)?.frame;
+      if (declaration && ts.isFunctionDeclaration(declaration)) return declaration;
+      const value = declaration && ts.isVariableDeclaration(declaration) && declaration.initializer;
+      if (value && (ts.isArrowFunction(value) || ts.isFunctionExpression(value))) return value;
+    }
+    if (!ts.isPropertyAccessExpression(callee) || callee.expression.kind !== ts.SyntaxKind.ThisKeyword) return;
+    const owner = ts.findAncestor(callee, n => ts.isClassLike(n) || ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n));
+    const method = (m: ts.ClassElement) => m.name && ts.isIdentifier(m.name) && m.name.text === callee.name.text;
+    if (!owner || !ts.isClassLike(owner) || owner.members.some(method)) return;
+    const base = owner.heritageClauses?.find(c => c.token === ts.SyntaxKind.ExtendsKeyword)?.types[0]?.expression;
+    const parent = base && ts.isIdentifier(base) && bindingFor(base)?.frame;
+    if (!parent || !ts.isClassDeclaration(parent)) return;
+    const member = parent.members.find(method);
+    return member && ts.isMethodDeclaration(member) ? member : undefined;
   };
-  const enclosing = (template: ts.Node, seen = new Set<ts.Node>()): Stack => {
+  const wrapperStack = (callee: ts.Expression, index: number): Stack => {
+    const fn = wrapper(callee);
+    const param = fn?.parameters[index];
+    if (!fn || !param || !ts.isIdentifier(param.name) || param.dotDotDotToken) return [];
+    const template = returnedTemplate(fn);
+    const name = param.name.text;
+    const spans = template?.templateSpans.filter(s => ts.isIdentifier(s.expression) && s.expression.text === name);
+    return template && spans?.length === 1 ? openTags(before(template, spans[0]!)) : [];
+  };
+  const enclosing = (template: ts.Node): Stack => {
     for (let child: ts.Node = template, node = template.parent; node && !ts.isSourceFile(node); child = node, node = node.parent) {
       if (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node) || ts.isClassLike(node)) return [];
       if (ts.isTemplateSpan(node) && markupStrings.has(node.parent) && node.expression === child) return copyStack(templateStacks.get(node.parent) ?? openTags(before(node.parent, node)));
-      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.arguments.includes(child as ts.Expression)) {
-        const wrapped = wrapperStack(node.expression, node.arguments.indexOf(child as ts.Expression), seen);
+      if (ts.isCallExpression(node) && node.arguments.includes(child as ts.Expression)) {
+        const wrapped = wrapperStack(node.expression, node.arguments.indexOf(child as ts.Expression));
         if (wrapped.length) return wrapped;
       }
     }
