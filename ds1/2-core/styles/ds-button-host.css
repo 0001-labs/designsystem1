@@ -131,6 +131,10 @@
   outline-offset: 1px !important;
 }
 
+:host([control="host"]:is([role="option"], [role="menuitem"]):focus-visible) {
+  outline: none !important;
+}
+
 :host([control="host"]:is([disabled], [aria-disabled="true"])),
 :host([control="slotted"]) ::slotted(:is(button:disabled, a[aria-disabled="true"])) {
   cursor: default !important;

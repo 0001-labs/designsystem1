@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { checkSite, findSitePages } from "../ds1/1-root/constraints/constraint-site";
 import { constraints } from "../ds1/1-root/constraints/constraints";
 import { appFrame } from "../ds1/extensions/viskit/app-frame";
@@ -774,4 +775,9 @@ test("only a live import of a scanned shared file admits the additional source",
   assert.throws(() => check('import type { Field } from "../common/field.ts"'));
   assert.throws(() => check('const example = `import "../common/field.ts"`'));
   assert.throws(() => check('import "../common/missing.ts"'));
+});
+
+test("a focused menu row leaves the ring to its menu", () => {
+  const css = readFileSync("ds1/2-core/styles/ds-button-host.css", "utf8");
+  assert.match(css, /:host\(\[control="host"\]:is\(\[role="option"\], \[role="menuitem"\]\):focus-visible\) \{\s*outline: none !important;/);
 });
