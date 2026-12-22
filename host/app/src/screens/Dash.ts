@@ -14,12 +14,11 @@ import '@0001-labs/design-system-1/ds1/2-core/ds-cycle';
 import { DASH_SECTIONS as sections } from '../../../../shared/dash';
 import '../docs/architecture-document';
 import '@0001-labs/aa/aa.css';
-import './DashFeedback';
 import './DashLive';
 import './dash.css';
 
 type Example = typeof DOC_EXAMPLES[number] & { enabled: boolean };
-const href = (name: string) => name === 'Feedback' ? '/' : `/${name.toLowerCase()}`;
+const href = (name: string) => name === 'Live' ? '/' : `/${name.toLowerCase()}`;
 const source = (file: string) => `https://github.com/0001-labs/Design-system-1/blob/main/${file}`;
 
 export class Dash extends AppElement {
@@ -33,7 +32,7 @@ export class Dash extends AppElement {
   #request?: AbortController;
   #loaded = false;
   #timer?: ReturnType<typeof setInterval>;
-  section = sections.find(name => location.pathname.replace(/\/$/, '') === `/${name.toLowerCase()}`) ?? 'Feedback';
+  section = sections.find(name => location.pathname.replace(/\/$/, '') === `/${name.toLowerCase()}`) ?? 'Live';
   constructor() { super(); this.examples = null; this.report = null; this.error = ''; this.search = ''; this.selected = new URLSearchParams(location.search).get('example'); this.busy = new Set(); }
   override connectedCallback() { super.connectedCallback(); document.title = 'Dash · Design system 1'; window.addEventListener('focus', this.refresh); window.addEventListener('online', this.refresh); this.#timer = setInterval(this.refresh, 60_000); }
   override disconnectedCallback() { this.#request?.abort(); clearInterval(this.#timer); window.removeEventListener('focus', this.refresh); window.removeEventListener('online', this.refresh); super.disconnectedCallback(); }
@@ -116,7 +115,7 @@ export class Dash extends AppElement {
       <div slot="actions" class="system-actions"><ds-button href="https://designsystem1.com/">Documentation</ds-button><ds-cycle type="theme"></ds-cycle></div>
       <ds-sidebar slot="nav" label="Dash" narrow .items=${sections.map(name => ({ id: name, label: name, href: href(name), current: name === this.section }))}></ds-sidebar>
       <div class="system-content"><ds-text literal size="display" role="heading" aria-level="1">${this.section}</ds-text>
-        ${this.section === 'Feedback' ? html`<ds1-dash-feedback></ds1-dash-feedback>` : this.section === 'Live' ? html`<ds1-dash-live></ds1-dash-live>` : this.section === 'Examples' ? this.catalogue() : this.section === 'Constraints' ? this.constraints() : html`<ds1-architecture-document></ds1-architecture-document>`}
+        ${this.section === 'Live' ? html`<ds1-dash-live></ds1-dash-live>` : this.section === 'Examples' ? this.catalogue() : this.section === 'Constraints' ? this.constraints() : html`<ds1-architecture-document></ds1-architecture-document>`}
       </div>
     </ds-app>`;
   }

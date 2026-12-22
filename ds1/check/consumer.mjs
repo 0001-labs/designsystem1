@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, posix } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { shorthandFamily, typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
@@ -47,7 +47,7 @@ function factoryTags() {
   return tags;
 }
 const calcLengths = new Set(`
-  01 025 05 08 1 12 2 4 8 app-bar app-top ask-left ask-start avatar-size bento-inset-bottom
+  01 025 05 08 1 12 2 4 8 app-bar app-top avatar-size bento-inset-bottom
   bento-inset-end bento-inset-start bento-inset-top bento-padding bento-reach bento-unit button-inset
   calendar-day calendar-day-height calendar-mark calendar-week calendar-weekdays card-corner-size
   card-media-height card-padding card-padding-override card-side-padding card-side-padding-override
@@ -137,7 +137,12 @@ const measured = {
 };
 const annotations = count(markup + swift, /\bdata-id1\s*=|\bdataset\.id1\b|\bstatic\s+(?:let\s+)?id1\s*=/g);
 
-const manifest = existsSync(join(root, 'package.json')) ? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) : {};
+const nearestManifest = folder => {
+  const path = join(folder, 'package.json');
+  if (existsSync(path)) return JSON.parse(readFileSync(path, 'utf8'));
+  return existsSync(join(folder, '.git')) || dirname(folder) === folder ? {} : nearestManifest(dirname(folder));
+};
+const manifest = nearestManifest(root);
 const design = '@0001-labs/design-system-1';
 const fields = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
 if (!fields.some(field => Object.hasOwn(manifest[field] ?? {}, design))) failures.push('Declare an exact npm version of ' + design + ' in package.json.');

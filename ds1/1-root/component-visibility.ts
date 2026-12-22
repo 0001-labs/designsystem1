@@ -2,7 +2,6 @@ export type ComponentVisibility = "public" | "extension";
 export const COMPONENT_VISIBILITY: Readonly<Record<string, ComponentVisibility>> = {
   "spacing-handle": "extension",
   "loading": "extension",
-  "ask": "extension",
   "badge": "extension",
   "gap": "extension",
   "composer": "extension",

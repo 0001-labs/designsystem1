@@ -44,14 +44,19 @@ public struct DS1Badge: View {
 }
 
 struct WholeSquares: Layout {
-    let unit: CGFloat
+    let unit: CGFloat?
+    var centered = false
+    private static let roundingRoom: CGFloat = 0.02
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let size = subviews.first?.sizeThatFits(.unspecified) ?? .zero
-        let width = max(unit, (size.width / unit).rounded(.up) * unit)
-        return CGSize(width: proposal.width.map { min($0, width) } ?? width, height: size.height)
+        let size = subviews.first?.sizeThatFits(centered ? proposal : .unspecified) ?? .zero
+        guard let unit, unit > 0 else { return size }
+        let width = max(1, ((size.width - Self.roundingRoom) / unit).rounded(.up)) * unit
+        return CGSize(width: proposal.width.map { max(centered ? size.width : 0, min($0, width)) } ?? width, height: size.height)
     }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         for view in subviews {
+            if centered { view.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(bounds.size)); continue }
             let size = view.sizeThatFits(.unspecified)
             view.place(at: CGPoint(x: bounds.minX, y: bounds.midY - size.height / 2), proposal: ProposedViewSize(width: min(size.width, bounds.width), height: size.height))
         }

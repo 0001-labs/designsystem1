@@ -94,6 +94,17 @@ extension DS1Color {
         return (max(x, y) + 0.05) / (min(x, y) + 0.05)
     }
 
+    public static func ink(on fill: Color, in environment: EnvironmentValues) -> DS1Color {
+        let c = fill.resolve(in: environment)
+        func byte(_ value: Float) -> UInt32 { UInt32((min(1, max(0, value)) * 255).rounded()) }
+        let solid = DS1Color(byte(c.red) << 16 | byte(c.green) << 8 | byte(c.blue), opacity: Double(c.opacity))
+        let dark = environment.colorScheme == .dark
+        if contrast(.onAccent, solid, paper: environment.ds1Paper, dark: dark) >= 4.5 { return .onAccent }
+        let (black, white) = (DS1Color(0x000000), DS1Color(0xffffff))
+        let onWhite = contrast(white, solid, paper: environment.ds1Paper, dark: dark)
+        return onWhite >= 4.5 || onWhite > contrast(black, solid, paper: environment.ds1Paper, dark: dark) ? white : black
+    }
+
     public static func readable(_ preferred: DS1Color, on fills: [DS1Color], paper: DS1Color = .paper, dark: Bool) -> DS1Color? {
         let worst = { (ink: DS1Color) in fills.map { contrast(ink, $0, paper: paper, dark: dark) }.min() ?? .infinity }
         if worst(preferred) >= 4.5 { return preferred }

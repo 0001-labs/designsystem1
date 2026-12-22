@@ -3,7 +3,7 @@ title: AppLike
 description: Optional controls for building applications with Design system 1.
 ---
 
-AppLike adds loading indicators, spacing handles and the Ask face to Design system 1, with the components that one application each needed: Badge, Composer, Container, Form, Gap, Grid, Image, Panel, Token and Token field. It is open source and included in the same package. Import only the components your application uses; the core bundle does not load AppLike.
+AppLike adds loading indicators and spacing handles to Design system 1, with the components that one application each needed: Badge, Composer, Container, Form, Gap, Grid, Image, Panel, Token and Token field. It is open source and included in the same package. Import only the components your application uses; the core bundle does not load AppLike.
 
 ```ts
 import '@0001-labs/design-system-1/extensions/applike/2-core/ds-loading';
@@ -22,10 +22,6 @@ Each component keeps its layer folder under `extensions/applike`: `2-core`, `3-u
 ## Spacing handles
 
 `ds-spacing-handle` and `bindSpacingHandle` provide pointer and keyboard spacing interactions. A drag previews continuously, commits on release, and cancels without saving. The application owns its document and accepted values.
-
-## Ask
-
-`ds-ask` is the shared interaction face. Speech, commands, models, permissions and application data are supplied by the application.
 
 ## Application storage
 

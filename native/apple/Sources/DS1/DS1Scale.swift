@@ -2,9 +2,14 @@ import SwiftUI
 
 public struct DS1Scale: Equatable, Sendable {
     public let factor: CGFloat
-    public var corner: CGFloat = DS1Metrics.radius
+    public var corner: CGFloat = DS1Metrics.radius {
+        didSet { inset = corner > DS1Metrics.radius ? 5 : corner > 0 ? 2.5 : 0.5 }
+    }
+    private var inset: CGFloat = 4
 
     public init(factor: CGFloat) { self.factor = factor }
+
+    mutating func shape(like other: DS1Scale) { corner = other.corner; inset = other.inset }
 
     public static func device(width: CGFloat, pixels: CGFloat? = nil) -> DS1Scale {
         let clamped = min(DS1Metrics.scaleMax, max(DS1Metrics.scaleMin, width / DS1Metrics.scaleBase))
@@ -39,7 +44,8 @@ public struct DS1Scale: Equatable, Sendable {
     public var tracking: CGFloat { DS1Metrics.tracking * factor }
     public var displayTracking: CGFloat { DS1Metrics.displayTracking * factor }
     public var line: CGFloat { DS1Metrics.line }
-    public var radius: CGFloat { corner * factor }
+    public var radius: CGFloat { min(corner * factor, control / 2) }
+    public var buttonInset: CGFloat { inset * factor }
 
     public func wholeSquares(in width: CGFloat) -> CGFloat { max(0, (width / unit).rounded(.down)) * unit }
 }
@@ -57,10 +63,11 @@ extension EnvironmentValues {
 
 public struct DS1Viewport<Content: View>: View {
     @Environment(\.displayScale) private var pixels
-    let corner: CGFloat
+    @Environment(\.ds1Scale) private var outer
+    let corner: CGFloat?
     let content: (GeometryProxy, DS1Scale) -> Content
 
-    public init(corner: CGFloat = DS1Metrics.radius, @ViewBuilder content: @escaping (GeometryProxy, DS1Scale) -> Content) {
+    public init(corner: CGFloat? = nil, @ViewBuilder content: @escaping (GeometryProxy, DS1Scale) -> Content) {
         self.corner = corner
         self.content = content
     }
@@ -79,13 +86,17 @@ public struct DS1Viewport<Content: View>: View {
         #else
         var scale = DS1Scale.device(width: width, pixels: pixels)
         #endif
-        scale.corner = corner
+        scale.shape(like: outer)
+        if let corner { scale.corner = corner }
         return scale
     }
 }
 
 extension View {
-    public func ds1Scaled(corner: CGFloat = DS1Metrics.radius) -> some View {
+    public func ds1Scaled(corner: CGFloat? = nil) -> some View {
         DS1Viewport(corner: corner) { _, _ in self }
+    }
+    public func ds1Corner(_ corner: CGFloat) -> some View {
+        transformEnvironment(\.ds1Scale) { $0.corner = corner }
     }
 }

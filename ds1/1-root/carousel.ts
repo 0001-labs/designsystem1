@@ -1,3 +1,5 @@
+import { isHTMLElement } from "./light-dom";
+
 export type CarouselWord = "Carousel" | "Slide" | "Slides" | "Slide {index}" | "{index} of {count}" | "Previous slide" | "Next slide" | "Pause" | "Play";
 
 export interface CarouselDriveOptions {
@@ -181,7 +183,7 @@ export function bleedRoom(element: HTMLElement): { before: number; after: number
 
 export function driveCarousel(block: HTMLElement, track: HTMLElement, holder: HTMLElement, options: CarouselDriveOptions = {}): CarouselDrive {
   const stops: (() => void)[] = [];
-  const slides = () => [...holder.children].filter((child): child is HTMLElement => child instanceof HTMLElement && !child.hasAttribute("slot"));
+  const slides = () => [...holder.children].filter((child): child is HTMLElement => isHTMLElement(child) && !child.hasAttribute("slot"));
   const originals = () => slides().filter((slide) => !isCopy(slide));
 
   const bleed = options.bleed ?? "none";
@@ -262,7 +264,7 @@ export function driveCarousel(block: HTMLElement, track: HTMLElement, holder: HT
     const all = slides();
     const target = all[atStart() + towards];
     if (target) scrollToSlide(track, target, true);
-    else if (!looping && towards === 1 && options.autoplay) scrollToSlide(track, all[0], true);
+    else if (all[0] && !looping && towards === 1 && options.autoplay) scrollToSlide(track, all[0], true);
   };
 
   let paused = false;
@@ -434,7 +436,7 @@ export function startCarousel(element: HTMLElement, options: StartCarouselOption
   status.setAttribute("aria-live", "polite");
   status.setAttribute("aria-atomic", "true");
 
-  const slides = () => [...track.children].filter((child): child is HTMLElement => child instanceof HTMLElement && !isCopy(child));
+  const slides = () => [...track.children].filter((child): child is HTMLElement => isHTMLElement(child) && !isCopy(child));
   let current = 0;
   let pending: number | undefined;
   let settle: ReturnType<typeof setTimeout> | undefined;

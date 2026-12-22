@@ -54,6 +54,7 @@
   --ds-text-color-muted: light-dark(#5f5f5f, #cacaca);
   --ds-title-color: light-dark(#6e6e6e, #9a9a9a);
   --ds-danger-color: light-dark(var(--ds-red-for-blood), var(--ds-tuned-red));
+  --ds-danger-color-on-fill: light-dark(color-mix(in srgb, var(--ds-danger-color) 90%, black), color-mix(in srgb, var(--ds-danger-color) 72%, white));
   --ds-warning-color: light-dark(#4c3f1a, var(--ds-orange));
   --ds-success-color: light-dark(color-mix(in oklab, var(--ds-apple-green) 30%, var(--ds-black)), var(--ds-apple-green));
   --ds-border-color: light-dark(#d8d8d8, #3d3d3d);

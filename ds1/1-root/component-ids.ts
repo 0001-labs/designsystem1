@@ -4,7 +4,6 @@ export const componentIds: Readonly<Record<string, string>> = {
   'ds-app': 'DS coRgty',
   'ds-app-chrome': 'DS couLkM',
   'ds-app-switch': 'DS coFkjx',
-  'ds-ask': 'DS coRYte',
   'ds-avatar': 'DS coLHur',
   'ds-avatar-group': 'DS coTgVM',
   'ds-badge': 'DS coLtxw',

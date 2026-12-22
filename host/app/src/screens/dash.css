@@ -15,8 +15,8 @@
 .system-results .ds-table-scroll { overflow-x: auto; }
 @media (max-width: 1100px) { .system-examples { --ds-bento-columns: 2; } }
 @media (max-width: 600px) { .system-examples { --ds-bento-columns: 1; } .system-rule code { overflow-wrap: anywhere; } }
-.dash-feedback { display: flex; flex-direction: column; gap: var(--ds-unit); min-width: 0; }
-.dash-feedback > .system-line { justify-content: space-between; align-items: center; }
+.dash-live { display: flex; flex-direction: column; gap: var(--ds-unit); min-width: 0; }
+.dash-live > .system-line { justify-content: space-between; align-items: center; }
 .dash-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(8 * var(--ds-unit)), 1fr)); gap: var(--ds-unit); }
-.dash-feedback .ds-table-scroll { overflow-x: auto; }
+.dash-live .ds-table-scroll { overflow-x: auto; }
 .dash-live-tags { display: flex; flex-wrap: wrap; gap: calc(var(--ds-unit) / 4); }

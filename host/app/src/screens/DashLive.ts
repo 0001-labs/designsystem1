@@ -36,7 +36,7 @@ export class DashLive extends AppElement {
   }
   lag(behind: number | null) { return behind === null ? html`<ds-text literal tone="muted">Unknown</ds-text>` : behind ? html`<ds-text literal tone=${behind > 3 ? 'danger' : 'warning'}>${behind} behind</ds-text>` : html`<ds-text literal>Latest</ds-text>`; }
   override render() {
-    return html`<div class="dash-feedback">
+    return html`<div class="dash-live">
       ${this.error ? html`<ds-text literal tone="danger" wrap role="alert">${this.error}</ds-text>${button('Try again', () => void this.load())}` : !this.live ? html`<ds-text literal role="status">Reading live use…</ds-text>` : this.figures(this.live)}
     </div>`;
   }

@@ -54,6 +54,14 @@ final class Catalogue: XCTestCase {
             Piece("empty") { DS1Empty(heading: "Nothing yet", text: "Add the first one.") },
             Piece("loading", squares: false) { DS1Loading() },
             Piece("menu", squares: false) { DS1Menu { DS1MenuLabel("Sort"); DS1MenuItem("Name", selected: true) {}; DS1MenuSeparator(); DS1MenuItem("Delete", danger: true) {} } },
+            Piece("accent buttons") {
+                HStack(spacing: 8) {
+                    Button("Save") {}.buttonStyle(.ds1(.primary, accent: DS1Color.sharp.color))
+                    Button {} label: { DS1Icon(.star, size: .large) }.buttonStyle(.ds1Icon(.primary, accent: DS1Color.yellow.color, alignment: .bottom))
+                }
+            },
+            Piece("clipped button") { Button("A label that is wider than its place") {}.buttonStyle(.ds1(.secondary)).frame(width: 120, alignment: .leading) },
+            Piece("context", squares: false) { DS1ContextPanel([.item(DS1ContextItem("Move to Doing") {}), .item(DS1ContextItem("Star", icon: .star) {}), .separator, .item(DS1ContextItem("Delete", icon: .delete, danger: true) {})], close: {}) },
             Piece("overlay", squares: false) { DS1OverlayBox(title: "Rename", description: "Choose a new name.", onClose: {}) { DS1Field(text: .constant("Ada")) } footer: { Button("Save") {}.buttonStyle(.ds1(.primary)) } },
             Piece("accordion") { DS1Accordion("Details", isOpen: .constant(true)) { DS1LineText("Inside") } },
             Piece("sidebar") { DS1Sidebar([DS1SidebarItem(id: "a", label: "Inbox", current: true), DS1SidebarItem(id: "b", label: "Later", depth: 1)]) { _ in } },
@@ -87,6 +95,21 @@ final class Catalogue: XCTestCase {
                 }
             }
         }
+    }
+
+    func testInkReadsOnEveryAccent() {
+        for dark in [false, true] {
+            var environment = EnvironmentValues()
+            environment.colorScheme = dark ? .dark : .light
+            for accent in [DS1Color.sharp, .apple, .yellow, .tuned600, .pink, .fill, DS1Color(0x000000), DS1Color(0xffffff)] {
+                XCTAssertGreaterThanOrEqual(DS1Color.contrast(DS1Color.ink(on: accent.color, in: environment), accent, dark: dark), 4.5)
+            }
+        }
+    }
+
+    func testMenuDropsEmptySections() {
+        let item = DS1ContextEntry.item(DS1ContextItem("One") {})
+        XCTAssertEqual(DS1ContextEntry.sections([.separator, item, .separator, .separator, item, .separator]).map(\.count), [1, 1])
     }
 
     func testEveryPieceRendersAtDesktopAndPhoneScale() throws {

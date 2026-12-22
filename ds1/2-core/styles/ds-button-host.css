@@ -187,6 +187,11 @@
   --ds-button-color: var(--ds-danger-color, var(--ds-tuned-red));
 }
 
+:host([control="host"][danger][secondary]),
+:host([control="slotted"][danger][secondary]) {
+  --ds-button-color: var(--ds-danger-color-on-fill);
+}
+
 :host([hidden]) { display: none !important; }
 
 :host([menu-item]) {

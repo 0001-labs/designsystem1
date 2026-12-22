@@ -43,7 +43,7 @@ Every public piece of the web library has a native counterpart with the same nam
 | Theme, scale, preferences | `.ds1Theme()`, `.ds1Scaled()`, `DS1Preferences` |
 | `ds-text` | `DS1LineText`, `DS1Figures` |
 | `ds-icon` | `DS1Icon` |
-| `ds-button`, icon button, danger | `DS1ButtonStyle` (`.buttonStyle(.ds1(.primary))`), `DS1IconButton`, `DS1DangerButton` |
+| `ds-button`, icon button, danger | `DS1ButtonStyle` (`.buttonStyle(.ds1(.primary))`, or `.ds1(.primary, accent:)` for a person's own colour, with readable ink), `.ds1Icon(_:)`, `DS1IconButton`, `DS1DangerButton` |
 | `ds-button split` | `DS1SplitButton` |
 | `ds-input`, `multiline` | `DS1Field` (`rows:`), `DS1FieldStyle` |
 | `ds-checkbox`, `ds-radio`, choice tiles | `DS1CheckboxStyle`, `DS1Checkbox`, `DS1Radio`, `DS1Choice` |
@@ -59,7 +59,7 @@ Every public piece of the web library has a native counterpart with the same nam
 | `toast()` and its stack | `DS1Toast`, `DS1ToastHost` |
 | `ds-overlay`, `alert`, `confirm`, `prompt` | `DS1OverlayBox`, `.ds1Overlay`, `DS1Overlays` |
 | `ds-select`, a menu from a button | `DS1Menu`, `DS1MenuItem` (floating menus are the system's) |
-| `ds-context` | the system's context menu (`.contextMenu`) |
+| `ds-context` | `.ds1ContextMenu`, `DS1ContextButton`, `DS1ContextItem`, with `.ds1ContextHost()` once at the root (iPhone and iPad); on a Mac the system's `.contextMenu` |
 | `ds-accordion`, `ds-list`, `ds-panel` | `DS1Accordion`, `DS1List`, `DS1Panel` |
 | `ds-sidebar`, `ds-table`, `ds-token-field` | `DS1Sidebar`, `DS1Table`, `DS1TokenField` |
 | `ds-view` and its layouts, tiles | `DS1View`, `DS1ViewLayout`, `DS1Tiles` |
@@ -71,7 +71,7 @@ Left out on purpose: the 2-core card (off the system: no boxes around content), 
 
 ## What stays native
 
-The package gives native controls Design system 1's measures and colours rather than redrawing the platform. Navigation, sheets, text selection, keyboards, pickers for files and colours, and accessibility come from SwiftUI. On Apple platforms, floating menus and a select's options are the system's own menus.
+The package gives native controls Design system 1's measures and colours rather than redrawing the platform. Navigation, sheets, text selection, keyboards, pickers for files and colours, and accessibility come from SwiftUI. On Apple platforms, a select's options are the system's own menu, and so are floating menus on a Mac. On iPhone and iPad a press-and-hold menu is `.ds1ContextMenu`, drawn as `ds-context`.
 
 ## Checks
 

@@ -166,6 +166,32 @@ export function* textSamples(root: ParentNode, style: (e: Element) => CSSStyleDe
   yield* visit(root as Node);
 }
 
+type PseudoPaint = { fill: RGBA; solid: boolean; left: number; top: number; right: number; bottom: number };
+
+function pseudoPaints(host: Element, style: (e: Element) => CSSStyleDeclaration, read: (value: string) => RGBA | null): PseudoPaint[] {
+  return ['::before', '::after'].flatMap(pseudo => {
+    const s = styleOf(host, pseudo);
+    if (s.content === 'none' || s.content === 'normal' || s.display === 'none' || s.visibility !== 'visible') return [];
+    if (s.position !== 'absolute' && s.position !== 'fixed') return [];
+    const colour = read(s.backgroundColor);
+    const image = Boolean(s.backgroundImage) && s.backgroundImage !== 'none';
+    const alpha = (colour?.[3] ?? 0) * Number(s.opacity);
+    if (Number(s.opacity) === 0 || (!image && alpha === 0)) return [];
+    let container: Element | null = s.position === 'fixed' ? null : host;
+    while (container && style(container).position === 'static' && style(container).transform === 'none') container = paintedParent(container);
+    const origin = container?.getBoundingClientRect();
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    const outside = s.boxSizing === 'border-box' ? [0, 0] : [px(s.paddingLeft) + px(s.paddingRight), px(s.paddingTop) + px(s.paddingBottom)];
+    const left = (origin?.left ?? 0) + (container?.clientLeft ?? 0) + px(s.left) + px(s.marginLeft);
+    const top = (origin?.top ?? 0) + (container?.clientTop ?? 0) + px(s.top) + px(s.marginTop);
+    return [{
+      fill: [...(colour ?? clear).slice(0, 3), alpha] as RGBA,
+      solid: !image && s.transform === 'none',
+      left, top, right: left + px(s.width) + outside[0]!, bottom: top + px(s.height) + outside[1]!,
+    }];
+  });
+}
+
 export type TextContrastResult = { element: Element; text: string; ratio?: number; reason?: string; foreground?: string; background?: string };
 const rgbLabel = (c: RGBA) => `rgb(${c.slice(0, 3).map(v => Math.round(v * 255)).join(', ')})`;
 
@@ -174,15 +200,19 @@ export function* scanTextContrast(root: ParentNode): Generator<TextContrastResul
   const read = colorReader(document);
   const styles = new Map<Element, CSSStyleDeclaration>();
   const style = (e: Element) => { if (!styles.has(e)) styles.set(e, styleOf(e)); return styles.get(e)!; };
+  const paints = new Map<Element, PseudoPaint[]>();
+  const paintsOf = (e: Element) => { if (!paints.has(e)) paints.set(e, pseudoPaints(e, style, read)); return paints.get(e)!; };
   function measure({ element, text, pseudo, paintElement = element }: TextSample): TextContrastResult | undefined {
     const result: TextContrastResult = { element, text: text.replace(/\s+/g, ' ').slice(0, 60) };
     const inkStyle = pseudo ? styleOf(element, pseudo) : style(paintElement);
     let foreground = read(inkStyle.getPropertyValue('-webkit-text-fill-color') || inkStyle.color);
     let background: RGBA = [...clear];
     if (!foreground) return { ...result, reason: 'The rendered text colour could not be resolved.' };
-    const chain: CSSStyleDeclaration[] = [];
-    if (pseudo) chain.push(inkStyle);
-    for (let p: Element | null = paintElement; p; p = paintedParent(p)) chain.push(style(p));
+    const layers: { s: CSSStyleDeclaration; host?: Element }[] = [];
+    if (pseudo) layers.push({ s: inkStyle });
+    for (let p: Element | null = paintElement; p; p = paintedParent(p)) layers.push({ s: style(p), host: p });
+    const chain = layers.map(layer => layer.s);
+    const box = element.getBoundingClientRect();
     if (Number(inkStyle.opacity) === 0) return;
     for (let p: Element | null = paintElement; p; p = paintedParent(p)) if (fading(p)) return;
     if (foreground[3] === 0) {
@@ -191,7 +221,14 @@ export function* scanTextContrast(root: ParentNode): Generator<TextContrastResul
         || chain.some(s => (s.backgroundClip.includes('text') || s.getPropertyValue('-webkit-background-clip').includes('text')) && (s.backgroundImage !== 'none' || (read(s.backgroundColor)?.[3] ?? 0) > 0));
       return otherPaint ? { ...result, reason: 'Transparent text painted by a shadow, stroke or background needs a visual contrast review.' } : undefined;
     }
-    for (const s of chain) {
+    for (const { s, host } of layers) {
+      if (host && background[3] < 1 && !(pseudo && host === element)) for (const paint of paintsOf(host)) {
+        if (paint.right <= box.left || paint.left >= box.right || paint.bottom <= box.top || paint.top >= box.bottom) continue;
+        const covers = paint.left <= box.left + 1 && paint.right >= box.right - 1 && paint.top <= box.top + 1 && paint.bottom >= box.bottom - 1;
+        if (!paint.solid || !covers) return { ...result, reason: 'Text over a painted pseudo-element needs a visual contrast review.' };
+        foreground = composite(foreground, paint.fill);
+        background = composite(background, paint.fill);
+      }
       if (s.mixBlendMode && s.mixBlendMode !== 'normal' || s.filter && s.filter !== 'none' || s.backdropFilter && s.backdropFilter !== 'none') {
         return { ...result, reason: 'A blend or filter needs a visual contrast review.' };
       }

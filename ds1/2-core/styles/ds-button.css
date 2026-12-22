@@ -117,6 +117,10 @@
   color: var(--ds-danger-color, var(--ds-tuned-red));
 }
 
+:host([danger][secondary]) :is(button, a) {
+  color: var(--ds-danger-color-on-fill);
+}
+
 :is(button:disabled, a[aria-disabled="true"]) {
   cursor: default;
   opacity: 0.5;

@@ -93,7 +93,7 @@ In React, write `<ds-button>` as in HTML and register it in the browser before h
 
 [Form](/extensions/applike/form/) · [Icon](/2-core/icon/) · [Tooltip](/2-core/tooltip/)
 
-Use `danger` for destructive actions: the words are in the danger colour (`--ds-danger-color`) on every face, the default one included, as `.ds-button--danger` draws them on a native button. It can be combined with `secondary`.
+Use `danger` for destructive actions: the words are in the danger colour (`--ds-danger-color`) on every face, the default one included, as `.ds-button--danger` draws them on a native button. It can be combined with `secondary`, where a slightly stronger red (`--ds-danger-color-on-fill`) keeps the words readable on the grey fill.
 
 The native control exposes `::part(control)` for a library’s authored box model. Use the host for margins. The library editor measures the real control and writes opt-in padding, border, corner and gap rules; without these rules, standard button geometry stays unchanged.
 

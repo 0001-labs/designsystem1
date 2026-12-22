@@ -46,7 +46,7 @@ public final class DS1Preferences: ObservableObject {
 private struct DS1Themed: ViewModifier {
     @ObservedObject private var preferences = DS1Preferences.shared
     @ObservedObject private var words = DS1Words.shared
-    let corner: CGFloat
+    let corner: CGFloat?
     let toasts: Bool
     let dialogs: Bool
 
@@ -66,7 +66,7 @@ private struct DS1Themed: ViewModifier {
 }
 
 extension View {
-    public func ds1Theme(corner: CGFloat = DS1Metrics.radius, toasts: Bool = true, dialogs: Bool = true) -> some View {
+    public func ds1Theme(corner: CGFloat? = nil, toasts: Bool = true, dialogs: Bool = true) -> some View {
         modifier(DS1Themed(corner: corner, toasts: toasts, dialogs: dialogs))
     }
 }

@@ -166,7 +166,7 @@ try {
   for (const [name, imports] of Object.entries({
     button: ['ds1/2-core/ds-button', 'styles'],
     sample: browserSpecifiers.map(specifier => specifier.slice('@0001-labs/design-system-1/'.length)),
-    applike: ['extensions/applike/2-core/ds-loading', 'extensions/applike/2-core/ds-spacing-handle', 'extensions/applike/2-core/ds-ask', 'extensions/applike/2-core/ds-badge', 'extensions/applike/3-unit/ds-token-field', 'extensions/applike/4-page/ds-grid'],
+    applike: ['extensions/applike/2-core/ds-loading', 'extensions/applike/2-core/ds-spacing-handle', 'extensions/applike/2-core/ds-badge', 'extensions/applike/3-unit/ds-token-field', 'extensions/applike/4-page/ds-grid'],
     chat: ['extensions/applike/mcp-surface'],
     viskit: ['extensions/viskit'],
     mailkit: ['extensions/mailkit'],

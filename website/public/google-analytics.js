@@ -89,7 +89,7 @@
     return settings.pages.includes(segment) ? segment : null;
   }
 
-  async function track() {
+  function track() {
     const page = publicPage();
     const enabled = page !== null && allowed();
     if (started && window[disableKey] === enabled) {
@@ -104,8 +104,8 @@
     }
     if (!classify || location.pathname === previousPage) return;
     const path = location.pathname;
-    const traffic = await (audience ??= classify(document.cookie.split("; ").includes("ds1-owner=1")));
-    if (!traffic || path !== location.pathname || path === previousPage || !allowed()) return;
+    const traffic = audience ??= classify(document.cookie.split("; ").includes("ds1-owner=1"));
+    if (!traffic) return;
     window.dataLayer ||= [];
     function send() { window.dataLayer.push(arguments); }
     if (!started) {

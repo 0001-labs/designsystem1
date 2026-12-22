@@ -132,3 +132,5 @@ import "@0001-labs/design-system-1/ds1/3-unit/ds-context";
 ```
 
 For a bar over a selection, set `bar` and call `openOver(rect)` through a ref.
+
+On iPhone and iPad it is `.ds1ContextMenu { DS1ContextItem("Rename") { } }` on the row, or `DS1ContextButton` for a button that opens one. Put `.ds1ContextHost()` once at the root. `DS1ContextSeparator()` starts a new group, `danger: true` marks a deletion, and `keepsOpen: true` leaves the menu up.

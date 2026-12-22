@@ -22,7 +22,7 @@ A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1'
 - **`DS1Color`**: every palette colour with its pastel, and the surfaces of the component tokens (paper, text, muted text, titles, danger, borders, fills, the accent), as a `ShapeStyle` that switches between its light and dark values with the colour scheme. Generated from `palette.ts` and `component-tokens.css`; never edited by hand.
 - **`.ds1Paper(_:)`**: the paper everything inside stands on (`--ds-paper`), read from the environment as `\.ds1Paper` by pages, page layouts, panels, dialogs, menus and fields. `DS1Color.paper` unless a view above sets another, for example `.ds1Paper(DS1Color.white)` on the root view.
 - **`DS1Metrics`**: the square, half a square, the control and row heights, item sizes, type sizes, letter spacing, line heights, the line and the corner, as `CGFloat` constants generated from `ds1/1-root/measures.ts`.
-- **`DS1Scale`**: the device scale, the width over 280 between 0.75 and 2 on iPhone and iPad and 1 on a Mac, put in the environment by `.ds1Scaled()`. Every measure multiplies by it; lines stay one point. The corner is one value an app may change.
+- **`DS1Scale`**: the device scale, the width over 280 between 0.75 and 2 on iPhone and iPad and 1 on a Mac, put in the environment by `.ds1Scaled()`. Every measure multiplies by it; lines stay one point. The corner is one value an app may change: `.ds1Scaled(corner:)` also sets a filled button's side padding to match, as the shape themes do on the web.
 - **`DS1Font`**: the typefaces, as the same woff2 files the web loads (Core Text reads them), registered by the package. Every face hands its arrows to Inter, and `.ds1Scaled()` gives plain `Text` the regular face; `figures: true` sets digits and the signs of numbers in Olivetti Dot, each digit in a cell of one width. Type stays on the grid.
 - **`DS1Icon`**: the whole icon collection as vector images in the package's asset catalogue, with template rendering so icons take the text colour.
 - **`.ds1Theme()`**: one modifier on the root view. It follows the saved theme (the system's by default), puts the scale on, sets the reader's language, and shows the toast stack and the page's dialogs.
@@ -69,7 +69,7 @@ A published release will add the package by URL. Swift Package Manager reads `Pa
 
 ## Decisions still open
 
-1. **Dynamic Type.** Type stays on the grid for now; whether it should follow the system text size is open (see [Native packages](/extensions/native/#what-carries-over)).
+1. **Dynamic Type.** Type stays on the grid by default. An app may give its own face with `\.ds1Typeface`, and set `followsTextSize` to let button labels grow and wrap; whether every piece should follow the system text size is open (see [Native packages](/extensions/native/#what-carries-over)).
 
 ## Release
 
