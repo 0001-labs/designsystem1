@@ -1,6 +1,6 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
 import { menuPointer } from "../1-root/menu-hover";
-import { LitElement, html, type CSSResultGroup } from "lit";
+import { LitElement, html, type CSSResultGroup, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
 import { metrics, sheet } from "../1-root/sheets";
 import "../2-core/ds-button";
@@ -156,9 +156,11 @@ export class Menu extends LitElement {
     const root = this.getRootNode() as Document | ShadowRoot;
     return root.getElementById?.(this.for) ?? null;
   }
+  protected willUpdate(_changed: PropertyValues) {
+    if (!this.trigger && this.for) this.trigger = this.forTarget;
+  }
   updated() {
     if (this.disabled) this.contextBinding?.cancel();
-    if (!this.trigger && this.for) this.trigger = this.forTarget;
     this.bindTrigger(this.trigger);
     if (this.trigger && !this.contextSelector) {
       this.trigger.setAttribute("aria-haspopup", this.getAttribute("role") === "menu" ? "menu" : "listbox");

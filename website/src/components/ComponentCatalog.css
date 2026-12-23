@@ -92,7 +92,6 @@
         letter-spacing: -0.035em;
         line-height: 1;
         overflow-wrap: anywhere;
-        transition: background-color 120ms ease-out;
       }
       .directory-layer li a:hover { background: var(--layer-color); color: #1e1e1e; }
       .directory-tag { display: none; }
@@ -105,8 +104,5 @@
       @container tool (max-width: 720px) {
         .directory-layer { grid-template-columns: 1fr; }
         .directory-layer-head { position: static; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .directory-layer li a { transition: none; }
       }
 }
