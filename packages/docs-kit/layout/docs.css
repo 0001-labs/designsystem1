@@ -8,7 +8,6 @@
     --docs-line-height: var(--ds-unit);
     --docs-line-height-headings: var(--ds-unit);
     --docs-text-code: 0.875rem;
-    --docs-text-code-sm: 0.8125rem;
     --docs-font: "Inter Arrows", var(--ds-typeface-regular, system-ui, sans-serif);
     --docs-font-mono: "Inter Arrows", var(--ds-typeface-mono, ui-monospace, monospace);
     --docs-color-text: var(--ds-text-color, CanvasText);
@@ -48,8 +47,7 @@
   .markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) { color: var(--docs-color-heading); line-height: var(--docs-line-height-headings); font-weight: 600; }
   .markdown-content :is(img, picture, video, canvas, svg, iframe):not(:where(.not-content *)) { display: block; max-width: 100%; height: auto; }
   .markdown-content a:not(:where(.not-content *)) { color: var(--docs-color-link); }
-  .markdown-content code:not(:where(.not-content *, [data-ds-not-prose] *)) { margin-block: -0.125rem; padding: 0.125rem 0.375rem; font-size: var(--docs-text-code-sm); }
-  .markdown-content :is(h1, h2, h3, h4, h5, h6) code { font-size: inherit; }
+  .markdown-content code:not(:where(.not-content *, [data-ds-not-prose] *)) { margin-block: -0.125rem; padding: 0.125rem 0.375rem; }
   .markdown-content blockquote:not(:where(.not-content *)) { border-inline-start: 1px solid var(--docs-hairline); padding-inline-start: 1rem; }
   .markdown-content table:not(:where(.not-content *)) { display: block; overflow: auto; border-spacing: 0; }
   .markdown-content :is(th, td):not(:where(.not-content *)) { border-bottom: 1px solid var(--docs-hairline); padding: 0.5rem 1rem; vertical-align: baseline; }
