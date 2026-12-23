@@ -43,6 +43,8 @@ async function firstLoad(consumer, name, files) {
     build: { write: false, rolldownOptions: { external: [/^lit(\/|$)/, /^@lit-labs\//] } },
   });
   const chunks = output.filter(file => file.type === 'chunk');
+  const names = chunks.map(chunk => chunk.name);
+  assert.deepEqual(names.filter((other, index) => names.indexOf(other) !== index), [], `${name}: files that share a name`);
   const first = chunks.filter(chunk => chunk.isEntry);
   for (const chunk of first) first.push(...chunks.filter(other => chunk.imports.includes(other.fileName) && !first.includes(other)));
   const sheets = new Set(first.flatMap(chunk => [...chunk.viteMetadata.importedCss]));
@@ -89,8 +91,7 @@ export async function checkPackageUse(consumer) {
   });
   assert.doesNotMatch(many.parts, /\/icons-extra\.js/m, 'A large set of icons stays out of the first load');
   assert.match(many.later, /\/icons-extra\.js\?named$/m, 'The icons a site names load together');
-  assert.match(many.later, /\/icons-extra(?:-[\w-]+)?\.js$/m, 'Every other icon can still load');
-  assert.match(many.later, /\/icons-immediate\.js$/m, 'An icon of the packaged first set that no file names can still load');
+  assert.match(many.later, /\/ds-icon-map\.js$/m, 'Every other icon can still load');
 
   await firstLoad(consumer, 'words only', { body: '', 'main.js': `import { getText } from '${LIBRARY}/ds1/1-root/i18n';\ndocument.title = getText('save');` });
 

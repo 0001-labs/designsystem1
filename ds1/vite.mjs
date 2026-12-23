@@ -211,14 +211,15 @@ async function readIcons(texts) {
   const second = names.filter(name => Object.hasOwn(later, name));
   const few = second.reduce((size, name) => size + later[name].length, 0) <= FEW_ICONS;
   const shared = name => existsSync(`${dist}x-icon/${name}.js`) && readFileSync(`${dist}x-icon/${name}.js`, 'utf8').includes('"<svg');
-  const table = list => [
-    ...list.map((name, index) => (shared(name) ? `import icon${index} from "../../x-icon/${name}.js";` : `const icon${index} = ${JSON.stringify(all[name])};`)),
-    `export const icons = {${list.map((name, index) => `${JSON.stringify(name)}: icon${index}`).join(', ')}};`,
-  ].join('\n');
+  const start = names.filter(name => few || Object.hasOwn(first, name));
   return {
-    'icons-immediate.js?named': table(names.filter(name => few || Object.hasOwn(first, name))),
-    'icons-extra.js?named': few ? 'export { icons } from "./icons-extra.js?all";' : table(second) + '\nexport const more = () => import("./icons-extra.js?all");',
-    'icons-extra.js?all': 'import { icons as first } from "./icons-immediate.js";\nimport { icons as later } from "./icons-extra.js";\nexport const icons = { ...first, ...later };',
+    'icons-immediate.js?named': [
+      ...start.map((name, index) => (shared(name) ? `import icon${index} from "../../x-icon/${name}.js";` : `const icon${index} = ${JSON.stringify(all[name])};`)),
+      `export const icons = {${start.map((name, index) => `${JSON.stringify(name)}: icon${index}`).join(', ')}};`,
+    ].join('\n'),
+    'icons-extra.js?named': few
+      ? 'export { iconNameToSvgMap as icons } from "./ds-icon-map.js";'
+      : `export const icons = ${JSON.stringify(Object.fromEntries(second.map(name => [name, later[name]])))};\nexport const more = () => import("./ds-icon-map.js").then(({ iconNameToSvgMap: icons }) => ({ icons }));`,
   };
 }
 
