@@ -5,7 +5,6 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 import { build } from 'esbuild';
-import sync from '../sync.exports.mjs';
 import { portableArrows } from './public-fonts.mjs';
 import { checkBuiltArrows, checkStacks } from './check-arrows.mjs';
 
@@ -51,12 +50,10 @@ test('the built condensed and serif stacks use the bundled Inter arrows and keep
   assert.throws(() => checkBuiltArrows(css.replace(/--ds-typeface-canon:\s*"Inter Arrows",/, '--ds-typeface-canon:'), bytes));
 });
 
-test('tokens alone include the face, file and licence, even without studio fonts', () => {
-  const files = sync.exports.root.files({ read: readFileSync, options: { styles: ['component-tokens.css'], fonts: false } });
-  assert.match(String(files['component-tokens.css']), /@import "\.\/inter-arrows\.css"/);
-  assert.equal(String(files['inter-arrows.css']), face);
-  assert.ok(files['fonts/Inter-Arrows.woff2']);
-  assert.ok(files['fonts/Inter-LICENSE.md']);
+test('tokens alone bring the face, file and licence', () => {
+  assert.match(readFileSync('ds1/1-root/component-tokens.css', 'utf8'), /@import "\.\/inter-arrows\.css"/);
+  assert.ok(existsSync('ds1/1-root/fonts/Inter-Arrows.woff2'));
+  assert.ok(existsSync('ds1/1-root/fonts/Inter-LICENSE.md'));
   assert.doesNotMatch(portableArrows(face), /url\(["']?\./);
   assert.match(portableArrows(face), /data:font\/woff2/);
 });

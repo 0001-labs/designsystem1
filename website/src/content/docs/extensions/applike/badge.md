@@ -24,7 +24,7 @@ Set `--ds-badge-background` and `--ds-badge-color` with shared colour tokens
 when a status needs a meaningful colour. The default is neutral. Place a badge
 inside a shared Button when the containing action is interactive. Products may
 choose the compact mode from available layout space; do not draw a second chip
-or resize its internal icon and type. Copy `badge` through Sync 1.
+or resize its internal icon and type.
 
 ## Design examples
 

@@ -46,7 +46,7 @@ Every country has its flag, in `ds1/x-icon/` with a `flag-` prefix and its two-l
 <img class="ds-flag" src="flags/ie.svg" alt=""> Dublin, Ireland
 ```
 
-A product copies them with Sync 1's `flags` export: `"flags": ["jp", "dk"]`, or `true` for every one when the country is not known in advance. The drawings are country-flag-icons' (MIT, licence beside them); Japan's is Ezo's.
+Import the ones a page shows, such as `@0001-labs/design-system-1/ds1/x-icon/flag-jp.svg`. The drawings are country-flag-icons' (MIT, licence beside them); Japan's is Ezo's.
 
 [Button](/2-core/button/) · [Tooltip](/2-core/tooltip/) · [All components](/2-core/overview/#choose-a-piece)
 
@@ -63,4 +63,4 @@ Use the original full-colour artwork for app sections and integration cards. The
 
 `size="app"` is 40px (two squares), `size="app-large"` is 60px (three). `--ds-icon-size` sets another size, multiplied by the device scale. Keep the artwork contained in its square; its original aspect ratio stays intact. Beside an app’s written name, hide the decorative logo from assistive technology. When it stands alone, give the containing link or button the app’s name.
 
-Sync 1 copies selected files through the existing icons export: `"icons": ["app-notion", "app-gmail"]`. Components include these names in the deferred icon collection. No other product is migrated by adding this library.
+The names are in the deferred icon collection, and each file is in the package, such as `@0001-labs/design-system-1/ds1/x-icon/app-notion.svg`.

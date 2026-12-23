@@ -19,7 +19,7 @@ Charts require JavaScript. The [HTML downloads](/start-here/examples/html/) load
 
 Charts belong to `2-core`. They own their drawing and interaction; a chart composed with headings, summaries and range controls belongs to `3-unit`.
 
-Import `ds1/2-core/ds-chart` to register `ds-chart`, `ds-spark`, `ds-bars`, `ds-ratio` and `ds-range`. The same entry exports `GridChart`, `createChart`, `drawSparkline` and the data and option types. With Sync 1, select `"components": ["chart"]` in the components export.
+Import `ds1/2-core/ds-chart` to register `ds-chart`, `ds-spark`, `ds-bars`, `ds-ratio` and `ds-range`. The same entry exports `GridChart`, `createChart`, `drawSparkline` and the data and option types.
 
 ```ts
 import './design/2-core/ds-chart';

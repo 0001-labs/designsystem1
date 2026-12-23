@@ -48,6 +48,6 @@ A gap has no role, no words and no focus, and assistive technology passes over i
 | --- | --- |
 | `--ds-gap-row-space` | Added once for each whole square of height, `0px` by default. Sizes under one square add none. |
 
-Copy `gap` through Sync 1. On Apple platforms it is `DS1Gap`.
+On Apple platforms it is `DS1Gap`.
 
 [Styling and tokens](/) · [Row](/3-unit/row/)

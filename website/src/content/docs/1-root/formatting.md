@@ -237,12 +237,12 @@ The module has no browser code: it runs in a Worker, in Node and in Convex as it
 formatMoney(order.amount, order.currency, { minor: true, language: request.language });
 ```
 
-## Copying it
+## Importing it alone
 
-Products that copy Design system 1 with Sync 1 get `format.ts` and `pricing.ts` in the `languages` export, beside the language runtime they import, in `1-root/`. A product with a vendored copy imports them from its copy:
+A page that needs the formatting without the components imports the language runtime:
 
 ```javascript
-import { formatMoney } from "./ds1/1-root/i18n";
+import { formatMoney } from "@0001-labs/design-system-1/ds1/1-root/i18n";
 ```
 
-`format.ts` and every other module in `1-root/` type-check under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types), so a strict product can check its copy as it is..
+Every module in `1-root/` type-checks under `strict` with the DOM libraries alone (`dom` and `dom.iterable`, no bundler's types)..

@@ -113,7 +113,7 @@ To put an added face on the same line, give its `@font-face` the same difference
 
 ### Correcting a face with the system
 
-`ds1/1-root/face-correction.ts` does the arithmetic, so no product works it out by hand. Take it with Sync 1, `"modules": ["face-correction"]` in the `root` export; it comes with `google-face-metrics.json`, the measured metrics of the Google faces 0001's products offer.
+`ds1/1-root/face-correction.ts` does the arithmetic, so no product works it out by hand. Import it from `@0001-labs/design-system-1/ds1/1-root/face-correction`; it reads `google-face-metrics.json`, the measured metrics of the Google faces 0001's products offer.
 
 - `correctFaces(css, metrics)` returns a stylesheet of `@font-face` rules, Google's css2 answer for one, with every face corrected in its own rule. Run it where the page is built and write the result into the head, so the first paint is already on the sixteen. A face without metrics stops it rather than stand off the line.
 - `correctedGoogleFonts(href, metrics)` reads a css2 address and corrects it, for a page that chooses its faces while it runs.

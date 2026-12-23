@@ -33,10 +33,10 @@ A page with no build step marks a picture `data-ds-focus="auto"` and calls `star
 
 The browser has no face detector to rely on, so prefer the build step wherever there is one.
 
-## With Sync 1
+## From the package
 
-```json
-"root": { "to": "web/ds1", "modules": ["focus"] }
+```js
+import { focusOf, startFocus } from "@0001-labs/design-system-1/ds1/1-root/focus";
 ```
 
-copies `1-root/focus.ts` and `1-root/focus-vision.swift`.
+The face detector for build steps is `ds1/1-root/focus-vision.swift` in the same package.

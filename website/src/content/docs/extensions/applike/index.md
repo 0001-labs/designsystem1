@@ -11,7 +11,7 @@ import '@0001-labs/design-system-1/extensions/applike/2-core/ds-spacing-handle';
 import '@0001-labs/design-system-1/extensions/applike/2-core/ds-badge';
 ```
 
-Each component keeps its layer folder under `extensions/applike`: `2-core`, `3-unit` or `4-page`. Sync 1 copies them to the same layer folders as the core components, so a product's `components` list names them the same way.
+Each component keeps its layer folder under `extensions/applike`: `2-core`, `3-unit` or `4-page`.
 
 [Badge](/extensions/applike/badge/) · [Composer](/extensions/applike/composer/) · [Container](/extensions/applike/container/) · [Form](/extensions/applike/form/) · [Gap](/extensions/applike/gap/) · [Grid](/extensions/applike/grid/) · [Image](/extensions/applike/image/) · [Panel](/extensions/applike/panel/) · [Token](/extensions/applike/token/) · [Token field](/extensions/applike/token-field/)
 

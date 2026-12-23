@@ -71,4 +71,4 @@ The native input does everything assistive technology meets: its name, its group
 | Default | One native `input type="radio"`. |
 | `preview` | The artwork above the label. |
 
-It has no events or tokens of its own: listen to the input's `change`, and set `name`, `value`, `checked`, `required` and `disabled` on the input. Add `hidden` to hide it. Copy `radio` through Sync 1. On Apple platforms it is `DS1Radio`, or `DS1Choice` for a labelled choice.
+It has no events or tokens of its own: listen to the input's `change`, and set `name`, `value`, `checked`, `required` and `disabled` on the input. Add `hidden` to hide it. On Apple platforms it is `DS1Radio`, or `DS1Choice` for a labelled choice.

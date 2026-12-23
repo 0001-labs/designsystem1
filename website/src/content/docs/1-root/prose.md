@@ -68,7 +68,7 @@ Long-form and marketing content, such as an article, a help page or a landing pa
 
 ## Copying it
 
-Products copy the sheet with Sync 1: `"prose": true` on the `root` export, which also carries the tokens it reads, or on the `tokens` export. The `root` export's `styles` list may name `prose.css` as well. The sheet reads the component tokens (`component-tokens.css`) and the faces the page loads, from `one.css` or the `fonts` export.
+Import `@0001-labs/design-system-1/ds1/1-root/prose.css`. The sheet reads the component tokens (`component-tokens.css`) and the faces the page loads, both in `one.css`.
 
 ```json
 {

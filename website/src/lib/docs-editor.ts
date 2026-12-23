@@ -3,7 +3,7 @@ import { atomPattern, createEditor, createPlainEditor, type Editor } from '@0001
 import '@0001-labs/aa/aa.css';
 import '../../../ds1/2-core/ds-message';
 import '../../../ds1/2-core/ds-button';
-import type { DocHeading } from '../../../shared/doc-pages';
+import type { DocHeading } from '../../../shared/doc-heading';
 import './docs-editor.css';
 
 export interface DocsSite { api: string; url: string }

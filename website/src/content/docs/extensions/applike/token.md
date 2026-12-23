@@ -60,6 +60,6 @@ The close button only asks. Pressing it sends `ds-token-remove` with the token's
 
 It has no design tokens of its own: its fill is `--ds-fill` and its corners `--ds-radius`.
 
-Copy `token` through Sync 1. On Apple platforms it is `DS1Token`.
+On Apple platforms it is `DS1Token`.
 
 [Token field](/extensions/applike/token-field/) · [Tag](/2-core/tag/) · [Avatar](/2-core/avatar/)

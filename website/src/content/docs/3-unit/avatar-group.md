@@ -49,6 +49,6 @@ The group adds no role of its own. Where the marks say something together, give 
 
 The element sets `--ds-avatar-group-order` and `--ds-avatar-group-inset` on each member itself; do not set them by hand. It has no events.
 
-Copy `avatar` and `avatar-group` through Sync 1. On Apple platforms it is `DS1AvatarGroup`.
+On Apple platforms it is `DS1AvatarGroup`.
 
 [Avatar](/2-core/avatar/) · [Row](/3-unit/row/)

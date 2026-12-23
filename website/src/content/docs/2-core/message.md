@@ -211,7 +211,7 @@ toasts and the time each had left. An error is announced assertively unless it
 says `important: false`.
 
 Set `--ds-toast-width`, `--ds-toast-background` and `--ds-toast-color` on
-`ds-message` with shared tokens to fit a surface. Copy `message` through Sync 1.
+`ds-message` with shared tokens to fit a surface.
 
 ## Compatibility
 

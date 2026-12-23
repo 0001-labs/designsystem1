@@ -140,7 +140,7 @@ Split is a Button mode, selected with `split`; it is grouped under Button in the
 
 Supplying `value` keeps the choice controlled; omitting it selects repeated actions. `plain` draws the segments' words and icons alone, on no ground in any state, in the muted ink that the pointer and the chosen segment ink, as text tabs do: a calendar's step back, Today and step on. `compact` keeps a single-character label square and gives longer numeric labels the compressed face. Outside corners follow the shared shape; interior joins stay square. The native segments retain Tab, Enter, Space and disabled-fieldset behavior. This mode groups choices or actions; it does not create a dropdown menu.
 
-There is no separate split element: select `button` in Sync 1 and write `<ds-button split>`.
+There is no separate split element: write `<ds-button split>`.
 
 ## Its own tokens
 

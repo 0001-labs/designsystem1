@@ -41,4 +41,4 @@ For an unlabelled decorative mark, use `aria-hidden="true"` and announce the ope
 
 It has no events. Add `hidden` to hide it.
 
-Copy `activity` with Sync 1's `components` export. The page owns the state; use [Message](/2-core/message/) for explanations, failures and actions.
+The page owns the state; use [Message](/2-core/message/) for explanations, failures and actions.

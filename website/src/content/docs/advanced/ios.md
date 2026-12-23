@@ -5,7 +5,7 @@ description: Design system 1's Swift package for iPhone, iPad and Mac apps.
 
 A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1's colours, type, square, scale, icons, words and pieces. See [Native packages](/extensions/native/) for how it is generated and the whole list of pieces.
 
-**Status: first version.** The package builds on its own for iOS and macOS, and apps copy it with Sync 1.
+**Status: first version.** The package builds on its own for iOS and macOS, and it ships in the npm package.
 
 ## The package
 
@@ -31,13 +31,15 @@ A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1'
 
 ## Using it
 
-Design system 1's sharing tool, Sync 1, copies the package into the app's repository with a lock file recording the source commit, the same way web projects copy the CSS and components. The copy owns its folder; the app adds it as a local package (with XcodeGen: `packages: { DS1: { path: DS1 } }`).
+Install `@0001-labs/design-system-1` at an exact version and add its `native/apple` folder as a local package. With XcodeGen:
 
-```json
-{ "sources": { "Design system 1": { "swift": { "to": "ios/DS1", "fonts": ["GT-America-Standard-Regular.woff2", "OlivettiDot-Regular.woff2"] } } } }
+```yaml
+packages:
+  DS1:
+    path: node_modules/@0001-labs/design-system-1/native/apple
 ```
 
-Inter Arrows and Iosevka always travel; `fonts` names the other faces the app is licensed to carry.
+Inter Arrows and Iosevka come with it.
 
 ```swift
 import SwiftUI

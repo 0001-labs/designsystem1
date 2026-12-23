@@ -132,6 +132,6 @@ All four bubble and cross shadow roots.
 
 The element sets `--ds-menu-anchor-width`, `--ds-menu-available-height` and `--ds-menu-columns` itself.
 
-Copy `menu` through Sync 1. Select and Context bring it with them. On Apple platforms it is `DS1Menu` with `DS1MenuItem`, and a floating menu is the system's own.
+Select and Context bring the menu with them. On Apple platforms it is `DS1Menu` with `DS1MenuItem`, and a floating menu is the system's own.
 
 [Select](/3-unit/select/) · [Context](/3-unit/context/) · [Token field](/extensions/applike/token-field/)

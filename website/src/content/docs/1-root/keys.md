@@ -6,9 +6,8 @@ description: Keyboard shortcuts on every platform, the command key, a guard whil
 `1-root/keys.ts` holds what every product needs for keyboard shortcuts: the
 platform's command key, a guard that leaves typing alone, the label a shortcut
 is written with, and one call that binds it. Plain TypeScript with no
-framework and no language runtime. A page without the components copies it
-with Sync 1's `root` export, `"modules": ["keys"]`; the components export
-can use it to label its own controls.
+framework and no language runtime. A page without the components
+imports it from `@0001-labs/design-system-1/ds1/1-root/keys`.
 
 Press G five times in quick succession to show the inspection grid on any Design system 1 page. Press G five more times or Escape to hide it. The shortcut starts with [scaling](/1-root/scaling/) and ignores typing inside fields and editors.
 
@@ -23,7 +22,7 @@ A shortcut is written in lower case with its parts joined by `+`:
 `plus` for `+`.
 
 ```ts
-import { onShortcut, shortcutLabel, ariaKeyShortcuts } from "./ds1/1-root/keys";
+import { onShortcut, shortcutLabel, ariaKeyShortcuts } from "@0001-labs/design-system-1/ds1/1-root/keys";
 
 const off = onShortcut("mod+d", () => duplicate());
 button.setAttribute("aria-keyshortcuts", ariaKeyShortcuts("mod+d"));

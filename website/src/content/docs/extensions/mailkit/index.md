@@ -51,6 +51,6 @@ The phone sizes stay in the first style block, under the 8,192 characters Gmail 
 
 ## Keep one source
 
-Products copy the renderer and font, just as they copy the rest of Design system 1. A product takes them as the `email` export in its `sync.json`, and `sync1 check` verifies the copy. Edit the source here, then sync; never edit the copies.
+Products import the renderer and font from `@0001-labs/design-system-1/extensions/mailkit`, at an exact version.
 
 Product-specific subjects, copy, recipients, replies, unsubscribe links, attachments and delivery stay in the product. A product that sends mail for its customers can keep each workspace’s logo, typeface and colours within the same paper layout, and use a neutral identity for its own mail. Code emails must display the expiry of the provider that actually issued the code.

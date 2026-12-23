@@ -55,7 +55,7 @@ The native input is what assistive technology meets, so it needs a name: a `labe
 | --- | --- |
 | Default | One `input type="color"`. |
 
-It has no events or tokens of its own. Copy `color` through Sync 1.
+It has no events or tokens of its own.
 
 ## Contrast
 

@@ -42,6 +42,6 @@ A swatch has no role and no name, and a colour alone says nothing to someone who
 
 It has no slots, events or tokens of its own. The line is `--ds-border-color` and the outline `--ds-text-color`. Add `hidden` to hide it.
 
-Copy `swatch` through Sync 1. There is no React adapter: render `ds-swatch` itself after registering `ds1/2-core/ds-swatch`. On Apple platforms it is `DS1Swatch`.
+There is no React adapter: render `ds-swatch` itself after registering `ds1/2-core/ds-swatch`. On Apple platforms it is `DS1Swatch`.
 
 [Color](/2-core/color/) · [Select](/3-unit/select/) · [Colours](/colours/)

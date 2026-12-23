@@ -298,7 +298,7 @@ document.querySelector('ds-window')!.replaceChildren(frame);
 
 For a standalone production bundle, pass `entry: '/review/app.js'` in place of `kit` and `options`. The sandbox can run scripts and has no access to account storage. Use a live route when the demonstration needs the app’s server.
 
-**Status: first version.** VisKit is a part of the 0001 System, copied with Sync 1 like any other shared source. Any product that builds with Vite (Vite+, plain Vite or Astro) and serves static files can publish one.
+**Status: first version.** VisKit’s build and server scripts belong to the 0001 System, and its components ship in the npm package. Any product that builds with Vite (Vite+, plain Vite or Astro) and serves static files can publish one.
 
 ### What a kit is
 
@@ -308,29 +308,18 @@ The product's real app on made-up records: the app's own root component, every s
 - **Published with every deploy** at `https://<site>/kit/`: `latest.json`, which names the current revision, and `<revision>/` with `kit.js`, `kit.css`, the files the stylesheet takes from `public/`, and `manifest.json`.
 - **The revision is the content's hash.** The manifest lists every file with its sha256 and the commit it was built from. An unchanged kit keeps its revision across deploys.
 
-VisKit has four files, each a Sync 1 export:
+VisKit has four files:
 
-| File | Export | Taken by | What it does |
-| --- | --- | --- | --- |
-| `build.mjs` | `build` | The product | Bundles the kit entry with the product's own Vite and writes `dist/kit/` |
-| `serve.ts` | `serve` | The product, when a Worker answers first | `filmKit(request, env.ASSETS)` answers `/kit/` for every origin |
-| `player.js` | `player` | The film project | `window.VisKits`: finds a kit, loads it into the film's page and pins its revision |
-| `pull.mjs` | `pull` | The film project | Keeps a checked local copy of a kit |
+| File | Used by | What it does |
+| --- | --- | --- |
+| `build.mjs` | The product | Bundles the kit entry with the product's own Vite and writes `dist/kit/` |
+| `serve.ts` | The product, when a Worker answers first | `filmKit(request, env.ASSETS)` answers `/kit/` for every origin |
+| `player.js` | The film project | `window.VisKits`: finds a kit, loads it into the film's page and pins its revision |
+| `pull.mjs` | The film project | Keeps a checked local copy of a kit |
 
 ### In the product
 
 The example is a React app served by a Worker, its kit named `ledger`.
-
-#### Take the build through Sync 1
-
-Add VisKit to `sync.json`. Take `serve` as well when a Worker answers requests before the static files.
-
-```json
-"VisKit": {
-  "build": { "to": "scripts/film-kit" },
-  "serve": { "to": "server/film-kit" }
-}
-```
 
 #### Export the app's root from its mount
 
@@ -389,7 +378,7 @@ Add `film:kit` to `package.json` and run it last, after the app's own build, whi
 
 ```json
 "build": "vp run check && vp build && vp run film:kit",
-"film:kit": "node scripts/film-kit/build.mjs --name ledger --entry src/film/kit.tsx"
+"film:kit": "node ../System/parts/film-kit/build.mjs --name ledger --entry src/film/kit.tsx"
 ```
 
 | Option | Default | For |
@@ -410,7 +399,7 @@ Films load the kit from another origin, so `/kit/` answers every one: `Access-Co
 In a Worker that runs first, call `filmKit()` before sign-in, so the kit never asks for a session:
 
 ```ts
-import { filmKit } from "../../visual-kit/film-kit/serve";
+import { filmKit } from "../../System/parts/film-kit/serve";
 
 export default {
   async fetch(request: Request, env: Env) {
@@ -502,4 +491,4 @@ vp run kit:pull ledger
 
 ### Existing kits
 
-The former `VisualKit` and `Film kit` Sync 1 sources and the `VisualKit` / `VisualKits` and `FilmKit` / `FilmKits` globals remain compatible aliases. Existing `/kit/` URLs, revision hashes and recorded films keep their meaning. New entries set `VisKit`; new players use `VisKits`; `sync.json` names the source `VisKit`. The source folder remains `0001/system/parts/film-kit`, the components remain in `ds1/extensions/viskit/` and this page remains at `/visual-kit/`, so existing copies, imports and links continue to resolve.
+The former `VisualKit` / `VisualKits` and `FilmKit` / `FilmKits` globals remain compatible aliases. Existing `/kit/` URLs, revision hashes and recorded films keep their meaning. New entries set `VisKit`; new players use `VisKits`. The source folder remains `0001/system/parts/film-kit`, the components remain in `ds1/extensions/viskit/` and this page remains at `/visual-kit/`, so existing imports and links continue to resolve.

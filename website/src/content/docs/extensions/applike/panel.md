@@ -48,6 +48,5 @@ A panel has no role. Where it is a region of its own, say so around it: put it i
 
 The slots and parts above are its whole interface: it has no attributes, events or tokens of its own. On Apple platforms it is `DS1Panel`.
 
-Select `panel` in Sync 1's components export.
 
 [View](/4-page/page/) · [Row](/3-unit/row/) · [List](/3-unit/list/)

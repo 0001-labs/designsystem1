@@ -51,9 +51,9 @@ try {
   for (const path of ['Package.swift', 'Sources/DS1/DS1Scale.swift', 'Sources/DS1/Generated/Metrics.swift', 'Sources/DS1/Resources/Icons.xcassets/Contents.json', 'Sources/DS1/Resources/Fonts/Inter-Arrows.woff2']) {
     if (!files.includes(apple + path)) throw new Error(`Missing Swift package file: ${path}`);
   }
-  const stray = files.filter(file => /(^|\/)\.DS_Store$|\/sync\.exports\.mjs$|OlivettiDot-.*\.woff2$/i.test(file) ||
+  const stray = files.filter(file => /(^|\/)\.DS_Store$|OlivettiDot-.*\.woff2$/i.test(file) ||
     (file.endsWith('.swift') && file !== focusVision && !file.startsWith(apple)));
-  if (stray.length) throw new Error(`Files only Sync 1 or the Mac uses in the public package: ${stray.join(', ')}`);
+  if (stray.length) throw new Error(`Files only the Mac uses in the public package: ${stray.join(', ')}`);
   if (files.some(file => /\.min\.js$/.test(file))) throw new Error('A second, minified copy of the bundle in the public package.');
   const convexImport = /(?:from|import\s*\(?)\s*["']convex(?:\/[^"']*)?["']/;
   for (const file of files.filter(path => /\.(?:m?js|ts|css)$/.test(path))) {

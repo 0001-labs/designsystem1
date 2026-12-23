@@ -78,6 +78,6 @@ All five bubble.
 | `reset()` | Puts the fields back to what they started with and sends `form-reset`. |
 | `submit()` | Validates, then submits. |
 
-It has no tokens of its own. Copy `form` through Sync 1. Native platforms use their own forms.
+It has no tokens of its own. Native platforms use their own forms.
 
 [Input](/2-core/input/) · [Button](/2-core/button/)

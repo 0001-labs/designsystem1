@@ -48,12 +48,10 @@ From code, `showTooltip(element)` shows an element's label as a press would, unt
 ```
 
 ```js
-import { showTooltip, hideTooltip } from './ds1/1-root/tooltips';
+import { showTooltip, hideTooltip } from '@0001-labs/design-system-1/ds1/1-root/tooltips';
 
 showTooltip(button, { duration: 2000 });
 ```
-
-Sync 1's `root` export copies the module with `"modules": ["tooltips"]`.
 
 ## Related components
 

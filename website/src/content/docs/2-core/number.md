@@ -61,5 +61,3 @@ The field is a `spinbutton` to assistive technology, with its value, range and u
 ## Tokens
 
 `--ds-number-background` (the field's fill, from `--ds-input-background`), `--ds-number-color`, `--ds-number-lead-color` (the label and unit, from `--ds-title-color`) and `--ds-number-focus` (the ring while typing, from `--ds-focus-ring`).
-
-Copy `number` through Sync 1.

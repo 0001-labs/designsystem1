@@ -78,7 +78,7 @@ Use the shared grid: `--ds-1` is one 20px square scaled by `--ds-sf`; `--ds-05` 
 </head>
 ```
 
-A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/1-root/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. Sync 1's `root` export copies it with `"modules": ["theme-bootstrap"]`.
+A build can inline the file's text (in Vite, import it with `?raw`). A page that cannot inline loads it with a plain `<script src="/ds1/1-root/theme-bootstrap.js"></script>`, not a module, so rendering waits for it. The file is in the npm package.
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ After the first paint it keeps the page right: in System mode it follows `prefer
 The theme module (`ds1/1-root/theme.ts`) runs the same script, so a page that did not inline it still gets it, and mirrors it in signals:
 
 ```js
-import { setThemeMode, getThemeMode, currentTheme, currentThemeMode } from './ds1/1-root/theme';
+import { setThemeMode, getThemeMode, currentTheme, currentThemeMode } from '@0001-labs/design-system-1/ds1/1-root/theme';
 
 setThemeMode('system'); // or 'light', 'dark'
 ```
@@ -121,7 +121,7 @@ setThemeMode('system'); // or 'light', 'dark'
 
 <span id="copying-it"></span>
 
-A page without the components copies the module with Sync 1's `root` export, `"modules": ["theme"]`: `1-root/theme.ts`, the head script it runs and `preference-options.ts`, the type of `window.DS_ONE_PREFERENCES`. It needs `@lit-labs/signals`. `"modules": ["theme-bootstrap"]` copies the head script alone, for a page that uses `window.DS_ONE_THEME`.
+A page without the components imports `@0001-labs/design-system-1/ds1/1-root/theme` on its own. The head script alone is enough for a page that uses `window.DS_ONE_THEME`.
 
 [Cycle](/2-core/cycle/) with `type="theme"` steps through Light, Dark and System. Keeping the choice on an account, the favicon and redrawing canvases belong to the application. See [Preferences](/1-root/preferences/) for the related storage topic.
 

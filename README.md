@@ -73,6 +73,8 @@ export default defineSite({
 export { default } from '@0001-labs/design-system-1/docs-kit/layout/DocPage'
 ```
 
+For in-place editing, install `@0001-labs/aa` alongside the library and import `DocsEditor` from `@0001-labs/design-system-1/docs-kit/editor`. The Voyage preset’s CSS properties are available as `@0001-labs/design-system-1/libraries/voyage.json`.
+
 Write pages in `docs/src/content/docs`, starting with `index.md`, then build with `tsx node_modules/@0001-labs/design-system-1/docs-kit/src/cli.ts build docs`. Use `dev` in place of `build` for a local server.
 
 ## Component ownership

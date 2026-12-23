@@ -35,6 +35,4 @@ A container has no role and draws nothing. It adds no landmark, so wrap it in `m
 
 The component has a default slot and no public attributes. There is no `size` or `fluid` attribute. It has no parts, events or tokens either. Add `hidden` to hide it.
 
-Copy `container` through Sync 1.
-
 [View](/4-page/page/) · [List](/3-unit/list/)

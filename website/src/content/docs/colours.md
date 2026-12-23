@@ -11,7 +11,7 @@ Every colour has a one-word name and a scale from 50, nearest white, to 950, nea
 
 Spinel, Salmon, Apricot, Viridian, Peacock, Lobelia and Aconite come from Sanzo Wada's *A Dictionary of Color Combinations*, each scale drawn through one of his colours. They fill the hues between the trademark colours and are quieter than them.
 
-A card takes a family's name as its `tone` (`tone="hysteric"`). The tokens live in `palette.css` (`ds1/1-root/palette.css`), which `one.css` imports and Sync 1's `root` and `tokens` exports copy. `palette.css` is written from `ds1/1-root/palette.ts` by `vp exec tsx scripts/write-palette-css.ts`; never edit either by hand. A family is its trademark hex pinned at a step; the generator draws the rest in OKLCH, and a new family is one line in `palette.ts`.
+A card takes a family's name as its `tone` (`tone="hysteric"`). The tokens live in `palette.css` (`ds1/1-root/palette.css`), which `one.css` imports. `palette.css` is written from `ds1/1-root/palette.ts` by `vp exec tsx scripts/write-palette-css.ts`; never edit either by hand. A family is its trademark hex pinned at a step; the generator draws the rest in OKLCH, and a new family is one line in `palette.ts`.
 
 Every palette token starts with `--ds-palette-`; `--one-` belongs to the design names a library sets. Older family names, such as the tone `apple-green` or `--ds-palette-sharp-blue`, still resolve to their exact old values, for saved pages. Move a product off old names with `vp exec tsx "<Design system 1>/scripts/rename-tokens.ts" <folders>`; `--check` lists what is left.
 
@@ -57,4 +57,4 @@ Unregistered elements deliberately remain coarse: `contrast.<theme>.unregistered
 
 One identity is reported once per session and theme, independent of path, colours, content and build hashes. The 200-key session cache and per-run limit remain bounded. All failure codes fit the Feedback loop's 80-character contract. A development build also warns locally with the element.
 
-It lives with the other checks in `1-root/constraints/`. Sync 1's root modules `contrast-watch`, `constraints` and `grid` copy it, with `contrast-selectors.ts` and `text-contrast.ts`, into the product's `1-root/constraints/` folder, and `failures.ts` into `1-root/`.
+It lives with the other checks in `1-root/constraints/`.

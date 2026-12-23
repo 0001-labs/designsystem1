@@ -7,7 +7,7 @@ Keep a guide on the product’s own site, with its normal navigation and languag
 
 ## Shared presentation
 
-Copy `ds1/1-root/guide.css` with Sync 1’s `sheets` export. Load it with the DS1 foundations. Use semantic headings and paragraphs for the writing, and `ds-table-of-contents` for article navigation.
+Load `@0001-labs/design-system-1/ds1/1-root/guide.css` with the DS1 foundations. Use semantic headings and paragraphs for the writing, and `ds-table-of-contents` for article navigation.
 
 Apply `ds-guide` to the guide, `ds-guide-illustrated` to a section pairing words and an example, and `ds-guide-words` to its instructions. Add `ds-guide-illustrated--phone` for a fourteen-square phone beside the reading column. The columns stack on narrow screens.
 

@@ -21,7 +21,7 @@ export async function checkDocsKit(consumer) {
     assert.doesNotMatch(readFileSync(join(kit, file), 'utf8'), /@0001-labs\/docs-kit|["']@ds1\//, `docs-kit/${file} names a package only this repository has`);
   }
   for (const name of Object.keys(docsKitDependencies())) link(consumer, name, 'packages/docs-kit');
-  for (const name of ['tsx', 'vite']) link(consumer, name, '.');
+  for (const name of ['tsx', 'vite', '@0001-labs/aa']) link(consumer, name, '.');
 
   const root = join(consumer, 'docs-site');
   for (const [file, text] of Object.entries({
@@ -41,6 +41,12 @@ export async function checkDocsKit(consumer) {
 
   const parts = join(consumer, 'docs-parts.ts');
   writeFileSync(parts, ['sidebar-divider', 'sidebar-navigation', 'docs-theme'].map(name => `export * from '${LIBRARY}/docs-kit/layout/${name}.ts';`).join('\n') + `\nimport '${LIBRARY}/docs-kit/layout/docs-tables.css';\nimport '${LIBRARY}/docs-kit/layout/docs-appearance.css';`);
-  await build({ absWorkingDir: consumer, entryPoints: [parts], bundle: true, write: false, format: 'esm', outdir: 'out', external: ['lit', 'lit/*', '@lit-labs/signals'], loader: { '.woff2': 'file', '.svg': 'file' } });
+  writeFileSync(join(consumer, 'editor.ts'), `export { DocsEditor } from '${LIBRARY}/docs-kit/editor';
+export { default as voyage } from '${LIBRARY}/libraries/voyage.json';`);
+  const { outputFiles } = await build({ absWorkingDir: consumer, entryPoints: [parts, 'editor.ts'], bundle: true, write: false, format: 'esm', outdir: 'out', external: ['lit', 'lit/*', '@lit-labs/signals'], loader: { '.woff2': 'file', '.svg': 'file' } });
+  const output = extension => outputFiles.find(file => file.path.endsWith('/editor.' + extension)).text;
+  assert.match(output('js'), /docs-editor/);
+  assert.match(output('js'), /--brand-band/);
+  assert.match(output('css'), /\.docs-canvas/);
   console.log('Docs kit checked: a site and its separate parts build from the packed package.');
 }

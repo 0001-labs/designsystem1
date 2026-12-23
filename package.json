@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.84",
+  "version": "0.6.85",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -30,7 +30,6 @@
     "ds1/",
     "!ds1/**/*.swift",
     "ds1/1-root/focus-vision.swift",
-    "!ds1/workspace/sync.exports.mjs",
     "README.md",
     "LICENSE"
   ],
@@ -92,6 +91,8 @@
     "./docs-kit": "./docs-kit/src/index.ts",
     "./docs-kit/jsx-runtime": "./docs-kit/src/jsx-runtime.ts",
     "./docs-kit/jsx-dev-runtime": "./docs-kit/src/jsx-dev-runtime.ts",
+    "./docs-kit/editor": "./docs-kit/src/docs-editor.ts",
+    "./libraries/voyage.json": "./docs-kit/voyage.json",
     "./docs-kit/inspect": "./docs-kit/src/inspect.ts",
     "./docs-kit/layout/*": "./docs-kit/layout/*.tsx",
     "./docs-kit/layout/*.ts": "./docs-kit/layout/*.ts",

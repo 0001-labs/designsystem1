@@ -82,8 +82,7 @@ Without a picture it shows its `initial`.
 
 ## Groups
 
-`ds-avatar-group` overlaps avatars by 3px. Copy `avatar` and
-`avatar-group` through Sync 1.
+`ds-avatar-group` overlaps avatars by 3px.
 
 ## Contrast
 

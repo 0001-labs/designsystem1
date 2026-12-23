@@ -1,3 +1,5 @@
+import type { DocHeading } from './doc-heading';
+export type { DocHeading } from './doc-heading';
 import { blockRuns, parseBlocks, tableAlignments, tableRows, type Block } from '@0001-labs/aa/parse';
 
 export interface DocBlock { kind: 'atom' | 'text'; source: string; html: string }
@@ -5,7 +7,6 @@ export interface DocPage { path: string; file: string; title: string; descriptio
 export interface DocListing { path: string; title: string; description: string; file: string }
 export interface DocEdit { path: string; title: string; description: string; source: string; base: string; revision: number; savedAt: number }
 export interface DocAtomView { id: number; label: string; html: string }
-export interface DocHeading { level: number; id: string; text: string }
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const ATOM = /:doc\[(\d+)\]/g;
