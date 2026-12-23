@@ -74,7 +74,7 @@ For a sticky site header with its own markup, call `hideHeaderOnScroll(header)` 
 
 ## The screen overlay
 
-`attachOverlay()` from `1-root/attach-overlay.ts` is the mechanism the header and [`ds-view drawer`](/4-page/page/#a-drawer-on-a-narrow-page) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
+`attachOverlay()` from `1-root/attach-overlay.ts` is the mechanism the header and [`ds-view drawer`](/4-page/page/#a-drawer-on-a-narrow-view) share. Give it the toggle and the parts it folds away; it opens them in a `dialog.ds-overlay.ds-overlay--screen` (drawn by `drawer.css`) and puts them back on closing.
 
 ```js
 import { attachOverlay } from "/ds1/1-root/attach-overlay.ts";

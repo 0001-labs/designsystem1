@@ -4,7 +4,7 @@ import { icons } from '../../../ds1/2-core/generated/icons-immediate';
 import { icons as extra } from '../../../ds1/2-core/generated/icons-extra';
 import { assets } from '@0001-labs/docs-kit';
 import LargeDirectoryList from './LargeDirectoryList';
-import { LAYERS } from '../../../shared/component-directory';
+import { LAYERS } from '../lib/component-directory';
 
 const icon = (name: string) => <span class="preview-icon" set:html={icons[name] ?? extra[name]} />;
 
