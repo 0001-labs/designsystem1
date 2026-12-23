@@ -781,3 +781,9 @@ test("a focused menu row leaves the ring to its menu", () => {
   const css = readFileSync("ds1/2-core/styles/ds-button-host.css", "utf8");
   assert.match(css, /:host\(\[control="host"\]:is\(\[role="option"\], \[role="menuitem"\]\):focus-visible\) \{\s*outline: none !important;/);
 });
+
+test("an avatar in a hidden element hides its picture too", () => {
+  const css = readFileSync("ds1/2-core/styles/ds-avatar.css", "utf8");
+  assert.match(css, /img\[data-visible\] \{\s*visibility: inherit;/);
+  assert.doesNotMatch(css, /visibility: visible/);
+});

@@ -92,7 +92,7 @@ img {
   visibility: hidden;
 }
 img[data-visible] {
-  visibility: visible;
+  visibility: inherit;
 }
 :host([fit="contain"]) img {
   object-fit: contain;

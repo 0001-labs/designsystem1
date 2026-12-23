@@ -149,11 +149,11 @@ picker.addEventListener("change", event => {
 });
 ```
 
-With `picker`, the calendar is a field one control high, its value written in it and a chevron (`chevron-down`) at its end. A range is one picker and one value (Oct 21 – 24, 2026), never two pickers side by side for its ends. Pressing it opens a panel half a square below, on the menu's frame: the first and last day written out where they can be typed, the compact month one square a day, an **Include time** switch and **Clear**.
+With `picker`, the calendar is a field one control high, its value written in it and a chevron (`chevron-down`) at its end. A range is one picker and one value (Oct 21 – 24, 2026), never two pickers side by side for its ends. Pressing it opens a panel half a square below, on the menu's frame: the first and last day written out where they can be typed, the compact month one square a day, a **Time** switch and **Clear**.
 
 It chooses as a month does. Each opening starts a new choice: the first day pressed is the value; the second, before or after, ends a range and closes the panel. Pressing the same day twice, or leaving after the first press, keeps one day.
 
-The value is ISO 8601: a day, a day with its time, or two of them joined by a slash, which is also what a form sends. A value with a time turns Include time on; `time` sets it from the page.
+The value is ISO 8601: a day, a day with its time, or two of them joined by a slash, which is also what a form sends. A value with a time turns Time on; `time` sets it from the page.
 
 | Value | Face |
 | --- | --- |
@@ -169,7 +169,7 @@ The face writes the value in the current language, a range as the language write
 | The days to type | A field one control high on its own square for the first day and one for the last; with times on, each day's time on the square below it. One square spare after them. |
 | The month | One square a day, seven squares wide: the month with its chevrons, the weekdays in a letter, six weeks with the neighbouring months' days in the title grey. |
 | The marks | The chosen days are squares with 4px corners in Sharp blue, the days between on a band of it, today a red disc. |
-| Include time, Clear | One square each, the switch at the end, set off by one-square separators with a line through them. |
+| Time, Clear | One square each, the switch at the end, set off by one-square separators with a line through them. |
 | The frame | A 1px line with half a square inside it, no shadow: eight squares wide. |
 | Its place | Half a square below the field, or above it when there is more room there, kept on screen. |
 
@@ -294,7 +294,7 @@ The day arithmetic the calendars use is `ds1/1-root/calendar.ts`, plain TypeScri
 | `name` | string | — | The form field's name. |
 | `placeholder` | string | "Choose a date" | A picker's words before a day is chosen. |
 | `length` | string | `medium` | How a picker writes a day. |
-| `time` | boolean | `false` | A picker chooses a time with each day (Include time). |
+| `time` | boolean | `false` | A picker chooses a time with each day (Time). |
 | `required` | boolean | `false` | A form needs a value; Clear is left out. |
 | `disabled` | boolean | `false` | A picker cannot be opened. |
 | `open` | boolean | `false` | A picker's panel is open. |
@@ -327,7 +327,7 @@ Properties only: `events`, the days' events; `viewNames`, `Record<string, string
 | `swimlane`, `months`, `dates`, `scroll` | A swimlane, its months and week dates over the weeks, and the rows that scroll past a fixed height. |
 | `activity` | Activity squares; their days are `day` (with `today` and `filled`) and their weekdays `weekdays`. |
 | `own-view` | Where a page's own view is drawn, from its slot. |
-| `trigger`, `popover`, `field`, `options`, `clear` | A picker's field, its panel, a row of a day or a time to type, and Include time and Clear. |
+| `trigger`, `popover`, `field`, `options`, `clear` | A picker's field, its panel, a row of a day or a time to type, and Time and Clear. |
 
 | Custom property | Default | What it sets |
 | --- | --- | --- |
