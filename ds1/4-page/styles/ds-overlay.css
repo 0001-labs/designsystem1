@@ -1,5 +1,6 @@
 ds-overlay > dialog {
   box-sizing: border-box;
+  flex-direction: column;
   position: var(--ds-overlay-position, fixed);
   inset: var(--ds-overlay-inset, 0);
   width: var(--ds-overlay-width, calc(20 * var(--ds-unit)));
@@ -23,7 +24,7 @@ ds-overlay > dialog {
   line-height: var(--ds-type-lineheight-default);
   letter-spacing: var(--ds-type-letterspacing-default);
 }
-ds-overlay > dialog[open] { display: flex; flex-direction: column; gap: var(--ds-unit); }
+ds-overlay > dialog[open] { display: flex; gap: var(--ds-unit); }
 ds-overlay > dialog:not([open]) { display: none; }
 ds-overlay > dialog[data-ds-type="popover"] {
   inset: auto;

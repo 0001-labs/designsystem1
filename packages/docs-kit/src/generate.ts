@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { build, createServer, mergeConfig, type Manifest, type ViteDevServer } from 'vite';
 import { jsx, type Component } from './jsx-runtime';
-import { splitFrontmatter } from './markdown';
+import { KIT, splitFrontmatter } from './markdown';
 import { render, type Rendered } from './render';
 import { buildSidebar, docId, pagination, routeOf, tocOf, type DocEntry, type DocRoute, type Heading, type SiteConfig } from './site';
 import { baseConfig, entryId, KIT_DIR, type UrlRegistry } from './vite';
@@ -19,7 +19,7 @@ const walk = (dir: string): string[] => {
 };
 
 export async function loadSite(root: string): Promise<SiteConfig> {
-  const server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false }, resolve: { alias: [{ find: /^@0001-labs\/docs-kit$/, replacement: `${KIT_DIR}/src/index.ts` }] } });
+  const server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false }, resolve: { alias: [{ find: new RegExp(`^${KIT}$`), replacement: `${KIT_DIR}/src/index.ts` }] } });
   try { return (await server.ssrLoadModule(resolve(root, 'docs.config.ts'))).default as SiteConfig; }
   finally { await server.close(); }
 }

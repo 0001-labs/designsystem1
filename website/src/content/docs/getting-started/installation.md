@@ -82,6 +82,7 @@ const short = purge(css, [html, script]);
 | `@0001-labs/design-system-1/dist/*` | Any built file. |
 | `@0001-labs/design-system-1/vite` | The Vite plugin that ships only what the site uses. |
 | `@0001-labs/design-system-1/purge` | The function that shortens one stylesheet. |
+| `@0001-labs/design-system-1/docs-kit` | The builder for a documentation site like this one. |
 
 ## Hosting the files yourself
 

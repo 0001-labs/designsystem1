@@ -26,7 +26,6 @@ export class DsDeviceBezel extends LitElement {
     .status-wrap { flex:none; }
     :host([edge-to-edge]) .status-wrap { position:absolute; top:0; left:0; right:0; z-index:2; pointer-events:none; }
     :host([edge-to-edge]) .home { display:none; }
-    /* Over the page, the status bar's ink follows appearance: black over a light page, white over a dark one. */
     :host([edge-to-edge]) ds-app-chrome { --chrome-screen:transparent; background:transparent; }
     .scaled-chrome { transform-origin:top left; }
     .device.compact { box-shadow:inset 0 0 0 3px #202124; border-radius:32px; background:#202124; }
@@ -45,7 +44,14 @@ export class DsDeviceBezel extends LitElement {
     ds-app-chrome { flex:none; } ::slotted(iframe) { display:block; width:100%; height:100%; border:0; }
     .missing { padding:20px; border:1px solid currentColor; font:14px/20px "Inter Arrows", sans-serif; }
   `;
-  connectedCallback(){super.connectedCallback();this.observer=new ResizeObserver(entries=>{this.measuredWidth=entries[0].contentRect.width;});this.observer.observe(this);}
+  connectedCallback() {
+    super.connectedCallback();
+    this.measuredWidth = parseFloat(getComputedStyle(this).width) || 0;
+    this.observer = new ResizeObserver(entries => {
+      this.measuredWidth = entries[0].contentRect.width;
+    });
+    this.observer.observe(this);
+  }
   private nameFrames(event:Event){for(const node of (event.target as HTMLSlotElement).assignedElements())if(node instanceof HTMLIFrameElement&&!node.name){node.name=handheldFrame;node.parentNode?.insertBefore(node,node.nextSibling);}}
   disconnectedCallback(){this.observer?.disconnect();super.disconnectedCallback();}
   render(){

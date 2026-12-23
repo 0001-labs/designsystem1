@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.83",
+  "version": "0.6.84",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -26,6 +26,7 @@
     "ds1.css",
     "dist/",
     "native/apple/",
+    "docs-kit/",
     "ds1/",
     "!ds1/**/*.swift",
     "ds1/1-root/focus-vision.swift",
@@ -41,6 +42,7 @@
     "./ds1.js",
     "dist/*.js",
     "ds1/*.ts",
+    "docs-kit/layout/*.client.ts",
     "**/*.css",
     "**/index.*",
     "**/2-core/ds-*",
@@ -87,6 +89,13 @@
       "types": "./ds1/purge.d.mts",
       "default": "./ds1/purge.mjs"
     },
+    "./docs-kit": "./docs-kit/src/index.ts",
+    "./docs-kit/jsx-runtime": "./docs-kit/src/jsx-runtime.ts",
+    "./docs-kit/jsx-dev-runtime": "./docs-kit/src/jsx-dev-runtime.ts",
+    "./docs-kit/inspect": "./docs-kit/src/inspect.ts",
+    "./docs-kit/layout/*": "./docs-kit/layout/*.tsx",
+    "./docs-kit/layout/*.ts": "./docs-kit/layout/*.ts",
+    "./docs-kit/layout/*.css": "./docs-kit/layout/*.css",
     "./dist/*": "./dist/*",
     "./ds1/*": {
       "types": "./dist/*.d.ts",

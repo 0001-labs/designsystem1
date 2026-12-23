@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { build as viteBuild } from 'vite';
+import { checkDocsKit } from './check-docs-kit.mjs';
 import { checkPackageUse } from './check-package-use.mjs';
 import { checkPageGrid } from './check-page-grid.mjs';
 import { checkBuiltArrows, checkBuiltFace } from './check-arrows.mjs';
@@ -88,6 +89,7 @@ try {
 
   await checkPageGrid(consumer);
   await checkPackageUse(consumer);
+  await checkDocsKit(consumer);
 
   const { inspectLinkFocus } = await import(pathToFileURL(join(installed, 'dist/1-root/constraints/field-focus.js')).href);
   const link = { matches: selector => selector.includes('a[href]') && selector.includes(':focus-visible') };

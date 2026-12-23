@@ -69,7 +69,7 @@ export function baseConfig(root: string, config: SiteConfig, urls?: UrlRegistry)
       alias: [
         { find: new RegExp(`^${KIT}/(jsx-runtime|jsx-dev-runtime)$`), replacement: `${KIT_DIR}/src/$1.ts` },
         { find: new RegExp(`^${KIT}$`), replacement: `${KIT_DIR}/src/index.ts` },
-        { find: /^@ds1\//, replacement: `${resolve(root, config.ds1)}/` },
+        ...(config.ds1 ? [{ find: /^@ds1\//, replacement: `${resolve(root, config.ds1)}/` }] : []),
         { find: new RegExp(`^${KIT}/layout/(.*)$`), replacement: `${KIT_DIR}/layout/$1` },
         ...(Array.isArray(site.resolve?.alias) ? site.resolve.alias : Object.entries(site.resolve?.alias ?? {}).map(([find, replacement]) => ({ find, replacement: replacement as string }))),
       ],

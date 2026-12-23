@@ -20,7 +20,7 @@ export type SiteConfig = {
   remarkPlugins?: PluggableList;
   rehypePlugins?: PluggableList;
   docPage: string;
-  ds1: string;
+  ds1?: string;
   social?: { label: string; href: string; icon?: string }[];
   vite?: InlineConfig;
 };
