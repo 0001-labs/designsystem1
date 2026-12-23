@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 import { define } from "../../../1-root/define";
+import { sheet } from "../../../1-root/sheets";
 import styles from "./styles/ds-grid.css?inline";
 
 export type GridPattern = "grid" | "lines" | "columns" | "dots" | "none";
@@ -23,7 +24,7 @@ export class Grid extends LitElement {
   declare color: string;
   declare paper: string;
   declare contained: boolean;
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
 
   constructor() {
     super();

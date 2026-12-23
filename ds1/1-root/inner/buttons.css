@@ -1,0 +1,103 @@
+.ds-button {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  vertical-align: bottom;
+  flex: 0 0 auto;
+  width: var(--ds-button-width, max-content);
+  align-items: center;
+  justify-content: var(--ds-button-align, flex-start);
+  gap: var(--ds-button-gap, calc(4px * var(--ds-sf)));
+  height: var(--ds-button-height, var(--ds-control-height));
+  margin: 0;
+  padding: var(--ds-button-padding, 0);
+  border: 0;
+  border-radius: var(--ds-radius);
+  background: var(--ds-button-background, transparent);
+  color: var(--ds-button-color, var(--ds-button-text-color));
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  font-feature-settings: var(--ds-font-features);
+  font-size: var(--ds-type-size-default);
+  line-height: var(--ds-type-lineheight-default);
+  letter-spacing: var(--ds-type-letterspacing-default);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-button--icon {
+  justify-content: center;
+  width: var(--ds-button-height, var(--ds-control-height));
+  padding: 0;
+  color: var(--ds-button-color, var(--ds-text-color-muted));
+}
+
+.ds-button--icon:hover:not(:disabled, [aria-disabled="true"]) {
+  --ds-button-color: var(--ds-text-color);
+}
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 1px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ds-button:hover:not(:disabled, [aria-disabled="true"]) {
+  filter: none;
+}
+
+.ds-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: none;
+}
+
+a.ds-button,
+a.ds-button:is(:hover, :focus, :active) {
+  text-decoration: none;
+}
+
+a.ds-button:is(:link, :visited) {
+  color: var(--ds-button-color, var(--ds-button-text-color));
+}
+
+.ds-button--primary,
+.ds-button--secondary {
+  --ds-button-padding: 0 calc(4px * var(--ds-sf));
+}
+
+.ds-button--primary {
+  --ds-button-background: var(--ds-button-background-color-primary);
+  --ds-button-color: var(--ds-button-text-color-on-accent);
+}
+
+.ds-button--secondary {
+  --ds-button-background: var(--ds-button-background-color-secondary);
+}
+
+.ds-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+  --ds-button-background: var(--ds-fill-hover);
+}
+
+:is(.ds-button, ds-button[control="slotted"]:not([menu-item]) > :is(button, a), ds-button[control="host"]:not([menu-item])):not([role="option"], [role^="menuitem"]):has(> :is(ds-icon, .ds-icon, svg, [data-ds-icon]):not(:only-child)) {
+  --ds-button-gap: 0px;
+}
+
+:where(.ds-icon) {
+  --ds-icon-box: calc(var(--ds-icon-size, 14px) * var(--ds-sf));
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--ds-icon-box);
+  height: calc(var(--ds-icon-box) / var(--ds-icon-ratio, 1));
+  color: var(--ds-icon-color, currentColor);
+  background-color: currentColor;
+  -webkit-mask: var(--ds-icon) center / contain no-repeat;
+  mask: var(--ds-icon) center / contain no-repeat;
+}
+
+:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-badge, .ds-badge__label, .ds-icon, .ds-flag, .ds-drop)[hidden] {
+  display: none;
+}

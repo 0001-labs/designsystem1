@@ -1,11 +1,12 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../../../1-root/define";
+import { sheet } from "../../../1-root/sheets";
 import { bindSpacingHandle, type SpacingOptions } from "./spacing-handle";
 import styles from "./styles/ds-spacing-handle.css?inline";
 export { bindSpacingHandle, type SpacingOptions };
 export class SpacingHandle extends LitElement {
   static properties = { options: { attribute: false }, label: { type: String } };
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
   options: SpacingOptions = { value: 0, onCommit: () => {} };
   label = "Spacing";
   private dispose?: () => void;

@@ -1,9 +1,13 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../../../1-root/define";
+import { metrics, sheet } from "../../../1-root/sheets";
 import { CutFades } from "../../../1-root/cut-fade";
 import "../../../2-core/ds-button";
-import "../../../2-core/ds-icon";
+import { provideIcons } from "../../../2-core/ds-icon";
+import closeIcon from "../../../x-icon/close.svg?raw";
 import styles from "./styles/ds-token.css?inline";
+
+provideIcons({ close: closeIcon });
 
 export class Token extends LitElement {
   static formAssociated = true;
@@ -12,7 +16,7 @@ export class Token extends LitElement {
     removeLabel: { type: String, attribute: "remove-label" },
     disabled: { type: Boolean, reflect: true }, fieldDisabled: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".copy > span, small" });
   declare value: string; declare label: string; declare detail: string;
   declare removeLabel: string; declare disabled: boolean; declare fieldDisabled: boolean;

@@ -1,16 +1,20 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
-import { getText } from "../1-root/words";
-import metrics from "../1-root/component-metrics.css?inline";
+import { metrics, sheet } from "../1-root/sheets";
+import { followWords, getText } from "../1-root/words";
 import overlay from "../1-root/overlay.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
-import "../2-core/ds-icon";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
+import { provideIcons } from "../2-core/ds-icon";
+import closeIcon from "../x-icon/close.svg?raw";
+import menuIcon from "../x-icon/menu.svg?raw";
 import { startAppScale, type AppGridAnchor } from "./app-scale";
 import type { ViewLayout } from "./ds-page";
 import "./ds-page";
 import "./ds-app-switch";
 import type { AppLink } from "./ds-app-switch";
 import styles from "./styles/ds-app.css?inline";
+
+provideIcons({ close: closeIcon, menu: menuIcon });
 
 export type { AppLink } from "./ds-app-switch";
 
@@ -49,10 +53,11 @@ export class App extends LitElement {
   private declare hasActions: boolean;
   private declare narrow: boolean;
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [sheet(overlay), sheet(buttonsRules), metrics, sheet(styles)];
 
   constructor() {
     super();
+    followWords(this);
     this.name = "";
     this.home = "/";
     this.layout = "inspector";
@@ -67,7 +72,6 @@ export class App extends LitElement {
     this.narrow = false;
   }
 
-  private readonly relabel = () => this.requestUpdate();
   private readonly measure = () => {
     this.narrow = this.view?.stacked ?? false;
     this.toggleAttribute("data-narrow", this.narrow);
@@ -77,14 +81,10 @@ export class App extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     if (!this.fixedScale) startAppScale({ anchor: this.gridAnchor });
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
     this.resizing = typeof ResizeObserver === "function" ? new ResizeObserver(this.measure) : null;
     this.slotted?.observe(this, { childList: true, attributes: true, subtree: true, attributeFilter: ["hidden", "slot"] });
-    if (this.hasUpdated) {
-      this.observeBar();
-      this.syncSlots();
-    }
+    this.syncSlots();
+    if (this.hasUpdated) this.observeBar();
   }
 
   protected updated(changed: PropertyValues<this>) {
@@ -92,8 +92,6 @@ export class App extends LitElement {
   }
 
   disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
     this.resizing?.disconnect();
     this.resizing = null;
     this.slotted?.disconnect();

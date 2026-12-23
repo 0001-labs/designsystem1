@@ -1,4 +1,3 @@
-@import "../../../../1-root/component-metrics.css";
 :host { display: inline-flex; max-width: 100%; min-width: 0; vertical-align: middle; }
 :host([hidden]) { display: none !important; }
 .frame { display: flex; align-items: center; box-sizing: border-box; max-width: 100%; min-width: 0; height: var(--ds-row-height); padding-inline-start: calc(4px * var(--ds-sf)); background: var(--ds-fill); color: var(--ds-text-color); border-radius: var(--ds-radius); font-family: "Inter Arrows", var(--ds-typeface-regular); font-size: var(--ds-type-size-default); line-height: var(--ds-type-lineheight-default); letter-spacing: var(--ds-type-letterspacing-default); }

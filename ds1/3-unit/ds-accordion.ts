@@ -1,9 +1,13 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import "../2-core/ds-text";
-import "../2-core/ds-icon";
-import "../2-core/ds-button";
+import { provideIcons } from "../2-core/ds-icon";
+import chevronDownIcon from "../x-icon/chevron-down.svg?raw";
 import { define } from "../1-root/define";
+import { hasSlottedContent } from "../1-root/light-dom";
+import { metrics, sheet } from "../1-root/sheets";
 import styles from "./styles/ds-accordion.css?inline";
+
+provideIcons({ "chevron-down": chevronDownIcon });
 
 export class Accordion extends LitElement {
   static properties = {
@@ -63,9 +67,10 @@ export class Accordion extends LitElement {
       content.hidden = !this.open;
     }
   };
+  willUpdate() { if (!this.hasUpdated) this._hasSlottedContent = hasSlottedContent(this, "details"); }
   updated() { this.syncFrame(); }
 
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
 
   private _handleSlotChange(e: Event) {
     const slot = e.target as HTMLSlotElement;

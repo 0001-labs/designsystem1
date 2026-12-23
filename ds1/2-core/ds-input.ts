@@ -1,11 +1,12 @@
-import { LitElement, html, unsafeCSS, type CSSResultGroup, type PropertyDeclarations } from "lit";
+import { LitElement, html, type CSSResultGroup, type PropertyDeclarations } from "lit";
 import { live } from "lit/directives/live.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import seeIcon from "../x-icon/eye.svg?url";
 import unseeIcon from "../x-icon/eye-off.svg?url";
-import { getText, languageNow } from "../1-root/words";
+import { followWords, getText } from "../1-root/words";
 import "./ds-text";
 import styles from "./styles/ds-input.css?inline";
 
@@ -64,8 +65,6 @@ export class Input extends LitElement {
     error: { type: String },
     errorText: { type: String, attribute: "error-text" },
     _focused: { type: Boolean, state: true },
-    _placeholder: { type: String, state: true },
-    _currentLanguage: { type: String, state: true },
   };
 
   declare type:
@@ -125,12 +124,10 @@ export class Input extends LitElement {
   declare error: string;
   declare errorText: string;
   declare _focused: boolean;
-  declare _placeholder: string;
-  declare _currentLanguage: string;
-  private boundHandlers: { languageChanged: EventListener };
 
   constructor() {
     super();
+    followWords(this);
     this.type = "text";
     this.multiline = false;
     this.rows = 3;
@@ -171,29 +168,14 @@ export class Input extends LitElement {
     this.error = "";
     this.errorText = "";
     this._focused = false;
-    this._placeholder = "";
-    this._currentLanguage = languageNow();
-
-    this.boundHandlers = {
-      languageChanged: (() => {
-        this._currentLanguage = languageNow();
-        this._loadPlaceholder();
-        this.requestUpdate();
-      }) as EventListener,
-    };
   }
 
-  static styles: CSSResultGroup = unsafeCSS(styles);
+  static styles: CSSResultGroup = [metrics, sheet(styles)];
 
   connectedCallback() {
     super.connectedCallback();
-    this._currentLanguage = languageNow();
-    this._loadPlaceholder();
+    if (this.hasUpdated) this.requestUpdate();
     this.addEventListener("click", this.focusFromLabel);
-
-    window.addEventListener("language-changed", this.boundHandlers.languageChanged);
-
-    window.addEventListener("translations-loaded", this.boundHandlers.languageChanged);
     if (typeof ResizeObserver !== "undefined") {
       this.resizeObserver = new ResizeObserver((entries) => {
         if (this.clientWidth !== this.measuredWidth || entries.some(entry => entry.target !== this)) {
@@ -211,8 +193,6 @@ export class Input extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener("click", this.focusFromLabel);
-    window.removeEventListener("language-changed", this.boundHandlers.languageChanged);
-    window.removeEventListener("translations-loaded", this.boundHandlers.languageChanged);
     this.listObserver?.disconnect();
     this.listObserver = undefined;
     this.resizeObserver?.disconnect();
@@ -228,16 +208,13 @@ export class Input extends LitElement {
 
   willUpdate(changed: Map<string, unknown>): void {
     if (changed.has("multiline") && this.multiline && this.variant === "default" && !this.hasAttribute("variant")) this.variant = "field";
+    if (changed.has("type") && this.type !== "password") this._passwordVisible = false;
   }
 
   updated(changedProperties: Map<string, unknown>) {
     super.updated(changedProperties);
 
-    if (changedProperties.has("placeholder") || changedProperties.has("placeholderKey")) {
-      this._loadPlaceholder();
-    }
     if (this.initialValue === undefined) this.initialValue = this.value;
-    if (changedProperties.has("type") && this.type !== "password") this._passwordVisible = false;
     if (this.multiline) this.resizeToContent();
     if (changedProperties.has("list")) this.observeList();
     this.syncForm();
@@ -360,6 +337,7 @@ export class Input extends LitElement {
       .join(" ")
       .trim();
     if (label) return label;
+    if (!this.id && !this.closest("label")) return undefined;
     return (
       Array.from(this.internals?.labels ?? [])
         .map((label) => label.textContent?.trim() ?? "")
@@ -432,21 +410,9 @@ export class Input extends LitElement {
     this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
   }
 
-  private _loadPlaceholder() {
-    const placeholderText = this.placeholderKey || this.placeholder;
-    if (!placeholderText) {
-      this._placeholder = "";
-      this.requestUpdate();
-      return;
-    }
-
-    try {
-      const translatedText = getText(placeholderText);
-      this._placeholder = translatedText || placeholderText;
-    } catch (error) {
-      this._placeholder = placeholderText;
-    }
-    this.requestUpdate();
+  private get placeholderWords(): string {
+    const key = this.placeholderKey || this.placeholder;
+    return key && getText(key) || key;
   }
 
   protected _handleInput(e: Event): void {
@@ -524,7 +490,7 @@ export class Input extends LitElement {
       spellcheck=${ifDefined(this.spellcheckHint || undefined)}
       .name=${this.name}
       .value=${live(this.value)}
-      .placeholder=${this._placeholder || this.placeholder}
+      .placeholder=${this.placeholderWords}
       ?disabled=${this.disabled || this._formDisabled}
       ?readonly=${this.readonly}
       ?required=${this.required}
@@ -559,7 +525,7 @@ export class Input extends LitElement {
       spellcheck=${ifDefined(this.spellcheckHint || undefined)}
       .name=${this.name}
       .value=${live(this.value)}
-      .placeholder=${this._placeholder || this.placeholder}
+      .placeholder=${this.placeholderWords}
       ?disabled=${this.disabled || this._formDisabled}
       ?readonly=${this.readonly}
       ?required=${this.required}

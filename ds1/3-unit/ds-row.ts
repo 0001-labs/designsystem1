@@ -1,7 +1,8 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import styles from "./styles/ds-row.css?inline";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 
 const CURRENT = new Set(["page", "step", "location", "date", "time", "true"]);
@@ -66,7 +67,7 @@ export class Row extends LitElement {
     this.rel = undefined;
   }
 
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
 
   protected readonly cuts = new CutFades(this, { targets: () => this.querySelectorAll(":scope > .ds-row__name"), text: true });
 

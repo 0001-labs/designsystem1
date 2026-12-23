@@ -1,6 +1,7 @@
 import { isHTMLElement, isTag } from "../1-root/light-dom";
-import { html, nothing, unsafeCSS, type PropertyValues, type TemplateResult } from "lit";
+import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { shortcutLabel } from "../1-root/keys";
 import down from "../x-icon/chevron-down.svg?raw";
 import check from "../x-icon/check.svg?raw";
@@ -19,7 +20,7 @@ export class Select extends Menu {
     swatch: { type: String, reflect: true },
     native: { type: Boolean, reflect: true },
   };
-  static styles = [unsafeCSS(menuStyles), unsafeCSS(styles), unsafeCSS(`:host { --ds-select-arrow: url("data:image/svg+xml,${encodeURIComponent(down)}"); --ds-select-check: url("data:image/svg+xml,${encodeURIComponent(check)}"); }`)];
+  static styles = [sheet(menuStyles), metrics, sheet(styles), sheet(`:host { --ds-select-arrow: url("data:image/svg+xml,${encodeURIComponent(down)}"); --ds-select-check: url("data:image/svg+xml,${encodeURIComponent(check)}"); }`)];
   declare swatch: string | undefined;
   declare native: boolean;
   private listbox = false;

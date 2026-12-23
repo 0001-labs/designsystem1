@@ -1,14 +1,14 @@
-import { LitElement, html, css, unsafeCSS } from "lit";
+import { LitElement, html, css } from "lit";
 import { define } from "../1-root/define";
 import { adoptSheet } from "../1-root/adopt-sheet";
 import "./styles/ds-color.css";
 import styles from "./styles/ds-color.css?inline";
-import metrics from "../1-root/component-metrics.css?inline";
+import { metrics } from "../1-root/sheets";
 
 const styledRoots = new WeakSet<ShadowRoot>();
 
 export class ColorInput extends LitElement {
-  static styles = [unsafeCSS(metrics), css`
+  static styles = [metrics, css`
     :host {
       --ds-color-unit: calc(var(--ds-1) * var(--ds-sf));
       display: inline-flex; flex: 0 0 auto;

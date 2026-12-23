@@ -1,7 +1,8 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { define } from "../../../1-root/define";
+import { metrics, sheet } from "../../../1-root/sheets";
 import { WIDEST_IMAGE_RATIO } from "../../../1-root/constraints/window-shape";
 import styles from "./styles/ds-image.css?inline";
 
@@ -13,7 +14,7 @@ export class Image extends LitElement {
     ratio: { type: String }, fit: { type: String }, position: { type: String },
     loading: { type: String },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   declare src: string; declare alt: string; declare caption: string;
   declare srcset: string; declare sizes: string;
   declare width?: number; declare height?: number;

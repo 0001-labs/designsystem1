@@ -1,12 +1,17 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
-import { getText } from "../1-root/i18n";
+import { LitElement, html, nothing } from "lit";
+import { SlotContent } from "../1-root/light-dom";
+import { followWords, getText } from "../1-root/words";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import { figureCells, figureFormat, formatFigure, type FigureFormat, type FigureOptions } from "./figures";
-import "./ds-icon";
-import metrics from "../1-root/component-metrics.css?inline";
+import { provideIcons } from "./ds-icon";
+import downIcon from "../x-icon/down.svg?raw";
+import upIcon from "../x-icon/up.svg?raw";
 import figures from "../1-root/figures.css?inline";
 import styles from "./styles/ds-stat.css?inline";
+
+provideIcons({ down: downIcon, up: upIcon });
 
 export type StatTone = "danger" | "warning";
 const TONES: readonly StatTone[] = ["danger", "warning"];
@@ -31,8 +36,10 @@ export class Stat extends LitElement {
     literal: { type: Boolean, reflect: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(figures), unsafeCSS(styles)];
+  static styles = [metrics, sheet(figures), sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".ds-stat__figure" });
+  private readonly slots = new SlotContent(this);
+  private readonly slotChanged = () => { this.slots.changed(); this.cuts.measure(); };
 
   declare label: string | undefined;
   declare value: number | undefined;
@@ -51,29 +58,14 @@ export class Stat extends LitElement {
   declare cells: boolean;
   declare literal: boolean;
 
-  private readonly relabel = () => this.requestUpdate();
-
   constructor() {
     super();
+    followWords(this);
     this.format = "number";
     this.minor = false;
     this.whole = false;
     this.cells = false;
     this.literal = false;
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
-    window.addEventListener("translations-ready", this.relabel);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
-    window.removeEventListener("translations-ready", this.relabel);
-    super.disconnectedCallback();
   }
 
   private words(value: string | undefined): string {
@@ -96,10 +88,6 @@ export class Stat extends LitElement {
     return formatFigure(this.change, { ...this.options(format), signed: true });
   }
 
-  private slotted(name: string): boolean {
-    return [...this.children].some(node => (node.getAttribute("slot") ?? "") === name);
-  }
-
   private drawFigure(text: string) {
     if (!this.cells || !text) return text;
     return html`<span class="hidden-words">${text}</span><span aria-hidden="true">${figureCells(text).map(cell =>
@@ -107,27 +95,26 @@ export class Stat extends LitElement {
   }
 
   render() {
-    const changed = () => this.requestUpdate();
     const label = this.words(this.label);
     const caption = this.words(this.caption);
     const change = this.changeText;
     const tone = TONES.includes(this.tone as StatTone) ? this.tone : undefined;
     const changeTone = TONES.includes(this.changeTone as StatTone) ? this.changeTone : undefined;
-    const hasLabel = Boolean(label) || this.slotted("label");
-    const hasCaption = Boolean(caption) || Boolean(change) || this.slotted("caption");
+    const hasLabel = Boolean(label) || this.slots.has("label");
+    const hasCaption = Boolean(caption) || Boolean(change) || this.slots.has("caption");
     const direction = typeof this.change === "number" && this.change !== 0 ? (this.change > 0 ? "up" : "down") : undefined;
     return html`<div class="ds-stat${tone ? ` ds-stat--${tone}` : ""}" part="stat">
       <div class="ds-stat__label" part="label" ?hidden=${!hasLabel}>
-        ${this.icon ? html`<span class="ds-stat__icon" part="icon" aria-hidden="true"><ds-icon .type=${this.icon}></ds-icon></span>` : nothing}<slot name="label" @slotchange=${changed}>${label}</slot>
+        ${this.icon ? html`<span class="ds-stat__icon" part="icon" aria-hidden="true"><ds-icon .type=${this.icon}></ds-icon></span>` : nothing}<slot name="label" @slotchange=${this.slotChanged}>${label}</slot>
       </div>
-      <div class="ds-stat__figure" part="figure"><slot name="figure" @slotchange=${changed}>${this.drawFigure(this.text)}</slot></div>
+      <div class="ds-stat__figure" part="figure"><slot name="figure" @slotchange=${this.slotChanged}>${this.drawFigure(this.text)}</slot></div>
       <slot></slot>
       <div class="ds-stat__caption" part="caption" ?hidden=${!hasCaption}>
         ${change
           ? html`<span class="ds-stat__change${changeTone ? ` ds-stat__change--${changeTone}` : ""}" part="change">${direction
               ? html`<ds-icon size="small" type=${direction} aria-hidden="true"></ds-icon>`
               : nothing}${change}</span>`
-          : nothing}<slot name="caption" @slotchange=${changed}>${caption}</slot>
+          : nothing}<slot name="caption" @slotchange=${this.slotChanged}>${caption}</slot>
       </div>
     </div>`;
   }

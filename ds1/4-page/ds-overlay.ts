@@ -1,16 +1,16 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
-import { LitElement, css, html, unsafeCSS } from "lit";
+import { LitElement, css, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics } from "../1-root/sheets";
 import { adoptSheet } from "../1-root/adopt-sheet";
 import "../2-core/ds-button";
 import "../2-core/ds-icon";
 import { bindOverlaySwipe, type OverlayEdge } from "../1-root/overlay-swipe";
-import { topFloatingMenu } from "../3-unit/ds-menu";
+import { topFloatingMenu } from "../3-unit/open-menus";
 import "./styles/ds-overlay.css";
 import "../1-root/overlay.css";
 import frameStyles from "./styles/ds-overlay.css?inline";
 import placementStyles from "../1-root/overlay.css?inline";
-import metrics from "../1-root/component-metrics.css?inline";
 
 export type { OverlayEdge } from "../1-root/overlay-swipe";
 export type OverlayType = "modal" | "sheet" | "drawer" | "detail" | "popover" | "screen";
@@ -81,7 +81,7 @@ export class Overlay extends LitElement {
     trigger: { attribute: false },
     returnFocus: { attribute: false },
   };
-  static styles = [unsafeCSS(metrics), css`:host { display: contents; } :host([hidden]) { display: none !important; }`];
+  static styles = [metrics, css`:host { display: contents; } :host([hidden]) { display: none !important; }`];
   declare open: boolean;
   declare nonModal: boolean;
   declare closeOnOutside: boolean;

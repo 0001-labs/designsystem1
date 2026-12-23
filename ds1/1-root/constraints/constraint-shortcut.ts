@@ -1,4 +1,5 @@
 import type { createConstraintPanel } from './constraint-panel';
+import { onPresses, typingIn } from '../key-presses';
 
 export const CONSTRAINT_PRESSES = 5;
 type ConstraintPanel = ReturnType<typeof createConstraintPanel>;
@@ -43,33 +44,14 @@ export function initConstraintShortcut(): void {
     else window.addEventListener('load', () => void open().then(opened => opened.show(asked)), { once: true });
   }
 
-  let presses = 0;
-  let lastPress = 0;
-  const reset = () => { presses = 0; };
-  window.addEventListener('blur', reset);
-  window.addEventListener('keydown', (event: KeyboardEvent) => {
-    const editing = document.designMode === 'on' || event.composedPath().some(target =>
-      target instanceof HTMLElement && (
-        target.isContentEditable || target.matches('input, textarea, select, [role="textbox"], [role="combobox"]')
-      )
-    );
-    if (editing || event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey) {
-      reset();
-      return;
-    }
-    if (event.key === 'Escape') panel?.hide();
-    if (event.key.toLowerCase() !== 'c') {
-      reset();
-      return;
-    }
-    const now = performance.now();
-    presses = now - lastPress <= 800 ? presses + 1 : 1;
-    lastPress = now;
-    if (presses === CONSTRAINT_PRESSES) {
-      reset();
+  const unlessHandled = (event: KeyboardEvent, act: () => void) => setTimeout(() => { if (!event.defaultPrevented) act(); });
+  onPresses('c', {
+    presses: CONSTRAINT_PRESSES,
+    act: event => unlessHandled(event, () => {
       if (isPageOwner()) void open().then(opened => opened.toggle());
       else panel?.hide();
-    }
+    }),
+    leave: event => { if (panel && !typingIn(event)) unlessHandled(event, () => panel?.hide()); },
   });
 }
 

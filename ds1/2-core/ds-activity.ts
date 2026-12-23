@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
-import metrics from "../1-root/component-metrics.css?inline";
+import { metrics, sheet } from "../1-root/sheets";
 import styles from "./styles/ds-activity.css?inline";
 
 const patterns = [
@@ -10,7 +10,7 @@ const patterns = [
 
 export class Activity extends LitElement {
   static properties = { active: { type: Boolean, reflect: true } };
-  static styles = [unsafeCSS(metrics), unsafeCSS(styles)];
+  static styles = [metrics, sheet(styles)];
   declare active: boolean;
   constructor() { super(); this.active = false; }
   render() {

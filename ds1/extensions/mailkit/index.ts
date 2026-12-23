@@ -1,4 +1,4 @@
-import { contrastRatio, TEXT_CONTRAST_MINIMUM, type RGBA } from '../../1-root/constraints/text-contrast'
+import { contrastRatio, TEXT_CONTRAST_MINIMUM, type RGBA } from '../../1-root/constraints/paint'
 import interArrows from './inter-arrows'
 
 export const ink = '#2a2a2a'

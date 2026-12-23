@@ -1,24 +1,18 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
-import {
-  translate,
-  currentLanguage,
-  getAvailableLanguagesSync,
-  getLanguageDisplayName,
-  setLanguage,
-  LANGUAGE_METADATA,
-  isLanguage,
-  normalizeLanguage,
-} from "../1-root/i18n";
-import type { LanguageCode } from "../1-root/i18n";
+import { metrics, sheet } from "../1-root/sheets";
+import { LANGUAGE_METADATA, getLanguageDisplayName, isLanguage, normalizeLanguage } from "../1-root/languages";
+import { languageNow } from "../1-root/language-now";
+import { getText as translate, loadLanguages } from "../1-root/words";
 import { currentThemeMode, setThemeMode, THEME_MODES } from "../1-root/theme";
 import type { ThemeMode } from "../1-root/theme";
 import { getShape, setShape, SHAPES, type Shape } from "../1-root/shape";
 import { savePreferences } from "../1-root/preferences";
 import "./ds-button";
-import "./ds-icon";
 import "./ds-text";
 import styles from "./styles/ds-cycle.css?inline";
+
+let languages: typeof import("../1-root/current-language") | undefined;
 
 const saveAccentColor = (color: string) => {
   localStorage.setItem("accentColor", color);
@@ -62,7 +56,7 @@ export class Cycle extends LitElement {
     };
   }
 
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
 
   declare type: string;
   declare chip: boolean;
@@ -141,9 +135,12 @@ export class Cycle extends LitElement {
 
   initializeValues(): void {
     if (this.type === "language") {
-      const availableLanguages = getAvailableLanguagesSync();
-      this.values = availableLanguages;
-      this.currentValue = currentLanguage.value;
+      this.currentValue = languageNow();
+      if (languages) this.values = languages.getAvailableLanguagesSync();
+      else void loadLanguages().then(module => {
+        languages = module;
+        if (this.type === "language") this.initializeValues();
+      });
     } else if (this.type === "theme") {
       this.values = [...THEME_MODES];
       this.currentValue = currentThemeMode.get();
@@ -181,8 +178,7 @@ export class Cycle extends LitElement {
 
   setupInitialValue(): void {
     if (this.type === "language") {
-      const currentLang = currentLanguage.value;
-      this.currentValue = currentLang;
+      this.currentValue = languageNow();
     } else if (this.type === "theme") {
       this.currentValue = currentThemeMode.get();
     } else if (this.type === "shape") {
@@ -240,13 +236,13 @@ export class Cycle extends LitElement {
 
       if ((document as any).startViewTransition) {
         (document as any).startViewTransition(() => {
-          setLanguage(newLanguage as LanguageCode);
+          languages?.setLanguage(newLanguage);
         });
       } else {
-        setLanguage(newLanguage as LanguageCode);
+        languages?.setLanguage(newLanguage);
       }
 
-      savePreferences({ language: newLanguage as LanguageCode });
+      savePreferences({ language: newLanguage });
 
     } else if (this.type === "theme") {
       const currentIndex = this.values.indexOf(this.currentValue);
@@ -384,7 +380,7 @@ export class Cycle extends LitElement {
   }
 
   private renderLanguagePicker() {
-    const code = this.currentValue || currentLanguage.value;
+    const code = this.currentValue || languageNow();
     const button = html`<button
       type="button"
       lang=${code}
@@ -433,10 +429,7 @@ export class Cycle extends LitElement {
   private handleTranslationsLoaded() {
     this.translationsReady = true;
 
-    if (this.type === "language") {
-      const availableLanguages = getAvailableLanguagesSync();
-      this.values = availableLanguages;
-    }
+    if (this.type === "language" && languages) this.values = languages.getAvailableLanguagesSync();
 
     this.setupInitialValue();
   }

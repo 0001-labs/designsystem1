@@ -1,11 +1,13 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
 
-import { html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { html, nothing, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import { isComposing } from "../1-root/keys";
 import { ChoiceContrast } from "../1-root/constraints/choice-contrast";
-import { dateFormatter, getText, type DateLength } from "../1-root/i18n";
+import { dateFormatter, type DateLength } from "../1-root/formats";
+import { getText } from "../1-root/words";
 import {
   addDays,
   addMonths,
@@ -30,11 +32,19 @@ import {
   type HeatLevel,
 } from "../1-root/calendar";
 import { CalendarBase, readMonth, readRange, type CalendarChangeDetail } from "./calendar-base";
-import "../2-core/ds-icon";
+import { provideIcons } from "../2-core/ds-icon";
+import chevronDownIcon from "../x-icon/chevron-down.svg?raw";
+import chevronLeftIcon from "../x-icon/chevron-left.svg?raw";
+import chevronRightIcon from "../x-icon/chevron-right.svg?raw";
+import leftIcon from "../x-icon/left.svg?raw";
+import rightIcon from "../x-icon/right.svg?raw";
 import "../2-core/ds-button";
-import metrics from "../1-root/component-metrics.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import headingsRules from "../1-root/inner/headings.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
+import fieldsRules from "../1-root/inner/fields.css?inline";
 import styles from "./styles/ds-calendar.css?inline";
+
+provideIcons({ "chevron-down": chevronDownIcon, "chevron-left": chevronLeftIcon, "chevron-right": chevronRightIcon, left: leftIcon, right: rightIcon });
 
 export * from "./calendar-base";
 
@@ -235,7 +245,7 @@ export class Calendar extends CalendarBase {
     wideColumn: { attribute: false },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [metrics, sheet(headingsRules), sheet(buttonsRules), sheet(fieldsRules), sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".title:not(.title-button), .title-text, .weekday, .trigger .text, .event .name, .swimlane-month" });
 
   declare month: string | undefined;

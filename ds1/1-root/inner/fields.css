@@ -1,0 +1,89 @@
+.ds-input,
+.ds-select {
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--ds-input-height, var(--ds-control-height));
+  margin: 0;
+  padding: 0 calc(4px * var(--ds-sf));
+  border: 0;
+  border-radius: var(--ds-radius);
+  background: var(--ds-fill);
+  color: var(--ds-text-color);
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  font-feature-settings: var(--ds-font-features);
+  font-size: var(--ds-type-size-default);
+  line-height: var(--ds-type-lineheight-default);
+  letter-spacing: var(--ds-type-letterspacing-default);
+  outline: none;
+}
+
+.ds-input::placeholder {
+  color: var(--ds-title-color);
+}
+
+.ds-input:focus-visible,
+.ds-select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -1px 0 var(--ds-text-color);
+}
+
+.ds-checkbox:focus-visible,
+.ds-radio:focus-visible,
+.ds-switch:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 1px;
+}
+
+.ds-input:disabled,
+.ds-select:disabled,
+.ds-checkbox:disabled,
+.ds-radio:disabled,
+.ds-switch:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ds-switch {
+  --ds-choice-unit: var(--ds-control-height);
+  appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  width: calc(2 * var(--ds-choice-unit) - 4px * var(--ds-sf));
+  height: var(--ds-choice-unit);
+  margin: 0;
+  padding: calc(2px * var(--ds-sf));
+  border: 0;
+  border-radius: var(--ds-choice-unit);
+  background: var(--ds-fill);
+  color: var(--ds-white);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ds-switch::after {
+  content: "";
+  display: block;
+  width: calc(var(--ds-choice-unit) - 4px * var(--ds-sf));
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ds-white);
+  transform: translateX(0);
+  transition: transform 140ms ease;
+}
+
+.ds-switch[aria-checked="true"] {
+  background: var(--ds-switch-track-on);
+}
+
+.ds-switch[aria-checked="true"]::after {
+  transform: translateX(calc(var(--ds-choice-unit) - 4px * var(--ds-sf)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch::after {
+    transition: none;
+  }
+}

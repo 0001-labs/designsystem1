@@ -1,30 +1,27 @@
-import { LitElement, html, unsafeCSS } from "lit";
-import { unsafeHTML } from "lit/directives/unsafe-html.js";
+import { LitElement, html } from "lit";
 import styles from "./styles/ds-icon.css?inline";
 import type { IconName } from "./generated/ds-icon-map";
-import { icons as immediateIcons, deferredIconNames } from "./generated/icons-immediate";
+import { icons as immediateIcons } from "./generated/icons-immediate";
 import { define } from "../1-root/define";
+import { sheet } from "../1-root/sheets";
 
 const iconNameToSvgMap: Record<string, string> = { ...immediateIcons }
-const deferred = new Set<string>(deferredIconNames)
 
 export function provideIcons(icons: Readonly<Record<string, string>>): void {
   for (const [name, svg] of Object.entries(icons)) iconNameToSvgMap[name.toLowerCase()] ??= svg
 }
-let extraReady = false
-let extraLoading: Promise<void> | undefined
-function loadExtraIcons(): Promise<void> {
-  return (extraLoading ??= import('./generated/icons-extra')
-    .then(({ icons }) => {
-      Object.assign(iconNameToSvgMap, icons)
-      extraReady = true
-    })
-    .catch((error) => {
-      extraLoading = undefined
-      throw error
-    }))
-}
 
+type IconPack = { icons: Readonly<Record<string, string>>; more?: () => Promise<IconPack> };
+
+let more: IconPack["more"] = () => import("./generated/icons-extra");
+let loading: Promise<void> | undefined;
+
+function loadMoreIcons(next: () => Promise<IconPack>): Promise<void> {
+  return (loading ??= next().then(pack => {
+    provideIcons(pack.icons);
+    more = pack.more;
+  }).finally(() => { loading = undefined; }));
+}
 
 const INK = /(fill|stroke)=("|')(#1E1E1E|#2A2A2A|#000000|#000|black)\2/gi;
 const PAINT = /(?:fill|stroke)=("|')([^"']+)\1/gi;
@@ -46,6 +43,13 @@ export function themeIconSvg(svg: string): string {
   const next = hasOwnColours(svg) ? svg : svg.replace(INK, '$1="currentColor"');
   themed.set(svg, next);
   return next;
+}
+
+const drawings = new Map<string, TemplateStringsArray>();
+function drawing(svg: string): TemplateStringsArray {
+  let strings = drawings.get(svg);
+  if (!strings) drawings.set(svg, strings = Object.assign([svg], { raw: [svg] }));
+  return strings;
 }
 
 export type IconVariant = "glyph" | "primary" | "secondary";
@@ -79,12 +83,15 @@ export class Icon extends LitElement {
   }
 
   protected async getUpdateComplete(): Promise<boolean> {
-    await super.getUpdateComplete()
-    await this._iconsReady
-    return super.getUpdateComplete()
+    let done = await super.getUpdateComplete()
+    while (this._iconsReady) {
+      await this._iconsReady
+      done = await super.getUpdateComplete()
+    }
+    return done
   }
 
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
 
   render() {
     if (!this._type) {
@@ -93,27 +100,19 @@ export class Icon extends LitElement {
 
     const svg = iconNameToSvgMap[this._type.toLowerCase() as IconName];
     if (svg) {
-      return html`${unsafeHTML(this._type.startsWith("app-") ? svg : themeIconSvg(svg))}`;
+      return html(drawing(this._type.startsWith("app-") ? svg : themeIconSvg(svg)));
     }
 
-    if (
-      !extraReady &&
-      deferred.has(this._type.toLowerCase()) &&
-      !this._iconsReady &&
-      this._failedType !== this._type
-    ) {
+    if (more && !this._iconsReady && this._failedType !== this._type) {
       const requested = this._type
-      this._iconsReady = loadExtraIcons()
-        .then(() => {
-          this._failedType = undefined
-          this.requestUpdate()
-        })
-        .catch(() => {
-          this._failedType = requested
-        })
-        .finally(() => {
-          this._iconsReady = undefined
-        })
+      this._iconsReady = loadMoreIcons(more).then(() => {
+        this._iconsReady = undefined
+        this._failedType = undefined
+        this.requestUpdate()
+      }, () => {
+        this._iconsReady = undefined
+        this._failedType = requested
+      })
     }
 
     return html`<slot></slot>`;

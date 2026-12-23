@@ -1,5 +1,6 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import "./ds-button";
 import styles from "./styles/ds-file-picker.css?inline";
 
@@ -14,7 +15,7 @@ export class FilePicker extends LitElement {
     primary: { type: Boolean, reflect: true },
     secondary: { type: Boolean, reflect: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   declare label: string;
   declare icon: boolean;
   declare preview: boolean;

@@ -1,14 +1,20 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { getText } from "../1-root/words";
 import { CutFades } from "../1-root/cut-fade";
 import "../1-root/tooltips";
 import "../2-core/ds-button";
-import "../2-core/ds-icon";
+import { provideIcons } from "../2-core/ds-icon";
+import chevronLeftIcon from "../x-icon/chevron-left.svg?raw";
+import chevronRightIcon from "../x-icon/chevron-right.svg?raw";
+import rightIcon from "../x-icon/right.svg?raw";
 import "./ds-row";
 import styles from "./styles/ds-sidebar.css?inline";
+
+provideIcons({ "chevron-left": chevronLeftIcon, "chevron-right": chevronRightIcon, right: rightIcon });
 
 export interface SidebarItem {
   id: string;
@@ -54,7 +60,7 @@ export class Sidebar extends LitElement {
   declare expandLabel: string;
   declare collapseLabel: string;
   private dragId?: string;
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".name" });
 
   constructor() {

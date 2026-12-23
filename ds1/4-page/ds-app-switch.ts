@@ -1,10 +1,11 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { menuPointer } from "../1-root/menu-hover";
-import { getText } from "../1-root/words";
-import metrics from "../1-root/component-metrics.css?inline";
+import { followWords, getText } from "../1-root/words";
 import overlay from "../1-root/overlay.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
+import menuRules from "../1-root/inner/menu.css?inline";
 import styles from "./styles/ds-app-switch.css?inline";
 
 export interface AppLink {
@@ -20,7 +21,7 @@ export class AppSwitch extends LitElement {
     open: { state: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [metrics, sheet(overlay), sheet(buttonsRules), sheet(menuRules), sheet(styles)];
 
   declare name: string;
   declare home: string;
@@ -28,10 +29,10 @@ export class AppSwitch extends LitElement {
   private declare open: boolean;
   private timer = 0;
   private touched = false;
-  private readonly relabel = () => this.requestUpdate();
 
   constructor() {
     super();
+    followWords(this);
     this.name = "";
     this.home = "/";
     this.apps = [];
@@ -41,13 +42,9 @@ export class AppSwitch extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     menuPointer(this.ownerDocument);
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
   }
 
   disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
     clearTimeout(this.timer);
     super.disconnectedCallback();
   }

@@ -10,7 +10,6 @@ export const CUT_FADE_SELECTOR = [
   ".ds-stat__figure",
   ".ds-document__toc-list a",
   ".ds-footer__links a",
-  ".item-text",
 ].join(", ");
 
 export function isCut(element: Element): boolean {

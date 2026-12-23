@@ -1,15 +1,21 @@
-import { hasSlottedContent } from "../1-root/light-dom";
+import { SlotContent } from "../1-root/light-dom";
 
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
-import { getText } from "../1-root/words";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
+import { followWords, getText } from "../1-root/words";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { attachOverlay, type Drawer } from "../1-root/attach-overlay";
 import { hideHeaderOnScroll, markCurrentLink, visibleViewLabels } from "../1-root/header";
-import "../2-core/ds-icon";
-import metrics from "../1-root/component-metrics.css?inline";
+import { provideIcons } from "../2-core/ds-icon";
+import closeIcon from "../x-icon/close.svg?raw";
+import menuIcon from "../x-icon/menu.svg?raw";
 import overlay from "../1-root/overlay.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import headerRules from "../1-root/inner/header.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
+import dialogRules from "../1-root/inner/dialog.css?inline";
 import styles from "./styles/ds-header.css?inline";
+
+provideIcons({ close: closeIcon, menu: menuIcon });
 
 export const MENU_LABEL = "Menu";
 
@@ -32,7 +38,7 @@ export class Header extends LitElement {
     hideOnScroll: { type: Boolean, attribute: "hide-on-scroll", reflect: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [metrics, sheet(overlay), sheet(headerRules), sheet(buttonsRules), sheet(dialogRules), sheet(styles)];
 
   declare views?: readonly HeaderView[];
   declare variant: "site" | "app";
@@ -46,10 +52,11 @@ export class Header extends LitElement {
   private viewSize?: ResizeObserver;
   private stopScroll?: () => void;
   private drawer: Drawer | null = null;
-  private readonly relabel = () => this.requestUpdate();
+  private readonly slots = new SlotContent(this);
 
   constructor() {
     super();
+    followWords(this);
     this.variant = "site";
     this.href = "/";
     this.literal = false;
@@ -68,8 +75,6 @@ export class Header extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     if (this.hasUpdated) this.requestUpdate();
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
   }
 
   disconnectedCallback() {
@@ -77,8 +82,6 @@ export class Header extends LitElement {
     this.viewSize = undefined;
     this.stopScroll?.();
     this.stopScroll = undefined;
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
     this.drawer?.destroy();
     this.drawer = null;
     super.disconnectedCallback();
@@ -138,7 +141,7 @@ export class Header extends LitElement {
 
   private onNavChange = () => {
     markCurrentLink(this.links());
-    this.requestUpdate();
+    this.slots.changed();
   };
 
   private fitViews = () => {
@@ -177,17 +180,17 @@ export class Header extends LitElement {
   render() {
     const menu = getText(MENU_LABEL) || MENU_LABEL;
     const close = getText("Close") || "Close";
-    const hasNav = hasSlottedContent(this, "");
-    const hasActions = hasSlottedContent(this, "actions");
-    const brand = hasSlottedContent(this, "brand")
-      ? html`<span class="ds-header__brand" part="brand"><slot name="brand" @slotchange=${this.relabel}></slot></span>`
+    const hasNav = this.slots.has("");
+    const hasActions = this.slots.has("actions");
+    const brand = this.slots.has("brand")
+      ? html`<span class="ds-header__brand" part="brand"><slot name="brand" @slotchange=${this.slots.changed}></slot></span>`
       : this.brand
         ? html`<a class="ds-header__brand" part="brand" href=${this.href || "/"}>${this.words(this.brand)}</a>`
-        : html`<slot name="brand" @slotchange=${this.relabel}></slot>`;
+        : html`<slot name="brand" @slotchange=${this.slots.changed}></slot>`;
     if (this.views) {
       const row = html`${brand}
         <nav part="nav" aria-label=${this.words(this.label || "Navigation")}>${this.views.map(view => this.viewLink(view))}</nav>
-        <div part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>`;
+        <div part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.slots.changed}></slot></div>`;
       return this.slot === "bar"
         ? html`<div class="ds-header views" part="header">${row}</div>`
         : html`<header class="ds-header views" part="header">${row}</header>`;
@@ -195,7 +198,7 @@ export class Header extends LitElement {
     return html`<header class="ds-header${this.variant === "app" ? " ds-header--app" : ""}${this.sticky || this.hideOnScroll ? " ds-header--sticky" : ""}" part="header">
       ${brand}
       <nav class="ds-header__nav" part="nav" id="nav" aria-label=${this.label ? this.words(this.label) : nothing} ?hidden=${!hasNav}><slot @slotchange=${this.onNavChange}></slot></nav>
-      <div class="ds-header__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.relabel}></slot></div>
+      <div class="ds-header__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.slots.changed}></slot></div>
       <button class="ds-button ds-button--icon ds-header__toggle" part="toggle" type="button" aria-label=${menu} aria-controls="drawer" ?hidden=${!hasNav && !hasActions}>
         <ds-icon type="menu" size="large" aria-hidden="true"></ds-icon><ds-icon type="close" size="large" aria-hidden="true"></ds-icon>
       </button>

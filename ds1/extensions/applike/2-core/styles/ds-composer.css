@@ -1,5 +1,3 @@
-@import "../../../../1-root/component-metrics.css";
-
 :host { display: block; position: relative; width: 100%; min-width: 0; }
 :host([hidden]) { display: none !important; }
 .row-metric { position: absolute; width: 0; height: var(--ds-row-height); visibility: hidden; pointer-events: none; }

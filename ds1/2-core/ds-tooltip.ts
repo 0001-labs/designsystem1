@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
-import { getText as translate } from "../1-root/words";
+import { LitElement, html } from "lit";
+import { followWords, getText as translate } from "../1-root/words";
 import { define } from "../1-root/define";
+import { sheet } from "../1-root/sheets";
 import styles from "./styles/ds-tooltip.css?inline";
 
 let nextDescription = 0;
@@ -26,6 +27,7 @@ export class Tooltip extends LitElement {
 
   constructor() {
     super();
+    followWords(this);
     this.text = "";
     this.defaultValue = "";
     this.literal = false;
@@ -41,9 +43,7 @@ export class Tooltip extends LitElement {
     });
   }
 
-  static styles = unsafeCSS(styles);
-
-  private languageChanged = () => this.requestUpdate();
+  static styles = sheet(styles);
 
   private following = false;
 
@@ -70,15 +70,11 @@ export class Tooltip extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.requestUpdate();
-    window.addEventListener("language-changed", this.languageChanged);
-    window.addEventListener("translations-loaded", this.languageChanged);
     document.addEventListener("keydown", this.escape);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    window.removeEventListener("language-changed", this.languageChanged);
-    window.removeEventListener("translations-loaded", this.languageChanged);
     document.removeEventListener("keydown", this.escape);
     this.track(false);
     this.releaseDescription();

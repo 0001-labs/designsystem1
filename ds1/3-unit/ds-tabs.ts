@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, type PropertyValues } from "lit";
 import styles from "./styles/ds-tabs.css?inline";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 
 export class Tabs extends LitElement {
   static properties = {
@@ -27,7 +28,7 @@ export class Tabs extends LitElement {
     this.addEventListener("keydown", this.navigate);
   }
 
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
 
   connectedCallback(): void {
     super.connectedCallback();

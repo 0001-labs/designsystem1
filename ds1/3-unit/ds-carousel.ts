@@ -1,16 +1,22 @@
 import { isHTMLElement } from "../1-root/light-dom";
 
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
-import { getText } from "../1-root/words";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
+import { followWords, getText } from "../1-root/words";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { COPY, autoplayInterval, bleedOf, dragTrack, driveCarousel, nearestSlide, prefersReducedMotion, scrollToSlide, type CarouselDrive } from "../1-root/carousel";
-import "../2-core/ds-icon";
+import { provideIcons } from "../2-core/ds-icon";
+import leftIcon from "../x-icon/left.svg?raw";
+import pauseIcon from "../x-icon/pause.svg?raw";
+import playAltIcon from "../x-icon/play-alt.svg?raw";
+import rightIcon from "../x-icon/right.svg?raw";
 import "../2-core/ds-progress";
 import type { ProgressSelectDetail } from "../2-core/ds-progress";
-import metrics from "../1-root/component-metrics.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
 import carousel from "../1-root/carousel.css?inline";
 import styles from "./styles/ds-carousel.css?inline";
+
+provideIcons({ left: leftIcon, pause: pauseIcon, "play-alt": playAltIcon, right: rightIcon });
 
 export interface CarouselChangeDetail {
   index: number;
@@ -43,7 +49,7 @@ export class Carousel extends LitElement {
     paused: { state: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(inner), unsafeCSS(carousel), unsafeCSS(styles)];
+  static styles = [sheet(buttonsRules), metrics, sheet(carousel), sheet(styles)];
 
   declare label: string | undefined;
   declare literal: boolean;
@@ -69,10 +75,10 @@ export class Carousel extends LitElement {
   private settle: ReturnType<typeof setTimeout> | undefined;
   private frame = 0;
   private moving = false;
-  private readonly relabel = () => { this.labelSlides(); this.requestUpdate(); };
 
   constructor() {
     super();
+    followWords(this, () => { this.labelSlides(); this.requestUpdate(); });
     this.literal = false;
     this.current = 0;
     this.buttons = false;
@@ -118,13 +124,9 @@ export class Carousel extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     if (this.hasUpdated) { this.startDrag(); this.startDrive(); }
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
   }
 
   disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.settle);
     this.drive?.stop();

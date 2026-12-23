@@ -1,6 +1,7 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyDeclarations, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyDeclarations, type PropertyValues } from "lit";
 import { live } from "lit/directives/live.js";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { getText } from "../1-root/words";
 import { isComposing } from "../1-root/keys";
 import { formatNumberValue, readNumberExpression, stepPlaces, wholePlaces } from "./number-expression";
@@ -12,7 +13,7 @@ const VALUE_PIXELS = 3;
 
 export class NumberField extends LitElement {
   static formAssociated = true;
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   static properties: PropertyDeclarations = {
     value: { type: Number },
     min: { type: Number },

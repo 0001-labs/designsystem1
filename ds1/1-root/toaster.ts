@@ -1,5 +1,6 @@
 import { ToastFocus } from "./toast-focus";
 import { feedbackWord } from "./feedback-words";
+import metrics from "./component-metrics.css?inline";
 import toastStyles from "../2-core/styles/ds-toast.css?inline";
 import bell from "../x-icon/bell.svg?raw";
 import check from "../x-icon/check.svg?raw";
@@ -85,7 +86,7 @@ class PageToaster {
 
   constructor() {
     const root = this.host.attachShadow({ mode: "open" });
-    root.appendChild(element("style", {}, toastStyles));
+    root.appendChild(element("style", {}, metrics + toastStyles));
     root.appendChild(this.section);
     this.section.appendChild(this.list);
     this.list.addEventListener("pointerenter", () => { this.hovered = true; this.render(); });

@@ -1,6 +1,7 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing } from "lit";
 import styles from "./styles/ds-list.css?inline";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 
 const NOT_ITEMS = new Set(["template", "script", "style", "slot"]);
@@ -15,7 +16,7 @@ export class List extends LitElement {
   declare columns: number | undefined;
   declare heading: string | undefined;
 
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".heading" });
 
   private ownItems = new Set<Element>();

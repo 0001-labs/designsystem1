@@ -32,6 +32,40 @@ The first line loads the foundations. The second registers every `ds-*` element 
 
 React apps use the same `ds-*` elements directly. Server-rendered apps register the components in the browser.
 
+## Ship only what the site uses
+
+With Vite, add the plugin once:
+
+```js
+// vite.config.js
+import { defineConfig } from "vite";
+import designSystem from "@0001-labs/design-system-1/vite";
+
+export default defineConfig({ plugins: [designSystem()] });
+```
+
+It has no settings. Each build reads the project's files, finds the elements, classes, `data-ds-*` attributes, tokens and icons they name, and leaves the rest of the library out, styles included. Add or remove a component in the markup and the next build follows. Development stays as it is.
+
+- An element the files do not name still works when the whole library is imported: it loads, with its styles, when it first appears on a page. The same goes for an icon.
+- Names joined in code, such as `var(--ds-${name})` or `ds-button--${kind}`, keep everything they could become, as long as the start is written out.
+- Content kept outside the project, such as in a database, is not read. When it uses a `ds-*` class or a `--ds-*` token, write that name in any file of the project.
+- A build stops when a script or stylesheet it could not read ahead, such as one an installed package brings, uses a class or token whose styles were left out. The message says which name to write.
+
+Without the plugin, importing one component brings that component and the parts it draws, not the rest. A site that writes another element in its own markup imports that element too:
+
+```js
+import "@0001-labs/design-system-1/styles";
+import "@0001-labs/design-system-1/ds1/2-core/ds-button";
+```
+
+To shorten a stylesheet yourself, in a build script or a Worker, pass it to `purge` with the text, or a list of the texts, that use it:
+
+```js
+import { purge } from "@0001-labs/design-system-1/purge";
+
+const short = purge(css, [html, script]);
+```
+
 ## What the package holds
 
 | Path | What it is |
@@ -46,6 +80,8 @@ React apps use the same `ds-*` elements directly. Server-rendered apps register 
 | `@0001-labs/design-system-1/styles` | The foundations, `ds1/1-root/one.css`. |
 | `@0001-labs/design-system-1/ds1/*` | Any source file. |
 | `@0001-labs/design-system-1/dist/*` | Any built file. |
+| `@0001-labs/design-system-1/vite` | The Vite plugin that ships only what the site uses. |
+| `@0001-labs/design-system-1/purge` | The function that shortens one stylesheet. |
 
 ## Hosting the files yourself
 

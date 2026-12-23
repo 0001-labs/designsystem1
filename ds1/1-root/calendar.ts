@@ -1,4 +1,5 @@
-import { currentLanguage, dateFormatter, localeTag } from "./i18n";
+import { dateFormatter, localeTag } from "./formats";
+import { languageNow } from "./language-now";
 
 export type Day = string;
 
@@ -64,7 +65,7 @@ type WeekInfo = { firstDay?: number };
 
 export function firstWeekday(language?: string | null): Weekday {
   try {
-    const locale = new Intl.Locale(localeTag(language ?? currentLanguage.value)) as Intl.Locale & {
+    const locale = new Intl.Locale(localeTag(language ?? languageNow())) as Intl.Locale & {
       weekInfo?: WeekInfo;
       getWeekInfo?: () => WeekInfo;
     };

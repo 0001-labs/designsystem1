@@ -1,4 +1,5 @@
-import { formatCompact, formatMoney, formatNumber, formatPercent, translate } from "../1-root/i18n";
+import { formatCompact, formatMoney, formatNumber, formatPercent } from "../1-root/formats";
+import { getText } from "../1-root/words";
 
 export type FigureFormat = "number" | "compact" | "percent" | "money";
 const FORMATS: readonly FigureFormat[] = ["number", "compact", "percent", "money"];
@@ -65,7 +66,7 @@ export function meterAria(value: number, min = 0, max = 1, options: FigureOption
   const write = (n: number) => formatFigure(n, { ...options, signed: false });
   const params = { value: write(raw), max: write(high), over: write(Math.max(0, raw - high)) };
   const text = over && raw > high
-    ? translate("{value} of {max}, over by {over}", params)
-    : translate("{value} of {max}", params);
+    ? getText("{value} of {max}, over by {over}", params)
+    : getText("{value} of {max}", params);
   return { now, min: low, max: high, text, fraction, over };
 }

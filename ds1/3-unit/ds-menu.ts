@@ -1,12 +1,16 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
 import { menuPointer } from "../1-root/menu-hover";
-import { LitElement, html, unsafeCSS, type CSSResultGroup } from "lit";
+import { LitElement, html, type CSSResultGroup } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import "../2-core/ds-button";
 import "../2-core/ds-file-picker";
 import "../2-core/ds-icon";
 import styles from "./styles/ds-menu.css?inline";
 import { bindContextMenuTrigger } from "./context-trigger";
+import { openMenusOf, topMenu } from "./open-menus";
+
+export { topFloatingMenu } from "./open-menus";
 
 const ITEM = '[role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]';
 const FOCUSABLE = 'button, a[href], input, select, textarea, [tabindex]';
@@ -15,13 +19,6 @@ export type MenuCloseReason = "escape" | "outside" | "select" | "back" | "parent
 export type MenuTriggerMode = "click" | "context" | "submenu" | "manual";
 export type MenuToggleDetail = { open: boolean; trigger: HTMLElement | null; point?: { x: number; y: number } };
 export type MenuAnchor = HTMLElement | Pick<DOMRectReadOnly, "left" | "top" | "right" | "bottom" | "width" | "height">;
-
-const openMenus = new WeakMap<Document, Set<Menu>>();
-
-export function topFloatingMenu(document: Document): Menu | undefined {
-  const menu = [...(openMenus.get(document) ?? [])].at(-1);
-  return menu?.open && menu.floating ? menu : undefined;
-}
 
 type MenuNavigation = { menus: Set<Menu>; blocked: Set<Menu>; version: number };
 const navigationState = new WeakMap<Document, MenuNavigation>();
@@ -49,7 +46,7 @@ export function dismissMenusForNavigation(document: Document = window.document) 
 }
 
 export class Menu extends LitElement {
-  static styles: CSSResultGroup = unsafeCSS(styles);
+  static styles: CSSResultGroup = [metrics, sheet(styles)];
   static properties = {
     compact: { type: Boolean, reflect: true },
     floating: { type: Boolean, reflect: true },
@@ -362,7 +359,7 @@ export class Menu extends LitElement {
       }
     });
   }
-  private isTop() { return [...(openMenus.get(this.ownerDocument) ?? [])].at(-1) === this; }
+  private isTop() { return topMenu(this.ownerDocument) === this; }
   private show() {
     if (this.shown || !this.isConnected) return;
     this.shown = true;
@@ -371,9 +368,7 @@ export class Menu extends LitElement {
     this.search = "";
     this.restoreFocus = true;
     this.heldFocus = false;
-    let stack = openMenus.get(this.ownerDocument);
-    if (!stack) openMenus.set(this.ownerDocument, stack = new Set());
-    stack.add(this);
+    openMenusOf(this.ownerDocument).add(this);
     this.popover = "manual";
     this.showPopover?.();
     this.choicesObserver = new MutationObserver(this.onChoicesChanged);
@@ -404,7 +399,7 @@ export class Menu extends LitElement {
     const active = this.ownerDocument.activeElement;
     const within = active instanceof Node && this.contains(active);
     if (this.isConnected && this.hidePopover && this.matches(":popover-open")) this.hidePopover();
-    openMenus.get(this.ownerDocument)?.delete(this);
+    openMenusOf(this.ownerDocument).delete(this);
     this.observer?.disconnect(); this.observer = undefined; this.observedAnchor = null;
     this.choicesObserver?.disconnect(); this.choicesObserver = undefined;
     this.ownerDocument.removeEventListener("pointerdown", this.onOutside, true);
@@ -432,7 +427,7 @@ export class Menu extends LitElement {
     }
   };
   private onOutside = (event: Event) => {
-    const top = [...(openMenus.get(this.ownerDocument) ?? [])].at(-1);
+    const top = topMenu(this.ownerDocument);
     if (top !== this && (!top || !this.contains(top))) return;
     const path = event.composedPath();
     const trigger = this.contextSelector || this.triggerMode === "manual" ? this.invokingControl : this.trigger;

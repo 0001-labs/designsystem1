@@ -1,10 +1,11 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 import { keyed } from "lit/directives/keyed.js";
-import { contrastRatio, colorReader, composite, paintedParent, watchPaint, type RGBA } from "../1-root/constraints/text-contrast";
+import { contrastRatio, colorReader, composite, paintedParent, watchPaint, type RGBA } from "../1-root/constraints/paint";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { provideIcons } from "./ds-icon";
-import { avatarIcon } from "./generated/icon-avatar";
+import avatarIcon from "../x-icon/avatar.svg?raw";
 import styles from "./styles/ds-avatar.css?inline";
 
 provideIcons({ avatar: avatarIcon });
@@ -98,7 +99,7 @@ export class Avatar extends LitElement {
   declare plain: boolean;
   declare private loaded: boolean;
   declare private failed: boolean;
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   constructor() {
     super();
     this.label = "";
@@ -129,7 +130,7 @@ export class Avatar extends LitElement {
       this.failed = false;
       const ratio = knownImageRatio(this.src);
       if (ratio) this.style.setProperty("--ds-avatar-intrinsic-ratio", ratio);
-      else this.style.removeProperty("--ds-avatar-intrinsic-ratio");
+      else if (this.hasUpdated) this.style.removeProperty("--ds-avatar-intrinsic-ratio");
     }
   }
   protected updated() {

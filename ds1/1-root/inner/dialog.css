@@ -1,0 +1,34 @@
+dialog.ds-overlay {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: var(--ds-overlay-width, calc(20 * var(--ds-unit)));
+  max-width: var(--ds-overlay-max-width, calc(100vw - 2 * var(--ds-unit)));
+  max-height: var(--ds-overlay-max-height, calc(100dvh - 2 * var(--ds-unit)));
+  height: var(--ds-overlay-height, fit-content);
+  margin: auto;
+  padding: var(--ds-overlay-padding, var(--ds-unit));
+  border: var(--ds-overlay-border, 1px solid var(--ds-border-color));
+  border-radius: 0;
+  background: var(--ds-overlay-paper, var(--ds-paper));
+  color: var(--ds-text-color);
+  box-shadow: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  font-feature-settings: var(--ds-font-features);
+  font-size: var(--ds-type-size-default);
+  font-weight: var(--ds-type-weight-default);
+  line-height: var(--ds-type-lineheight-default);
+  letter-spacing: var(--ds-type-letterspacing-default);
+}
+
+dialog.ds-overlay[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-unit);
+}
+
+dialog.ds-overlay::backdrop {
+  background: color-mix(in srgb, var(--ds-black) 40%, transparent);
+}

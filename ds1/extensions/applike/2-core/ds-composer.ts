@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 import { define } from "../../../1-root/define";
+import { metrics, sheet } from "../../../1-root/sheets";
 import { adoptSheet } from "../../../1-root/adopt-sheet";
 import styles from "./styles/ds-composer.css?inline";
 import "./styles/ds-composer-frame.css";
@@ -23,7 +24,7 @@ export class Composer extends LitElement {
     variant: { type: String, reflect: true },
     text: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   declare highlights: TextHighlight[];
   declare autoGrow: boolean;
   declare maxRows: number;

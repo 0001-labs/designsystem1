@@ -1,0 +1,63 @@
+.ds-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: calc(8 * var(--ds-unit));
+  max-width: calc(12 * var(--ds-unit));
+  max-height: var(--ds-menu-max-height, calc(16 * var(--ds-unit)));
+  overflow-y: auto;
+  padding: calc(var(--ds-unit) / 2 - 1px);
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-paper);
+  color: var(--ds-text-color);
+  box-shadow: none;
+  font-family: "Inter Arrows", var(--ds-typeface-regular);
+  font-feature-settings: var(--ds-font-features);
+  font-size: var(--ds-type-size-default);
+  font-weight: var(--ds-type-weight-default);
+  line-height: var(--ds-type-lineheight-default);
+  letter-spacing: var(--ds-type-letterspacing-default);
+}
+
+.ds-menu__item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(4px * var(--ds-sf));
+  width: 100%;
+  min-height: var(--ds-row-height);
+  padding: calc(2px * var(--ds-sf)) calc(6px * var(--ds-sf));
+  border-radius: calc(4px * var(--ds-sf));
+  color: var(--ds-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+.ds-menu > :is(button, a, [role="option"], [role^="menuitem"]),
+.ds-menu > [role="group"] > :is(button, a, [role="option"], [role^="menuitem"]) {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  height: var(--ds-row-height) !important;
+  min-height: var(--ds-row-height) !important;
+  max-height: var(--ds-row-height) !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  line-height: var(--ds-type-lineheight-default) !important;
+}
+
+.ds-menu__item:hover,
+.ds-menu__item:focus-visible,
+.ds-menu__item[data-highlighted] {
+  background: var(--ds-fill);
+}
+
+:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-badge, .ds-badge__label, .ds-icon, .ds-flag, .ds-drop)[hidden] {
+  display: none;
+}

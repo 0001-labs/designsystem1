@@ -2,6 +2,7 @@ import { defineConfig } from "vite-plus";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, posix, relative, resolve } from "path";
 import { portableArrows } from "./scripts/public-fonts.mjs";
+import { componentIds } from "./ds1/1-root/component-ids";
 import { filesUnder, publicModuleFiles } from "./scripts/public-modules.mjs";
 
 const isFeedback = process.env.FEEDBACK === "true";
@@ -32,8 +33,20 @@ const plainSheets = {
   },
 };
 
+const ownParts = {
+  name: "ds1-own-parts",
+  enforce: "pre" as const,
+  transform(code: string, id: string) {
+    const file = relative(source, id).replaceAll("\\", "/");
+    if (file.endsWith(".css?inline")) return file.startsWith("1-root/component-") ? null : code.replace(/^@import "\.\/component-metrics\.css";\n/, "");
+    if (file === "1-root/define.ts") return code.replace(/^import \{ componentIds \}.*\n/m, "").replace(" = componentIds[name]", "");
+    if (!file.endsWith(".ts") || !/\bdefine\(["']ds-/.test(code)) return null;
+    return code.replace(/\bdefine\((["'])(ds-[\w-]+)\1,\s*(\w+)\)/g, (call, _quote, tag, name) => componentIds[tag] ? `define("${tag}", ${name}, "${componentIds[tag]}")` : call);
+  },
+};
+
 const modules = defineConfig({
-  plugins: [plainSheets],
+  plugins: [plainSheets, ownParts],
   css: {
     postcss: {
       plugins: [{
@@ -48,7 +61,7 @@ const modules = defineConfig({
     lib: { entry: Object.fromEntries(publicModuleFiles(source).map((file: string) => [file.replace(/\.(ts|js)$/, ""), resolve(source, file)])), formats: ["es"] },
     minify: false,
     cssMinify: "esbuild",
-    target: "es2020",
+    target: "es2022",
     rolldownOptions: {
       external: [/^lit(\/|$)/, /^@lit-labs\//],
       output: { preserveModules: true, preserveModulesRoot: source, entryFileNames: "[name].js", chunkFileNames: "[name].js" },
@@ -74,7 +87,7 @@ export default isModules ? modules : defineConfig({
     },
     minify: "esbuild",
     ...(isFeedback ? { rollupOptions: { output: { codeSplitting: false } } } : {}),
-    target: "es2020",
+    target: "es2022",
   },
   resolve: {
     alias: {

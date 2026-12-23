@@ -1,13 +1,18 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import type { Drawer } from "../1-root/attach-overlay";
-import { getText } from "../1-root/words";
-import "../2-core/ds-icon";
-import metrics from "../1-root/component-metrics.css?inline";
+import { followWords, getText } from "../1-root/words";
+import { provideIcons } from "../2-core/ds-icon";
+import closeIcon from "../x-icon/close.svg?raw";
+import menuIcon from "../x-icon/menu.svg?raw";
 import overlay from "../1-root/overlay.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
+import dialogRules from "../1-root/inner/dialog.css?inline";
 import styles from "./styles/ds-page.css?inline";
+
+provideIcons({ close: closeIcon, menu: menuIcon });
 
 const MAIN = "main, [role='main']";
 const columnSquares = (squares: number) => Math.max(4, Math.min(24, Math.round(squares || 12)));
@@ -54,16 +59,16 @@ export class Page extends LitElement {
   declare drawerToggle: HTMLElement | null;
   private declare landmark: boolean;
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(overlay), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [sheet(overlay), sheet(buttonsRules), sheet(dialogRules), metrics, sheet(styles)];
 
   private navigationDrawer: Drawer | null = null;
   private drawerAttempt = 0;
   private givenWidths = { nav: 12, aside: 12 };
   private readonly hiding = typeof MutationObserver === "function" ? new MutationObserver(() => this.syncAreas()) : null;
-  private readonly relabel = () => this.requestUpdate();
 
   constructor() {
     super();
+    followWords(this);
     this.resizable = false;
     this.navWidth = 12;
     this.asideWidth = 12;
@@ -97,15 +102,11 @@ export class Page extends LitElement {
         if (saved && Number.isFinite(saved.split)) this.split = Math.max(0.1, Math.min(0.9, saved.split));
       } catch {}
     }
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
     if (this.hasUpdated && this.drawer) void this.attachDrawer();
     if (this.hasUpdated) this.syncAreas();
   }
 
   disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
     this.cancelResize();
     this.drawerAttempt++;
     this.hiding?.disconnect();

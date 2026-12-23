@@ -3,14 +3,17 @@ import { TableColumns } from "./table-columns";
 export { TableColumns } from "./table-columns";
 export type { ColumnResizeDetail } from "./table-columns";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { getText } from "../1-root/words";
 import { matchesShortcut } from "../1-root/keys";
-import "../2-core/ds-icon";
-import metrics from "../1-root/component-metrics.css?inline";
+import { provideIcons } from "../2-core/ds-icon";
+import handleIcon from "../x-icon/handle.svg?raw";
 import table from "../1-root/table.css?inline";
 import styles from "./styles/ds-table.css?inline";
+
+provideIcons({ handle: handleIcon });
 
 export interface TableColumn {
   key: string;
@@ -112,7 +115,7 @@ export class DsTable extends LitElement {
     this.reorderable = false;
   }
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(table), unsafeCSS(styles)];
+  static styles = [metrics, sheet(table), sheet(styles)];
 
   connectedCallback() {
     super.connectedCallback();

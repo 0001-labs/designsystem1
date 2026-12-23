@@ -1,20 +1,27 @@
-import { hasSlottedContent } from "../1-root/light-dom";
+import { SlotContent } from "../1-root/light-dom";
 
 import { reportFailure, type Failure } from "../1-root/failures";
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
-import { getText } from "../1-root/words";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
+import { followWords, getText } from "../1-root/words";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
-import "./ds-icon";
+import { provideIcons } from "./ds-icon";
+import checkIcon from "../x-icon/check.svg?raw";
+import closeIcon from "../x-icon/close.svg?raw";
+import infoIcon from "../x-icon/info.svg?raw";
+import warningIcon from "../x-icon/warning.svg?raw";
 import "./ds-toast";
 import type { ToastPosition } from "../1-root/toast-queue";
 import { appBannerPlacement, appStoreUrl, closeAppBanner, ensureSmartAppBanner, openApp, type AppBannerOptions, type AppBannerPlacement } from "../1-root/app-banner";
 export { toast as message } from "../1-root/toast-queue";
 export type { ToastOptions as MessageOptions, ToastId as MessageId } from "../1-root/toast-queue";
 export type MessageMedium = "inline" | "banner" | "toast" | "assistant" | "app";
-import metrics from "../1-root/component-metrics.css?inline";
-import inner from "../1-root/inner-controls.css?inline";
+import noticeRules from "../1-root/inner/notice.css?inline";
+import buttonsRules from "../1-root/inner/buttons.css?inline";
 import styles from "./styles/ds-message.css?inline";
+
+provideIcons({ check: checkIcon, close: closeIcon, info: infoIcon, warning: warningIcon });
 
 export type MessageTone = "neutral" | "success" | "warning" | "danger";
 const TONES: readonly MessageTone[] = ["neutral", "success", "warning", "danger"];
@@ -55,7 +62,7 @@ export class Message extends LitElement {
     preview: { type: Boolean },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(inner), unsafeCSS(styles)];
+  static styles = [metrics, sheet(noticeRules), sheet(buttonsRules), sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".ds-notice__title, .ds-notice__text" });
 
   declare failure: Failure | undefined;
@@ -89,10 +96,12 @@ export class Message extends LitElement {
   private placement: AppBannerPlacement = "none";
 
   private ownRole: string | null = null;
-  private readonly relabel = () => this.requestUpdate();
+  private readonly slots = new SlotContent(this);
+  private readonly slotChanged = () => { this.slots.changed(); this.cuts.measure(); };
 
   constructor() {
     super();
+    followWords(this);
     this.expand = false;
     this.visibleToasts = 3;
     this.richColors = false;
@@ -116,15 +125,7 @@ export class Message extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
     this.syncRole();
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
-    super.disconnectedCallback();
   }
 
   protected willUpdate(changed: PropertyValues<this>) {
@@ -172,7 +173,6 @@ export class Message extends LitElement {
     return this.literal ? value : getText(value) || value;
   }
 
-
   dismiss(): boolean {
     const event = new CustomEvent<MessageDismissDetail>(this.dismissEvent, {
       bubbles: true, composed: true, cancelable: true, detail: { tone: this.resolvedTone },
@@ -206,7 +206,7 @@ export class Message extends LitElement {
         <slot name="icon" @slotchange=${changed}>${this.src ? html`<img src=${this.src} alt="">` : nothing}</slot>
       </span>
       <div class="ds-notice__title" part="title"><slot name="heading" @slotchange=${changed}>${heading}</slot></div>
-      <div class="ds-notice__text" part="text"><slot @slotchange=${changed}></slot>${hasSlottedContent(this, "") ? nothing : text}</div>
+      <div class="ds-notice__text" part="text"><slot @slotchange=${changed}></slot>${this.slots.has("") ? nothing : text}</div>
       <a class="ds-button ds-button--primary ds-notice__open" part="open" href=${appStoreUrl(this.app) || this.open || nothing} @click=${(event: MouseEvent) => this.openApp(event)}>${getText("Open") || "Open"}</a>
       <button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${this.words(this.closeLabel || "Close")} @click=${() => this.dismiss()}>
         <ds-icon type="close" aria-hidden="true"></ds-icon>
@@ -220,18 +220,17 @@ export class Message extends LitElement {
     const tone = this.resolvedTone;
     const heading = this.words(this.heading);
     const text = this.words(this.text);
-    const hasHeading = Boolean(heading) || hasSlottedContent(this, "heading");
-    const slottedText = hasSlottedContent(this, "");
+    const hasHeading = Boolean(heading) || this.slots.has("heading");
+    const slottedText = this.slots.has("");
     const hasText = Boolean(text) || slottedText;
-    const hasActions = hasSlottedContent(this, "actions");
-    const changed = () => this.requestUpdate();
+    const hasActions = this.slots.has("actions");
     return html`<div class="ds-notice${tone === "neutral" ? "" : ` ds-notice--${tone}`}${(this.banner || this.medium === "banner") ? " ds-notice--banner" : ""}" part="message notice">
       <span class="ds-notice__mark" part="mark" aria-hidden="true">
-        <slot name="icon" @slotchange=${changed}><ds-icon size="large" .type=${this.icon || MESSAGE_ICONS[tone]}></ds-icon></slot>
+        <slot name="icon" @slotchange=${this.slotChanged}><ds-icon size="large" .type=${this.icon || MESSAGE_ICONS[tone]}></ds-icon></slot>
       </span>
-      <div class="ds-notice__title" part="title" ?hidden=${!hasHeading}><slot name="heading" @slotchange=${changed}>${heading}</slot></div>
-      <div class="ds-notice__text" part="text" ?hidden=${!hasText}><slot @slotchange=${changed}></slot>${slottedText ? nothing : text}</div>
-      <div class="ds-notice__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${changed}></slot></div>
+      <div class="ds-notice__title" part="title" ?hidden=${!hasHeading}><slot name="heading" @slotchange=${this.slotChanged}>${heading}</slot></div>
+      <div class="ds-notice__text" part="text" ?hidden=${!hasText}><slot @slotchange=${this.slotChanged}></slot>${slottedText ? nothing : text}</div>
+      <div class="ds-notice__actions" part="actions" ?hidden=${!hasActions}><slot name="actions" @slotchange=${this.slotChanged}></slot></div>
       ${this.dismissible
         ? html`<button class="ds-button ds-button--icon ds-notice__dismiss" part="dismiss" type="button" aria-label=${this.words(this.closeLabel || "Close")} @click=${() => this.dismiss()}>
             <ds-icon type="close" aria-hidden="true"></ds-icon>

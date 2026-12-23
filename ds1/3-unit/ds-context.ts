@@ -1,5 +1,6 @@
-import { unsafeCSS, type PropertyValues } from "lit";
+import { type PropertyValues } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import menuStyles from "./styles/ds-menu.css?inline";
 import styles from "./styles/ds-context.css?inline";
 import { Menu, type MenuAnchor, type MenuCloseReason } from "./ds-menu";
@@ -14,7 +15,7 @@ export class Context extends Menu {
     pending: { type: Boolean, reflect: true },
     bar: { type: Boolean, reflect: true },
   };
-  static styles = [unsafeCSS(menuStyles), unsafeCSS(styles)];
+  static styles = [sheet(menuStyles), metrics, sheet(styles)];
   declare pending: boolean;
   declare bar: boolean;
   private quietObserver = new MutationObserver(() => this.quietSeparators());

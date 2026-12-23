@@ -1,13 +1,19 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
-import { formatNumber, getText } from "../1-root/i18n";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
+import { formatNumber } from "../1-root/formats";
+import { SlotContent } from "../1-root/light-dom";
+import { followWords, getText } from "../1-root/words";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import { dotDistance, dotForKey, dotState } from "../1-root/carousel";
 import { figureFormat, meterAria, type FigureFormat, type MeterAria } from "./figures";
-import "./ds-icon";
-import metrics from "../1-root/component-metrics.css?inline";
+import { provideIcons } from "./ds-icon";
+import checkIcon from "../x-icon/check.svg?raw";
+import warningIcon from "../x-icon/warning.svg?raw";
 import progress from "../1-root/progress.css?inline";
 import styles from "./styles/ds-progress.css?inline";
+
+provideIcons({ check: checkIcon, warning: warningIcon });
 
 const MOST_SQUARES = 100;
 
@@ -58,8 +64,9 @@ export class Progress extends LitElement {
     literal: { type: Boolean, reflect: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(progress), unsafeCSS(styles)];
+  static styles = [metrics, sheet(progress), sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".ds-progress__label" });
+  private readonly slots = new SlotContent(this);
 
   declare value: number;
   declare min: number;
@@ -84,10 +91,10 @@ export class Progress extends LitElement {
 
   private ownRole: string | null = null;
   private focusAfterUpdate = false;
-  private readonly relabel = () => this.requestUpdate();
 
   constructor() {
     super();
+    followWords(this);
     this.value = 0;
     this.min = 0;
     this.max = 1;
@@ -106,20 +113,6 @@ export class Progress extends LitElement {
     if (Array.isArray(this.steps)) return "steps";
     if (this.dots !== undefined && this.dots !== null) return "dots";
     return "meter";
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
-    window.addEventListener("translations-ready", this.relabel);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
-    window.removeEventListener("translations-ready", this.relabel);
-    super.disconnectedCallback();
   }
 
   private words(value: string | undefined): string {
@@ -154,10 +147,6 @@ export class Progress extends LitElement {
 
   get states(): StepState[] {
     return stepStates(Array.isArray(this.steps) ? this.steps : [], Number(this.current));
-  }
-
-  private slotted(name: string): boolean {
-    return [...this.children].some(node => node.getAttribute("slot") === name);
   }
 
   get dotCount(): number {
@@ -240,7 +229,6 @@ export class Progress extends LitElement {
     const steps = Array.isArray(this.steps) ? this.steps : [];
     const states = this.states;
     const label = this.words(this.label);
-    const changed = () => this.requestUpdate();
     return html`<ol class="ds-progress ds-progress--steps${this.vertical ? " ds-progress--vertical" : ""}" part="steps" aria-label=${label || nothing}>
       ${steps.map((step, index) => {
         const state = states[index]!;
@@ -257,7 +245,7 @@ export class Progress extends LitElement {
         return html`<li class="ds-progress__step${state === "upcoming" ? "" : ` ds-progress__step--${state}`}" part="step" data-state=${state} aria-current=${state === "current" ? "step" : nothing}>
           ${href ? html`<a class="ds-progress__link" part="link" href=${href}>${face}</a>` : face}
           ${this.vertical
-            ? html`<div class="ds-progress__body" part="body" ?hidden=${!this.slotted(`step-${number}`)}><slot name=${`step-${number}`} @slotchange=${changed}></slot></div>`
+            ? html`<div class="ds-progress__body" part="body" ?hidden=${!this.slots.has(`step-${number}`)}><slot name=${`step-${number}`} @slotchange=${this.slots.changed}></slot></div>`
             : nothing}
         </li>`;
       })}

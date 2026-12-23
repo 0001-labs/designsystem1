@@ -1,5 +1,3 @@
-@import "../../1-root/component-metrics.css";
-
 :host {
   --ds-page-nav: calc(12 * var(--ds-unit));
   --ds-page-aside: calc(12 * var(--ds-unit));

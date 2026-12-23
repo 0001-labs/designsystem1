@@ -1,4 +1,4 @@
-import { paintedParent } from './text-contrast';
+import { paintedParent } from './paint';
 
 export type ContrastSelector = {
   key: string;

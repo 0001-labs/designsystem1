@@ -1,7 +1,8 @@
 import { ToastFocus } from "../1-root/toast-focus";
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import {
   SWIPE_THRESHOLD,
   SWIPE_VELOCITY,
@@ -13,8 +14,14 @@ import {
 } from "../1-root/toast-queue";
 import type { ToastButton, ToastData, ToastId, ToastPosition, ToastSignal as Signal } from "../1-root/toast-queue";
 import { getText } from "../1-root/words";
-import "./ds-icon";
+import { provideIcons } from "./ds-icon";
+import bellIcon from "../x-icon/bell.svg?raw";
+import checkIcon from "../x-icon/check.svg?raw";
+import closeIcon from "../x-icon/close.svg?raw";
+import warningIcon from "../x-icon/warning.svg?raw";
 import styles from "./styles/ds-toast.css?inline";
+
+provideIcons({ bell: bellIcon, check: checkIcon, close: closeIcon, warning: warningIcon });
 
 export { toast } from "../1-root/toast-queue";
 export type { ToastButton, ToastData, ToastId, ToastOptions, ToastPosition, ToastPromiseMessages, ToastType } from "../1-root/toast-queue";
@@ -37,7 +44,7 @@ export class Toaster extends LitElement {
     _hovered: { state: true },
     _focused: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
 
   declare position: ToastPosition;
   declare expand: boolean;

@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.79",
+  "version": "0.6.80",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -39,11 +39,31 @@
   },
   "sideEffects": [
     "./ds1.js",
-    "./ds1.css",
-    "ds1/**/*.ts",
-    "ds1/**/*.js",
-    "ds1/**/*.css",
-    "dist/**/*.js"
+    "dist/*.js",
+    "ds1/*.ts",
+    "**/*.css",
+    "**/index.*",
+    "**/2-core/ds-*",
+    "**/3-unit/ds-*",
+    "**/4-page/ds-*",
+    "**/flair/ds-*",
+    "**/viskit/app-chrome.*",
+    "**/viskit/device-bezel.*",
+    "**/viskit/screen.*",
+    "**/viskit/window.*",
+    "**/constraint-shortcut.*",
+    "**/1-root/current-language.*",
+    "**/1-root/device.*",
+    "**/1-root/grid.*",
+    "**/1-root/header.*",
+    "**/1-root/i18n.*",
+    "**/1-root/menu-hover.*",
+    "**/1-root/scaling.*",
+    "**/1-root/shape.*",
+    "**/1-root/theme.*",
+    "**/1-root/theme-bootstrap.*",
+    "**/1-root/toaster.*",
+    "**/1-root/tooltips.*"
   ],
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -59,6 +79,14 @@
     },
     "./ds1.css": "./ds1.css",
     "./styles": "./ds1/1-root/one.css",
+    "./vite": {
+      "types": "./ds1/vite.d.mts",
+      "default": "./ds1/vite.mjs"
+    },
+    "./purge": {
+      "types": "./ds1/purge.d.mts",
+      "default": "./ds1/purge.mjs"
+    },
     "./dist/*": "./dist/*",
     "./ds1/*": {
       "types": "./dist/*.d.ts",
@@ -109,7 +137,7 @@
   "scripts": {
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
-    "test": "node --import tsx --test scripts/check-arrows.test.mjs scripts/papercuts.test.ts scripts/mailkit.test.ts",
+    "test": "node --import tsx --test scripts/check-arrows.test.mjs 'scripts/*.test.ts'",
     "check": "node scripts/check-arrows.mjs && vp run test && vp run components:check && vp run templates:check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
     "generate:inner-controls": "node scripts/inner-controls.mjs",

@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { getText } from "../1-root/words";
 import "./ds-icon";
 import "./ds-text";
+export { ChoiceContrast } from "../1-root/constraints/choice-contrast";
 export interface SplitSegment<T extends string = string> {
   value: T;
   label: string;

@@ -1,9 +1,10 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import styles from "./styles/ds-tag.css?inline";
 
 export class Tag extends LitElement {
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   render() { return html`<span class="frame" part="frame"><span class="words"><slot></slot></span></span>`; }
 }
 define("ds-tag", Tag);

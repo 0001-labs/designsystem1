@@ -1,8 +1,13 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../../../1-root/define";
+import { provideIcons } from "../../../2-core/ds-icon";
+import downIcon from "../../../x-icon/down.svg?raw";
+import { metrics, sheet } from "../../../1-root/sheets";
 import { Menu } from "../../../3-unit/ds-menu";
 import { Token } from "../2-core/ds-token";
 import styles from "./styles/ds-token-field.css?inline";
+
+provideIcons({ down: downIcon });
 
 let nextId = 0;
 export type TokenCommit = { text: string; reason: "enter" | "separator" | "input" | "blur" };
@@ -12,7 +17,7 @@ export class TokenField extends LitElement {
     separators: { type: String }, chooseLabel: { type: String, attribute: "choose-label" },
     expanded: { state: true }, blocked: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   declare separators: string; declare chooseLabel: string;
   private declare expanded: boolean; private declare blocked: boolean;
   private fieldsetDisabled = false;

@@ -1,5 +1,5 @@
 import { LitElement, type PropertyValues } from "lit";
-import { getText } from "../1-root/words";
+import { followWords, getText } from "../1-root/words";
 import {
   addDays,
   addMonths,
@@ -87,27 +87,14 @@ export abstract class CalendarBase extends LitElement {
 
   protected abstract readonly weeksRun: "rows" | "columns";
 
-  private readonly relabel = () => this.requestUpdate();
-
   constructor() {
     super();
+    followWords(this);
     this.value = "";
     this.selectable = false;
     this.endPending = false;
     this.literal = false;
     this.events = [];
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
-    super.disconnectedCallback();
   }
 
   protected willUpdate(changed: PropertyValues<this>) {

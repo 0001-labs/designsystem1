@@ -1,4 +1,4 @@
-import { colorReader, composite, contrastRatio, paintedParent, watchPaint, TEXT_CONTRAST_MINIMUM, type RGBA } from "./text-contrast";
+import { colorReader, composite, contrastRatio, paintedParent, watchPaint, TEXT_CONTRAST_MINIMUM, type RGBA } from "./paint";
 
 export class ChoiceContrast {
   private stop?: () => void;

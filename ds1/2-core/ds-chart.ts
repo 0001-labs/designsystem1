@@ -1,7 +1,8 @@
-import { html, LitElement, nothing, unsafeCSS, type PropertyDeclarations, type PropertyValues } from "lit";
+import { html, LitElement, nothing, type PropertyDeclarations, type PropertyValues } from "lit";
 import { type DataPoint, drawSparkline, GridChart, type Marker, type Series, type SeriesKind, STEPS } from "./chart/grid-chart";
 
 import { define } from "../1-root/define";
+import { sheet } from "../1-root/sheets";
 import styles from "./chart/chart.css?inline";
 export * from "./chart/grid-chart";
 
@@ -12,7 +13,7 @@ export class ChartElement extends LitElement {
     unit: { type: Number },
     grid: {},
   };
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
   declare unit: number;
   declare grid: "full" | "rows" | "none";
 

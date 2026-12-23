@@ -52,10 +52,10 @@ interface Palette {
   gridMajor: string;
 }
 
-export const STEPS: number[] = [];
-for (let exp = -4; exp <= 9; exp++) {
-  for (const base of [1, 2, 2.5, 5]) STEPS.push(base * 10 ** exp);
-}
+const SMALLEST_POWER = -4;
+const POWERS = 14;
+export const STEPS: number[] = Array.from({ length: POWERS }, (_, index) => index + SMALLEST_POWER)
+  .flatMap((power) => [1, 2, 2.5, 5].map((base) => base * 10 ** power));
 
 export class Series {
   data: DataPoint[] = [];

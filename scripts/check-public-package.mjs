@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { build as viteBuild } from 'vite';
+import { checkPackageUse } from './check-package-use.mjs';
 import { checkPageGrid } from './check-page-grid.mjs';
 import { checkBuiltArrows, checkBuiltFace } from './check-arrows.mjs';
 import { publicModules } from './public-modules.mjs';
@@ -86,6 +87,7 @@ try {
   }
 
   await checkPageGrid(consumer);
+  await checkPackageUse(consumer);
 
   const { inspectLinkFocus } = await import(pathToFileURL(join(installed, 'dist/1-root/constraints/field-focus.js')).href);
   const link = { matches: selector => selector.includes('a[href]') && selector.includes(':focus-visible') };
@@ -172,7 +174,7 @@ try {
     mailkit: ['extensions/mailkit'],
     flair: ['extensions/flair'],
   })) {
-    writeFileSync(join(consumer, `${name}.ts`), imports.map(path => `import '@0001-labs/design-system-1${path ? `/${path}` : ''}';`).join('\n'));
+    writeFileSync(join(consumer, `${name}.ts`), imports.map((path, index) => `${/css$|styles$/.test(path) ? 'import' : `export * as part${index} from`} '@0001-labs/design-system-1${path ? `/${path}` : ''}';`).join('\n'));
     const result = await build({ absWorkingDir: consumer, entryPoints: [`${name}.ts`], bundle: true, write: false, metafile: true, format: 'esm', outdir: 'out', external: ['lit', 'lit/*', '@lit-labs/signals'], loader: { '.woff': 'file', '.woff2': 'file', '.svg': 'file' } });
     if (name === 'button') {
       checkBuiltArrows(result.outputFiles.find(file => file.path.endsWith('.css')).text, subset);
@@ -180,6 +182,7 @@ try {
     }
     const inputs = Object.keys(result.metafile.inputs);
     if (name === 'button' && inputs.some(path => /(?:ds1|dist)\/extensions\/|convex/.test(path))) throw new Error('A plain component loads an optional extension.');
+    if (name === 'chat' && !inputs.some(path => path.endsWith('/mcp-surface.js'))) throw new Error('The chat adapter was not bundled.');
     if (name === 'chat' && inputs.some(path => /(?:2-core|3-unit|4-page|modelcontextprotocol|convex)\//.test(path))) throw new Error('The chat adapter loads components or an application SDK.');
     if (name === 'button' && !result.outputFiles.some(file => file.path.endsWith('.js') && file.text.includes('--ds-button-width'))) throw new Error('esbuild consumer lost the button styles');
     const dependencies = Object.values(result.metafile.outputs).flatMap(output => output.imports).filter(item => item.external && item.kind !== "url-token").map(item => item.path);

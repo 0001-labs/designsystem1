@@ -1,5 +1,6 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import styles from "./styles/ds-radio.css?inline";
 
@@ -10,7 +11,7 @@ export class Radio extends LitElement {
     preview: { type: Boolean, reflect: true },
     label: { type: String },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: ".label" });
   declare choice: boolean;
   declare compact: boolean;

@@ -1,7 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { placeBento } from "../1-root/bento";
-import metrics from "../1-root/component-metrics.css?inline";
 import styles from "./styles/ds-bento.css?inline";
 
 export class Bento extends LitElement {
@@ -17,7 +17,7 @@ export class Bento extends LitElement {
   declare fit: boolean;
   declare layout: string | undefined;
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(styles)];
+  static styles = [metrics, sheet(styles)];
 
   private observer?: MutationObserver;
 

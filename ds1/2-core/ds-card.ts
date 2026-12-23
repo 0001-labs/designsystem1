@@ -1,6 +1,7 @@
-import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
-import metrics from "../1-root/component-metrics.css?inline";
+import { SlotContent } from "../1-root/light-dom";
+import { metrics, sheet } from "../1-root/sheets";
 import card from "../1-root/card.css?inline";
 import styles from "./styles/ds-card.css?inline";
 
@@ -14,8 +15,6 @@ const PADDING: Record<string, string> = {
   large: "calc(var(--ds-unit) * 2)",
 };
 
-type Slot = "label" | "title" | "media";
-
 export class Card extends LitElement {
   static properties = {
     href: { type: String, reflect: true },
@@ -28,10 +27,9 @@ export class Card extends LitElement {
     padding: { type: String, reflect: true },
     media: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
-    filled: { state: true },
   };
 
-  static styles = [unsafeCSS(metrics), unsafeCSS(card), unsafeCSS(styles)];
+  static styles = [metrics, sheet(card), sheet(styles)];
 
   declare href: string | undefined;
   declare interactive: boolean;
@@ -43,7 +41,7 @@ export class Card extends LitElement {
   declare padding: "none" | "small" | "medium" | "large";
   declare media: "start" | "center" | "bleed";
   declare disabled: boolean;
-  declare filled: Set<Slot>;
+  private readonly slots = new SlotContent(this);
 
   constructor() {
     super();
@@ -52,12 +50,10 @@ export class Card extends LitElement {
     this.padding = "medium";
     this.media = "start";
     this.disabled = false;
-    this.filled = new Set();
   }
 
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
-    if (!this.hasUpdated) this.filled = this.read();
     const width = squares(this.width);
     const height = squares(this.height);
     if (width) this.style.setProperty("--ds-card-width", `calc(var(--ds-unit) * ${width})`);
@@ -69,20 +65,6 @@ export class Card extends LitElement {
     else this.style.removeProperty("--ds-card-media-height");
     this.style.setProperty("--ds-card-padding", PADDING[this.padding] ?? PADDING.medium);
   }
-
-  private read(): Set<Slot> {
-    const filled = new Set<Slot>();
-    for (const child of this.children) {
-      const name = child.getAttribute("slot");
-      if (name === "label" || name === "title" || name === "media") filled.add(name);
-    }
-    return filled;
-  }
-
-  private readonly changed = () => {
-    const next = this.read();
-    if ([...next].join() !== [...this.filled].join()) this.filled = next;
-  };
 
   private press(event: Event) {
     if (!this.interactive || this.disabled) return;
@@ -98,10 +80,10 @@ export class Card extends LitElement {
     const tone = this.tone || nothing;
     const media = this.media === "center" || this.media === "bleed" ? ` ds-card__media--${this.media}` : "";
     const parts = html`
-      <span class="ds-card__label" part="label" ?hidden=${!this.filled.has("label")}><slot name="label" @slotchange=${this.changed}></slot></span>
-      <span class="ds-card__title" part="title" ?hidden=${!this.filled.has("title")}><slot name="title" @slotchange=${this.changed}></slot></span>
+      <span class="ds-card__label" part="label" ?hidden=${!this.slots.has("label")}><slot name="label" @slotchange=${this.slots.changed}></slot></span>
+      <span class="ds-card__title" part="title" ?hidden=${!this.slots.has("title")}><slot name="title" @slotchange=${this.slots.changed}></slot></span>
       <div class="ds-card__body" part="body"><slot></slot></div>
-      <div class="ds-card__media${media}${squares(this.mediaHeight) ? " ds-card__media--fixed" : ""}" part="media" ?hidden=${!this.filled.has("media")}><slot name="media" @slotchange=${this.changed}></slot></div>`;
+      <div class="ds-card__media${media}${squares(this.mediaHeight) ? " ds-card__media--fixed" : ""}" part="media" ?hidden=${!this.slots.has("media")}><slot name="media" @slotchange=${this.slots.changed}></slot></div>`;
     const className = `ds-card${this.variant === "outlined" ? " ds-card--outlined" : ""}`;
     if (this.href && !this.disabled) {
       return html`<a class=${className} part="card" href=${this.href} data-tone=${tone}>${parts}</a>`;

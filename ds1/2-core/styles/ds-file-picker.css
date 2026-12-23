@@ -1,5 +1,3 @@
-@import "../../1-root/component-metrics.css";
-
 :host {
   display: inline-flex;
   position: relative;

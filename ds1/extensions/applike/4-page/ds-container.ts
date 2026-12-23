@@ -1,6 +1,7 @@
 import { define } from "../../../1-root/define";
+import { sheet } from "../../../1-root/sheets";
 
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import styles from "./styles/ds-container.css?inline";
 
 declare global {
@@ -11,7 +12,7 @@ declare global {
 }
 
 export class Container extends LitElement {
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
 
   render() {
     return html`<slot></slot>`;

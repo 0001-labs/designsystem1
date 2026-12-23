@@ -1,7 +1,8 @@
-import { LitElement, html, nothing, unsafeCSS } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { define } from '../1-root/define';
+import { metrics, sheet } from '../1-root/sheets';
 import { CutFades } from '../1-root/cut-fade';
-import { getText } from '../1-root/words';
+import { followWords, getText } from '../1-root/words';
 import '../1-root/tooltips';
 import '../2-core/ds-text';
 import styles from './styles/ds-table-of-contents.css?inline';
@@ -13,7 +14,7 @@ export class TableOfContents extends LitElement {
     items: { attribute: false }, label: { type: String }, literal: { type: Boolean },
     target: { attribute: false }, current: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   protected readonly cuts = new CutFades(this, { selector: 'a', targets: () => this.querySelectorAll(':scope > a'), text: true });
   declare items: TableOfContentsItem[];
   declare label: string;
@@ -26,9 +27,8 @@ export class TableOfContents extends LitElement {
   private frame = 0;
   private observer?: MutationObserver;
   private resize?: ResizeObserver;
-  private readonly relabel = () => this.requestUpdate();
   constructor() {
-    super(); this.items = []; this.label = 'Contents'; this.literal = false; this.current = '';
+    super(); followWords(this); this.items = []; this.label = 'Contents'; this.literal = false; this.current = '';
   }
   connectedCallback() {
     super.connectedCallback();
@@ -36,8 +36,6 @@ export class TableOfContents extends LitElement {
     window.addEventListener('scroll', this.schedule, { passive: true });
     window.addEventListener('resize', this.schedule, { passive: true });
     window.addEventListener('hashchange', this.schedule);
-    window.addEventListener('language-changed', this.relabel);
-    window.addEventListener('translations-loaded', this.relabel);
     this.observer = new MutationObserver(() => this.refresh());
     this.observer.observe(this, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href', 'data-depth'] });
     if (typeof ResizeObserver !== 'undefined') this.resize = new ResizeObserver(this.schedule);
@@ -50,8 +48,6 @@ export class TableOfContents extends LitElement {
     this.scroller?.removeEventListener('scroll', this.schedule);
     window.removeEventListener('resize', this.schedule);
     window.removeEventListener('hashchange', this.schedule);
-    window.removeEventListener('language-changed', this.relabel);
-    window.removeEventListener('translations-loaded', this.relabel);
     this.observer?.disconnect(); this.resize?.disconnect(); cancelAnimationFrame(this.frame);
     super.disconnectedCallback();
   }

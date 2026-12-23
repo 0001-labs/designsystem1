@@ -1,28 +1,26 @@
 import { isHTMLElement } from "../1-root/light-dom";
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import styles from "./styles/ds-avatar-group.css?inline";
 
 export class AvatarGroup extends LitElement {
   static properties = {
     size: { type: String, reflect: true },
     vertical: { type: Boolean, reflect: true },
-    hasLead: { state: true },
-    hasMembers: { state: true },
+    separated: { state: true },
   };
   declare size: "default" | "compact";
   declare vertical: boolean;
-  declare private hasLead: boolean;
-  declare private hasMembers: boolean;
-  static styles = unsafeCSS(styles);
+  declare private separated: boolean;
+  static styles = [metrics, sheet(styles)];
   private static owners = new WeakMap<HTMLElement, AvatarGroup>();
   private owned = new Map<HTMLElement, Map<string, [string, string]>>();
   private observer = new MutationObserver(() => this.arrange());
   constructor() {
     super();
     this.size = "default";
-    this.hasLead = false;
-    this.hasMembers = false;
+    this.separated = false;
     this.vertical = false;
   }
   connectedCallback() {
@@ -55,7 +53,6 @@ export class AvatarGroup extends LitElement {
     const members = (slot?.assignedElements() ?? []).filter(
       (element): element is HTMLElement => isHTMLElement(element) && !element.hidden,
     );
-    this.hasMembers = members.length > 0;
     for (const element of this.owned.keys()) if (!members.includes(element)) this.release(element);
     members.forEach((element, index) => {
       const previous = AvatarGroup.owners.get(element);
@@ -77,7 +74,7 @@ export class AvatarGroup extends LitElement {
         index ? "calc(-1 * var(--group-overlap))" : "0px",
       );
     });
-    this.hasLead = Boolean(
+    this.separated = members.length > 0 && Boolean(
       this.shadowRoot
         ?.querySelector<HTMLSlotElement>('slot[name="lead"]')
         ?.assignedElements()
@@ -86,7 +83,7 @@ export class AvatarGroup extends LitElement {
   };
   render() {
     return html`<slot name="lead" @slotchange=${this.arrange}></slot
-      ><span class=${this.hasLead && this.hasMembers ? "members separated" : "members"}
+      ><span class=${this.separated ? "members separated" : "members"}
         ><slot @slotchange=${this.arrange}></slot
       ></span>`;
   }

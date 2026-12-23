@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import styles from "./styles/ds-gap.css?inline";
 import { define } from "../../../1-root/define";
+import { sheet } from "../../../1-root/sheets";
 
 export class Gap extends LitElement {
   static properties = {
@@ -9,7 +10,7 @@ export class Gap extends LitElement {
 
   declare size: "01" | "025" | "05" | "08" | "1" | "2" | "3" | "4" | "8" | "12" | undefined;
 
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
 
   render() {
     return html``;

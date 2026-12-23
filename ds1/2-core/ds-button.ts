@@ -1,10 +1,12 @@
-import { html, unsafeCSS } from "lit";
+import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import "./ds-text";
-import { ChoiceContrast } from "../1-root/constraints/choice-contrast";
+import type { ChoiceContrast } from "../1-root/constraints/choice-contrast";
 import { Control } from "../1-root/control";
 import { define } from "../1-root/define";
+import { metrics, sheet } from "../1-root/sheets";
 import { WholeSquares, needsWholeSquares } from "../1-root/whole-squares";
+import { followWords } from "../1-root/words";
 import hostStyles from "./styles/ds-button-host.css?inline";
 import styles from "./styles/ds-button.css?inline";
 
@@ -69,7 +71,7 @@ export class Button extends Control {
   private splitRole = false;
   private splitName = false;
   get splitDisabled(): boolean { return this.controlDisabled; }
-  private translations?: AbortController;
+  private followsWords = false;
 
   declare primary: boolean;
   declare secondary: boolean;
@@ -127,7 +129,7 @@ export class Button extends Control {
     this._loading = false;
   }
 
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles), unsafeCSS(splitStyles)];
+  static styles = [sheet(styles), metrics, sheet(hostStyles), sheet(splitStyles)];
 
   _reflectIcon() {
     if (this.control !== "native" || this.split) return;
@@ -159,30 +161,30 @@ export class Button extends Control {
     else if (!name && this.splitName) { this.removeAttribute("aria-label"); this.splitName = false; }
   }
 
-  private syncTranslations() {
-    const needed = this.isConnected && this.split && !this.literal && !this.labelled;
-    if (needed === Boolean(this.translations)) return;
-    this.translations?.abort();
-    this.translations = needed ? new AbortController() : undefined;
-    if (!this.translations) return;
-    const { signal } = this.translations;
-    const update = () => this.requestUpdate();
-    window.addEventListener("language-changed", update, { signal });
-    window.addEventListener("translations-loaded", update, { signal });
+  private choiceContrast?: ChoiceContrast;
+  private get joinedChoice(): boolean {
+    return this.split && !this.plain && !this.actions || this.hasAttribute("segment") && this.active;
   }
 
-  private choiceContrast?: ChoiceContrast;
-  updated() {
-    this.syncTranslations();
-    const joinedChoice = this.split && !this.plain && !this.actions || this.hasAttribute("segment") && this.active;
-    if (joinedChoice) {
-      this.choiceContrast ??= new ChoiceContrast(this, () => [...this.renderRoot.querySelectorAll<HTMLElement>(this.split ? 'button[aria-pressed="true"]' : '[part="control"]')]);
-      this.choiceContrast.connect();
-      this.choiceContrast.resolve();
-    } else {
-      this.choiceContrast?.disconnect();
+  private syncContrast() {
+    if (!this.joinedChoice) {
+      if (!this.choiceContrast) return;
+      this.choiceContrast.disconnect();
       this.renderRoot.querySelectorAll<HTMLElement>('[style]').forEach(control => control.style.removeProperty("--_ds-choice-ink"));
+      return;
     }
+    if (!splitModule) {
+      void loadSplit().then(() => { if (splitModule && this.isConnected) this.syncContrast(); });
+      return;
+    }
+    this.choiceContrast ??= new splitModule.ChoiceContrast(this, () => [...this.renderRoot.querySelectorAll<HTMLElement>(this.split ? 'button[aria-pressed="true"]' : '[part="control"]')]);
+    this.choiceContrast.connect();
+    this.choiceContrast.resolve();
+  }
+
+  updated() {
+    if (this.split && !this.followsWords) { this.followsWords = true; followWords(this); }
+    this.syncContrast();
     this.syncSplitRole();
     this.syncSlottedControl();
   }
@@ -212,10 +214,7 @@ export class Button extends Control {
   connectedCallback() {
     super.connectedCallback();
     this.syncSplitRole();
-    if (this.split && !this.plain && !this.actions || this.hasAttribute("segment") && this.active) {
-      this.choiceContrast?.connect();
-      void this.updateComplete.then(() => this.choiceContrast?.resolve());
-    }
+    if (this.hasUpdated && this.joinedChoice) this.syncContrast();
     this._reflectIcon();
     this.syncSlottedControl();
     if (this.split && this.hasUpdated) this.requestUpdate();
@@ -223,8 +222,6 @@ export class Button extends Control {
 
   disconnectedCallback() {
     this.choiceContrast?.disconnect();
-    this.translations?.abort();
-    this.translations = undefined;
     super.disconnectedCallback();
   }
   formDisabledCallback(disabled: boolean) { super.formDisabledCallback(disabled); this.syncSlottedControl(); }

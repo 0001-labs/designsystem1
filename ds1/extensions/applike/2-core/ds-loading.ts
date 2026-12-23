@@ -1,6 +1,7 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../../../1-root/define";
-import { getText } from "../../../1-root/words";
+import { sheet } from "../../../1-root/sheets";
+import { followWords, getText } from "../../../1-root/words";
 import styles from "./styles/ds-loading.css?inline";
 
 export const LOADING_LABEL = "Loading";
@@ -29,29 +30,22 @@ export class LoadingIndicator extends LitElement {
     gradient: { type: Boolean, reflect: true },
     inControl: { state: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = sheet(styles);
   declare label: string;
   declare variant: string;
   declare gradient: boolean;
   declare inControl: boolean;
   constructor() {
     super();
+    followWords(this);
     this.label = "";
     this.variant = "bar";
     this.gradient = false;
     this.inControl = false;
   }
-  private readonly relabel = () => this.requestUpdate();
   connectedCallback() {
     super.connectedCallback();
     this.inControl = inLoadingControl(this);
-    window.addEventListener("language-changed", this.relabel);
-    window.addEventListener("translations-loaded", this.relabel);
-  }
-  disconnectedCallback() {
-    window.removeEventListener("language-changed", this.relabel);
-    window.removeEventListener("translations-loaded", this.relabel);
-    super.disconnectedCallback();
   }
   render() {
     const label = this.label || getText(LOADING_LABEL) || LOADING_LABEL;

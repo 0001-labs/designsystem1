@@ -69,17 +69,19 @@ export async function checkPageGrid(consumer) {
   const press = (key, target = root) => window.dispatchEvent(Object.assign(new Event('keydown'), { key, composedPath: () => [target] }));
   const five = target => { for (let i = 0; i < 5; i++) press('g', target); };
   root.matches = () => false;
-  const visible = on => {
-    assert.equal(overlays.length, 1);
-    assert.equal(overlays[0].hidden, !on);
+  const visible = async on => {
+    await new Promise(setImmediate);
+    assert.ok(overlays.length <= 1);
+    assert.equal(overlays.some(overlay => !overlay.hidden), on);
     assert.equal(root.hasAttribute('data-ds-grid-visible'), on);
   };
   five(Object.assign(new Element(), { matches: () => true }));
-  visible(false);
+  await visible(false);
+  assert.equal(overlays.length, 0, 'The overlay waits for the first toggle');
   for (let i = 0; i < 4; i++) press('g');
-  visible(false);
+  await visible(false);
   press('G');
-  visible(true);
+  await visible(true);
   const { startAppScale } = await runtime('/ds1/4-page/app-scale');
   startAppScale();
   const device = await runtime('/ds1/1-root/device');
@@ -90,13 +92,13 @@ export async function checkPageGrid(consumer) {
   window.dispatchEvent(new Event('resize'));
   aligned(1453, 73);
   assert.equal(device.getScalingFactor(), scale());
-  visible(true);
+  await visible(true);
   five();
-  visible(false);
+  await visible(false);
   five();
-  visible(true);
+  await visible(true);
   press('Escape');
-  visible(false);
+  await visible(false);
   const surface = Object.assign(new Element(), { clientWidth: 375 });
   const stop = startScaling({ surface });
   assert.equal(surface.values.get('--ds-sf'), '1.339');

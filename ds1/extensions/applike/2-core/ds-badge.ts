@@ -1,5 +1,6 @@
-import { LitElement, html, unsafeCSS } from "lit";
+import { LitElement, html } from "lit";
 import { define } from "../../../1-root/define";
+import { metrics, sheet } from "../../../1-root/sheets";
 import { CutFades } from "../../../1-root/cut-fade";
 import "../../../2-core/ds-icon";
 import styles from "./styles/ds-badge.css?inline";
@@ -9,7 +10,7 @@ export class Badge extends LitElement {
     icon: { type: String },
     iconOnly: { type: Boolean, attribute: "icon-only", reflect: true },
   };
-  static styles = unsafeCSS(styles);
+  static styles = [metrics, sheet(styles)];
   declare icon: string;
   declare iconOnly: boolean;
   private observer?: ResizeObserver;

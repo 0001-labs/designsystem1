@@ -15,6 +15,15 @@ import '@0001-labs/design-system-1/ds1/2-core/ds-button'
 <ds-button>Save</ds-button>
 ```
 
+With Vite, one plugin ships only the parts a site uses, styles included. It has no settings:
+
+```js
+// vite.config.js
+import designSystem from '@0001-labs/design-system-1/vite'
+
+export default { plugins: [designSystem()] }
+```
+
 [Documentation](https://designsystem1.com/) · [MIT code license](LICENSE)
 
 Third-party fonts have their own licenses.

@@ -1,4 +1,3 @@
-@import "../../../../1-root/component-metrics.css";
 :host { display: block; min-width: 0; width: 100%; }
 :host([hidden]) { display: none !important; }
 .frame { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; width: 100%; min-height: var(--ds-row-height); gap: 0 calc(var(--ds-unit) / 2); border: 0; outline: 1px solid var(--ds-border-color); outline-offset: -1px; border-radius: var(--ds-radius); background: var(--ds-paper); padding: 0; }

@@ -12,7 +12,7 @@ type StyledConstructor = CustomElementConstructor & {
   shadowRootOptions?: ShadowRootInit;
 };
 
-export function define(name: string, element: CustomElementConstructor): void {
+export function define(name: string, element: CustomElementConstructor, id: string | undefined = componentIds[name]): void {
   if (typeof customElements === 'undefined' || customElements.get(name)) return;
   const type = element as StyledConstructor;
   const prototype = element.prototype as StyledElement;
@@ -34,7 +34,7 @@ export function define(name: string, element: CustomElementConstructor): void {
   const connected = prototype.connectedCallback as (() => void) | undefined;
   prototype.connectedCallback = function (this: HTMLElement) {
     noteComponent(this.localName);
-    if (!this.hasAttribute('data-id1') && componentIds[this.localName]) this.setAttribute('data-id1', componentIds[this.localName]!);
+    if (id && !this.hasAttribute('data-id1')) this.setAttribute('data-id1', id);
     connected?.call(this);
   };
   customElements.define(name, element);
