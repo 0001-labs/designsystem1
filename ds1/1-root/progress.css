@@ -27,7 +27,7 @@
   background: var(--ds-progress-color, var(--ds-text-color));
   transform: scaleX(var(--ds-progress-value, 0));
   transform-origin: left center;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--ds-time-enter) var(--ds-curve-out);
 }
 
 .ds-progress__fill:dir(rtl) {
@@ -60,12 +60,6 @@
 
 .ds-progress--over .ds-progress__square {
   background: var(--ds-danger-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-progress__fill {
-    transition: none;
-  }
 }
 
 .ds-progress--steps {
@@ -273,7 +267,7 @@
   height: calc(6px * var(--ds-sf, 1));
   border-radius: 999px;
   background: var(--ds-progress-dot-color);
-  transition: transform 200ms ease-out;
+  transition: transform var(--ds-time-move) var(--ds-curve-out);
 }
 
 .ds-progress__dot[data-state="past"] { --ds-progress-dot-color: var(--ds-progress-dot-past, var(--ds-text-color-muted)); }
@@ -300,10 +294,4 @@
 .ds-progress__dot:focus-visible {
   outline: 2px solid var(--ds-focus-ring);
   outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-progress__dot::before {
-    transition: none;
-  }
 }

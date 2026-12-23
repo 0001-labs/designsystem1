@@ -62,7 +62,7 @@ ol[data-x="center"] { left: 50%; transform: translateX(-50%); }
   user-select: none;
   pointer-events: auto;
   opacity: 0;
-  transition: transform 400ms ease, opacity 400ms ease;
+  transition: transform var(--ds-time-enter) var(--ds-curve-out), opacity var(--ds-time-enter) ease;
 }
 ol[data-y="bottom"] .toast { bottom: 0; }
 ol[data-y="top"] .toast { top: 0; }
@@ -87,7 +87,7 @@ ol[data-expanded="true"] .toast[data-mounted="true"] {
 .toast[data-visible="false"] { opacity: 0; pointer-events: none; }
 .toast[data-swiping="true"] { transition: none; }
 
-.toast[data-removed="true"] { opacity: 0; pointer-events: none; }
+.toast[data-removed="true"] { opacity: 0; pointer-events: none; transition-duration: var(--ds-time-exit); }
 .toast[data-removed="true"][data-front="true"] { transform: translateY(calc(var(--lift) * -100%)); }
 .toast[data-swipe-out="true"] { transform: translateY(calc(var(--swipe) + var(--lift) * -100%)); }
 
@@ -98,7 +98,7 @@ ol[data-expanded="true"] .toast[data-mounted="true"] {
   box-sizing: border-box;
   min-height: var(--ds-control-height);
   padding-inline: calc(4px * var(--ds-sf));
-  transition: opacity 400ms ease;
+  transition: opacity var(--ds-time-enter) ease;
 }
 .icon {
   display: inline-flex;
@@ -168,6 +168,5 @@ a.button { display: inline-block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toast, .body { transition: none; }
   .spinner { animation: none; }
 }

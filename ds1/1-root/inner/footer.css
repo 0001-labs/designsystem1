@@ -81,7 +81,7 @@
 }
 
 .ds-footer__links li + li {
-  margin-block-start: calc(4px * var(--ds-sf, 1));
+  margin-block-start: max(4px * var(--ds-sf, 1), 24px - var(--ds-unit));
 }
 
 .ds-footer__links > li > *,

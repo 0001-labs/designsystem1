@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.86",
+  "version": "0.6.87",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -98,6 +98,10 @@
     "./docs-kit/layout/*.ts": "./docs-kit/layout/*.ts",
     "./docs-kit/layout/*.css": "./docs-kit/layout/*.css",
     "./dist/*": "./dist/*",
+    "./ds1/2-core/ds-stat": {
+      "types": "./dist/3-unit/ds-stat.d.ts",
+      "default": "./dist/3-unit/ds-stat.js"
+    },
     "./ds1/*": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"

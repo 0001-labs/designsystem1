@@ -247,7 +247,7 @@
   -webkit-touch-callout: none;
 }
 .ds-table__index {
-  transition: opacity 100ms ease;
+  transition: opacity var(--ds-time-fade) ease;
 }
 .ds-table__handle {
   all: unset;
@@ -259,7 +259,7 @@
   color: var(--ds-reorder-color, light-dark(#777777, #cccccc));
   cursor: grab;
   opacity: 0;
-  transition: opacity 100ms ease;
+  transition: opacity var(--ds-time-fade) ease;
 }
 .ds-table__handle:hover {
   color: var(--ds-reorder-active-color, light-dark(#333333, #ffffff));
@@ -274,7 +274,7 @@
 .ds-table[data-reorderable] tbody tr:is([data-lifted], :has(.ds-table__handle:focus-visible)) .ds-table__handle { opacity: 1; }
 .ds-table[data-reorderable] tbody tr:is([data-lifted], :has(.ds-table__handle:focus-visible)) .ds-table__index { opacity: 0; }
 .ds-table[data-moving] tbody tr {
-  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform var(--ds-time-move) var(--ds-curve-move);
 }
 .ds-table[data-moving],
 .ds-table[data-moving] * {
@@ -297,14 +297,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ds-table[data-moving] tbody tr,
-  .ds-table__index,
-  .ds-table__handle {
-    transition: none;
-  }
-}
-
 .ds-table :is(small, .ds-table__words) { font-size: inherit; }
 
 [data-ds-table-edge="right"] { mask-image: linear-gradient(to right, #000 calc(100% - var(--ds-unit)), transparent); }

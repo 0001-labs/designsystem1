@@ -1,6 +1,7 @@
 import { constraints } from '../ds1/1-root/constraints/constraints';
 
 export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> = {
+  'motion.shared-timing': { id: 'C030', tag: 'Shared timing' },
   'text.minimum-weight': { id: 'C029', tag: 'No hairline text' },
   'text.decorative-numbering': { id: 'C028', tag: 'No decorative numbering' },
   'text.arrow-face': { id: 'C027', tag: 'Inter arrows' },

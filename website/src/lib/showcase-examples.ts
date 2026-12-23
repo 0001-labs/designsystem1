@@ -523,7 +523,7 @@ export const SHOWCASE_PAGES: Record<string, string[]> = {
     "progress-edition",
     "progress-reading"
   ],
-  "2-core/stat": [
+  "3-unit/stat": [
     "stat-reading",
     "stat-print"
   ],

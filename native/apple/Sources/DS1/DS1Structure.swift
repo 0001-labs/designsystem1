@@ -15,7 +15,7 @@ public struct DS1Accordion<Details: View>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.14)) { isOpen.toggle() } } label: {
+            Button { withAnimation(DS1Motion.moving(DS1Motion.quick, still: reduceMotion)) { isOpen.toggle() } } label: {
                 HStack(alignment: .bottom, spacing: scale(4)) {
                     DS1LineText(summary).frame(maxWidth: .infinity, alignment: .leading)
                     DS1Icon(icon, size: .large).foregroundStyle(DS1Color.title).rotationEffect(.degrees(isOpen ? (icon == .plus ? 45 : 180) : 0))

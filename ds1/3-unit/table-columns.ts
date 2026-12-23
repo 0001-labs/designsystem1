@@ -103,7 +103,7 @@ export class TableColumns implements ReactiveController {
   private cancel = (e: PointerEvent) => { if (this.drag?.pointer === e.pointerId) this.finish(e.currentTarget as HTMLElement, true); };
   private key(e: KeyboardEvent, index: number, label: string) {
     if (e.key === 'Escape' && this.drag) { e.preventDefault(); e.stopPropagation(); this.finish(e.currentTarget as HTMLElement, true); return; }
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
     e.preventDefault(); e.stopPropagation();
     const { unit, minimum, rtl } = this.metrics(e.currentTarget as HTMLElement, label, index);
     this.widths = this.initial(unit);

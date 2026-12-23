@@ -1,0 +1,20 @@
+:root {
+  --ds-time-fade: 120ms;
+  --ds-time-quick: 140ms;
+  --ds-time-move: 200ms;
+  --ds-time-exit: 260ms;
+  --ds-time-enter: 380ms;
+  --ds-curve-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-curve-move: cubic-bezier(0.2, 0, 0, 1);
+  --ds-curve-drop: cubic-bezier(0.2, 1, 0.1, 1);
+  --ds-curve-panel: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-time-quick: 0ms;
+    --ds-time-move: 0ms;
+    --ds-time-exit: 0ms;
+    --ds-time-enter: 0ms;
+  }
+}

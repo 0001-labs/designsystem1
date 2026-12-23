@@ -1,4 +1,5 @@
 import { reportFailure, type Failure } from "./failures";
+import { motion } from "./motion";
 
 export type ToastId = string | number;
 export type ToastType = "default" | "success" | "info" | "warning" | "error" | "loading";
@@ -32,7 +33,7 @@ type Listener = (signal: ToastSignal) => void;
 
 export const TOAST_DURATION = Infinity;
 export const VISIBLE_TOASTS = 3;
-export const TIME_BEFORE_UNMOUNT = 200;
+export const TIME_BEFORE_UNMOUNT = motion.time.exit;
 export const SWIPE_THRESHOLD = 45;
 export const SWIPE_VELOCITY = 0.11;
 export const TOAST_ICONS: Partial<Record<ToastType, string>> = { success: "check", info: "bell", warning: "warning", error: "warning" };

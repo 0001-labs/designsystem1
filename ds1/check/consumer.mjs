@@ -2,6 +2,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
+import { ownMotion, sizesOffGrid } from './drawing.js';
 import { shorthandFamily, typographyProblems, typographySource } from './typography.js';
 
 const root = process.cwd();
@@ -122,6 +123,8 @@ const additionalMeasures = {
   'page chrome in typed helpers': viaHelpers.filter(isPageChrome).length,
   'arrows in embedded generated content': generated(inline),
   ...Object.fromEntries(Object.entries(styleCounts(inline)).map(([name, value]) => [name + ' in embedded styles', value])),
+  'sizes off the grid': sizesOffGrid(css + inline).length,
+  'motion outside the tokens': ownMotion(css).length + ownMotion(markup).length,
   'native controls in script': created.filter(isNativeControl).length,
   'page chrome in script': created.filter(isPageChrome).length,
   'font shorthands without inter arrows': shorthands.filter(stack => !startsWithArrows(stack)).length,

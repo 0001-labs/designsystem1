@@ -16,7 +16,7 @@ export const chatStyles = css`
   .ch-mode { display:flex; margin-left:auto; padding:1px; border-radius:7px; background:var(--ws-field); }
   .ws-chat .ch-mode .ico { width:34px; height:26px; border-radius:5px; }
   .ch-mode .ico.on { background:var(--ws-pop); box-shadow:0 0 0 .5px var(--ws-edge), 0 1px 2px #0000000f; }
-  .ch-side nav { padding-top:11px; }
+  .ch-side .ws-actions { padding-top:11px; }
   .ch-row { display:flex; align-items:center; gap:4px; height:32px; margin:0 10px 2px; padding:0 2px; border-radius:8px; }
   .ws-chat .ch-row .ico { width:30px; }
   .ch-row.on { background:var(--ws-selected); }
@@ -31,6 +31,7 @@ export const chatStyles = css`
   .ch-bar { flex:none; display:flex; align-items:center; gap:4px; height:44px; padding:0 8px 0 16px; }
   .ch-bar .lights { display:none; width:auto; padding:0 12px 0 0; }
   .ch-bar strong { font-weight:inherit; }
+  .ch-scroll:focus-visible { outline:2px solid transparent; outline-offset:-2px; box-shadow:inset 0 -2px currentColor; }
   .ch-scroll { flex:1 1 0; min-height:0; overflow:auto; display:flex; flex-direction:column-reverse; scrollbar-width:none; }
   .ch-col { box-sizing:border-box; flex:none; width:100%; max-width:722px; margin:0 auto; padding:0 32px; }
   .ch-thread { display:flex; flex-direction:column; gap:16px; padding-bottom:24px; }
@@ -112,7 +113,7 @@ export const chatStyles = css`
   :host([appearance=dark]) .gp-head .lights button { background:linear-gradient(#505050,#606060); }
   .gp-title { display:flex; align-items:center; gap:6px; height:46px; padding:0 8px 0 16px; font-size:18px; font-weight:650; letter-spacing:-.55px; }
   .gp-title .ico { color:var(--ws-muted); }
-  .gp nav { padding-top:7px; }
+  .gp .ws-actions { padding-top:7px; }
   .gp .ch-row { height:30px; margin:0 8px 1px; padding:0 8px; gap:8px; border-radius:10px; }
   .gp .ch-row .ico { width:16px; }
   .gp .ch-row.plain { padding-inline-start:24px; }
@@ -155,7 +156,7 @@ export const chatStyles = css`
   .gp .ch-group { flex:none; }
   .gp-web .ws-side { border-right:1px solid var(--ws-edge); }
   .gp-web .gp-title { height:52px; font-size:20px; padding-inline-end:13px; }
-  .gp-web nav { padding-top:8px; }
+  .gp-web .ws-actions { padding-top:8px; }
   .gp-web .ch-row { height:36px; margin:0 6px; padding:0 10px; line-height:20px; letter-spacing:-.15px; }
   .gp-web .ch-row .ico { width:20px; }
   .gp-web .ch-row svg { width:18px; height:18px; }
@@ -201,9 +202,9 @@ function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, 
   const [name = '', plan] = o.username.split(' · ');
   const initials = name.trim().split(/\s+/).slice(0, claude ? 1 : 2).map(word => word[0]).join('').toUpperCase();
   const history = html`<p class="ch-group">Recents</p>${!empty && !o.project ? recent(o.label, true) : nothing}${o.items.map(item => recent(item))}`;
-  return html`<aside class="ws-side ch-side" part="sidebar">
+  return html`<div class="ws-side ch-side" part="sidebar">
     ${claude ? html`<div class="ch-head">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ch-mode">${ico('chatPair', true)}${ico('code')}</span></div>
-      <nav>${row('compose','New chat',empty)}<div class="ch-row">${ico('plus')}Create<span class="ws-fill"></span>${ico('next')}</div></nav>
+      <div class="ws-actions">${row('compose','New chat',empty)}<div class="ch-row">${ico('plus')}Create<span class="ws-fill"></span>${ico('next')}</div></div>
       <div class="ch-pins">
         ${o.project ? html`<p class="ch-group">Pinned</p><div class="ch-row"><i class="ch-pin"></i><span class="ws-text">${o.project}</span></div>` : nothing}
         ${history}${!empty && o.project ? recent(o.label,true) : nothing}<div class="ch-row plain ch-muted">Show all</div>
@@ -211,13 +212,13 @@ function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, 
       <div class="ch-fixed">${row('archive','Projects')}${row('library','Your library')}${row('menu','Explore')}${row('search','Search')}</div>`
     : html`${web ? nothing : html`<div class="gp-head">${o.lights()}${ico('sidebar')}<span class="ws-fill"></span>${ico('back')}${ico('forward')}</div>`}
       <div class="gp-title">${title}${web ? nothing : down}<span class="ws-fill"></span>${web ? ico('sidebar') : html`${ico('filter')}${ico('search')}`}</div>
-      <nav>${row('compose','New chat')}${web ? row('image','Images') : row('dot','Dot')}${row('plug','Plugins')}${row('menu','More')}</nav>
+      <div class="ws-actions">${row('compose','New chat')}${web ? row('image','Images') : row('dot','Dot')}${row('plug','Plugins')}${row('menu','More')}</div>
       <div class="ch-pins">
         ${o.project ? html`<p class="ch-group">Projects</p>${row('folder',o.project)}${empty ? nothing : recent(o.label,true)}` : nothing}
         ${history}
       </div>`}
     <div class="ch-foot"><span class="ch-avatar">${initials}</span><span class="ws-text">${name}${plan ? html`<span class="ch-plan"> · ${plan}</span>` : nothing}</span>${claude ? down : web ? nothing : html`<span class="gp-meter"></span>`}</div>
-  </aside>`;
+  </div>`;
 }
 
 export function chat(o: ChatOptions) {
@@ -241,7 +242,7 @@ export function chat(o: ChatOptions) {
         <span class="ws-fill"></span>
         ${claude ? ico(empty ? 'ghost' : 'more') : html`${ico('share')}${ico('details')}${ico('right')}`}
       </div>
-      <div class="ch-scroll" part="conversation">
+      <div class="ch-scroll" part="conversation" tabindex="0" role="group" aria-label=${o.label || title}>
         ${empty ? html`<p class="ch-col ch-greet" part="greeting">${claude ? mark : nothing}<span>${greeting}</span></p>` : html`<div class="ch-col ch-thread">
           ${o.prompt ? html`<p class="ch-bubble" part="prompt">${o.prompt}</p>` : nothing}
           ${o.tool ? html`<p class="ch-tool" part="tool"><slot name="tool-icon">${claude ? nothing : glyph('monitor')}</slot><span class="ws-text">${o.tool}</span>${claude ? glyph('detail') : nothing}</p>` : nothing}

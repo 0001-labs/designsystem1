@@ -27,8 +27,8 @@ export const mailStyles = css`
     --glass: #29292cdc;
   }
   .mail::after { content:''; position:absolute; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px; border-radius:4px; background:var(--ink); }
-  .mail nav, .mail footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 16px 8px; }
-  .mail footer { position:absolute; inset:auto 0 0; padding:14px 20px 34px; background:linear-gradient(transparent,var(--paper) 92%); pointer-events:none; }
+  .mail [part=navigation], .mail [part=toolbar] { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 16px 8px; }
+  .mail [part=toolbar] { position:absolute; inset:auto 0 0; padding:14px 20px 34px; background:linear-gradient(transparent,var(--paper) 92%); pointer-events:none; }
   .mail .glass {
     display:flex; align-items:center; pointer-events:auto; padding:2px; background:var(--glass);
     border-radius:40px; backdrop-filter:blur(22px) saturate(1.5);
@@ -38,8 +38,8 @@ export const mailStyles = css`
   .mail button:enabled { cursor:pointer; }
   .mail button:enabled:active { background:var(--line); }
   .mail ds-icon { width:25px; height:25px; }
-  .mail footer .glass:first-child { gap:clamp(0px,4vw,18px); padding:4px 12px; }
-  .mail footer .glass:last-child { padding:4px; }
+  .mail [part=toolbar] .glass:first-child { gap:clamp(0px,4vw,18px); padding:4px 12px; }
+  .mail [part=toolbar] .glass:last-child { padding:4px; }
   .mail article { overflow:auto; overscroll-behavior:contain; padding:4px 0 112px; scroll-padding-bottom:110px; scrollbar-width:none; }
   .mail header { margin-inline:20px; border-bottom:1px solid var(--line); padding:10px 0 15px; }
   .mail summary { list-style:none; cursor:pointer; display:grid; align-items:center; grid-template-columns:48px minmax(0,1fr) auto; column-gap:12px; }
@@ -65,10 +65,10 @@ export function mail(c: DsAppChrome, action: (name: string) => void) {
     </button>`;
   const initials = c.username.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
   return html`<div class="mail">
-    <nav part="navigation" aria-label=${da ? 'Beskeder' : 'Messages'}>
+    <div part="navigation" role="group" aria-label=${da ? 'Beskeder' : 'Messages'}>
       <div class="glass">${control('back','chevron-left','Inbox','Indbakke')}</div>
       <div class="glass">${control('previous','chevron-up','Previous message','Forrige besked')}${control('next','chevron-down','Next message','Næste besked')}</div>
-    </nav>
+    </div>
     <article part="message">
       <header part="sender">
         <details>
@@ -84,9 +84,9 @@ export function mail(c: DsAppChrome, action: (name: string) => void) {
       ${c.subject ? html`<h2 part="subject">${c.subject}</h2>` : nothing}
       <slot></slot><slot name="attachments"></slot>
     </article>
-    <footer part="toolbar">
+    <div part="toolbar">
       <div class="glass">${control('delete','delete','Delete','Slet')}${control('move','folder','Move','Flyt')}${control('reply','undo','Reply','Svar')}</div>
       <div class="glass">${control('compose','compose','New message','Ny besked')}</div>
-    </footer>
+    </div>
   </div>`;
 }

@@ -41,9 +41,7 @@ summary:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset:
 }
 details[open] .chevron { transform: rotate(180deg); }
 :host([icon="plus"]) details[open] .chevron { transform: rotate(45deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .chevron { transition: transform 140ms ease; }
-}
+.chevron { transition: transform var(--ds-time-quick) var(--ds-curve-move); }
 
 .detailsBody {
   padding: 0;

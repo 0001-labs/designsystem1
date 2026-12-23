@@ -20,7 +20,7 @@ export const workspaceStyles = css`
   .ws-foot { margin-top:auto; display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; border-top:1px solid var(--ws-line); }
   .ws-claude .ws-side { font-size:14px; line-height:20px; }
   .ws-claude .ws-side .ws-bar { height:44px; }
-  .ws-claude .ws-side nav { padding-top:4px; }
+  .ws-claude .ws-side .ws-actions { padding-top:4px; }
   .ws-claude .ws-row { height:28px; margin:0 6px; padding:0 10px; gap:10px; }
   .ws-claude .ws-row .ico { width:18px; height:18px; color:var(--ws-ink); }
   .ws-claude .ws-row .ico svg { width:18px; height:18px; }
@@ -129,13 +129,13 @@ function claude(o: WorkspaceOptions) {
   const initial = (name.trim()[0] ?? 'A').toUpperCase();
   const [model, effort] = o.model.split(/ (?=Low$|Medium$|High$|Max$)/);
   return html`<div class="ws ws-claude">
-    <aside class="ws-side">
+    <div class="ws-side">
       <div class="ws-bar">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ws-mode">${ico('chatPair')}${ico('code', true)}</span></div>
-      <nav>${row('plus', 'New')}${row('search', 'Search')}${row('stack', 'Artifacts')}${row('clock', 'Scheduled')}${row('plug', 'Plugins')}</nav>
+      <div class="ws-actions">${row('plus', 'New')}${row('search', 'Search')}${row('stack', 'Artifacts')}${row('clock', 'Scheduled')}${row('plug', 'Plugins')}</div>
       <p class="ws-group">${o.project || 'Sessions'}${o.project ? glyph('chevron') : nothing}</p>
       <div class="ws-row on"><span class="ws-text">${o.label}</span><span class="ico more">${glyph('more')}</span></div>${o.items.map(item => row(null, item))}
       <div class="ws-foot"><span class="ws-avatar">${initial}</span><span class="ws-text">${name}${plan ? html`<span class="ws-plan"> · ${plan}</span>` : nothing}</span>${ico('chevron')}<span class="ws-fill"></span>${ico('gear')}</div>
-    </aside>
+    </div>
     <div class="ws-main">
       <div class="ws-bar ws-title">${o.lights()}<strong class="ws-text">${o.label}</strong>${ico('chevron')}<span class="ws-fill"></span>${ico('list', false, true)}${ico('terminal', false, true)}${ico('diff', false, true)}${ico('globe', true)}${ico('folder', false, true)}${ico('more')}</div>
       ${thread(o)}
@@ -154,13 +154,13 @@ function claude(o: WorkspaceOptions) {
 function codex(o: WorkspaceOptions) {
   const { glyph, ico, row } = controls('chatgpt', o.assetBase);
   return html`<div class="ws ws-codex">
-    <aside class="ws-side">
+    <div class="ws-side">
       <div class="ws-bar">${o.lights()}<span class="ws-fill"></span>${ico('sidebar')}</div>
-      <nav>${row('compose', 'New thread')}${row('bolt', 'Automations')}${row('book', 'Skills')}</nav>
+      <div class="ws-actions">${row('compose', 'New thread')}${row('bolt', 'Automations')}${row('book', 'Skills')}</div>
       <p class="ws-group">Threads</p>
       ${row(null, o.label, true)}${o.items.map(item => row(null, item))}
       <div class="ws-foot">${ico('gear')}<span class="ws-text">Settings</span></div>
-    </aside>
+    </div>
     <div class="ws-main">
       <div class="ws-bar ws-title">${o.lights()}<strong class="ws-text">${o.label}</strong><span class="ws-fill"></span><span class="ws-chip">Open${ico('chevron')}</span><span class="ws-chip">Commit${ico('chevron')}</span>${ico('diff')}</div>
       ${thread(o)}
@@ -184,12 +184,12 @@ function figma(o: WorkspaceOptions) {
   const handles = ['left:36.5px;top:36.5px', 'right:36.5px;top:36.5px', 'left:36.5px;bottom:84.5px', 'right:36.5px;bottom:84.5px'];
   return html`<div class="ws ws-figma">
     <div class="ws-top">${o.lights()}${ico('home')}<span class="ws-tab"><span class="ws-text">${o.label}</span>${ico('close')}</span>${ico('plus')}</div>
-    <aside class="ws-side">
+    <div class="ws-side">
       <div class="ws-head">${ico('menu')}<span class="ws-text ws-fill"><strong class="ws-text">${o.label}</strong><span class="ws-muted">Drafts</span></span>${ico('sidebar')}</div>
       <div class="ws-tabs"><b>File</b><span>Assets</span></div>
       ${section('Pages', row(null, 'Page 1', true))}
       <section class="ws-section"><header><span>Layers</span></header>${row('frame', 'Desktop', true)}${o.items.map(item => row('layer', item, false, true))}</section>
-    </aside>
+    </div>
     <div class="ws-main">
       <span class="ws-frame-name">Desktop</span>
       ${stage}
@@ -197,14 +197,14 @@ function figma(o: WorkspaceOptions) {
       <span class="ws-size">${size ? `${size.width} × ${size.height}` : ''}</span>
       <div class="ws-tools">${ico('cursor', true)}${ico('frame')}${ico('rect')}${ico('pen')}${ico('text')}${ico('comment')}<hr>${ico('code')}</div>
     </div>
-    <aside class="ws-pane">
+    <div class="ws-pane">
       <div class="ws-head"><span class="ws-avatar">${(o.username.trim()[0] ?? 'A').toUpperCase()}</span><span class="ws-fill"></span>${ico('play')}<span class="ws-share">Share</span></div>
       <div class="ws-tabs"><b>Design</b><span>Prototype</span><span class="ws-fill"></span><span>100%</span></div>
       <section class="ws-section"><header><span>Frame</span>${ico('chevron')}</header><div class="ws-fields">${field('X', 0)}${field('Y', 0)}${field('W', size?.width ?? 1440)}${field('H', size?.height ?? 900)}</div></section>
       <section class="ws-section"><header><span>Appearance</span></header><div class="ws-fields">${field('', '100%')}${field('', 0)}</div></section>
       ${section('Fill', html`<div class="ws-fields"><span class="ws-field"><span class="ws-swatch"></span>FFFFFF</span>${field('', '100%')}</div>`)}
       ${section('Stroke')}${section('Effects')}${section('Export')}
-    </aside>
+    </div>
   </div>`;
 }
 

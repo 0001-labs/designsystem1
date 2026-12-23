@@ -635,7 +635,7 @@ export const PAGE_EXAMPLES: Record<string, string[]> = {
   '2-core/text': ['text'],
   '2-core/card': ['card', 'card-outlined'],
   '2-core/empty': ['empty', 'empty-search'],
-  '2-core/stat': ['stat'], '2-core/progress': ['meter', 'steps', 'pagedots'],
+  '3-unit/stat': ['stat'], '2-core/progress': ['meter', 'steps', 'pagedots'],
   '2-core/cycle': ['cycle', 'language'],
   'extensions/applike/gap': ['gap'],
   '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'cms-sidebar'],

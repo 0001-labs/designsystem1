@@ -49,6 +49,7 @@ html, body { background: var(--ds-paper, var(--ds-background)); color: var(--ds-
   display: block;
   color: inherit;
   cursor: pointer;
+  padding-block: max(0px, (24px - var(--ds-unit)) / 2);
   padding-inline: calc(var(--ds-unit) / 2);
   text-decoration: none;
   overflow-wrap: anywhere;

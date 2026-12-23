@@ -31,7 +31,6 @@ export * from "./2-core/ds-input";
 export * from "./2-core/ds-number";
 export * from "./2-core/ds-file-picker";
 export * from "./2-core/ds-message";
-export * from "./2-core/ds-stat";
 export * from "./2-core/ds-progress";
 export * from "./2-core/ds-text";
 export * from "./2-core/ds-toast";
@@ -45,6 +44,7 @@ export * from "./3-unit/ds-bento";
 export * from "./3-unit/ds-carousel";
 export * from "./3-unit/ds-list";
 export * from "./3-unit/ds-row";
+export * from "./3-unit/ds-stat";
 export * from "./3-unit/ds-table";
 export * from "./3-unit/ds-table-of-contents";
 

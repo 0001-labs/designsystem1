@@ -1,5 +1,6 @@
 @import "./inter-arrows.css";
 @import "./component-metrics.css";
+@import "./motion.css";
 
 :root {
   --ds-sf: 1;

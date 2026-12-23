@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 const root = new URL('../../../../ds1/1-root/', import.meta.url);
 const dist = new URL('../../../../dist/', import.meta.url);
-const styles = ['one.css', 'grid.css', 'page-navigation.css', 'text.css', 'component-tokens.css', 'component-metrics.css', 'component-appearance.css', 'fonts.css', 'inter-arrows.css', 'palette.css', 'prose.css'];
+const styles = ['one.css', 'grid.css', 'page-navigation.css', 'text.css', 'component-tokens.css', 'component-metrics.css', 'component-appearance.css', 'motion.css', 'fonts.css', 'inter-arrows.css', 'palette.css', 'prose.css'];
 const scripts = readdirSync(dist).filter(file => file.endsWith('.js') && (file.startsWith('design-system-1.bundle') || /-[\w-]+\.js$/.test(file)));
 const assets = [...styles, ...scripts, 'component-bundle.css', 'design-system-1.js', 'design-system-1.css'];
 export const getStaticPaths = () => [...new Set(assets)].map(asset => ({ params: { asset } }));

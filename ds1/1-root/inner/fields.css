@@ -71,7 +71,7 @@
   border-radius: 50%;
   background: var(--ds-white);
   transform: translateX(0);
-  transition: transform 140ms ease;
+  transition: transform var(--ds-time-quick) var(--ds-curve-move);
 }
 
 .ds-switch[aria-checked="true"] {
@@ -80,10 +80,4 @@
 
 .ds-switch[aria-checked="true"]::after {
   transform: translateX(calc(var(--ds-choice-unit) - 4px * var(--ds-sf)));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-switch::after {
-    transition: none;
-  }
 }

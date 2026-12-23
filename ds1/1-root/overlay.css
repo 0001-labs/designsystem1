@@ -4,8 +4,8 @@
   --ds-overlay-gap: var(--ds-unit);
   --ds-overlay-inner: var(--ds-overlay-padding, var(--ds-unit));
   --ds-overlay-within: max(0px, var(--ds-overlay-inner) - var(--ds-overlay-line, 1px));
-  --ds-overlay-motion: var(--ds-overlay-enter, 380ms);
-  --ds-overlay-curve: var(--ds-overlay-easing, cubic-bezier(0.32, 0.72, 0, 1));
+  --ds-overlay-motion: var(--ds-overlay-enter, var(--ds-time-enter));
+  --ds-overlay-curve: var(--ds-overlay-easing, var(--ds-curve-panel));
   margin: 0;
   gap: var(--ds-overlay-gap);
   transform: var(--ds-overlay-held);
@@ -99,7 +99,7 @@
 }
 
 :is(ds-overlay > dialog[data-ds-edge], dialog.ds-overlay:is(.ds-overlay--sheet, .ds-overlay--drawer)):not([open]) {
-  --ds-overlay-motion: var(--ds-overlay-exit, 260ms);
+  --ds-overlay-motion: var(--ds-overlay-exit, var(--ds-time-exit));
   transform: var(--ds-overlay-away);
 }
 
@@ -112,9 +112,9 @@
 :is(ds-overlay > dialog[data-ds-edge], dialog.ds-overlay:is(.ds-overlay--sheet, .ds-overlay--drawer))::backdrop {
   opacity: calc(1 - var(--ds-overlay-progress, 0));
   transition:
-    opacity var(--ds-overlay-motion, 380ms) ease,
-    overlay var(--ds-overlay-motion, 380ms) allow-discrete,
-    display var(--ds-overlay-motion, 380ms) allow-discrete;
+    opacity var(--ds-overlay-motion, var(--ds-time-enter)) ease,
+    overlay var(--ds-overlay-motion, var(--ds-time-enter)) allow-discrete,
+    display var(--ds-overlay-motion, var(--ds-time-enter)) allow-discrete;
 }
 
 :is(ds-overlay > dialog[data-ds-edge], dialog.ds-overlay:is(.ds-overlay--sheet, .ds-overlay--drawer)):not([open])::backdrop {
@@ -134,7 +134,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :is(ds-overlay > dialog[data-ds-edge], dialog.ds-overlay:is(.ds-overlay--sheet, .ds-overlay--drawer)) {
-    --ds-overlay-motion: 150ms;
+    --ds-overlay-motion: var(--ds-time-fade);
     transition:
       opacity var(--ds-overlay-motion) ease,
       overlay var(--ds-overlay-motion) allow-discrete,
@@ -142,7 +142,7 @@
   }
 
   :is(ds-overlay > dialog[data-ds-edge], dialog.ds-overlay:is(.ds-overlay--sheet, .ds-overlay--drawer)):not([open]) {
-    --ds-overlay-motion: 150ms;
+    --ds-overlay-motion: var(--ds-time-fade);
     transform: var(--ds-overlay-held);
     opacity: 0;
   }
@@ -187,7 +187,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :is(ds-overlay > dialog[data-ds-type="screen"], dialog.ds-overlay.ds-overlay--screen)[open] {
-    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    transition: opacity var(--ds-time-move) var(--ds-curve-out), transform var(--ds-time-move) var(--ds-curve-out);
   }
 
   @starting-style {

@@ -23,6 +23,23 @@ Use the heading or label on its own. Leave sequence numbers off cards, slides an
 
 The inspector checks visible labels and generated counters. The same rule runs in `ds1-check` before release, even without a baseline.
 
+## Motion
+
+Take every time and curve from the tokens. When a person asks for less motion, everything but the fade drops to 0ms by itself, so a component needs no rule of its own.
+
+| Token | Value | For |
+| --- | --- | --- |
+| `--ds-time-fade` | 120ms | Opacity, also with reduced motion |
+| `--ds-time-quick` | 140ms | A control's own part, such as a switch or chevron |
+| `--ds-time-move` | 200ms | Something travelling on the page |
+| `--ds-time-enter`, `--ds-time-exit` | 380ms, 260ms | Sheets, drawers and toasts |
+| `--ds-curve-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Arriving and answering |
+| `--ds-curve-move` | `cubic-bezier(0.2, 0, 0, 1)` | Moving between two places |
+| `--ds-curve-drop` | `cubic-bezier(0.2, 1, 0.1, 1)` | Settling after a drag |
+| `--ds-curve-panel` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets and drawers |
+
+Script reads the same values from `1-root/motion`, and Swift from `DS1Motion`. `ds1-check` counts motion outside the tokens and sizes off the grid: whole and half squares and the measures of the sixteen (1, 3, 4, 16, 19 and 79px) stand on it. Neither count may grow.
+
 ## Fault lines
 
 Open Constraints (five presses of **C**, or `?constraints=1` for the owner) to draw Fault lines on the page. Dashed blue lines show the reference edges across the viewport; solid red segments show actual edges that drift, with actual and reference gap labels. Choose **Lines** to collapse the results panel and see the page unobstructed; **Results** brings it back. Narrow viewports start in Lines mode. The overlay follows scrolling and resizing, never intercepts clicks, and disappears when Constraints closes.

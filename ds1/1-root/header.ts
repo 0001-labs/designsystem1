@@ -1,5 +1,6 @@
 import { attachOverlay, type Drawer } from "./attach-overlay";
 import { componentIds } from "./component-ids";
+import { motion } from "./motion";
 
 const started = new WeakMap<Element, Drawer>();
 
@@ -27,7 +28,7 @@ export function hideHeaderOnScroll(header: HTMLElement) {
     edge = y;
     hidden = !hidden;
     if (slide) slide.reverse();
-    else slide = header.animate({ translate: ['0 0', '0 -100%'] }, { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    else slide = header.animate({ translate: ['0 0', '0 -100%'] }, { duration: motion.time.move, easing: motion.curve.out, fill: 'forwards' });
     if (view.matchMedia('(prefers-reduced-motion: reduce)').matches) slide.finish();
   };
   view.addEventListener('scroll', scroll, { passive: true });

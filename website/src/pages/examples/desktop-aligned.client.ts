@@ -1,6 +1,6 @@
 import '../../../../ds1/2-core/ds-switch';
-import '../../../../ds1/2-core/ds-stat';
-import type { Stat } from '../../../../ds1/2-core/ds-stat';
+import '../../../../ds1/3-unit/ds-stat';
+import type { Stat } from '../../../../ds1/3-unit/ds-stat';
 import { measures } from '../../../../ds1/1-root/measures';
 
 const root = document.documentElement;

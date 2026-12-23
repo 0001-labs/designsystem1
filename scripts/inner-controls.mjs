@@ -103,6 +103,7 @@ export const INNER_GROUPS = {
     `.ds-button--secondary`,
     `.ds-button--secondary:hover:not(:disabled,[aria-disabled="true"])`,
     `:is(.ds-button,ds-button[control="slotted"]:not([menu-item])>:is(button,a),ds-button[control="host"]:not([menu-item])):not([role="option"],[role^="menuitem"]):has(>:is(ds-icon,.ds-icon,svg,[data-ds-icon]):not(:only-child))`,
+    `:is(.ds-button,ds-button[control="slotted"]:not([menu-item])>:is(button,a),ds-button[control="host"]:not([menu-item])):not([role="option"],[role^="menuitem"]):has(>:is(ds-icon,.ds-icon):not([size="large"],:only-child))`,
     `:where(.ds-icon)`,
     `:is(.ds-button,.ds-input,.ds-checkbox,.ds-radio,.ds-switch,.ds-range,.ds-tabs,.ds-menu,.ds-menu__item,.ds-menu__indicator,.ds-field,.ds-field__label,.ds-field__hint,.ds-field__error,.ds-avatar,.ds-badge,.ds-badge__label,.ds-icon,.ds-flag,.ds-drop)[hidden]`,
   ] },
@@ -116,7 +117,6 @@ export const INNER_GROUPS = {
     `.ds-switch::after`,
     `.ds-switch[aria-checked="true"]`,
     `.ds-switch[aria-checked="true"]::after`,
-    [`@media (prefers-reduced-motion: reduce)`, `.ds-switch::after`],
   ] },
   dialog: { sheet: 'native-controls.css', rules: [
     `dialog.ds-overlay`,

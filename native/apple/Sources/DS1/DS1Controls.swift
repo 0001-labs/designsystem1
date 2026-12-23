@@ -141,7 +141,7 @@ public struct DS1SwitchStyle: ToggleStyle {
                         .frame(width: scale(12), height: scale(12))
                         .padding(scale(2))
                         .offset(x: on ? scale.control : 0)
-                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.14), value: on)
+                        .animation(DS1Motion.moving(DS1Motion.quick, still: reduceMotion), value: on)
                     }
                     .frame(width: scale(32), height: scale.control)
                 }

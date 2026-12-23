@@ -171,7 +171,7 @@ private struct DS1ContextHost: ViewModifier {
                         }
                     }
                     .ignoresSafeArea()
-                    .transition(.opacity.animation(.easeOut(duration: 0.12)))
+                    .transition(.opacity.animation(DS1Motion.fade))
                 }
             }
     }

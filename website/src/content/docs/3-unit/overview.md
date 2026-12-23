@@ -18,6 +18,7 @@ A Unit brings individual Core pieces together. It provides the shared structure 
 | [Form](/extensions/applike/form/) | Coordinate fields and submission feedback. |
 | [Select](/3-unit/select/) | Every menu that opens from a button: a field's choices, a button's actions. |
 | [Context](/3-unit/context/) | The menu that opens where the pointer is, in Ezo's gap face. |
+| [Stat](/3-unit/stat/) | Show a figure with its label and its change or caption. |
 | [Sidebar](/3-unit/sidebar/) | Organize destinations and hierarchy. |
 | [Accordion](/3-unit/accordion/) | Reveal and hide related sections. |
 | [Panel](/extensions/applike/panel/), [Card](/2-core/card/) | Group related content into a composition. |

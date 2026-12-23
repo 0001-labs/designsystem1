@@ -17,7 +17,7 @@ export default function Layout(ctx: Ctx) {
       <Fragment slot="sidebar">{base
         ? <ds-sidebar id="docs-navigation" label="Design system 1 components" expand-icon="chevron-down" collapse-icon="chevron-up" />
         : <ctx.Slot name="sidebar" />}</Fragment>
-      <main class="main-content main-content--app"><LibraryWorkspace mode={base ? 'base' : 'editor'} /></main>
+      <main id="_top" tabindex="-1" class="main-content main-content--app"><LibraryWorkspace mode={base ? 'base' : 'editor'} /></main>
     </Frame></>;
   }
   const wide = ['/2-core/icon/collection', '/components'].includes(path) || path.startsWith('/start-here/examples');

@@ -20,6 +20,9 @@ export interface Drawer {
 
 const FOCUSABLE = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, summary, [contenteditable=""], [contenteditable="true"], [tabindex]';
 
+const CONTROL = ':is(a[href], button, [role="button"])';
+const controlIn = (toggle: HTMLElement) => toggle.matches(CONTROL) ? toggle : toggle.querySelector<HTMLElement>(CONTROL) ?? toggle;
+
 const openDrawers = new WeakMap<Document, object[]>();
 
 const scrollHolders = new WeakMap<Document, { owners: Set<object>; overflow: string; overscroll: string; x: number; y: number }>();
@@ -73,6 +76,7 @@ export function tabbables(root: Element): HTMLElement[] {
 
 export function attachOverlay(options: DrawerOptions): Drawer {
   const { toggle } = options;
+  const control = controlIn(toggle);
   const document = toggle.ownerDocument;
   const made = !options.panel;
   const panel = options.panel ?? document.createElement("dialog");
@@ -86,12 +90,10 @@ export function attachOverlay(options: DrawerOptions): Drawer {
     bar.className = "ds-overlay__bar";
     closeButton = toggle.cloneNode(true) as HTMLElement;
     closeButton.removeAttribute("id");
-    closeButton.removeAttribute("aria-controls");
-    closeButton.removeAttribute("aria-expanded");
-    closeButton.removeAttribute("aria-haspopup");
+    for (const name of ["aria-controls", "aria-expanded", "aria-haspopup"]) controlIn(closeButton).removeAttribute(name);
     closeButton.classList.remove("ds-overlay__toggle", "ds-header__toggle");
     closeButton.classList.add("ds-overlay__close");
-    closeButton.setAttribute("aria-label", options.closeLabel || "Close");
+    controlIn(closeButton).setAttribute("aria-label", options.closeLabel || "Close");
     if (closeButton instanceof HTMLButtonElement) closeButton.type = "button";
     bar.append(closeButton);
     panel.append(bar);
@@ -99,12 +101,12 @@ export function attachOverlay(options: DrawerOptions): Drawer {
     else toggle.after(panel);
   }
   panel.classList.add("ds-overlay--screen");
-  const label = () => options.label || toggle.getAttribute("aria-label") || toggle.textContent?.trim() || "";
+  const label = () => options.label || control.getAttribute("aria-label") || control.textContent?.trim() || "";
   if (!panel.hasAttribute("aria-label") && !panel.hasAttribute("aria-labelledby") && label()) panel.setAttribute("aria-label", label());
   if (!panel.id) panel.id = `ds-overlay-${Math.random().toString(36).slice(2, 10)}`;
-  if (!toggle.hasAttribute("aria-controls")) toggle.setAttribute("aria-controls", panel.id);
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-haspopup", "dialog");
+  if (!control.hasAttribute("aria-controls")) control.setAttribute("aria-controls", panel.id);
+  control.setAttribute("aria-expanded", "false");
+  control.setAttribute("aria-haspopup", "dialog");
   toggle.classList.add("ds-overlay__toggle");
 
   const parts = () => (typeof options.content === "function" ? options.content() : options.content).filter(Boolean);
@@ -122,7 +124,7 @@ export function attachOverlay(options: DrawerOptions): Drawer {
     holdScroll(document, drawer);
     const stack = openDrawers.get(document) ?? [];
     openDrawers.set(document, [...stack.filter(entry => entry !== drawer), drawer]);
-    toggle.setAttribute("aria-expanded", "true");
+    control.setAttribute("aria-expanded", "true");
     if (typeof panel.showModal === "function" && panel.isConnected) {
       try { panel.showModal(); } catch { panel.setAttribute("open", ""); }
     } else panel.setAttribute("open", "");
@@ -144,10 +146,10 @@ export function attachOverlay(options: DrawerOptions): Drawer {
     placeholders = [];
     releaseScroll(document, drawer);
     openDrawers.set(document, (openDrawers.get(document) ?? []).filter(entry => entry !== drawer));
-    toggle.setAttribute("aria-expanded", "false");
+    control.setAttribute("aria-expanded", "false");
     view?.removeEventListener("resize", onResize);
     document.removeEventListener("keydown", onKey);
-    if (toggle.isConnected && shown(toggle)) toggle.focus({ preventScroll: true });
+    if (control.isConnected && shown(control)) control.focus({ preventScroll: true });
     options.onToggle?.(false);
   }
 
@@ -196,8 +198,8 @@ export function attachOverlay(options: DrawerOptions): Drawer {
       panel.removeEventListener("cancel", onCancel);
       panel.removeEventListener("close", onNativeClose);
       panel.removeEventListener("click", onPanelClick);
-      toggle.removeAttribute("aria-expanded");
-      toggle.removeAttribute("aria-haspopup");
+      control.removeAttribute("aria-expanded");
+      control.removeAttribute("aria-haspopup");
       if (made) panel.remove();
     },
   };

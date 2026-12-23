@@ -43,7 +43,7 @@ public final class DS1Toast: ObservableObject {
         }
         counter += 1
         let item = DS1ToastItem(id: id ?? counter, title: title, description: description, kind: kind, duration: duration, action: action, cancel: cancel, dismissible: dismissible)
-        withAnimation(.easeOut(duration: 0.4)) { items.insert(item, at: 0) }
+        withAnimation(DS1Motion.enter) { items.insert(item, at: 0) }
         return item.id
     }
 
@@ -67,7 +67,7 @@ public final class DS1Toast: ObservableObject {
     }
 
     public static func dismiss(_ id: Int? = nil) {
-        withAnimation(.easeIn(duration: 0.2)) { shared.items.removeAll { id == nil || $0.id == id } }
+        withAnimation(DS1Motion.exit) { shared.items.removeAll { id == nil || $0.id == id } }
     }
 }
 
@@ -144,7 +144,7 @@ struct DS1ToastChip: View {
         .gesture(item.dismissible ? DragGesture().onChanged { drag = $0.translation.height }.onEnded { end in
             let toward = top ? -end.translation.height : end.translation.height
             let fast = (top ? -end.velocity.height : end.velocity.height) > 110
-            if toward >= 45 || fast { DS1Toast.dismiss(item.id) } else { withAnimation(.easeOut(duration: 0.2)) { drag = 0 } }
+            if toward >= 45 || fast { DS1Toast.dismiss(item.id) } else { withAnimation(DS1Motion.exit) { drag = 0 } }
         } : nil)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)

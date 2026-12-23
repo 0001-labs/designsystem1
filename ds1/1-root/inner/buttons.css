@@ -86,6 +86,10 @@ a.ds-button:is(:link, :visited) {
   --ds-button-gap: 0px;
 }
 
+:is(.ds-button, ds-button[control="slotted"]:not([menu-item]) > :is(button, a), ds-button[control="host"]:not([menu-item])):not([role="option"], [role^="menuitem"]):has(> :is(ds-icon, .ds-icon):not([size="large"], :only-child)) {
+  --ds-button-gap: calc(2px * var(--ds-sf));
+}
+
 :where(.ds-icon) {
   --ds-icon-box: calc(var(--ds-icon-size, 14px) * var(--ds-sf));
   display: inline-block;

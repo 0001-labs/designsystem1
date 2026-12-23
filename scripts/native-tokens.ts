@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dark, dim, palette, pastel, renamed, steps } from '../ds1/1-root/palette';
 import { measures } from '../ds1/1-root/measures';
+import { motion } from '../ds1/1-root/motion';
 import { LANGUAGES, LANGUAGE_METADATA, fallbackLanguages } from '../ds1/1-root/i18n';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -138,6 +139,18 @@ export function metricsSwift() {
   return lines.join('\n');
 }
 
+export function motionSwift() {
+  const seconds = (ms: number) => String(ms / 1000);
+  const curve = { fade: 'out', quick: 'move', move: 'move', exit: 'out', enter: 'out' } as const satisfies Record<keyof typeof motion.time, keyof typeof motion.curve>;
+  const points = (name: keyof typeof motion.curve) => motion.curve[name].replace(/^cubic-bezier\(|\)$/g, '');
+  return [
+    header('ds1/1-root/motion.ts'), 'import SwiftUI', '',
+    '/// Design system 1’s motion. Movement takes `still` when a person asks for less motion; a fade stays.', 'public enum DS1Motion {',
+    ...Object.entries(motion.time).map(([name, ms]) => `    public static let ${identifier(name)} = Animation.timingCurve(${points(curve[name as keyof typeof motion.time])}, duration: ${seconds(ms)})`),
+    '', '    public static func moving(_ animation: Animation, still: Bool) -> Animation? { still ? nil : animation }', '}', '',
+  ].join('\n');
+}
+
 export function iconNames() {
   return readdirSync(root + 'ds1/x-icon').filter(f => f.endsWith('.svg') && !f.startsWith('flag-') && !f.startsWith('app-')).map(f => f.slice(0, -4)).sort();
 }
@@ -156,6 +169,7 @@ export function appleTokenFiles(): Record<string, string> {
   return {
     [`${appleGenerated}/Palette.swift`]: paletteSwift(),
     [`${appleGenerated}/Metrics.swift`]: metricsSwift(),
+    [`${appleGenerated}/Motion.swift`]: motionSwift(),
     [`${appleGenerated}/Icons.swift`]: iconsSwift(),
     [`${appleGenerated}/Languages.swift`]: languagesSwift(),
     [`${appleGenerated}/Words.swift`]: wordsSwift(),

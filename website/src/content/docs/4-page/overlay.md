@@ -112,7 +112,7 @@ scroll lock.
   home indicator (`env(safe-area-inset-*)`); give the page
   `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
 - Each slides in from its edge and back out to it, in transform alone, while
-  the backdrop fades (`--ds-overlay-enter` 380ms, `--ds-overlay-exit` 260ms,
+  the backdrop fades (`--ds-overlay-enter`, `--ds-overlay-exit`,
   `--ds-overlay-easing`). With reduced motion it fades where it stands.
 
 **Swiping it away.** On a touch screen a finger that drags a sheet down, or a

@@ -38,7 +38,7 @@ The element is `role="meter"` with `aria-valuenow`, `aria-valuemin`, `aria-value
 | `squares` | number | None | Draw the range in this many squares instead of a bar (at most a hundred). |
 | `over` | boolean | `false` | Show the over state whatever the value. |
 | `valuetext` | string | "7 of 10" | What the value says. |
-| `format`, `currency`, `minor`, `whole`, `digits` | | `number` | How the figures in the words are written, as for a [Stat](/2-core/stat/). |
+| `format`, `currency`, `minor`, `whole`, `digits` | | `number` | How the figures in the words are written, as for a [Stat](/3-unit/stat/). |
 
 ## Steps
 
@@ -109,4 +109,4 @@ import "@0001-labs/design-system-1/ds1/2-core/ds-progress";
 
 A value against its range is one value on one line, in a row, a tile or a table cell. Several values against each other are [Chart](/2-core/chart/)'s bars (`ds-bars`), and two shares of a whole its ratio (`ds-ratio`).
 
-[Stat](/2-core/stat/) · [Chart](/2-core/chart/) · [Carousel](/3-unit/carousel/)
+[Stat](/3-unit/stat/) · [Chart](/2-core/chart/) · [Carousel](/3-unit/carousel/)

@@ -47,7 +47,7 @@ export const workspaceFrameStyles = css`
 
 export function workspaceFrame(kind: WorkspaceKind, lights: TemplateResult) {
   const stage = html`<div class="ws-stage" part="stage"><slot></slot></div>`;
-  if (isChat(kind)) return html`<div class=${`ws ws-chat ws-${kind}`}><aside class="ws-side"></aside><div class="ws-main"><div class="ws-stage" part="stage" hidden><slot></slot></div></div></div>`;
-  if (kind === 'figma') return html`<div class="ws ws-figma"><div class="ws-top">${lights}</div><aside class="ws-side"></aside><div class="ws-main">${stage}</div><aside class="ws-pane"></aside></div>`;
-  return html`<div class=${`ws ws-${kind}`}><aside class="ws-side"></aside><div class="ws-main"></div><section class="ws-pane"><div class="ws-pane-head"></div>${stage}</section></div>`;
+  if (isChat(kind)) return html`<div class=${`ws ws-chat ws-${kind}`}><div class="ws-side"></div><div class="ws-main"><div class="ws-stage" part="stage" hidden><slot></slot></div></div></div>`;
+  if (kind === 'figma') return html`<div class="ws ws-figma"><div class="ws-top">${lights}</div><div class="ws-side"></div><div class="ws-main">${stage}</div><div class="ws-pane"></div></div>`;
+  return html`<div class=${`ws ws-${kind}`}><div class="ws-side"></div><div class="ws-main"></div><section class="ws-pane"><div class="ws-pane-head"></div>${stage}</section></div>`;
 }

@@ -35,7 +35,12 @@ export function nativeLanguageName(code: string): string {
   return getLanguageDisplayName(code, { locale: code });
 }
 
-const SETTINGS = new Set(["language", "theme", "shape", "accent-color"]);
+const SETTINGS = new Map([
+  ["language", "Language"],
+  ["theme", "Theme"],
+  ["shape", "Shape"],
+  ["accent-color", "Accent colour"],
+]);
 
 export class Cycle extends LitElement {
   static formAssociated = true;
@@ -375,7 +380,7 @@ export class Cycle extends LitElement {
 
   accessibleLabel(): string {
     if (this.label) return `${translate(this.label)}: ${this.valueText()}`;
-    const named = ({ language: "Language", theme: "Theme", shape: "Shape" } as Record<string, string>)[this.type];
+    const named = SETTINGS.get(this.type);
     return named ? `${translate(named)}: ${this.valueText()}` : "";
   }
 

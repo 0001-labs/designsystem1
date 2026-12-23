@@ -31,7 +31,7 @@
   --ds1-docs-divider: light-dark(#e0e0e0, #000000);
 }
 
-.docs-app, .docs-layout { --ds-app-paper: var(--ds-background); }
+.docs-app, .docs-layout { --ds-app-paper: var(--ds-background); --ds-sidebar-target: max(24px, var(--ds-unit)); }
 :is(.docs-app, .docs-layout) > [slot="brand"] { padding-inline: 0; }
 .docs-resize-rail:is(:hover, [data-active]) { --docs-divider-ink: var(--ds-text-color); }
 

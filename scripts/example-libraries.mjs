@@ -12,7 +12,8 @@ const withoutImports = css => css.replace(/^@import[^;]+;\s*/gm, '');
 const metrics = withoutImports(readFileSync(join(root, 'ds1/1-root/component-metrics.css'), 'utf8'));
 const tokens = withoutImports(readFileSync(join(root, 'ds1/1-root/component-tokens.css'), 'utf8'));
 const arrows = readFileSync(join(root, 'ds1/1-root/inter-arrows.css'), 'utf8');
-const template = `/* DS1 — version ${version}+${revision} */\n/* Design system 1 component library */\n${portableArrows(arrows)}\n${metrics}\n${tokens}`;
+const motion = readFileSync(join(root, 'ds1/1-root/motion.css'), 'utf8');
+const template = `/* DS1 — version ${version}+${revision} */\n/* Design system 1 component library */\n${portableArrows(arrows)}\n${metrics}\n${motion}\n${tokens}`;
 
 const lum = hex => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));

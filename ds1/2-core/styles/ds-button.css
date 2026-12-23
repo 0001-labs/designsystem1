@@ -25,6 +25,8 @@
   --_button-inline-size: initial;
 }
 
+:host(:not([icon], [split])) :is(button, a) { gap: calc(2px * var(--ds-sf)); }
+
 :host([fixed]) { width: var(--ds-button-width, calc(4 * var(--ds-unit))); }
 :host([wide]) { width: var(--ds-button-width, calc(8 * var(--ds-unit))); }
 :host([fit]) {

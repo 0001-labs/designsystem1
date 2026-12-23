@@ -25,7 +25,7 @@
   -webkit-user-select: none !important;
   -webkit-tap-highlight-color: transparent !important;
   outline: none !important;
-  transition: opacity 120ms ease !important;
+  transition: opacity var(--ds-time-fade) ease !important;
 }
 
 :host([control="host"]) ::slotted(*) {

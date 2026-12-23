@@ -9,7 +9,7 @@ import { inspectWordWrap, wordHeaders } from './word-wrap';
 import { PHONE_WIDTH, READABLE_SCALE, WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
 import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
-import { animatedRules, inspectMotion } from './motion';
+import { animatedRules, inspectMotion, inspectTiming } from './motion';
 import { arrowTexts, inspectArrowFaces } from './arrow-face';
 import { numberLabels, inspectDecorativeNumbers } from './decorative-numbers';
 
@@ -306,6 +306,15 @@ export const constraints: Constraint[] = [
     measures: ['animated rule', 'animated rules'],
     count: animatedRules,
     inspect: inspectMotion,
+  },
+  {
+    code: 'motion.shared-timing',
+    rule: 'Transitions end within 400ms, never start slowly with ease-in, and nothing grows from a scale of zero.',
+    why: 'Take the time and curve from `--ds-time-*` and `--ds-curve-*`. They keep feedback quick and drop movement to nothing when a person asks for less motion.',
+    components: ['ds-view', 'ds-page'],
+    measures: ['animated rule', 'animated rules'],
+    count: animatedRules,
+    inspect: inspectTiming,
   },
   {
     code: 'tag.visible-label',

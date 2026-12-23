@@ -5,6 +5,7 @@ import { define } from "../1-root/define";
 import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import { isComposing } from "../1-root/keys";
+import { motion } from "../1-root/motion";
 import { ChoiceContrast } from "../1-root/constraints/choice-contrast";
 import { dateFormatter, type DateLength } from "../1-root/formats";
 import { getText } from "../1-root/words";
@@ -858,9 +859,9 @@ export class Calendar extends CalendarBase {
       void complete();
       return;
     }
-    track.style.transition = "transform 180ms cubic-bezier(0.23, 1, 0.32, 1)";
+    track.style.transition = "transform var(--ds-time-move) var(--ds-curve-out)";
     track.style.transform = `translateX(${target}px)`;
-    this.monthTimer = setTimeout(() => void complete(), 180);
+    this.monthTimer = setTimeout(() => void complete(), motion.time.move);
   }
 
   private onSwipeStart = (event: PointerEvent) => {

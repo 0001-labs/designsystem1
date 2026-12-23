@@ -8,6 +8,7 @@ import { metrics, sheet } from "../1-root/sheets";
 import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { getText } from "../1-root/words";
 import { matchesShortcut } from "../1-root/keys";
+import { motion } from "../1-root/motion";
 import { provideIcons } from "../2-core/ds-icon";
 import handleIcon from "../x-icon/handle.svg?raw";
 import table from "../1-root/table.css?inline";
@@ -30,8 +31,8 @@ export interface TableMoveDetail {
 
 const DRAG_DISTANCE = 5;
 const TOUCH_HOLD = 250;
-const STEP_ASIDE = 200;
-const DROP = { min: 330, max: 550, far: 1500 };
+const STEP_ASIDE = motion.time.move;
+const DROP = motion.drop;
 const EDGE = 60;
 const SCROLL_SPEED = 24;
 
@@ -314,10 +315,10 @@ export class DsTable extends LitElement {
     const { from, to, pitch, row } = drag;
     const distance = Math.abs(this.offset(drag) - (to - from) * pitch);
     this.release(true);
-    row.style.transition = this.calm ? "none" : `transform ${Math.round(DROP.min + (DROP.max - DROP.min) * Math.min(distance / DROP.far, 1))}ms cubic-bezier(.2, 1, .1, 1)`;
+    row.style.transition = this.calm ? "none" : `transform ${Math.round(DROP.shortest + (DROP.longest - DROP.shortest) * Math.min(distance / DROP.far, 1))}ms ${motion.curve.drop}`;
     row.style.transform = to === from ? "" : `translateY(${(to - from) * pitch}px)`;
     const done = () => { row.removeEventListener("transitionend", done); clearTimeout(timer); this.commit(from, to); };
-    const timer = setTimeout(done, this.calm || !distance ? 0 : DROP.max + 50);
+    const timer = setTimeout(done, this.calm || !distance ? 0 : DROP.longest + 50);
     row.addEventListener("transitionend", done);
   };
 
@@ -412,7 +413,7 @@ export class DsTable extends LitElement {
       row.style.transition = "none";
       row.style.transform = `translateY(${from}px)`;
       row.getBoundingClientRect();
-      row.style.transition = `transform ${STEP_ASIDE}ms cubic-bezier(0.2, 0, 0, 1)`;
+      row.style.transition = `transform ${STEP_ASIDE}ms ${motion.curve.move}`;
       row.style.transform = "";
     };
     glide(rows[to], (from - to) * pitch);

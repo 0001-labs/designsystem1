@@ -86,7 +86,7 @@ The label is one square, the figure two (20px in the medium face, as a display t
 React uses the element directly, with the meter in the default slot. Register `ds-stat` in the browser before hydration.
 
 ```tsx
-import "@0001-labs/design-system-1/ds1/2-core/ds-stat";
+import "@0001-labs/design-system-1/ds1/3-unit/ds-stat";
 import "@0001-labs/design-system-1/ds1/2-core/ds-progress";
 
 <ds-stat label="Received" value={120000} format="money" currency="JPY" caption="Of ¥300,000 planned">

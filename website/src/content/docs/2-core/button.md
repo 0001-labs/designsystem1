@@ -77,7 +77,7 @@ Every face, including native slotted controls, is one control high and stands at
 
 ## Words and an icon
 
-Words and an icon on one face hug them. A 16 × 16 icon carries about 4px of its own room around its glyph, so beside words it takes no gap and, on a primary or secondary face, none of the padding on its side: the glyph stands 4px from the words and 4px from the face's edge, as the words stand from the other edge. Put the words in an element (`ds-text`, a span) beside the icon. A product's own icon is an inline `svg` or an element marked `data-ds-icon`, drawn sixteen square. Use `chevron-down` for a button that reveals more below it.
+Words and an icon on one face hug them. A 16 × 16 icon carries about 4px of its own room around its glyph, so beside words it takes no gap; the regular 14px icon carries less and takes 2px. On a primary or secondary face it takes none of the padding on its side: the glyph stands 4px from the words and 4px from the face's edge, as the words stand from the other edge. Put the words in an element (`ds-text`, a span) beside the icon. A product's own icon is an inline `svg` or an element marked `data-ds-icon`, drawn sixteen square. Use `chevron-down` for a button that reveals more below it.
 
 ```html
 <ds-button secondary><ds-text text="Show more"></ds-text><ds-icon type="chevron-down"></ds-icon></ds-button>
