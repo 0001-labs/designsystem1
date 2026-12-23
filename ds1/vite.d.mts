@@ -1,1 +1,1 @@
-export default function designSystem(): { name: string };
+export default function designSystem<Plugin = { name: string }>(): Plugin;

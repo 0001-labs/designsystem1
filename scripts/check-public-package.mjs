@@ -81,7 +81,7 @@ try {
   if (files.some(file => file.endsWith('/one.semantic.css'))) throw new Error('Retired classless stylesheet in public package.');
   if (leaked.length) throw new Error(`Internal App files in public package: ${leaked.join(', ')}`);
   if (!files.includes('package/dist/design-system-1.bundle.js')) throw new Error('Build the public package before checking it.');
-  for (const name of ['lit', '@lit-labs/signals']) {
+  for (const name of ['lit', '@lit-labs/signals', 'vite-plus']) {
     mkdirSync(dirname(join(consumer, 'node_modules', name)), { recursive: true });
     symlinkSync(realpathSync(join('node_modules', name)), join(consumer, 'node_modules', name), 'dir');
   }
@@ -209,9 +209,13 @@ try {
     "import * as viskit from '@0001-labs/design-system-1/extensions/viskit';",
     "import { escapeHtml } from '@0001-labs/design-system-1/extensions/mailkit';",
     "import * as flair from '@0001-labs/design-system-1/extensions/flair';",
+    "import { defineConfig, type Plugin } from 'vite-plus';",
+    "import designSystem from '@0001-labs/design-system-1/vite';",
     "const element: HTMLElement = new Button();",
     "const words: string = getText('save') + escapeHtml('<b>');",
     "export const parts = [element, words, core, select, applike, viskit, flair];",
+    "const beside = (): Plugin => ({ name: 'beside' });",
+    "export const config = defineConfig({ plugins: [designSystem(), beside(), { name: 'own', apply: 'build', load(id) { return id.trim(); } }] });",
   ].join('\n'));
   writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM', 'DOM.Iterable'], strict: true, noEmit: true, skipLibCheck: true, types: [] }, files: ['types.ts'] }));
   execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'), '-p', join(consumer, 'tsconfig.json')], { stdio: 'inherit' });
