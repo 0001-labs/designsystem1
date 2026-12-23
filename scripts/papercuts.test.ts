@@ -779,7 +779,7 @@ test("only a live import of a scanned shared file admits the additional source",
 
 test("a focused menu row leaves the ring to its menu", () => {
   const css = readFileSync("ds1/2-core/styles/ds-button-host.css", "utf8");
-  assert.match(css, /:host\(\[control="host"\]:is\(\[role="option"\], \[role="menuitem"\]\):focus-visible\) \{\s*outline: none !important;/);
+  assert.match(css, /:host\(\[control="host"\]:is\(\[role="option"\], \[role\^="menuitem"\]\):focus-visible\) \{\s*outline: none !important;/);
 });
 
 test("an avatar in a hidden element hides its picture too", () => {

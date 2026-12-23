@@ -110,9 +110,11 @@
   --ds-button-color: var(--ds-text-color);
 }
 
-:host([control="host"]:is([role="option"], [role^="menuitem"])) {
+:host([control="host"]:is([role="option"], [role^="menuitem"]):not([menu-item])) {
   --ds-button-height: auto;
   --ds-button-padding: calc(4px * var(--ds-sf)) calc(6px * var(--ds-sf));
+}
+:host([control="host"]:is([role="option"], [role^="menuitem"])) {
   width: var(--ds-button-width, 100%) !important;
   min-height: var(--ds-row-height) !important;
   border-radius: var(--ds-radius) !important;
@@ -129,7 +131,7 @@
   outline-offset: 1px !important;
 }
 
-:host([control="host"]:is([role="option"], [role="menuitem"]):focus-visible) {
+:host([control="host"]:is([role="option"], [role^="menuitem"]):focus-visible) {
   outline: none !important;
 }
 

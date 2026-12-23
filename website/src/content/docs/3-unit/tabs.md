@@ -3,7 +3,7 @@ title: Tabs
 description: "A run of choices of which one is current, in four faces: buttons, text, joined as a split button, or a notebook's paper tabs."
 ---
 
-A run of choices of which one is current: a panel's tabs, a subtab bar, a segmented option group. The choices are `ds-button`s with `role="tab"`, the current one `active`. The tabs stand 4px apart, always, and the arrow keys, Home and End move between them.
+A run of choices of which one is current: a panel's tabs, a subtab bar, a segmented option group. The choices are `ds-button`s with `role="tab"`, the current one `active`. The tabs stand 4px apart, always, and the arrow keys, Home and End move between them. The run is one Tab stop, on the current tab; the component sets each tab's `tabindex`. A key held with Alt, Control, Command or Shift is left to the browser.
 
 ## Try it
 

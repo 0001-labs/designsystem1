@@ -38,7 +38,7 @@ if (article) {
 }
 
 if (/^\/1-root\/(?:fonts|languages)\/?$/.test(location.pathname) || /^(?:ja|zh)(?:-|$)/i.test(navigator.language)) {
-  void import('../../../ds1/1-root/cjk.css');
+  import('../../../ds1/1-root/cjk.css').catch(() => undefined);
 }
 
 const languages = () => import('../lib/public-preferences');

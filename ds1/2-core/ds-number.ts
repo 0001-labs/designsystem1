@@ -99,11 +99,18 @@ export class NumberField extends LitElement {
     if (this.min !== undefined && next < this.min) next = this.min;
     if (this.max !== undefined && next > this.max) next = this.max;
     const factor = 10 ** this.decimals;
-    return Math.round(next * factor) / factor;
+    const rounded = Math.round(next * factor) / factor;
+    if (this.max !== undefined && rounded > this.max) return this.within(Math.floor(this.max * factor) / factor, this.max);
+    if (this.min !== undefined && rounded < this.min) return this.within(Math.ceil(this.min * factor) / factor, this.min);
+    return rounded;
+  }
+
+  private within(rounded: number, bound: number): number {
+    return (this.min === undefined || rounded >= this.min) && (this.max === undefined || rounded <= this.max) ? rounded : bound;
   }
 
   private stepped(from: number, steps: number, size: number): number {
-    return this.clamp(from + steps * (size || 1));
+    return this.clamp((Number.isFinite(from) ? from : 0) + steps * (size || 1));
   }
 
   private emit(type: "input" | "change") {
@@ -146,7 +153,7 @@ export class NumberField extends LitElement {
       event.preventDefault();
       this._text = undefined;
       this.input?.blur();
-    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    } else if ((event.key === "ArrowUp" || event.key === "ArrowDown") && !event.altKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       const from = this._text === undefined ? this.value : readNumberExpression(this._text, this.value) ?? this.value;
       const size = event.shiftKey ? (this.bigStep ?? this.step * 10) : this.step;

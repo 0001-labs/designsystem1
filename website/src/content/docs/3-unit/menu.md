@@ -26,7 +26,7 @@ description: The engine under Select and Context, which draws entries on squares
 
 ## Entries
 
-An entry is a shared `ds-button` or `ds-file-picker`, a native `button` or `a`, or any element with the role `option`, `menuitem`, `menuitemradio` or `menuitemcheckbox`. Keyboard movement reads only those roles, so give every entry one. The menu is a `listbox` unless its `role` says otherwise; use `menu` for actions.
+An entry is a shared `ds-button` or `ds-file-picker`, a native `button` or `a`, or any element with the role `option`, `menuitem`, `menuitemradio` or `menuitemcheckbox`. Keyboard movement reads only those roles, so give every entry one. A `ds-button` entry takes the focus itself (`control="host"`, set by the menu), unless it is a link. The menu is a `listbox` unless its `role` says otherwise; use `menu` for actions.
 
 Every entry is one square high, whatever button styles surround it. Between the entries there is nothing. A frame of half a square stands round them, its 1px line inside that half square, so n entries are n + 1 squares high. There is no shadow. A menu in place is at least eight squares wide and at most sixteen high, and scrolls past that.
 

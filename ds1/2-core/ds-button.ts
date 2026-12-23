@@ -22,6 +22,9 @@ const loadSplit = () => (splitLoading ??= import("./button-split").then(
   () => { splitLoading = undefined; },
 ));
 
+const STATES = ["aria-haspopup", "aria-expanded", "aria-pressed", "aria-current"];
+const RELATIONS = { "aria-describedby": "ariaDescribedByElements", "aria-controls": "ariaControlsElements" } as const;
+
 const UNROUNDED = ':is([icon], [split], [menu-item], [segment], [paper], [role="tab"])';
 
 export class Button extends Control {
@@ -187,6 +190,7 @@ export class Button extends Control {
     this.syncContrast();
     this.syncSplitRole();
     this.syncSlottedControl();
+    this.syncInnerControl();
   }
 
   focus(options?: FocusOptions) {
@@ -200,11 +204,29 @@ export class Button extends Control {
     else this.shadowRoot?.querySelector<HTMLElement>('[part="control"]')?.focus(options);
   }
 
-  static get observedAttributes() { return [...super.observedAttributes, "aria-label"]; }
+  static get observedAttributes() { return [...super.observedAttributes, "aria-label", ...STATES, ...Object.keys(RELATIONS)]; }
 
   attributeChangedCallback(name: string, old: string | null, value: string | null) {
     super.attributeChangedCallback(name, old, value);
-    if (name === "aria-label" && old !== value) this.requestUpdate();
+    if (name.startsWith("aria-") && old !== value) this.requestUpdate();
+  }
+
+  private syncInnerControl() {
+    if (this.split || this.control !== "native") return;
+    const inner = this.renderRoot.querySelector<HTMLElement>('[part="control"]');
+    if (!inner) return;
+    for (const name of STATES) {
+      const value = this.getAttribute(name);
+      if (value === null) inner.removeAttribute(name);
+      else inner.setAttribute(name, value);
+    }
+    const root = this.getRootNode() as Document | ShadowRoot;
+    for (const [name, property] of Object.entries(RELATIONS)) {
+      const ids = (this.getAttribute(name) ?? "").split(/\s+/).filter(Boolean);
+      if (!(property in inner) || (!ids.length && !inner.hasAttribute(name))) continue;
+      const elements = ids.flatMap(id => root.getElementById?.(id) ?? []);
+      inner[property] = elements.length ? elements : null;
+    }
   }
 
   private get controlName(): string | undefined {
@@ -234,7 +256,7 @@ export class Button extends Control {
     if (this.split && splitModule) return splitModule.renderSplit(this);
     const hasTextProps = this.text;
     if (this.control === "slotted") return html`<slot @slotchange=${this.syncSlottedControl}></slot>`;
-    if (this.hostControl) return html`<slot name="icon"></slot><slot></slot><slot name="trailing"></slot>`;
+    if (this.hostControl) return html`<slot name="icon"></slot>${hasTextProps ? html`<ds-text .text=${this.text}></ds-text>` : html`<slot></slot>`}<slot name="trailing"></slot>`;
 
     const content = hasTextProps
       ? html`<ds-text .text=${this.text}></ds-text>`

@@ -152,6 +152,12 @@ export abstract class CalendarBase extends LitElement {
   }
 
   protected keyTarget(event: KeyboardEvent, from: Day): Day | null {
+    if (event.altKey || event.ctrlKey || event.metaKey) return null;
+    const target = this.gridTarget(event, from);
+    return target && clampDay(target, this.minDay, this.maxDay);
+  }
+
+  private gridTarget(event: KeyboardEvent, from: Day): Day | null {
     const rtl = getComputedStyle(this).direction === "rtl";
     const across = this.weeksRun === "rows" ? 1 : 7;
     const down = this.weeksRun === "rows" ? 7 : 1;

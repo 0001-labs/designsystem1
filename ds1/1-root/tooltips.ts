@@ -85,13 +85,19 @@ export function initTooltips(): void {
   const watcher = typeof MutationObserver === "function"
     ? new MutationObserver(() => { if (current && (!current.isConnected || !draw(current))) hide(); })
     : null;
+  const describe = (target: HTMLElement, on: boolean) => {
+    const ids = (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(id => id && id !== bubble.id);
+    if (on) ids.push(bubble.id);
+    if (ids.length) target.setAttribute("aria-describedby", ids.join(" "));
+    else target.removeAttribute("aria-describedby");
+  };
   const show = (target: HTMLElement, options: ShowTooltipOptions = {}) => {
     clearTimeout(timer);
     timer = undefined;
     if (current && current !== target) hide();
     if (!draw(target)) return;
     current = target;
-    if (target.getRootNode() === document) target.setAttribute("aria-describedby", bubble.id);
+    if (target.getRootNode() === document) describe(target, true);
     watcher?.disconnect();
     watcher?.observe(target, { attributes: true, attributeFilter: ["data-tooltip", "data-tooltip-colour"] });
     bubble.classList.add("is-visible");
@@ -101,7 +107,7 @@ export function initTooltips(): void {
     clearTimeout(timer);
     timer = undefined;
     watcher?.disconnect();
-    current?.removeAttribute("aria-describedby");
+    if (current) describe(current, false);
     current = null;
     bubble.classList.remove("is-visible");
   }

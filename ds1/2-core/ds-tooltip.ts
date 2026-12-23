@@ -144,7 +144,7 @@ export class Tooltip extends LitElement {
   }
 
   render() {
-    return html`<slot @slotchange=${this.describe}></slot>
+    return html`<slot @slotchange=${this.describe}></slot><slot name="description"></slot>
       <span class="bubble" role="tooltip" aria-hidden="true" popover="manual" ?hidden=${!this._visible || !this.label}>${this.label}</span>`;
   }
 }

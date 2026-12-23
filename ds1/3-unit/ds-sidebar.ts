@@ -94,7 +94,20 @@ export class Sidebar extends LitElement {
     super.disconnectedCallback();
   }
 
+  private focusedId?: string;
+
+  willUpdate() {
+    this.focusedId = (this.shadowRoot?.activeElement as HTMLElement | null | undefined)?.dataset.item;
+  }
+
+  private keepFocus() {
+    if (!this.focusedId || this.shadowRoot?.activeElement) return;
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    if (!active || active === this.ownerDocument.body) this.focusItem(this.focusedId);
+  }
+
   updated() {
+    this.keepFocus();
     this.markCutLabels();
     if (this.dragId && !this.canMove(this.items.find(item => item.id === this.dragId))) this.clearDrag();
   }
@@ -199,14 +212,16 @@ export class Sidebar extends LitElement {
     let target: SidebarItem | undefined;
     const available = this.items.filter(row => !row.disabled);
     const position = available.indexOf(item);
+    const rtl = getComputedStyle(this).direction === "rtl";
+    const [inwards, outwards] = rtl ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
     if (event.key === "ArrowDown") target = available[Math.min(position + 1, available.length - 1)];
     else if (event.key === "ArrowUp") target = available[Math.max(position - 1, 0)];
     else if (event.key === "Home") target = available[0];
     else if (event.key === "End") target = available[available.length - 1];
-    else if (event.key === "ArrowRight") {
+    else if (event.key === inwards) {
       if (item.expanded === false) this.toggle(item);
       else if (item.expanded && (this.items[index + 1]?.depth ?? 0) > (item.depth ?? 0)) target = this.items[index + 1];
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === outwards) {
       if (item.expanded) this.toggle(item);
       else target = this.items.slice(0, index).reverse().find(row => (row.depth ?? 0) < (item.depth ?? 0) && !row.disabled);
     } else return;

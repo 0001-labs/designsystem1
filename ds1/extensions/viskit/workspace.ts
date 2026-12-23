@@ -139,7 +139,7 @@ function claude(o: WorkspaceOptions) {
     <div class="ws-main">
       <div class="ws-bar ws-title">${o.lights()}<strong class="ws-text">${o.label}</strong>${ico('chevron')}<span class="ws-fill"></span>${ico('list', false, true)}${ico('terminal', false, true)}${ico('diff', false, true)}${ico('globe', true)}${ico('folder', false, true)}${ico('more')}</div>
       ${thread(o)}
-      <div class="ws-composer"><div class="ws-input">${ico('plus')}<span class="ws-text">⏎ to send, ⌘⏎ to queue for later</span><span class="ws-stop" aria-label="Stop">${glyph('stop')}</span>${ico('mic')}</div><div class="ws-meta">${model ? html`<span><b>${model}</b>${effort ? html` ${effort}` : nothing}</span>` : nothing}<b>Auto</b><span class="ws-spin" aria-hidden="true"></span></div></div>
+      <div class="ws-composer"><div class="ws-input">${ico('plus')}<span class="ws-text">⏎ to send, ⌘⏎ to queue for later</span><span class="ws-stop" role="img" aria-label="Stop">${glyph('stop')}</span>${ico('mic')}</div><div class="ws-meta">${model ? html`<span><b>${model}</b>${effort ? html` ${effort}` : nothing}</span>` : nothing}<b>Auto</b><span class="ws-spin" aria-hidden="true"></span></div></div>
     </div>
     <section class="ws-pane">
       <div class="ws-pane-head">

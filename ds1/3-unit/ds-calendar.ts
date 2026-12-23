@@ -674,7 +674,7 @@ export class Calendar extends CalendarBase {
       event.preventDefault();
       event.stopPropagation();
       this.levelDown(true);
-    } else if (event.key in moves) {
+    } else if (event.key in moves && !event.altKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       let next = value + moves[event.key];
       let year = this.browseYear;

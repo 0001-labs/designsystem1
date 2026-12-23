@@ -30,15 +30,44 @@ export class Tabs extends LitElement {
 
   static styles = [metrics, sheet(styles)];
 
+  private observer?: MutationObserver;
+
   connectedCallback(): void {
     super.connectedCallback();
     if (!this.hasAttribute("role")) this.setAttribute("role", "tablist");
+    if (typeof MutationObserver === "function") {
+      this.observer ??= new MutationObserver(this.syncStops);
+      this.observer.observe(this, { subtree: true, childList: true, attributes: true, attributeFilter: ["role", "active", "aria-selected", "disabled", "aria-disabled"] });
+    }
+    this.syncStops();
   }
 
-  private navigate = (event: KeyboardEvent): void => {
-    if (this.getAttribute("role") !== "tablist") return;
-    const tabs = [...this.querySelectorAll<HTMLElement>('[role="tab"]')]
+  disconnectedCallback(): void {
+    this.observer?.disconnect();
+    super.disconnectedCallback();
+  }
+
+  private get choices(): HTMLElement[] {
+    return [...this.querySelectorAll<HTMLElement>('[role="tab"]')]
       .filter(tab => tab.closest("ds-tabs") === this && !tab.hasAttribute("disabled") && tab.getAttribute("aria-disabled") !== "true");
+  }
+
+  private syncStops = (): void => {
+    if (this.getAttribute("role") !== "tablist") return;
+    const tabs = this.choices;
+    const current = tabs.find(tab => tab.getAttribute("aria-selected") === "true") ?? tabs.find(tab => tab.hasAttribute("active")) ?? tabs[0];
+    for (const tab of tabs) {
+      const ownsInnerStop = tab.localName === "ds-button" && tab.getAttribute("control") !== "host";
+      const stop = tab !== current ? "-1" : ownsInnerStop ? null : "0";
+      if (tab.getAttribute("tabindex") === stop) continue;
+      if (stop === null) tab.removeAttribute("tabindex");
+      else tab.setAttribute("tabindex", stop);
+    }
+  };
+
+  private navigate = (event: KeyboardEvent): void => {
+    if (this.getAttribute("role") !== "tablist" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const tabs = this.choices;
     const current = tabs.findIndex(tab => tab === event.target);
     if (current < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();

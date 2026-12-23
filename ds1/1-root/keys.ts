@@ -118,7 +118,7 @@ export function matchesShortcut(event: KeyboardEvent, shortcut: string | Shortcu
   if (!shifted(wanted.key) && event.shiftKey !== wanted.shift) return false;
   if (shifted(wanted.key) && wanted.shift && !event.shiftKey) return false;
   const key = wanted.key;
-  if (/^[a-z]$/.test(key)) return event.key.toLowerCase() === key || event.code === `Key${key.toUpperCase()}`;
+  if (/^[a-z]$/.test(key)) return /^[a-z]$/i.test(event.key) ? event.key.toLowerCase() === key : event.code === `Key${key.toUpperCase()}`;
   if (/^[0-9]$/.test(key)) return event.key === key || event.code === `Digit${key}`;
   if (/^f([1-9]|1[0-9]|2[0-4])$/.test(key)) return event.key.toLowerCase() === key;
   const named = EVENT_KEYS[key];

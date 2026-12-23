@@ -386,7 +386,7 @@ export function startDots(element: HTMLElement, options: DotsOptions): DotsHandl
   const keydown = (event: KeyboardEvent) => {
     const dots = dotList();
     const from = dots.indexOf(event.target as HTMLButtonElement);
-    if (from < 0) return;
+    if (from < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
     const to = dotForKey(event.key, from, dots.length, isRtl(element));
     if (to === undefined) return;
     event.preventDefault();

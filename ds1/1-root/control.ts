@@ -8,6 +8,7 @@ export abstract class Control extends LitElement {
     #disabled = false;
     #formDisabled = false;
     #enabledTabIndex: string | null | undefined;
+    #spaceDown = false;
     protected get hostControl(): boolean { return true; }
     protected syncControl(): void { if (this.isConnected) this.#syncDisabled(); }
 
@@ -34,6 +35,7 @@ export abstract class Control extends LitElement {
       super();
       this.addEventListener("keydown", this.#onKeyDown);
       this.addEventListener("keyup", this.#onKeyUp);
+      this.addEventListener("blur", () => { this.#spaceDown = false; });
       this.addEventListener("click", this.#onClick, { capture: true });
     }
 
@@ -73,6 +75,7 @@ export abstract class Control extends LitElement {
         this.click();
       } else if (event.key === " ") {
         event.preventDefault();
+        this.#spaceDown = true;
       }
     };
 
@@ -80,7 +83,8 @@ export abstract class Control extends LitElement {
       if (!this.hostControl || this.controlDisabled || event.target !== this) return;
       if (event.key === " ") {
         event.preventDefault();
-        this.click();
+        if (this.#spaceDown) this.click();
+        this.#spaceDown = false;
       }
     };
 }

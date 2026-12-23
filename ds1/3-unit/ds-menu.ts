@@ -3,7 +3,7 @@ import { menuPointer } from "../1-root/menu-hover";
 import { LitElement, html, type CSSResultGroup, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
 import { metrics, sheet } from "../1-root/sheets";
-import "../2-core/ds-button";
+import { Button } from "../2-core/ds-button";
 import "../2-core/ds-file-picker";
 import "../2-core/ds-icon";
 import styles from "./styles/ds-menu.css?inline";
@@ -339,9 +339,18 @@ export class Menu extends LitElement {
   private enabled(item: HTMLElement) {
     return !item.matches(":disabled") && !item.hasAttribute("disabled") && item.getAttribute("aria-disabled") !== "true";
   }
+  private ownEntries(items: HTMLElement[]) {
+    for (const item of items) {
+      if (!(item instanceof Button) || item.control !== "native" || item.href || item.split) continue;
+      if (item.label && !item.hasAttribute("aria-label")) item.setAttribute("aria-label", item.label);
+      item.menuItem = true;
+      item.control = "host";
+    }
+  }
   private syncTabStops() {
-    if (!this.floating) return;
     const items = this.items(true);
+    this.ownEntries(items);
+    if (!this.floating) return;
     const current = this.controller ? null : items.find(item => item === this.ownerDocument.activeElement) ?? items.find(item => this.enabled(item));
     for (const item of items) item.tabIndex = item === current ? 0 : -1;
   }

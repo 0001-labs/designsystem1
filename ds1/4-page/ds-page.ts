@@ -231,6 +231,7 @@ export class Page extends LitElement {
   }
   private resizeKeyboard(event: KeyboardEvent) {
     if (event.key === 'Escape' && this.drag) { event.preventDefault(); this.cancelResize(); return; }
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const area = (event.currentTarget as HTMLElement).dataset.resize === "aside" ? "aside" : "nav";
     const rtl = (getComputedStyle(this).direction === 'rtl') !== (area === "aside");
     const { available, unit } = this.splitMetrics(area);
