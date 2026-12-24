@@ -12,10 +12,12 @@ import { baseApi } from "./base.ts";
 import { licensedAssets } from "./licensed.ts";
 import { designSystemRead } from './gateway-read';
 import { receiveLive } from './live';
+import { fileOwnerReport, type OwnerReports } from '../../../../../System/parts/issues/owner-report';
 
 export interface Env extends ReportsEnv, OwnerEnv {
   ASSETS: Fetcher;
   FEEDBACK?: FeedbackService;
+  ISSUE_REPORTS?: OwnerReports;
 }
 
 function reportPage(response: Response, path: string): Response {
@@ -46,6 +48,7 @@ export default {
       const signingIn = await ownerSignIn(request, env);
       if (signingIn) return signingIn;
       if (ownerDocument) return ownerPage(request, env, `/${ownerDocument}/`);
+      if (url.pathname === '/api/report') return await ownerOnly(request, env) ?? protect(await fileOwnerReport(request, env.ISSUE_REPORTS, 'The owner, from the Design system 1 docs'));
       if (/^\/private-app\/[a-zA-Z0-9._-]+$/.test(url.pathname) && ['GET', 'HEAD'].includes(request.method)) return await ownerOnly(request, env) ?? protect(await env.ASSETS.fetch(request));
     }
     if (url.pathname.startsWith('/private-app')) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });

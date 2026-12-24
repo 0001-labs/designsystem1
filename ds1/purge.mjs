@@ -12,8 +12,15 @@ const COMMENT = /\/\*[\s\S]*?\*\//g;
 const SELECTOR_LIST = /:(?:is|where|has|host|host-context|slotted|matches|-webkit-any|-moz-any)$/;
 const WHOLE = /^@(?:-webkit-)?(?:keyframes|font-face|property|page|counter-style)\b/;
 const LAYER = /^@layer\s+[\w.-]+$/;
+const DRAWN = /\bclass\s*=[^>]*|<ds-[\w-]+|\sdata-ds-[\w-]+/g;
+const WRITTEN = /\bclass(?:Name\s*[:=]|\s*:)[^;,}]*|\bclassList\.(?:add|replace|toggle)\([^)]*|\b(?:set|toggle)Attribute\([^)]*|\bdataset\.\w+|\bcreateElement\([^)]*|(?<!=)["'`](?:data-ds-[\w-]+|ds-[\w-]+__[\w-]+)["'`]/g;
+const READ = /\bvar\(\s*--[\w-]+|\bgetPropertyValue\([^)]*/g;
+const COMPONENT = /\bcustomElements\.define\(|\battachShadow\(|\bstatic styles\b|\bstyles=/;
+const SELECTED = /[.[](?=(?:data-)?ds-\w)/g;
+const ANY_TOKEN = /--(?:ds|one)-[\w-]+/g;
+const PAGE_PART = /<!--[\s\S]*?-->|<style\b[^>]*>[\s\S]*?<\/style\s*>|<script\b[^>]*>[\s\S]*?<\/script\s*>|<[a-z](?:"[^"]*"|'[^']*'|[^"'>])*>/gi;
 
-const seams = name => Array.from(name.matchAll(SEAM), ({ index }) => index);
+const seams = name => (/--|__/.test(name) ? Array.from(name.matchAll(SEAM), ({ index }) => index) : []);
 const block = name => name.slice(0, seams(name)[0]);
 const hyphenated = text => text.replace(/(?<=[a-z0-9])(?=[A-Z])/g, '-').toLowerCase();
 const tokensIn = text => text.match(TOKEN) ?? [];
@@ -57,6 +64,28 @@ export function usedNames() {
   };
 }
 
+export function namesInModule(file, text) {
+  if (!file.endsWith('.js')) return '';
+  const patterns = [READ];
+  if (!/\/(?:check|constraints|styles)\//.test(file)) patterns.push(WRITTEN);
+  if (patterns.length > 1 && !/\bstyles = |\battachShadow\(/.test(text)) patterns.push(DRAWN);
+  if (text.includes('var(${')) patterns.push(ANY_TOKEN);
+  return patterns.flatMap(pattern => text.match(pattern) ?? []).join('\n');
+}
+
+export function namesInScript(text) {
+  if (!COMPONENT.test(text)) return text.replace(SELECTED, '/');
+  const patterns = [READ, WRITTEN, DRAWN];
+  if (text.includes('var(${')) patterns.push(ANY_TOKEN);
+  return patterns.flatMap(pattern => text.match(pattern) ?? []).join('\n');
+}
+
+export function namesInPage(html) {
+  const parts = new Set();
+  for (const [part] of html.matchAll(PAGE_PART)) if (!/^<(?:!--|style\b)/i.test(part) && /ds-|--one-|\bds[A-Z]/.test(part)) parts.add(part);
+  return [...parts].join('\n');
+}
+
 function endOf(css, at) {
   const mark = css[at];
   if (mark === '\\') return at + 1;
@@ -70,7 +99,23 @@ function endOf(css, at) {
   return at;
 }
 
+function rule(text) {
+  const plain = withoutComments(text);
+  const at = plain.startsWith('@');
+  return { tokens: tokensIn(text), at, whole: WHOLE.test(plain), layer: LAYER.test(plain), selectors: at ? [] : alternatives(plain).map(needs) };
+}
+
+const parsed = new Map();
 function parse(css) {
+  const kept = parsed.get(css);
+  parsed.delete(css);
+  const nodes = kept ?? parseSheet(css);
+  parsed.set(css, nodes);
+  if (parsed.size > 24) parsed.delete(parsed.keys().next().value);
+  return nodes;
+}
+
+function parseSheet(css) {
   let at = 0;
   const read = inside => {
     const nodes = [];
@@ -87,7 +132,7 @@ function parse(css) {
         start = at + 1;
       } else if (css[at] === '{') {
         const text = css.slice(start, at++);
-        nodes.push({ text, tokens: tokensIn(text), nodes: read(true) });
+        nodes.push({ text, ...rule(text), nodes: read(true) });
         start = at + 1;
       } else at = endOf(css, at);
     }
@@ -111,36 +156,43 @@ function alternatives(selector) {
   return [...list, selector.slice(start)];
 }
 
-function unmetName(selector, used) {
+function needs(selector) {
   let plain = '';
+  const choices = [];
   for (let at = 0; at < selector.length; at++) {
     const end = /["'(]/.test(selector[at]) ? endOf(selector, at) : at;
-    if (selector[at] === '(' && SELECTOR_LIST.test(plain)) {
-      const unmet = alternatives(selector.slice(at + 1, end)).map(part => unmetName(part, used));
-      if (unmet.every(Boolean)) return unmet[0];
-    }
+    if (selector[at] === '(' && SELECTOR_LIST.test(plain)) choices.push(alternatives(selector.slice(at + 1, end)).map(needs));
     if (end === at) plain += selector[at];
     at = end;
   }
+  const names = [];
   for (const { 0: name, index } of plain.matchAll(NAME)) {
     const mark = /[.[=]/.test(plain[index - 1] ?? '') ? plain[index - 1] : '<';
-    if (mark !== '=' && !(mark === '<' ? used.tagged(name) : used.named(name))) return mark + name;
+    if (mark !== '=') names.push([mark, name]);
   }
+  return { text: selector, names, choices };
 }
 
-const emptied = ({ text }) => (LAYER.test(withoutComments(text)) ? [{ text, tokens: [] }] : []);
+function unmetName({ names, choices }, used) {
+  for (const choice of choices) {
+    const unmet = choice.map(part => unmetName(part, used));
+    if (unmet.every(Boolean)) return unmet[0];
+  }
+  for (const [mark, name] of names) if (!(mark === '<' ? used.tagged(name) : used.named(name))) return mark + name;
+}
+
+const emptied = ({ text, layer }) => (layer ? [{ text, tokens: [] }] : []);
 
 const usedRules = (nodes, used, dropped) => nodes.flatMap(node => {
-  const plain = withoutComments(node.text);
-  if (!node.nodes || WHOLE.test(plain)) return [node];
-  const all = plain.startsWith('@') ? [plain] : alternatives(plain);
-  const kept = plain.startsWith('@') ? all : all.filter(selector => {
+  if (!node.nodes || node.whole) return [node];
+  const all = node.selectors;
+  const kept = all.filter(selector => {
     const name = unmetName(selector, used);
     if (name) dropped.add(name);
     return !name;
   });
-  const inner = kept.length ? usedRules(node.nodes, used, dropped) : [];
-  return inner.length ? [{ ...node, text: kept.length === all.length ? node.text : kept.join(','), nodes: inner }] : emptied(node);
+  const inner = node.at || kept.length ? usedRules(node.nodes, used, dropped) : [];
+  return inner.length ? [{ ...node, text: kept.length === all.length ? node.text : kept.map(selector => selector.text).join(','), nodes: inner }] : emptied(node);
 });
 
 function readTokens(nodes, found) {

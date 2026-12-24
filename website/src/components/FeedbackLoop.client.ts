@@ -1,5 +1,6 @@
 import { analyticsTraffic } from '../../../../../Consistency/analytics/google-traffic';
 import { version } from '../../../package.json';
+import { OWNER_EVENT, isOwner } from '../lib/owner';
 
 const hosts = new Set(['designsystem1.com', 'www.designsystem1.com', 'play.designsystem1.com']);
 
@@ -14,7 +15,15 @@ async function start() {
   }
 }
 
+let stopReport: (() => void) | undefined;
+function followOwner() {
+  if (!isOwner()) { stopReport?.(); stopReport = undefined; return; }
+  void import('../lib/report').then(({ startOwnerReport }) => { if (isOwner()) stopReport ??= startOwnerReport(version); }, () => undefined);
+}
+
 if (hosts.has(location.hostname) && window.top === window) {
+  window.addEventListener(OWNER_EVENT, followOwner);
+  followOwner();
   if (document.readyState === 'complete') void start();
   else window.addEventListener('load', start, { once: true });
 }

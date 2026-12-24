@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { purge } from '../ds1/purge.mjs';
+import { namesInModule, namesInPage, namesInScript, purge } from '../ds1/purge.mjs';
 
 const keeps = (css: string, source: string, expected: string) => assert.equal(purge(css, source), expected);
 
@@ -46,4 +46,20 @@ test('names joined from parts keep everything they could become', () => {
   keeps('.ds-b__top--big{x:1}.ds-b__top--small{x:2}', "`ds-b__top${big ? '--big' : ''}`", '.ds-b__top--big{x:1}');
   keeps(':root{--ds-sky:1;--ds-title-color:2;--ds-mud:3}', "`var(--ds-${name})`; ['sky', titleColor]", ':root{--ds-sky:1;--ds-title-color:2}');
   keeps('.ds-sky{x:1}.ds-mud{x:2}', "'ds-' + name; const names = ['sky']", '.ds-sky{x:1}');
+});
+
+test('a page names what its tags and scripts use, not what its text or styles mention', () => {
+  const page = '<style>.ds-a{x:1}</style><!-- <p class="ds-b"> --><p class="ds-c" title="a > b" data-ds-edge>ds-d</p><script>el.className = "ds-e"</script>';
+  keeps('.ds-a{x:1}.ds-b{x:1}.ds-c{x:1}[data-ds-edge]{x:1}.ds-d{x:1}.ds-e{x:1}', namesInPage(page), '.ds-c{x:1}[data-ds-edge]{x:1}.ds-e{x:1}');
+});
+
+test('a library module names what it writes on the page, not what it styles inside itself', () => {
+  const module = 'static styles = css`.ds-a{color:var(--ds-ink)}`; render() { return html`<i class="ds-b">`; } connect() { this.classList.add("ds-c"); }';
+  keeps(':root{--ds-ink:1;--ds-mud:2}.ds-a{x:1}.ds-b{x:1}.ds-c{x:1}', namesInModule('dist/2-core/ds-x.js', module), ':root{--ds-ink:1}.ds-c{x:1}');
+});
+
+test('a built script names every class it writes, whether or not it holds components', () => {
+  const css = '.ds-a{x:1}.ds-b{x:1}.ds-c{x:1}.ds-d{x:1}';
+  keeps(css, namesInScript('const look="ds-a";document.querySelector(".ds-b");el.className="ds-c"'), '.ds-a{x:1}.ds-c{x:1}');
+  keeps(css, namesInScript('class X extends L{static styles=s`.ds-a{color:red}`}customElements.define("ds-x",X);h`<i class="ds-b">`;el.classList.add("ds-c")'), '.ds-b{x:1}.ds-c{x:1}');
 });

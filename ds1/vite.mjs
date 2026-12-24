@@ -2,17 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createPurge, usedNames } from './purge.mjs';
+import { createPurge, namesInModule, usedNames } from './purge.mjs';
 
 const LIBRARY = '@0001-labs/design-system-1';
 const LARGEST_SOURCE = 10_000_000;
 const FEW_ICONS = 12_000;
 const SHEET = /\.(?:css|less|pcss|postcss|sass|scss|styl|stylus)(?:$|\?)|[?&]lang\.(?:css|less|pcss|postcss|sass|scss|styl|stylus)\b/;
 const NOT_SOURCE = /\.(?:d\.[cm]?ts|map|lock|avif|gif|icns|ico|jpe?g|png|webp|[ot]tf|woff2?|m4a|mov|mp[34]|wav|webm|gz|pdf|wasm|zip)$|\.(?:spec|test)\.\w+$|(?:^|\/)(?:AGENTS|CHANGELOG|CLAUDE|README)\.md$/i;
-const DRAWN = /\bclass\s*=[^>]*|<ds-[\w-]+|\sdata-ds-[\w-]+/g;
-const WRITTEN = /\bclass(?:Name\s*[:=]|\s*:)[^;,}]*|\bclassList\.(?:add|replace|toggle)\([^)]*|\b(?:set|toggle)Attribute\([^)]*|\bdataset\.\w+|\bcreateElement\([^)]*|(?<!=)["'`](?:data-ds-[\w-]+|ds-[\w-]+__[\w-]+)["'`]/g;
-const READ = /\bvar\(\s*--[\w-]+|\bgetPropertyValue\([^)]*/g;
-const TOKEN = /--(?:ds|one)-[\w-]+/g;
 const READ_IN_SHEET = /\bcomposes\s*:[^;}]*|--(?:ds|one)-[\w-]+(?![\w-]|\s*:)/g;
 const ICON = /<ds-icon\b[^>]*?\stype="[^"]+"/g;
 const SELECTED = /[.[](?=(?:data-)?ds-\w)/g;
@@ -188,15 +184,6 @@ function readLibrary(texts, tagged) {
   return { entries, reached, tags, shipped: `${shipped} of ${uses.elements.size}` };
 }
 
-function namesWritten(file, text) {
-  if (!file.endsWith('.js')) return '';
-  const patterns = [READ];
-  if (!/\/(?:check|constraints|styles)\//.test(file)) patterns.push(WRITTEN);
-  if (patterns.length > 1 && !/\bstyles = |\battachShadow\(/.test(text)) patterns.push(DRAWN);
-  if (text.includes('var(${')) patterns.push(TOKEN);
-  return patterns.flatMap(pattern => text.match(pattern) ?? []).join('\n');
-}
-
 async function readIcons(texts) {
   const { icons: first } = await import('../dist/2-core/generated/icons-immediate.js');
   const { icons: later } = await import('../dist/2-core/generated/icons-extra.js');
@@ -250,7 +237,7 @@ export default function designSystem() {
       names = usedNames();
       names.add([...sources, ...sheets.map(text => (text.match(READ_IN_SHEET) ?? []).join('\n'))]);
       library = readLibrary([...sources, ...sheets], names.tagged);
-      names.add([...library.tags, ...[...library.reached].map(([file, text]) => namesWritten(file, text))]);
+      names.add([...library.tags, ...[...library.reached].map(([file, text]) => namesInModule(file, text))]);
       sheets.push(...[...library.reached].filter(([file]) => file.endsWith('.css')).map(([, text]) => text));
       purge = createPurge(names, sheets, dropped);
       const drawn = [...library.reached.values()].filter(text => !text.includes('provideIcons(')).flatMap(text => text.match(ICON) ?? []);
@@ -285,7 +272,7 @@ export default function designSystem() {
         const file = plainId(id);
         const { code } = this.getModuleInfo(id);
         if (!code || SHEET.test(id) || texts.has(file) || library.reached.has(file) || !/\bds[-A-Z]|--one-/.test(code)) continue;
-        check(file, file.includes(`/${LIBRARY}/`) ? namesWritten(file, code) : code.replace(SELECTED, '/'));
+        check(file, file.includes(`/${LIBRARY}/`) ? namesInModule(file, code) : code.replace(SELECTED, '/'));
       }
     },
     closeBundle() {
