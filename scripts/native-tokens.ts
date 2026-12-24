@@ -113,7 +113,7 @@ export function paletteSwift() {
     const pastel = swiftName(c.pastelName);
     entries.push(`        DS1PaletteEntry(name: ${JSON.stringify(c.name)}, colour: .${identifier(swiftName(c.name))}, pastelName: ${JSON.stringify(c.pastelName)}, pastel: .${identifier(pastel)}, ink: ${c.ink}),`);
   }
-  const properties = rootProperties(read('ds1/1-root/component-tokens.css'));
+  const properties = new Map([...rootProperties(read('ds1/1-root/palette.css')), ...rootProperties(read('ds1/1-root/component-tokens.css'))]);
   lines.push('');
   for (const [name, token, doc] of surfaces) {
     const [light, dark] = lightDark(properties, token);

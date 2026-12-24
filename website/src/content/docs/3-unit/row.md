@@ -38,13 +38,15 @@ A row is one square high. It arranges pieces horizontally with one of three alig
 
 Use one alignment at a time. Slot children can be ordinary HTML or components. The standard row is twelve squares wide and one square high for these alignments.
 
+Use `slot="end"` for a separate control such as a menu. It follows the main content on any row, including a plain row.
+
 ## A row a person presses
 
 <doc-component-example example="row-pressable"></doc-component-example>
 
 With `href` the row renders one link around its content; with `interactive`, one button. The pointer over the row fills it with `--ds-row-fill-hover`, a press with `--ds-row-fill-press`, an open row (`data-open`, its details shown beside the list) with `--ds-row-fill-current`, all as one layer a square high, two pixels around what the row holds (from two above the lower sixteen to two below the row's foot, two past the content at each side) with 6px corners that follow the 4px icon tiles, drawn over the row so its words and icons stay where they stand on the grid; and keyboard focus draws the focus ring two pixels inside the row, so rows stacked edge to edge never overlap each other's ring. The content keeps the row's layout: alignment, gap and `stacked` apply inside the press target as they would outside it. The words stand 4px from the row's edges (`--ds-row-padding`).
 
-A control of its own, such as a quick action or a menu, goes in the `end` slot. It stands outside the press target and above it, so pressing it never presses the row; pressing anywhere else does. Do not put links or buttons in the default slot: they would be nested inside the row's own link or button.
+The `end` slot sits outside the press target and above it, so pressing its control never presses the row. Keep links and buttons out of a pressable row’s default slot to avoid nesting them inside the row’s own link or button.
 
 `ds-row-press` fires when the row is pressed, with `{ href }`. Cancel it with `preventDefault()` to route a link yourself; a link pressed with a modifier key or the middle button is left to the browser, so new tabs and downloads keep working. `row.focus()` focuses the press target.
 

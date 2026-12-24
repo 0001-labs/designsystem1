@@ -360,8 +360,12 @@ export class Calendar extends CalendarBase {
     return readMonth(this.month) ?? readMonth(readRange(this.value).start) ?? startOfMonth(this.todayDay);
   }
 
-  private get squaresPerDay() {
+  private get askedSquares() {
     return whole(this.dayWidth, 1, 12, this.compact ? 1 : 4);
+  }
+
+  private get squaresPerDay() {
+    return this.compact && this.room ? Math.max(1, Math.min(this.askedSquares, Math.floor(this.room / 7))) : this.askedSquares;
   }
 
   private get inner() {
@@ -370,7 +374,7 @@ export class Calendar extends CalendarBase {
   }
 
   private get measuresRoom() {
-    return !this.compact && !this.picker && !this.activity;
+    return !this.picker && (!this.compact || this.askedSquares > 1);
   }
 
   private get summaryGrid() {
@@ -378,7 +382,8 @@ export class Calendar extends CalendarBase {
   }
 
   private get narrowSquares(): number {
-    if (!this.measuresRoom || !this.room || 7 * this.squaresPerDay <= this.room) return 0;
+    if (this.compact || !this.measuresRoom || !this.room || 7 * this.squaresPerDay <= this.room) return 0;
+    if (this.activity) return this.room;
     if (this.summaryGrid) return 7 * Math.max(1, Math.floor(this.room / 7));
     return this.room >= 12 ? 12 : 7;
   }

@@ -80,7 +80,7 @@ calendar.monthHeading = month => `Events in ${month.toLocaleDateString("en", { m
 
 ### Compact
 
-`compact` makes every day a square, one square across by default: the date centred in it, the weekday names a letter each, the month's name shortened, and no events written out. With `day-width="2"` each day is two squares each way, the weekday names take two letters, Today stands beside the arrows and the marks grow to a square and two thirds, for a month with more room. `outside-days` writes the days of the months before and after in the title grey; pressing one goes there. When the calendar has events, a day with one keeps the ink and a day without falls back to the title grey, so a year of small months shows where things happened.
+`compact` makes every day a square, one square across by default: the date centred in it, the weekday names a letter each, the month's name shortened, and no events written out. With `day-width="2"` each day is two squares each way, the weekday names take two letters, Today stands beside the arrows and the marks grow to a square and two thirds, for a month with more room. Where seven such days do not fit, as on a phone, the days take the most whole squares that do, down to one. `outside-days` writes the days of the months before and after in the title grey; pressing one goes there. When the calendar has events, a day with one keeps the ink and a day without falls back to the title grey, so a year of small months shows where things happened.
 
 Dragging the month or Swimlane horizontally reveals the adjacent page under the pointer on phones and computers. A trackpad follows its horizontal scroll before settling. Releasing settles or returns the page; vertical gestures keep page scrolling, cancelled gestures keep the selected dates, and reduced motion changes the month immediately. Custom views can supply neighboring content in slots named after the view, such as `earnings-previous` and `earnings-next`, alongside the current `earnings` slot. Prepare those months from the same authorized data before a gesture begins.
 
@@ -273,7 +273,7 @@ The day arithmetic the calendars use is `ds1/1-root/calendar.ts`, plain TypeScri
 | `selectable` | boolean | `false` | Pressing a day selects it, or ends a range. |
 | `picker` | boolean | `false` | A field that opens the small month. |
 | `compact` | boolean | `false` | One square per day. |
-| `day-width` | number | `4` (`1` compact) | Squares per day. |
+| `day-width` | number | `4` (`1` compact) | Squares per day, fewer where seven do not fit. |
 | `view` | string | `month` | `month`, `week`, `day` or `swimlane`. |
 | `views` | boolean or list | `false` | Day, Week, Month and Swimlane in the header, or the views to offer, in order; a name it does not draw is the page's own view, in the slot of that name. |
 | `date` | string | Today, or the month's first | The day the week or day view shows. |

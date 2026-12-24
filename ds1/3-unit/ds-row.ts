@@ -92,13 +92,13 @@ export class Row extends LitElement {
     if (!go) event.preventDefault();
   }
 
-  render() {
-    if (!this.href && !this.interactive) return html`<slot @slotchange=${this.measureNames}></slot>`;
+  private renderContent() {
+    const content = html`<slot @slotchange=${this.measureNames}></slot>`;
+    if (!this.href && !this.interactive) return content;
     const current = this.currentValue;
     const label = this.label || undefined;
     const expanded = this.open === undefined ? undefined : String(this.open);
-    const content = html`<slot @slotchange=${this.measureNames}></slot>`;
-    const target = this.href
+    return this.href
       ? this.disabled
         ? html`<a class="target" part="target" role="link" aria-disabled="true" aria-label=${ifDefined(label)}>${content}</a>`
         : html`<a class="target" part="target" href=${this.href} target=${ifDefined(this.target || undefined)} rel=${ifDefined(this.rel || undefined)}
@@ -106,7 +106,10 @@ export class Row extends LitElement {
       : html`<button class="target" part="target" type="button" ?disabled=${this.disabled}
           aria-pressed=${ifDefined(this.pressed === undefined ? undefined : String(this.pressed))}
           aria-expanded=${ifDefined(expanded)} aria-current=${ifDefined(current)} aria-label=${ifDefined(label)} @click=${this.press}>${content}</button>`;
-    return html`${target}<slot name="end"></slot>`;
+  }
+
+  render() {
+    return html`${this.renderContent()}<slot name="end"></slot>`;
   }
 }
 

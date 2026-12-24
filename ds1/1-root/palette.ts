@@ -52,7 +52,7 @@ type Hsl = [number, number, number];
 type Oklch = [number, number, number];
 
 export function toHsl(hex: string): Hsl {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
   const max = Math.max(r, g, b); const min = Math.min(r, g, b); const l = (max + min) / 2;
   if (max === min) return [0, 0, l];
   const d = max - min; const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
@@ -80,7 +80,7 @@ const linear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) 
 const gamma = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
 export function toOklch(hex: string): Oklch {
-  const [r, g, b] = [1, 3, 5].map(i => linear(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const [r, g, b] = [1, 3, 5].map(i => linear(parseInt(hex.slice(i, i + 2), 16) / 255)) as [number, number, number];
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -114,8 +114,8 @@ const envelope = (L: number) => (L > 0.58 ? ((1 - L) / 0.42) ** 1.3 : L / 0.58);
 
 export function scale(family: Family): Record<Step, string> {
   const pins = steps.filter(step => family.tones[step]).map(step => ({ step, lch: toOklch(family.tones[step]!) }));
-  pins.forEach((pin, i) => { if (i && pin.lch[0] >= pins[i - 1].lch[0]) throw new Error(`${family.name} ${pin.step} is not darker than ${pins[i - 1].step}`); });
-  const first = pins[0];
+  pins.forEach((pin, i) => { const lighter = pins[i - 1]; if (lighter && pin.lch[0] >= lighter.lch[0]) throw new Error(`${family.name} ${pin.step} is not darker than ${lighter.step}`); });
+  const first = pins[0]!;
   const cap = Math.max(...pins.map(pin => pin.lch[1]));
   const turn = (from: number, to: number, t: number) => from + ((((to - from) % 360) + 540) % 360 - 180) * t;
   const tone = (step: Step): string => {

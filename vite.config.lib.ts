@@ -5,7 +5,6 @@ import { portableArrows } from "./scripts/public-fonts.mjs";
 import { componentIds } from "./ds1/1-root/component-ids";
 import { filesUnder, publicModuleFiles } from "./scripts/public-modules.mjs";
 
-const isFeedback = process.env.FEEDBACK === "true";
 const isModules = process.env.MODULES === "true";
 const source = resolve(__dirname, "ds1");
 const outDir = "dist";
@@ -80,13 +79,12 @@ export default isModules ? modules : defineConfig({
     outDir: "dist",
     emptyOutDir: false,
     lib: {
-      entry: resolve(__dirname, isFeedback ? "ds1/1-root/feedback.ts" : "ds1/cdn.ts"),
+      entry: resolve(__dirname, "ds1/cdn.ts"),
       name: "DsOne",
       formats: ["es"],
-      fileName: () => (isFeedback ? "feedback.js" : "design-system-1.bundle.js"),
+      fileName: () => "design-system-1.bundle.js",
     },
     minify: "esbuild",
-    ...(isFeedback ? { rollupOptions: { output: { codeSplitting: false } } } : {}),
     target: "es2022",
   },
   resolve: {

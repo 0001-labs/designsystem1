@@ -144,7 +144,7 @@ try {
     const region = readFileSync(join(installed, 'dist', `${module}.js`), 'utf8').match(/^\/\/#region (\S+)/m)?.[1];
     if (region && !region.startsWith(`ds1/${module}.`)) throw new Error(`dist/${module}.js holds ${region}, not ds1/${module}`);
   }
-  const compiled = files.filter(file => /^package\/dist\/.+\.(?:js|d\.ts)$/.test(file) && !/bundle|feedback\.js$/.test(file)).map(installedFile);
+  const compiled = files.filter(file => /^package\/dist\/.+\.(?:js|d\.ts)$/.test(file) && !/bundle/.test(file)).map(installedFile);
   const relativeImport = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*)["'](\.{1,2}\/[^"']+)["']/gm;
   for (const file of compiled) {
     const code = readFileSync(file, 'utf8');

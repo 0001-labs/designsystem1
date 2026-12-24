@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.87",
+  "version": "0.6.88",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -156,10 +156,9 @@
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
     "generate:inner-controls": "node scripts/inner-controls.mjs",
     "native:tokens": "vp exec tsx scripts/write-native-tokens.ts",
-    "build:bundle": "node scripts/clean-public-dist.mjs && vp run generate:icons && vp run generate:inner-controls && vp exec tsc --emitDeclarationOnly && vp run build:vite:modules && vp run build:vite && vp run build:vite:feedback && node scripts/check-public-package.mjs",
+    "build:bundle": "node scripts/clean-public-dist.mjs && vp run generate:icons && vp run generate:inner-controls && vp exec tsc --emitDeclarationOnly && vp run build:vite:modules && vp run build:vite && node scripts/check-public-package.mjs",
     "build:vite:modules": "MODULES=true vp build --config vite.config.lib.ts",
     "build:vite": "vp build --config vite.config.lib.ts",
-    "build:vite:feedback": "FEEDBACK=true vp build --config vite.config.lib.ts",
     "build:types": "vp exec tsc --noEmit",
     "prepack": "node scripts/stage-public-package.mjs && tsx scripts/write-native-tokens.ts --package",
     "prepublishOnly": "vp run check:versions",
@@ -173,6 +172,7 @@
     "docs:pages": "cd website && vp run build && node ../scripts/docs-pages.mjs",
     "docs:audit": "vp exec tsx scripts/docs-audit.ts",
     "docs:pull": "node scripts/docs-pull.mjs",
+    "base:pull": "tsx scripts/base-pull.ts",
     "docs:preview": "cd website && vp run preview",
     "typecheck:all": "vp run build:types && vp exec --filter @ds-one/css-validate --fail-if-no-match -- tsc --noEmit",
     "site:build": "vp run docs:build && vp run app-controls:build && vp run visual-kit:build",

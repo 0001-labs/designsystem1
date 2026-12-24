@@ -41,14 +41,10 @@ export function checkStacks(file, source) {
     if (arrows.test(stack)) return;
     if (token.test(stack) && (!file.startsWith('ds1/') || key.startsWith('--') || stack === 'var(--ch-serif)')) return;
     if (file === 'ds1/extensions/mailkit/index.ts' && stack === '${font}') return;
-    if (file === 'scripts/example-libraries.mjs' && stack.startsWith('${lib.typeface')) return;
     throw new Error(`${file}:${text.slice(0, index).split('\n').length}: start ${key} with "Inter Arrows", before the text face. Found ${raw.slice(0, 90)}`);
   }
   for (const match of text.matchAll(declaration)) check(match.index, match[1].toLowerCase(), match[2]);
   for (const match of text.matchAll(assignment)) check(match.index, match[1] === '.font' ? 'font' : match[1] ?? match[2], match[4]);
-  if (file === 'scripts/example-libraries.mjs') {
-    for (const match of text.matchAll(/(?:typeface(?:Medium)?:|const mono =)\s*'([^']+)'/g)) check(match.index, 'typeface', match[1]);
-  }
   if (file.endsWith('/mailkit/index.ts')) check(0, 'font-family', text.match(/export const font = "([^"]+)"/)?.[1] ?? '');
 }
 
@@ -76,7 +72,7 @@ export function checkBuiltArrows(css, bytes) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   execFileSync(process.execPath, ['scripts/fonts/embed-arrows.mjs', '--check'], { stdio: 'inherit' });
-  const paths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'ds1.css', 'ds1', 'host', 'packages', 'shared', 'website', 'scripts/example-libraries.mjs'], { encoding: 'utf8' });
+  const paths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'ds1.css', 'ds1', 'host', 'packages', 'shared', 'website'], { encoding: 'utf8' });
   for (const path of paths.split('\0')) {
     if (/\.(?:css|[mc]?[jt]sx?|html|mdx?|svg)$/.test(path) && existsSync(path)) checkStacks(path, readFileSync(path, 'utf8'));
   }

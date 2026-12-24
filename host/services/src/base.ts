@@ -60,15 +60,17 @@ export async function baseApi(request: Request, env: Env, ctx?: Pick<ExecutionCo
 
   let next = state;
   let sheet: string;
-  if (state?.css === css) sheet = sheetOf(state);
-  else {
+  if (state?.css === css) {
+    sheet = sheetOf(state);
+    next = { ...state, contentHash: await sha256Hex(sheet) };
+  } else {
     const parsed = baseOverrides(css);
     if ('error' in parsed) return fail('invalid_tokens', parsed.error, 400);
     const version = (state?.version ?? 0) + 1;
     const now = Date.now();
     sheet = baseSheet(parsed.overrides, version);
     const contentHash = await sha256Hex(sheet);
-    const entry: Entry = { version, createdAt: now, contentHash, restoredFrom, overrides: (sheet.match(/^\s+--/gm) ?? []).length };
+    const entry: Entry = { version, createdAt: now, contentHash, restoredFrom, overrides: parsed.overrides.length };
     next = { css, rev: (state?.rev ?? 0) + 1, version, updatedAt: now, contentHash, history: [entry, ...(state?.history ?? [])] };
     await env.LIBRARIES.put(baseSourceKey(version), css, { httpMetadata: { contentType: 'text/css; charset=utf-8' } });
     const written = await env.LIBRARIES.put(BASE_STATE_KEY, JSON.stringify(next), { httpMetadata: { contentType: 'application/json' }, onlyIf: etag ? { etagMatches: etag } : { etagDoesNotMatch: '*' } });

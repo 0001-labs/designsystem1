@@ -152,8 +152,7 @@ export class BaseDraft implements ReactiveController {
     this.#attempt = 0;
     this.failure = "";
     if (!this.history.some(row => row.version === base.version)) {
-      const overrides = (base.sheet.match(/^\s+--/gm) ?? []).length;
-      this.history = [{ version: base.version, createdAt: base.updatedAt, contentHash: base.contentHash, restoredFrom: null, overrides }, ...this.history].slice(0, 50);
+      this.history = [{ version: base.version, createdAt: base.updatedAt, contentHash: base.contentHash, restoredFrom: null, overrides: this.overrides.length }, ...this.history].slice(0, 50);
     }
   }
 
