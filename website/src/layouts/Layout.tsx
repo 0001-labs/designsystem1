@@ -28,5 +28,7 @@ export default function Layout(ctx: Ctx) {
     </header>
     <ctx.Slot name="sidebar" />
     <ctx.Slot />
+    {ctx.slots.has('sidebar') && <div class="docs-rail" data-side="navigation" role="separator" aria-orientation="vertical" aria-label="Resize navigation" tabindex="0" />}
+    {ctx.locals.route.toc && <div class="docs-rail" data-side="contents" role="separator" aria-orientation="vertical" aria-label="Resize contents" tabindex="0" />}
   </div></>;
 }

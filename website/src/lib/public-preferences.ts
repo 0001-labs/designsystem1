@@ -7,7 +7,7 @@ const keys: Record<string, string> = {
   Styling: 'styling', Fonts: 'fonts', Button: 'button', Text: 'text', Link: 'link', Icon: 'icon', Tooltip: 'tooltip',
   Navigation: 'navigation', List: 'list', Panel: 'panel', Card: 'card', Layout: 'layout', Grid: 'grid',
 };
-const labels = Array.from(document.querySelectorAll('#docs-navigation :is(a, summary)'), node => {
+const labels = Array.from(document.querySelectorAll('#docs-navigation :is(a, summary > span)'), node => {
   const label = node.textContent ?? '';
   return { node, label, key: keys[label] ?? label };
 });

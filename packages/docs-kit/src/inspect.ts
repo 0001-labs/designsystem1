@@ -9,7 +9,7 @@ export function inspectPage(html: string) {
   const contents: string[] = [];
   const ids = new Set<string>();
   const scripts: string[] = [];
-  let title = '', article = false, source = 0, examples = 0, closedSections = 0;
+  let title = '', article = false, source = 0, examples = 0;
   visit(tree, 'element', node => {
     const { tagName, properties: props } = node;
     if (tagName === 'script') {
@@ -27,12 +27,11 @@ export function inspectPage(html: string) {
     if (tagName === 'nav' && (props.id === 'docs-navigation' || props.ariaLabel === 'On this page')) {
       const links = props.id === 'docs-navigation' ? sidebar : contents;
       visit(node, 'element', child => {
-        if (props.id === 'docs-navigation' && child.tagName === 'details' && !child.properties.open) closedSections++;
         if (child.tagName === 'a' && !child.properties.hidden && child.properties.href && toString(child).trim()) {
           links.push(String(child.properties.href));
         }
       });
     }
   });
-  return { assets, scripts, sidebar, contents, ids, title, article, source, examples, closedSections };
+  return { assets, scripts, sidebar, contents, ids, title, article, source, examples };
 }

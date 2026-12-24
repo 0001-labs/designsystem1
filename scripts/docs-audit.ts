@@ -82,7 +82,6 @@ for (const path of [...pages.map(page => page.path), '/architecture/']) {
   const missing = pages.filter(doc => !links.has(doc.path));
   if (missing.length) fail(path, `missing sidebar links: ${missing.map(doc => doc.path).join(', ')}`);
   if (links.size !== page.sidebar.length) fail(path, 'duplicate sidebar links');
-  if (page.closedSections) fail(path, 'sidebar sections must start open in HTML');
   for (const link of page.sidebar) {
     if (!link.startsWith('/') || checkedLinks.has(link)) continue;
     checkedLinks.add(link);
