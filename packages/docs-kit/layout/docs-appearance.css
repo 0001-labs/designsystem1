@@ -33,6 +33,12 @@
 
 .docs-app, .docs-layout { --ds-app-paper: var(--ds-background); --ds-sidebar-target: max(24px, var(--ds-unit)); }
 :is(.docs-app, .docs-layout) > [slot="brand"] { padding-inline: 0; }
+@media (max-width: 599px) {
+  .docs-app[layout="sidebar"]:not(:defined) { position: fixed; inset: 0; box-sizing: border-box; display: block; overflow: hidden; padding-block-start: calc(2 * var(--ds-unit) + var(--ds-grid-top, 0px)); }
+  .docs-app[layout="sidebar"]:not(:defined) > .docs-columns { display: block; visibility: visible; }
+  .docs-app[layout="sidebar"]:not(:defined) > :is([slot="nav"], [slot="actions"]) { display: none; }
+  .docs-app[layout="sidebar"]:not(:defined) > [slot="brand"] { position: absolute; inset-block-start: calc(var(--ds-grid-top, 0px) + .6 * var(--ds-unit)); inset-inline-start: var(--ds-unit); display: flex; visibility: visible; }
+}
 .docs-resize-rail:is(:hover, [data-active]) { --docs-divider-ink: var(--ds-text-color); }
 
 @media (min-width: 72rem) {
