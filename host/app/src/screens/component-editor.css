@@ -19,7 +19,6 @@
 .component-editor-page { height: 100%; --ds-page-gap: 0px; }
 .component-editor-page::part(page) { padding: 0; }
 
-
 .component-editor-navigation {
   min-width: 0;
   overflow: auto;
@@ -74,7 +73,7 @@
   min-height: var(--editor-unit);
   height: calc-size(max-content, round(up, size, var(--editor-unit)));
 }
-.component-editor-canvas { --component-editor-hover-line: color-mix(in srgb, var(--sharp-blue) 40%, transparent); }
+.component-editor-canvas { --component-editor-hover-line: color-mix(in srgb, var(--ds-sharp-blue) 40%, transparent); }
 .component-editor-note {
   margin: 0;
   padding: calc(4px * var(--ds-sf, 1)) calc(2 * var(--editor-unit)) 0;
@@ -85,7 +84,7 @@
 }
 
 .component-editor-handles {
-  --handle-line: var(--sharp-blue);
+  --handle-line: var(--ds-sharp-blue);
   --handle-mark: calc(4px * var(--ds-sf, 1));
   position: absolute;
   z-index: 2;
@@ -141,7 +140,7 @@
   height: var(--editor-line);
   padding: 0 calc(4px * var(--ds-sf, 1));
   border-radius: calc(2px * var(--ds-sf, 1));
-  background: color-mix(in srgb, var(--sharp-blue) 12%, var(--ds-background, Canvas));
+  background: color-mix(in srgb, var(--ds-sharp-blue) 12%, var(--ds-background, Canvas));
   color: var(--ds-text-color);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

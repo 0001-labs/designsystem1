@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
 
 :root {
-  --sf: var(--ds-sf);
   --workbench-ink: #171717;
   --workbench-muted: #737373;
   --workbench-line: #d8d8d5;
@@ -360,40 +359,6 @@ ds-sidebar.component-tree {
 
 :where(.component-selection [data-preview-component]) {
   margin: 0;
-}
-
-.semantic-preview > label {
-  min-width: 300px;
-  display: grid;
-}
-
-.semantic-preview > .input-preview {
-  width: min(320px, 48vw);
-  display: grid;
-  gap: var(--one-input-gap);
-}
-
-.input-preview__instance {
-  display: grid;
-}
-
-.semantic-preview > section {
-  width: min(360px, 52vw);
-  display: grid;
-}
-
-.semantic-preview > :where(blockquote, details, hr, progress, table) {
-  width: min(360px, 52vw);
-}
-
-.semantic-preview > table {
-  min-width: 320px;
-}
-
-.semantic-preview > .heading-preview {
-  width: min(320px, 48vw);
-  display: grid;
-  gap: 14px;
 }
 
 .spacing-handle {
@@ -930,80 +895,6 @@ body.box-value-scrubbing * {
     var(--bd-left, 0);
 }
 
-.variant-gallery.button-matrix {
-  width: max-content;
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
-  margin: 0;
-}
-
-.button-matrix__group {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  align-items: center;
-  gap: 40px;
-}
-
-.button-matrix__row {
-  display: contents;
-}
-
-.button-matrix__instance-label {
-  position: absolute;
-  inset-block-end: calc(100% + 8px);
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  color: #797979;
-  font: 9px "Inter Arrows", Inter, Arial, sans-serif;
-  text-align: center;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 100ms ease,
-    visibility 100ms ease;
-}
-
-.button-matrix__cell:has(button:hover) .button-matrix__instance-label,
-.button-matrix__cell:has(button:focus-visible) .button-matrix__instance-label,
-.button-matrix__cell:has(input:hover) .button-matrix__instance-label,
-.button-matrix__cell:has(input:focus-visible) .button-matrix__instance-label,
-.button-matrix__cell:has([data-preview-component]:hover)
-  .button-matrix__instance-label,
-.button-matrix__cell:has([data-preview-component]:focus-within)
-  .button-matrix__instance-label {
-  opacity: 1;
-  visibility: visible;
-}
-
-.button-matrix__cell {
-  position: relative;
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-self: center;
-}
-
-.button-matrix button {
-  --preview-pad-x: var(--pad-x);
-  --preview-pad-y: var(--pad-y);
-}
-
-.button-matrix button[small] {
-  --preview-pad-x: var(--one-button-small-padding-inline);
-  --preview-pad-y: var(--one-button-small-padding-block);
-}
-
-.input-field-matrix__field {
-  width: 120px;
-}
-
-.input-field-matrix__field input {
-  min-width: 120px;
-}
-
 .box-model input[type="number"] {
   appearance: textfield;
 }
@@ -1164,14 +1055,6 @@ body.box-value-scrubbing * {
   .story-preview-area {
     padding: 34px 24px;
   }
-
-  .semantic-preview > section,
-  .semantic-preview > label,
-  .semantic-preview > .input-preview,
-  .semantic-preview > :where(blockquote, details, hr, progress, table) {
-    width: min(100%, 280px);
-    min-width: 0;
-  }
 }
 
 @media (max-width: 900px) {
@@ -1217,7 +1100,6 @@ body.box-value-scrubbing * {
   }
 }
 
-.auth-screen,
 .dashboard,
 .route-splash {
   height: 100vh;
@@ -1232,73 +1114,6 @@ body.box-value-scrubbing * {
   place-content: center;
   gap: 12px;
   color: var(--workbench-muted);
-}
-
-.auth-screen {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 14px;
-  padding: 48px;
-  max-width: 460px;
-  margin-inline: auto;
-}
-
-.auth-screen h1 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.auth-screen p {
-  margin: 0;
-  color: var(--workbench-muted);
-}
-
-.auth-screen strong {
-  color: var(--workbench-ink);
-  font-weight: 500;
-}
-
-.auth-screen form {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-}
-
-.auth-screen label {
-  color: var(--workbench-muted);
-  font-size: 11px;
-}
-
-.auth-screen input[type="email"] {
-  width: 100%;
-  min-height: 36px;
-  border: 1px solid var(--workbench-line);
-  border-radius: 3px;
-  padding: 0 10px;
-  background: #fff;
-  font-size: 13px;
-}
-
-.auth-screen [role="alert"] {
-  color: #900b09;
-}
-
-.auth-screen a {
-  color: inherit;
-  text-decoration-color: var(--workbench-line);
-  text-underline-offset: 0.2em;
-}
-
-[data-testid="dev-magic-link"] {
-  width: 100%;
-  border: 1px dashed var(--workbench-line);
-  border-radius: 3px;
-  padding: 10px 12px;
-  background: #fff;
-  font-size: 12px;
 }
 
 .dashboard {

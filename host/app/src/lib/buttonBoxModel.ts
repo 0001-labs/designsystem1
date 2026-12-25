@@ -24,7 +24,7 @@ export function writeButtonBox(css: string, box: ButtonBox, mode: 'single' | 'sp
   const a = css.indexOf(start); const b = a < 0 ? -1 : css.indexOf(end, a);
   let base = a >= 0 && b >= 0 ? css.slice(0, a) + css.slice(b + end.length) : css;
   const tokens = libraryTokenValues(base);
-  for (const [name, value] of [['--one-button-padding-inline', box.paddingX], ['--one-button-padding-block', box.paddingY], ['--one-radius', box.radius]] as const) {
+  for (const [name, value] of [['--one-button-padding-inline', box.paddingX], ['--one-radius', box.radius]] as const) {
     if (mode === 'single' && tokens.has(name)) base = setLibraryToken(base, name, `${value}px`);
   }
   const margin = [box.marginTop, box.marginRight, box.marginBottom, box.marginLeft].map(scaled).join(' ');

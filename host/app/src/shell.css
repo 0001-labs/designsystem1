@@ -47,12 +47,6 @@ body { min-width: 0; overflow: auto; background: var(--workbench-panel); }
 .app-shell .workbench-header { min-height: calc(3 * var(--app-cell)); padding: var(--app-cell); border: 0; box-shadow: inset 0 -1px var(--workbench-line); gap: var(--app-cell); }
 .app-shell .workbench-header-actions { flex-wrap: wrap; gap: var(--app-cell); }
 .app-shell .publish-panel { padding: var(--app-cell) 0; }
-.app-shell .auth-screen { height: auto; align-content: start; min-height: 0; width: calc(20 * var(--app-cell)); max-width: calc(100% - 2 * var(--app-cell)); margin: calc(4 * var(--app-cell)) 0 calc(4 * var(--app-cell)) calc(3 * var(--app-cell)); padding: 0; gap: var(--app-cell); font-size: calc(.75 * var(--app-cell)); line-height: var(--app-cell); }
-.app-shell .auth-screen h1 { font-size: calc(1.4 * var(--app-cell)); font-weight: 400; line-height: calc(2 * var(--app-cell)); margin: 0; }
-.app-shell .auth-screen p { margin: 0; line-height: var(--app-cell); }
-.app-shell .auth-screen form { gap: var(--app-cell); }
-.app-shell .auth-screen label { font-size: calc(.65 * var(--app-cell)); line-height: var(--app-cell); }
-.app-shell .auth-screen input[type="email"] { min-height: calc(2 * var(--app-cell)); border-radius: 0; font-size: calc(.75 * var(--app-cell)); }
 .app-shell .dashboard { height: auto; min-height: calc(100dvh - var(--app-bar)); padding-bottom: calc(3 * var(--app-cell)); }
 .app-shell .dashboard > section, .app-shell .dashboard > p, .app-shell .dashboard > .library-grid { max-width: none; margin: calc(2 * var(--app-cell)) calc(3 * var(--app-cell)); padding: 0; }
 .app-shell .library-grid { grid-template-columns: repeat(auto-fill, minmax(calc(14 * var(--app-cell)), 1fr)); gap: var(--app-cell); }
@@ -70,76 +64,6 @@ body { min-width: 0; overflow: auto; background: var(--workbench-panel); }
   .app-shell .library-scroll { max-height: calc(10 * var(--app-cell)); }
   .app-shell .controls-panel { max-height: calc(12 * var(--app-cell)); }
   .app-shell .design-stack { height: calc(20 * var(--app-cell)); }
-  .app-shell .auth-screen { margin: calc(2 * var(--app-cell)) var(--app-cell); }
   .app-shell .dashboard > section, .app-shell .dashboard > p, .app-shell .dashboard > .library-grid { margin: var(--app-cell); }
   .app-shell .library-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-.app-shell .auth-screen {
-  display: block;
-  overflow: visible;
-  color: var(--text-color);
-  background: var(--background);
-}
-.app-shell .auth-screen > div { width: 100%; min-width: 0; }
-.app-shell .auth-screen h1 { font-size: var(--app-cell); line-height: calc(1.5 * var(--app-cell)); }
-.app-shell .auth-screen sign-in-screen { width: 100%; margin: 0; }
-.app-shell .auth-screen sign-in-screen form { margin-top: var(--app-cell); display: block; }
-.app-shell .auth-screen sign-in-screen label {
-  height: auto;
-  white-space: normal;
-  overflow: visible;
-  overflow-wrap: anywhere;
-  color: var(--text-color);
-  font-size: calc(14px * var(--sf, 1));
-  line-height: var(--app-cell);
-}
-.app-shell .auth-screen sign-in-screen .sign-in-row { gap: calc(.5 * var(--app-cell)); }
-.app-shell .auth-screen sign-in-screen input {
-  width: 0;
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--text-color);
-  font-size: calc(14px * var(--sf, 1));
-  outline: none;
-}
-.app-shell .auth-screen sign-in-screen .sign-in-row:has(input) { border-bottom-color: color-mix(in srgb, var(--text-color) 12%, transparent); }
-.app-shell .auth-screen sign-in-screen .sign-in-row:has(input):focus-within { border-bottom-color: var(--text-color); }
-.app-shell .auth-screen sign-in-screen button {
-  color: var(--text-color);
-  font-size: calc(14px * var(--sf, 1));
-  white-space: nowrap;
-}
-.app-shell .auth-screen sign-in-screen .sign-in-small { height: auto; flex-wrap: wrap; }
-.app-shell .auth-screen sign-in-screen .sign-in-error {
-  height: auto;
-  white-space: normal;
-  overflow: visible;
-  overflow-wrap: anywhere;
-  color: light-dark(var(--base-slate), var(--white));
-  border-left: 2px solid var(--tuned-red);
-  padding-left: calc(.5 * var(--app-cell));
-}
-.app-shell .auth-screen > p { margin-top: var(--app-cell); color: var(--text-color); }
-body:has(.auth-screen) { background: var(--background); color: var(--text-color); }
-.app-shell .auth-screen sign-in-screen input::placeholder { color: color-mix(in srgb, var(--text-color) 65%, var(--background)); }
-.app-shell .auth-screen > p a { white-space: normal; overflow-wrap: anywhere; }
-
-.app-shell .auth-screen { margin-inline: auto; width: calc(20 * var(--app-cell)); }
-.app-shell .auth-screen .auth-intro { margin-block: var(--app-cell); color: var(--text-color); }
-.app-shell .auth-screen .auth-alternative { margin-top: calc(2 * var(--app-cell)); }
-.app-shell .auth-screen .auth-alternative p { margin-bottom: calc(.5 * var(--app-cell)); }
-.app-shell .auth-screen .auth-alternative a { color: var(--text-color); }
-.app-shell .auth-screen sign-in-screen .sign-in-row button[type="submit"] {
-  height: var(--app-cell);
-  min-width: calc(4 * var(--app-cell));
-  padding-inline: calc(4px * var(--sf, 1));
-  border-radius: calc(4px * var(--sf, 1));
-  background: var(--text-color);
-  color: var(--background);
-}
-.app-shell .auth-screen sign-in-screen button:disabled { opacity: .5; }

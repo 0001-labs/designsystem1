@@ -152,7 +152,7 @@
     "dev": "vp dev --host",
     "build": "vp run build:bundle",
     "test": "node --import tsx --test scripts/check-arrows.test.mjs 'scripts/*.test.ts'",
-    "check": "node scripts/check-arrows.mjs && vp run test && vp run components:check && vp run templates:check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native && vp check",
+    "check": "node scripts/check-arrows.mjs && vp run test && vp run components:check && vp run templates:check && tsx scripts/rename-tokens.ts --check ds1 website/src packages shared native host/app/src && vp check",
     "generate:icons": "vp exec tsx scripts/generate-icons.ts",
     "generate:inner-controls": "node scripts/inner-controls.mjs",
     "native:tokens": "vp exec tsx scripts/write-native-tokens.ts",

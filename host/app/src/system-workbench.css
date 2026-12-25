@@ -1,4 +1,4 @@
-:root { --site-unit: calc(20px * var(--sf, 1)); }
+:root { --site-unit: calc(20px * var(--ds-sf)); }
 .system-workbench-panes > * { overflow: auto; min-width: 0; }
 .system-workbench-preview section { padding: var(--site-unit); }
 .system-workbench-preview section h2 { font-size: inherit; margin: 0 0 var(--site-unit); }
@@ -6,17 +6,16 @@
 .system-workbench-tokens { padding: 0 var(--site-unit) var(--site-unit); }
 .system-workbench-tokens > .system-workbench-filter { margin-bottom: var(--site-unit); }
 .system-workbench-tokens label { display: block; margin-bottom: calc(var(--site-unit) / 2); }
-.system-workbench-tokens label span { display: block; font: calc(10px * var(--sf, 1))/var(--site-unit) "Inter Arrows", var(--ds-typeface-mono); }
+.system-workbench-tokens label span { display: block; font: calc(10px * var(--ds-sf))/var(--site-unit) "Inter Arrows", var(--ds-typeface-mono); }
 .app-shell .system-workbench .system-library-panel { display: block; overflow: auto; }
 .system-workbench .system-library-panel > .app-panel-label { position: sticky; top: 0; z-index: 1; flex-shrink: 0; background: var(--workbench-panel); }
 .system-workbench .library-button-properties { padding: var(--site-unit) 0; }
 .system-workbench .library-button-properties > h2 { margin: 0; font-size: inherit; line-height: var(--site-unit); }
 .system-workbench .library-button-properties label { display: flex; align-items: center; justify-content: space-between; gap: var(--site-unit); }
 .system-workbench .library-button-properties .library-button-gap ds-input { width: calc(3 * var(--site-unit)); }
-.system-workbench .library-button-properties .box-model input { width: var(--site-unit); height: calc(16px * var(--sf, 1)); padding: 0; background: transparent; border: 0; border-radius: 0; font: inherit; }
+.system-workbench .library-button-properties .box-model input { width: var(--site-unit); height: calc(16px * var(--ds-sf)); padding: 0; background: transparent; border: 0; border-radius: 0; font: inherit; }
 .system-workbench .library-button-mode { padding-top: var(--site-unit); }
 .system-workbench-docs { display: inline-flex; align-items: center; }
-
 
 .app-shell .system-workbench--overview .system-workbench-panes,
 .app-shell .system-workbench--overview .css-file-panel { display: none; }

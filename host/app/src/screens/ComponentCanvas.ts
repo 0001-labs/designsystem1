@@ -215,7 +215,7 @@ export class ComponentCanvas extends AppElement {
     if (preview) { if (preview.value) overrides[preview.token] = preview.value; else delete overrides[preview.token]; }
     const designs = [this.#sheet(), this.#overlaySheet()];
     const { theme } = this;
-    const own = this.stylesheet !== undefined ? { "--ds-sf": "inherit", "--sf": "inherit", ...(preview ? { [preview.token]: preview.value || (editing.draft.unset?.(preview.token) ?? "initial") } : {}) } : {};
+    const own = this.stylesheet !== undefined ? { "--ds-sf": "inherit", ...(preview ? { [preview.token]: preview.value || (editing.draft.unset?.(preview.token) ?? "initial") } : {}) } : {};
     const keys = (event: KeyboardEvent) => {
       const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
       if (!step) return;
