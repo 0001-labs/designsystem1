@@ -4,7 +4,7 @@ const fonts = new URL("../../ds1/1-root/fonts/", import.meta.url);
 const input = new URL("Iosevka-Regular.woff2", fonts),
   output = new URL("Iosevka-Regular-latin.woff2", fonts);
 const rangeText =
-  "20-FF,131,152-153,2BB-2C6,2DA-2DC,2000-20AC,2122,2190-2199,21B5,2212,2248,2260-2265,2500-257F";
+  "20-FF,131,152-153,2BB-2C6,2DA-2DC,2000-20AC,2122,2190-21EA,2212,2248,2260-2265,2303-23CE,2500-257F";
 const featureText = "calt,ccmp,locl,ss05";
 const KNOWN =
   "cmap head hhea hmtx maxp name OS/2 post cvt~ fpgm glyf loca prep CFF~ VORG EBDT EBLC gasp hdmx kern LTSH PCLT VDMX vhea vmtx BASE GDEF GPOS GSUB EBSC JSTF MATH CBDT CBLC COLR CPAL SVG~ sbix acnt avar bdat bloc bsln cvar fdsc feat fmtx fvar gvar hsty just lcar mort morx opbd prop trak Zapf Silf Glat Gloc Feat Sill"
