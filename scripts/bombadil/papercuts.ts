@@ -44,6 +44,7 @@ const cases = extract(state => {
   if (after !== "after-passing") failing.push(`closing ds-message#passing left focus on ${after || "nothing"}`);
   if (document.body.dataset.vetoed) failing.push(`ds-table#vetoed announced "${document.body.dataset.vetoed}" for a move the page refused`);
   if (document.body.dataset.moved !== "Row 1 moved to 2") failing.push(`ds-table#moved announced "${document.body.dataset.moved}" after a move`);
+  if (document.body.dataset.sheet) failing.push(`ds-sheet#sheet: ${document.body.dataset.sheet}`);
   if (document.body.dataset.nativeLeft) failing.push(`table#native keeps ${document.body.dataset.nativeLeft} after its column watch stops`);
   if (document.body.dataset.fixedEarly) failing.push("table#native locked its width before a column was resized");
   if (document.body.dataset.overflow !== "320, 1024") failing.push(`expected overflow at 320 and 1024px, found ${document.body.dataset.overflow || "none"}`);

@@ -287,6 +287,15 @@
     "id1": "coBypy"
   },
   {
+    "id": "component:/3-unit/sheet/",
+    "code": "SHT",
+    "label": "Sheet",
+    "kind": "component",
+    "summary": "Design system 1 3-unit.",
+    "url": "https://designsystem1.com/3-unit/sheet/",
+    "id1": "codche"
+  },
+  {
     "id": "component:/3-unit/sidebar/",
     "code": "SIDE",
     "label": "Sidebar",

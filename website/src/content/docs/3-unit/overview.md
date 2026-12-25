@@ -15,6 +15,7 @@ A Unit brings individual Core pieces together. It provides the shared structure 
 | Composition | Purpose |
 | --- | --- |
 | [List](/3-unit/list/), [Row](/3-unit/row/), [Table](/3-unit/table/) | Organize related items and comparable values. |
+| [Sheet](/3-unit/sheet/) | Edit figures with formulas, totals and suggestions. |
 | [Form](/extensions/applike/form/) | Coordinate fields and submission feedback. |
 | [Select](/3-unit/select/) | Every menu that opens from a button: a field's choices, a button's actions. |
 | [Context](/3-unit/context/) | The menu that opens where the pointer is, in Ezo's gap face. |

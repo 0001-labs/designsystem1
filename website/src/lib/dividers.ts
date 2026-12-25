@@ -13,9 +13,15 @@ export function connectDividers(frame: HTMLElement) {
       const line = box.left + box.width / 2;
       return fromEnd ? document.documentElement.clientWidth - line : line;
     };
+    const announce = (shown: number) => {
+      rail.ariaValueMin = String(8 * square);
+      rail.ariaValueMax = String(Math.round(innerWidth * most));
+      rail.ariaValueNow = String(Math.round(shown));
+    };
     const show = (next: number) => {
       const shown = Math.round(Math.max(8 * square, Math.min(next, innerWidth * most)));
       frame.style.setProperty(property, `${shown}px`);
+      announce(shown);
       return shown;
     };
     const resize = (next: number) => {
@@ -24,12 +30,14 @@ export function connectDividers(frame: HTMLElement) {
     };
     const reset = () => {
       frame.style.removeProperty(property);
+      announce(width());
       try { localStorage.removeItem(key); } catch { return; }
     };
     try {
       const saved = Number(localStorage.getItem(key));
       if (saved) show(saved);
     } catch { reset(); }
+    announce(width());
     rail.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
       event.preventDefault();

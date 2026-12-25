@@ -115,6 +115,8 @@ const styleCounts = css => ({
 });
 const inline = embedded.join('\n');
 const generated = css => count(css, new RegExp(`content\\s*:\\s*["'][^"']*[${arrows}]`, 'gu'));
+const wrappedControl = /(<ds-(?:button|checkbox|color|file-picker|radio|select|switch)(?=[\s>])(?:"[^"]*"|'[^']*'|=>|[^>"'])*>\s*)<(?:button|input|select)(?=[\s/>])/g;
+const ownMarkup = markup.replace(wrappedControl, '$1');
 const isNativeControl = tag => /^(?:button|input|select|textarea|dialog)$/.test(tag);
 const isPageChrome = tag => /^(?:header|nav|footer)$/.test(tag);
 const viaHelpers = factoryTags();
@@ -132,7 +134,7 @@ const additionalMeasures = {
 const measured = {
   ...additionalMeasures,
   ...styleCounts(css),
-  'native controls': count(markup, /<(?:button|input|select|textarea|dialog)(?=[\s/>])/g),
+  'native controls': count(ownMarkup, /<(?:button|input|select|textarea|dialog)(?=[\s/>])/g),
   'own page chrome': [...markup.matchAll(/<(?:header|nav|footer)(?=[\s/>])([^>]*)/g)].filter(([, attributes]) => !framePart.test(attributes)).length,
   'stacks without inter arrows': stacks.filter(stack => !startsWithArrows(stack)).length,
   'arrows in generated content': generated(css),

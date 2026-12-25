@@ -74,6 +74,7 @@ export const ALL_LAYERS: DirectoryLayer[] = [
       { name: 'List', href: '/3-unit/list/', tag: 'ds-list' },
       { name: 'Row', href: '/3-unit/row/', tag: 'ds-row' },
       { name: 'Select', href: '/3-unit/select/', tag: 'ds-select' },
+      { name: 'Sheet', href: '/3-unit/sheet/', tag: 'ds-sheet' },
       { name: 'Sidebar', href: '/3-unit/sidebar/', tag: 'ds-sidebar' },
       { name: 'Stat', href: '/3-unit/stat/', tag: 'ds-stat' },
       { name: 'Table', href: '/3-unit/table/', tag: 'ds-table' },

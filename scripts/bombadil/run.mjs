@@ -23,7 +23,7 @@ const text = {
 };
 
 await build({
-  stdin: { contents: 'export * from "./ds1/index.ts"; export { inspectInFrame } from "./ds1/1-root/constraints/constraint-site.ts"; export { toast } from "./ds1/1-root/toaster.ts"; export { watchTableColumns } from "./ds1/3-unit/native-table-columns.ts";', resolveDir: root, loader: "ts" },
+  stdin: { contents: 'export * from "./ds1/index.ts"; export { Sheet } from "./ds1/3-unit/ds-sheet.ts"; export { inspectInFrame } from "./ds1/1-root/constraints/constraint-site.ts"; export { toast } from "./ds1/1-root/toaster.ts"; export { watchTableColumns } from "./ds1/3-unit/native-table-columns.ts";', resolveDir: root, loader: "ts" },
   bundle: true, format: "esm", outfile: join(out, "ds1.js"), plugins: [text], logLevel: "error", define: { "import.meta.env": "{}" },
 });
 

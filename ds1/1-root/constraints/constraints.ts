@@ -212,7 +212,7 @@ export const constraints: Constraint[] = [
   {
     code: 'table.uniform-text',
     rule: 'All table text uses the same default text size, including headers, names, tags, numbers, dates and times.',
-    components: ['ds-table'],
+    components: ['ds-table', 'ds-sheet'],
     measures: ['table', 'tables'],
     count: root => root.querySelectorAll('table, [role="table"], [data-ds-table]').length,
     inspect: tableType,

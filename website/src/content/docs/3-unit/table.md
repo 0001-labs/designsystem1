@@ -60,6 +60,8 @@ Use `frame` for a table with a rounded 1px outline. Neighbouring cells share one
 
 ## Sheet
 
+To edit figures, use formulas or total by group, take [Sheet](/3-unit/sheet/), a component of its own.
+
 For a lot of data, as in a spreadsheet, give the table `sheet`. Each data cell starts at four squares wide and one square high. Neighbours share one 1px line and text starts 4px in. Numbers keep to the column's end. A cell's words never widen it: what does not fit fades out over the cell's last square, never an ellipsis. The fade is on the words alone, so it fades into whatever is behind them, the paper or a selected or hovered cell's fill, and only where they are cut: words that fit stay whole. Words fade at their end; a number keeps its last digits against the column's end and fades its first ones, in either direction of writing. Above the column labels a row of letters (A, B … Z, AA …) names the columns, and a column two squares wide numbers the rows; both stay in place while the sheet scrolls both ways. A selected cell (`aria-selected="true"`) is ringed rather than filled. With `reorderable` the rows move by a grip on their number; see [Moving rows](#moving-rows).
 
 <doc-component-example example="table-sheet"></doc-component-example>

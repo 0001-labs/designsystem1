@@ -150,6 +150,7 @@ export default defineSite({
             { label: "Menu", slug: "3-unit/menu" },
             { label: "Row", slug: "3-unit/row" },
             { label: "Select", slug: "3-unit/select" },
+            { label: "Sheet", slug: "3-unit/sheet" },
             { label: "Sidebar", slug: "3-unit/sidebar" },
             { label: "Stat", slug: "3-unit/stat" },
             { label: "Table", slug: "3-unit/table" },

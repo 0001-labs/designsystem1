@@ -56,8 +56,8 @@ export class TableColumns implements ReactiveController {
       });
     });
   };
-  handle(index: number, label: string) {
-    return html`<span class="ds-table-column-resize" role="separator" aria-orientation="vertical" tabindex="0"
+  handle(index: number, label: string, tab = 0) {
+    return html`<span class="ds-table-column-resize" role="separator" aria-orientation="vertical" tabindex=${tab}
       aria-label=${getText("Resize {label} column", { label })} aria-valuemin="0" aria-valuemax="100000" aria-valuenow=${Math.round(this.widths[index] ?? 0)} aria-valuetext=${this.widths[index] ? getText("{width} pixels", { width: Math.round(this.widths[index]!) }) : getText("Automatic width")}
       @click=${(e: Event) => e.stopPropagation()}
       @pointerdown=${(e: PointerEvent) => this.start(e, index, label)} @pointermove=${this.move} @pointerup=${this.end} @pointercancel=${this.cancel} @lostpointercapture=${this.cancel}

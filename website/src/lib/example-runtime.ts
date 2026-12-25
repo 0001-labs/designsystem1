@@ -4,6 +4,7 @@ import { configureI18n, loadTranslations, setLanguage } from '../../../ds1/1-roo
 import { mountShowcase } from "./showcase-runtime";
 import { mountChartExample } from './chart-example';
 import { fillSheetExample } from './sheet-example';
+import { fillSheet } from './budget-example';
 import { TABLE_DATA, TABLE_FOOTER, calendarEvents, mountCmsSidebarExample } from './example-data';
 import { loadDocElements } from './doc-elements';
 import type { DsTable } from '../../../ds1/3-unit/ds-table';
@@ -137,6 +138,10 @@ if (grid) sample.querySelectorAll<HTMLSelectElement>('[data-grid-option]').forEa
     output.textContent = `${attribute}: ${control.selectedOptions[0].text}`;
   });
 });
+const sheet = sample.querySelector('ds-sheet');
+if (sheet) fillSheet(sheet, document.body.dataset.exampleId);
+sample.addEventListener('sheet-change', event => { const { cause, changes, added, removed } = (event as CustomEvent).detail; output.textContent = `sheet-change: ${cause}, ${changes.length + added.length + removed.length} changed`; });
+sample.addEventListener('sheet-suggestion', event => { const { id, outcome } = (event as CustomEvent).detail; output.textContent = `sheet-suggestion: ${id} ${outcome}`; });
 const table = sample.querySelector<DsTable>('ds-table');
 if (table?.hasAttribute('sheet')) fillSheetExample(table);
 else if (table && !table.hasAttribute("data-showcase-props")) Object.assign(table, { data: TABLE_DATA, footer: TABLE_FOOTER });

@@ -28,4 +28,4 @@ Every component carries its ID-1 code. `define` gives each `ds-*` element `data-
 
 ## The check
 
-Each product runs `ds1-check` from its folder as part of its own check. It fails when the library is not installed at an exact npm version or a native project points at the library's source folder, and it keeps a baseline in `ds1-check.json` that may only shrink: colour and pixel values, font sizes, own and overridden tokens, native controls, own page chrome, font stacks without Inter Arrows and arrows outside them. The count of ID-1 codes may only grow. `ds1-check --update` writes the baseline once drift is removed.
+Each product runs `ds1-check` from its folder as part of its own check. It fails when the library is not installed at an exact npm version or a native project points at the library's source folder, and it keeps a baseline in `ds1-check.json` that may only shrink: colour and pixel values, font sizes, own and overridden tokens, native controls outside a Design system 1 control, own page chrome, font stacks without Inter Arrows and arrows outside them. The count of ID-1 codes may only grow. `ds1-check --update` writes the baseline once drift is removed.

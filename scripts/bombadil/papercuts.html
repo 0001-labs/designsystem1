@@ -53,6 +53,10 @@
   <ds-cycle id="theme" type="theme"></ds-cycle>
 </section>
 
+<section id="figures">
+  <ds-sheet id="sheet" label="Budget" bar checks filterable></ds-sheet>
+</section>
+
 <section id="messages">
   <ds-message id="note" dismissible close-label="Hide note" text="A note"></ds-message>
   <ds-message id="passing" dismissible text="Passing note"></ds-message>
@@ -183,6 +187,67 @@
   await messages.updateComplete;
   const hidden = messages.shadowRoot.querySelectorAll('.toast:is([data-removed="true"],[data-visible="false"])');
   document.body.dataset.toastFocus = String(escaped && reached && document.activeElement === trigger && hidden.length === 2 && [...hidden].every(item => item.inert));
+  const sheet = document.getElementById("sheet");
+  sheet.currency = "EUR";
+  sheet.columns = [{ key: "line", label: "Line" }, { key: "plan", label: "Plan", format: "money", rollup: "sum", total: "sum" }, { key: "spent", label: "Spent", format: "money", rollup: "sum", total: "sum" }, { key: "left", label: "Left", format: "money", formula: "=[plan]-[spent]" }];
+  sheet.rows = [{ id: "people", cells: { line: "People" } }, ...Array.from({ length: 300 }, (_, index) => ({ id: "p" + index, parent: "people", cells: { line: "Person " + (index + 1), plan: 1000, spent: 250 } }))];
+  sheet.suggestions = [{ id: "less", note: "Fewer hours", changes: [{ row: "p1", column: "plan", value: 900, before: 1000 }] }];
+  await sheet.updateComplete;
+  const inside = selector => sheet.shadowRoot.querySelector(selector);
+  const cell = (row, column) => inside("#cell-" + row + "-" + column)?.textContent.trim();
+  const wrong = [];
+  const expect = (what, seen, wanted) => { if (seen !== wanted) wrong.push(what + ": " + seen + " instead of " + wanted); };
+  const press = async (target, key, more = {}) => { target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, composed: true, cancelable: true, ...more })); await sheet.updateComplete; };
+  sheet.goTo("p0", "plan");
+  await sheet.updateComplete;
+  const cells = inside("table"), editor = inside(".editor");
+  expect("rows drawn", String(sheet.shadowRoot.querySelectorAll("tbody tr").length < 100), "true");
+  expect("rollup", cell(0, 1), "300,000.00");
+  editor.parentElement.scrollTop = 20;
+  expect("stage scrolled", String(editor.parentElement.scrollTop), "0");
+  cells.focus();
+  await press(cells, "2");
+  expect("focus while typing", sheet.shadowRoot.activeElement?.className, "editor");
+  editor.value = "=C2*8";
+  editor.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  await press(editor, "Enter");
+  expect("formula", cell(1, 1), "2,000.00");
+  expect("rollup after an edit", cell(0, 1), "301,000.00");
+  expect("focus after Enter", sheet.shadowRoot.activeElement?.localName, "table");
+  expect("cell after Enter", sheet.selection.cell, "B3");
+  await press(cells, "Enter", { altKey: true });
+  expect("accepted suggestion", cell(2, 1), "900.00");
+  sheet.undo();
+  sheet.undo();
+  await sheet.updateComplete;
+  expect("undo", cell(1, 1), "1,000.00");
+  sheet.addEventListener("sheet-change", event => event.preventDefault(), { once: true });
+  sheet.edit([{ row: "p0", column: "plan", value: 5 }]);
+  await sheet.updateComplete;
+  expect("refused change", cell(1, 1), "1,000.00");
+  const heightBefore = sheet.offsetHeight;
+  sheet.filters = { line: "person 299" };
+  await sheet.updateComplete;
+  expect("filtered rows", String(sheet.shadowRoot.querySelectorAll("tbody tr").length), "2");
+  expect("height while filtering", String(sheet.offsetHeight), String(heightBefore));
+  sheet.filters = {};
+  await sheet.updateComplete;
+  const paste = new DataTransfer();
+  paste.setData("text/plain", "10\t20\n30\t40");
+  sheet.goTo("p0", "plan");
+  await sheet.updateComplete;
+  cells.focus();
+  document.dispatchEvent(new ClipboardEvent("paste", { clipboardData: paste, cancelable: true }));
+  await sheet.updateComplete;
+  expect("paste", [cell(1, 1), cell(1, 2), cell(2, 1), cell(2, 2)].join(" "), "10.00 20.00 30.00 40.00");
+  sheet.goTo("p299", "left");
+  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const last = inside("td[data-active]")?.getBoundingClientRect(), foot = inside("tfoot td")?.getBoundingClientRect();
+  expect("last row stands above the total", String(Boolean(last && foot && last.bottom <= foot.top + 1)), "true");
+  const clipped = [...sheet.shadowRoot.querySelectorAll("td[data-numeric] .ds-table__words")].filter(words => words.scrollWidth > words.clientWidth);
+  expect("cut numbers", clipped.map(words => words.textContent.trim() + " " + words.scrollWidth + " in " + words.clientWidth).join(", "), "");
+  cells.blur();
+  document.body.dataset.sheet = wrong.join("; ");
   const widths = [320, 430, 768, 1024];
   const sizes = await inspectInFrame(document.body, new URL("/widths", location.href).href, widths);
   document.body.dataset.overflow = widths.filter((_, index) => sizes[index].findings.some(finding => finding.code === "page.window-width")).join(", ");

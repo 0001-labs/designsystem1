@@ -104,7 +104,12 @@ test('consumer updates reject drift before writing and keep the ID floor', t => 
   writeFileSync(file, view);
   assert.equal(update().status, 0);
   const saved = readFileSync(baseline, 'utf8');
+  writeFileSync(file, view + '<ds-button control="slotted" .onpress=${() => open()}>\n<button type="submit">Save</button></ds-button><ds-checkbox><input type="checkbox"></ds-checkbox><ds-select fit><select></select></ds-select>');
+  assert.equal(update().status, 0);
+  assert.equal(readFileSync(baseline, 'utf8'), saved);
   for (const [markup, reason] of [
+    [view + '<ds-button text="Save"></ds-button><button>Open</button>', /native controls grew/],
+    [view + '<ds-checkbox><input type="checkbox"></ds-checkbox><input>', /native controls grew/],
     [view + '<input>', /native controls grew/],
     [view + '<style>#feed:hover{border:solid #123}</style>', /colour values in embedded styles grew/],
     [view + 'css`#feed {background:#abcd ${position}}`', /colour values in embedded styles grew/],

@@ -48,6 +48,7 @@ export const componentIds: Readonly<Record<string, string>> = {
   'ds-row': 'DS coBypy',
   'ds-screen': 'DS colnia',
   'ds-select': 'DS cooKaf',
+  'ds-sheet': 'DS codche',
   'ds-sidebar': 'DS coKJNV',
   'ds-spacing-handle': 'DS coaeSJ',
   'ds-spark': 'DS coxlCn',
