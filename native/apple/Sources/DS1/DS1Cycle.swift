@@ -30,6 +30,18 @@ public struct DS1ThemeCycle: View {
     }
 }
 
+public struct DS1ShapeCycle: View {
+    @Environment(\.ds1Scale.corner) private var corner
+    @ObservedObject private var preferences = DS1Preferences.shared
+    @ObservedObject private var words = DS1Words.shared
+    public init() {}
+    public var body: some View {
+        let shape = preferences.shape ?? DS1Shape(corner: corner)
+        DS1Cycle(DS1Shape.allCases, value: shape, kind: .secondary, label: { $0.label }) { preferences.saveShape($0) }
+            .accessibilityLabel("\(words.text("Shape")): \(shape.label)")
+    }
+}
+
 public struct DS1LanguageCycle: View {
     @ObservedObject private var words = DS1Words.shared
     let primary: Bool

@@ -125,6 +125,8 @@ const papercuts = extract(state => {
   }).slice(0, LIMIT);
   const entries = buttons.filter(button => /^(option|menuitem)/.test(button.getAttribute("role") ?? "") && !button.hasAttribute("href") && button.closest("ds-menu, ds-select, ds-context"))
     .slice(0, LIMIT).map(button => `${where(button)} focuses a plain button inside its ${button.getAttribute("role")}`);
+  const charts = inPages("ds-chart, ds-spark, ds-bars, ds-ratio, ds-range").filter(chart => (chart.getAttribute("aria-label")?.trim() || chart.getAttribute("aria-labelledby")?.trim()) && !chart.getAttribute("role"))
+    .slice(0, LIMIT).map(chart => `${where(chart)} has a name but no role to carry it`);
   const focus = deepest(state.document);
   const lost = focus && focus !== state.document.body && focus !== state.document.documentElement && focus.localName !== "iframe" && !shown(focus);
   return {
@@ -138,6 +140,7 @@ const papercuts = extract(state => {
     tabs_are_one_stop: tabs,
     button_states_reach_the_control: states,
     menu_entries_take_focus: entries,
+    named_charts_have_a_role: charts,
   };
 });
 
@@ -153,3 +156,4 @@ export const header_views_keep_names = holds(() => papercuts.current.header_view
 export const tabs_are_one_stop = holds(() => papercuts.current.tabs_are_one_stop.length > 0, 3);
 export const button_states_reach_the_control = holds(() => papercuts.current.button_states_reach_the_control.length > 0, 3);
 export const menu_entries_take_focus = holds(() => papercuts.current.menu_entries_take_focus.length > 0, 3);
+export const named_charts_have_a_role = holds(() => papercuts.current.named_charts_have_a_role.length > 0, 3);

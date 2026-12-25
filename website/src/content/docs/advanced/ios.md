@@ -25,8 +25,8 @@ A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1'
 - **`DS1Scale`**: the device scale, the width over 280 between 0.75 and 2 on iPhone and iPad and 1 on a Mac, put in the environment by `.ds1Scaled()`. Every measure multiplies by it; lines stay one point. The corner is one value an app may change: `.ds1Scaled(corner:)` also sets a filled button's side padding to match, as the shape themes do on the web.
 - **`DS1Font`**: the typefaces, as the same woff2 files the web loads (Core Text reads them), registered by the package. Every face hands its arrows to Inter, and `.ds1Scaled()` gives plain `Text` the regular face; `figures: true` sets digits and the signs of numbers in Olivetti Dot, each digit in a cell of one width. Type stays on the grid.
 - **`DS1Icon`**: the whole icon collection as vector images in the package's asset catalogue, with template rendering so icons take the text colour.
-- **`.ds1Theme()`**: one modifier on the root view. It follows the saved theme (the system's by default), puts the scale on, sets the reader's language, and shows the toast stack and the page's dialogs.
-- **`DS1Words`**, **`DS1Language`** and **`DS1Preferences`**: the shared words in every language, the product's own over them, and the saved theme and language.
+- **`.ds1Theme()`**: one modifier on the root view. It follows the saved theme (the system's by default), puts the scale and the saved shape on, sets the reader's language, and shows the toast stack and the page's dialogs.
+- **`DS1Words`**, **`DS1Language`** and **`DS1Preferences`**: the shared words in every language, the product's own over them, and the saved theme, shape and language. Until a reader chooses a shape, `.ds1Theme(corner:)` sets the product's.
 - **The pieces**: every control, message, structure and layout in the [list](/extensions/native/#the-pieces), measured in squares and drawn square, with 4-point corners only on buttons, fields and pictures.
 
 ## Using it

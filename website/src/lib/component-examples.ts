@@ -30,7 +30,7 @@ export const EXAMPLES: Record<string, ComponentExample> = {
     hint: 'Persistent stays until dismissed. Timed closes after four seconds; hover to pause its timer. Close either with its close button or a swipe.',
     height: 260,
     html: `<ds-message medium="toast" position="bottom-right" close-button></ds-message>
-<ds-row>
+<ds-row style="flex-wrap: wrap">
   <ds-button secondary data-toast="persistent">Persistent</ds-button>
   <ds-button secondary data-toast="timed">Timed</ds-button>
   <ds-button secondary data-toast="success">Success</ds-button>

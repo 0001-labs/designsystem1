@@ -40,7 +40,7 @@ Every public piece of the web library has a native counterpart with the same nam
 
 | Web | Swift |
 | --- | --- |
-| Theme, scale, preferences | `.ds1Theme()`, `.ds1Scaled()`, `DS1Preferences` |
+| Theme, scale, shape, preferences | `.ds1Theme()`, `.ds1Scaled()`, `DS1Shape`, `DS1Preferences` |
 | `ds-text` | `DS1LineText`, `DS1Figures` |
 | `ds-icon` | `DS1Icon` |
 | `ds-button`, icon button, danger | `DS1ButtonStyle` (`.buttonStyle(.ds1(.primary))`, or `.ds1(.primary, accent:)` for a person's own colour, with readable ink), `.ds1Icon(_:)`, `DS1IconButton`, `DS1DangerButton` |
@@ -55,7 +55,7 @@ Every public piece of the web library has a native counterpart with the same nam
 | `ds-avatar`, `ds-avatar-group` | `DS1Avatar`, `DS1AvatarGroup` |
 | `ds-message` (`banner`), `ds-empty`, `ds-loading` | `DS1Notice` (`banner:`), `DS1Empty`, `DS1Loading` |
 | `ds-tooltip` | `.ds1Tooltip(_:)` |
-| `ds-cycle`, its language picker | `DS1Cycle`, `DS1ThemeCycle`, `DS1LanguageCycle` |
+| `ds-cycle`, its language picker | `DS1Cycle`, `DS1ThemeCycle`, `DS1ShapeCycle`, `DS1LanguageCycle` |
 | `toast()` and its stack | `DS1Toast`, `DS1ToastHost` |
 | `ds-overlay`, `alert`, `confirm`, `prompt` | `DS1OverlayBox`, `.ds1Overlay`, `DS1Overlays` |
 | `ds-select`, a menu from a button | `DS1Menu`, `DS1MenuItem` (floating menus are the system's) |

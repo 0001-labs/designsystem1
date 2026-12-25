@@ -5,13 +5,24 @@ const CHOICE = /\[type=["']?(?:checkbox|radio|range|color|file|submit|button)["'
 export const CHOICE_HOSTS = ['ds-checkbox', 'ds-radio', 'ds-switch', 'ds-color', 'ds-file-picker'];
 const zero = (length: string | undefined) => !length || /^-?0(?:px)?$/.test(length);
 
+export function topLevel(value: string, separator = /,/): string[] {
+  const parts = [''];
+  let depth = 0;
+  for (const char of value) {
+    if (char === '(') depth++;
+    if (char === ')') depth--;
+    if (!depth && separator.test(char)) parts.push('');
+    else parts[parts.length - 1] += char;
+  }
+  return parts.map(part => part.trim()).filter(Boolean);
+}
+
 function ringed(shadow: string): boolean {
-  return shadow.split(/,(?![^(]*\))/).some(part => {
-    const value = part.trim();
-    if (!value || value === 'none') return false;
-    const [x, y, blur, spread] = value.replace(/(?:rgba?|hsla?|color|oklch|oklab)\([^)]*\)|\binset\b/g, '').match(/-?[\d.]+px|calc\([^)]*\)|-?\b0\b/g) ?? [];
+  return topLevel(shadow).some(part => {
+    if (part === 'none') return false;
+    const [x, y, blur, spread] = part.replace(/(?:rgba?|hsla?|color|oklch|oklab)\([^)]*\)|\binset\b/g, '').match(/-?[\d.]+px|calc\([^)]*\)|-?\b0\b/g) ?? [];
     if (!zero(x) || !zero(y)) return false;
-    return !/\binset\b/.test(value) || !zero(blur) || (!zero(spread) && spread !== '1px');
+    return !/\binset\b/.test(part) || !zero(blur) || (!zero(spread) && spread !== '1px');
   });
 }
 
@@ -42,7 +53,7 @@ function rulesOf(sheet: CSSStyleSheet): CSSStyleRule[] {
 
 export function boxedFieldSelectors(selectorText: string, outline: string, boxShadow: string): string[] {
   const boxed = (outline && !/^(?:none|0|0px)\b/.test(outline.trim())) || ringed(boxShadow);
-  return boxed ? selectorText.split(/,(?![^(]*\))/).map(selector => selector.trim()).filter(selector => FIELD.test(selector) && !CHOICE.test(selector)) : [];
+  return boxed ? topLevel(selectorText).filter(selector => FIELD.test(selector) && !CHOICE.test(selector)) : [];
 }
 
 export function fieldFocusBoxes(root: ParentNode): string[] {
@@ -71,10 +82,10 @@ export function inspectLinkFocus(root: ParentNode): Finding[] {
   const selectors = new Set<string>();
   for (const rule of sheetsOf(root).flatMap(rulesOf)) {
     if (!rule.selectorText.includes(':focus')) continue;
-    for (const selector of rule.selectorText.split(/,(?![^(]*\))/)) {
+    for (const selector of topLevel(rule.selectorText)) {
       if (!selector.includes(':focus') || !LINK.test(selector) || /\.ds-(?:row|card)\b/.test(selector)) continue;
       const { color, filter } = rule.style;
-      if (focusBox(rule.style) || /brightness\(/.test(filter) || (color && !/^(inherit|currentcolor)$/i.test(color))) selectors.add(selector.trim());
+      if (focusBox(rule.style) || /brightness\(/.test(filter) || (color && !/^(inherit|currentcolor)$/i.test(color))) selectors.add(selector);
     }
   }
   for (const selector of selectors) findings.push({ element: page.documentElement, message: `${selector} changes the focused link or wordmark. Use a line in the existing text colour without a ring or filter.` });

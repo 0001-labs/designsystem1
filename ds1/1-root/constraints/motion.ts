@@ -1,5 +1,5 @@
 import type { Finding } from './constraints';
-import { sheetsOf } from './field-focus';
+import { sheetsOf, topLevel } from './field-focus';
 import { longestTransition } from '../motion';
 
 const MOVES = new Set(['transform', 'translate', 'scale', 'rotate', 'opacity', 'none', 'display', 'overlay', 'visibility', 'content-visibility', 'initial', 'unset', 'revert', 'revert-layer']);
@@ -12,10 +12,8 @@ export function heavyMotion(properties: string[]): string[] {
 
 export function transitioned(shorthand: string): string[] {
   if (MOVES.has(shorthand.trim().toLowerCase())) return [];
-  return shorthand.split(/,(?![^(]*\))/).map(part => part.trim().split(/\s+(?![^(]*\))/).find(word => !TIME.test(word) && !EASING.test(word)) ?? 'all');
+  return topLevel(shorthand).map(part => topLevel(part, /\s/).find(word => !TIME.test(word) && !EASING.test(word)) ?? 'all');
 }
-
-const topLevel = (value: string) => value.split(/,(?![^(]*\))/).map(part => part.trim());
 
 export function timingFaults(transition: string, animation: string): string[] {
   const faults: string[] = [];

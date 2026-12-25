@@ -22,6 +22,23 @@ export class ChartElement extends LitElement {
     this.unit = 20;
     this.grid = "rows";
   }
+  static get observedAttributes(): string[] {
+    return [...super.observedAttributes, "aria-label", "aria-labelledby"];
+  }
+  protected readonly namedRole: "img" | "group" = "img";
+  private ownRole = false;
+  attributeChangedCallback(name: string, old: string | null, value: string | null): void {
+    super.attributeChangedCallback(name, old, value);
+    if (!name.startsWith("aria-label")) return;
+    const named = Boolean(this.getAttribute("aria-label")?.trim() || this.getAttribute("aria-labelledby")?.trim());
+    if (named && !this.hasAttribute("role")) {
+      this.setAttribute("role", this.namedRole);
+      this.ownRole = true;
+    } else if (!named && this.ownRole) {
+      this.removeAttribute("role");
+      this.ownRole = false;
+    }
+  }
   private media?: MediaQueryList;
   private themeChanged = () => this.refreshTheme();
   connectedCallback(): void {
@@ -313,6 +330,7 @@ export class GridBars extends ChartElement {
     fill: { type: Boolean, reflect: true },
     format: { attribute: false },
   };
+  protected readonly namedRole = "group";
   connectedCallback(): void { this.dataset.chartKind = "bars"; super.connectedCallback(); }
   declare items: BarItem[];
   declare rows: number;
@@ -422,6 +440,7 @@ export class GridRange extends ChartElement {
     marks: { attribute: false },
     width: { state: true },
   };
+  protected readonly namedRole = "group";
   connectedCallback(): void { this.dataset.chartKind = "range"; super.connectedCallback(); }
   declare min: number;
   declare max: number;
