@@ -27,7 +27,7 @@ export async function filterDocExamples(response: Response, env: Storage): Promi
   const disabled = new Set((await listExamples(env)).filter(example => !example.enabled).map(example => example.id));
   const result = new HTMLRewriter().on('[data-doc-example]', {
     element(element) { if (disabled.has(element.getAttribute('data-doc-example') ?? '')) element.remove(); },
-  }).transform(response);
+  }).transform(new Response(response.body, response));
   result.headers.set('Cache-Control', 'no-store');
   result.headers.delete('Content-Length');
   result.headers.delete('ETag');

@@ -13,13 +13,16 @@ export function connectDividers(frame: HTMLElement) {
       const line = box.left + box.width / 2;
       return fromEnd ? document.documentElement.clientWidth - line : line;
     };
+    const least = 8 * square;
+    const largest = () => Math.max(least, Math.round(innerWidth * most));
+    const held = (next: number) => Math.round(Math.max(least, Math.min(next, largest())));
     const announce = (shown: number) => {
-      rail.ariaValueMin = String(8 * square);
-      rail.ariaValueMax = String(Math.round(innerWidth * most));
-      rail.ariaValueNow = String(Math.round(shown));
+      rail.ariaValueMin = String(least);
+      rail.ariaValueMax = String(largest());
+      rail.ariaValueNow = String(held(shown));
     };
     const show = (next: number) => {
-      const shown = Math.round(Math.max(8 * square, Math.min(next, innerWidth * most)));
+      const shown = held(next);
       frame.style.setProperty(property, `${shown}px`);
       announce(shown);
       return shown;
