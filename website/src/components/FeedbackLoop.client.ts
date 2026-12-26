@@ -1,4 +1,4 @@
-import { analyticsTraffic } from '../../../../../Consistency/analytics/google-traffic';
+import { analyticsTraffic } from '../../../../../System/parts/public-pages/google-traffic';
 import { version } from '../../../package.json';
 import { OWNER_EVENT, isOwner } from '../lib/owner';
 

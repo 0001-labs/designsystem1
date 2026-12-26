@@ -59,14 +59,20 @@ export async function licensedAssets(request: Request, env: LicensedEnv, ctx: Pi
   const match = /^(fonts|device)\/[A-Za-z0-9][A-Za-z0-9-]*\.([a-z0-9]+)$/.exec(path);
   const type = path === OPEN_FONT_LICENSE ? 'text/plain; charset=utf-8' : match ? TYPES.get(`${match[1]}/${match[2]}`) : undefined;
   if (!type) return missing();
-  const key = new Request(url.origin + url.pathname);
+  const smaller = type === 'image/png' && request.headers.get('accept')?.includes('image/webp');
+  const response = smaller && await find(url.origin, url.pathname.replace(/png$/, 'webp'), 'image/webp', env, ctx) || await find(url.origin, url.pathname, type, env, ctx);
+  return response ? answer(request, env, response) : missing();
+}
+
+async function find(origin: string, pathname: string, type: string, env: LicensedEnv, ctx: Pick<ExecutionContext, 'waitUntil'>): Promise<Response | undefined> {
+  const key = new Request(origin + pathname);
   const cached = await caches.default.match(key);
-  if (cached) return answer(request, env, cached);
-  const object = await env.LIBRARIES.get(url.pathname.slice(1));
-  if (!object) return missing();
+  if (cached) return cached;
+  const object = await env.LIBRARIES.get(pathname.slice(1));
+  if (!object) return undefined;
   const response = new Response(object.body, { headers: { ...stored(type), etag: object.httpEtag } });
   ctx.waitUntil(caches.default.put(key, response.clone()));
-  return answer(request, env, response);
+  return response;
 }
 
 function stored(type: string): Record<string, string> {
@@ -76,8 +82,8 @@ function stored(type: string): Record<string, string> {
 async function answer(request: Request, env: LicensedEnv, response: Response): Promise<Response> {
   const result = new Response(request.method === 'HEAD' ? null : response.body, response);
   const origin = request.headers.get('origin');
-  result.headers.set('vary', 'Origin');
   const path = new URL(request.url).pathname.slice(LICENSED_PREFIX.length);
+  result.headers.set('vary', path.endsWith('.png') ? 'Accept, Origin' : 'Origin');
   if (path === OPEN_FONT || path === OPEN_FONT_LICENSE) result.headers.set('access-control-allow-origin', '*');
   else if (origin !== null && (isLicensedOrigin(origin, env.LICENSED_ORIGINS) || await isStudioOrigin(origin, env.SITES))) result.headers.set('access-control-allow-origin', origin);
   return result;
