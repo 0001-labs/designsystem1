@@ -165,6 +165,8 @@ Design system 1 carries the interface words every product shares, in `ds1/1-root
 
 Use them rather than a word of the product's own: "Try again" after a failure, never a local "Retry", and Close for a dismiss button. They are translated into every language of the list except `nn` and `no`, which read `nb`'s; a word left out of a language reads English. Turn them on with `configureI18n({ sharedWords: true })` (or `await loadSharedWords()`). They arrive in chunks of their own, one per language: the reader's language, the languages it falls back to and English, never all fifteen, and a language switch fetches only the new one. Products that do not use them do not carry them, and they never change which languages a product offers.
 
+A component with many words of its own keeps them beside it, as `ds-sheet` does in `ds1/3-unit/sheet/words/`. It adds them with `addWords(files)` from `1-root/word-files`, so only pages with that component load them.
+
 ## Language-aware addresses
 
 `/ja/pricing` is the pricing page in Japanese, `/pricing` the same page in the default language. The functions are pure, for a browser, a Worker or a test alike (`ds1/1-root/i18n.ts`):

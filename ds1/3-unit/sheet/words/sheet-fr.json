@@ -1,0 +1,33 @@
+{
+  "fr": {
+    "Filter {label}": "Filtrer {label}",
+    "Filtered total": "Total filtré",
+    "Cell contents": "Contenu de la cellule",
+    "Sum": "Somme",
+    "Average": "Moyenne",
+    "Count": "Nombre",
+    "Accept": "Accepter",
+    "Dismiss": "Ignorer",
+    "Fix": "Corriger",
+    "Review": "Vérifier",
+    "Suggestions: {count}": "Suggestions : {count}",
+    "To check: {count}": "À vérifier : {count}",
+    "Rows": "Lignes",
+    "Insert row above": "Insérer une ligne au-dessus",
+    "Insert row below": "Insérer une ligne en dessous",
+    "Delete rows": "Supprimer les lignes",
+    "Divides by zero": "Divise par zéro",
+    "Refers to a cell that is gone": "Fait référence à une cellule qui n’existe plus",
+    "Unknown name: {name}": "Nom inconnu : {name}",
+    "Expects a number": "Un nombre est attendu",
+    "The formula refers to itself": "La formule fait référence à elle-même",
+    "Has no result": "N’a pas de résultat",
+    "No match": "Aucune correspondance",
+    "No exchange rate for {name}": "Aucun taux de change pour {name}",
+    "The formula cannot be read": "La formule est illisible",
+    "This formula differs from the ones beside it": "Cette formule diffère de ses voisines",
+    "A typed number stands where the cells beside it have a formula": "Un nombre saisi remplace la formule présente dans les cellules voisines",
+    "This number is stored as text": "Ce nombre est enregistré comme texte",
+    "The sum leaves out the numbers just above it": "La somme oublie les nombres juste au-dessus"
+  }
+}

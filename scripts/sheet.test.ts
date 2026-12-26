@@ -121,9 +121,12 @@ test("Sheet words are translated in every language", () => {
   const source = ["ds-sheet.ts", "sheet/checks.ts"].map(name => readFileSync(new URL("../ds1/3-unit/" + name, import.meta.url), "utf8")).join("\n");
   const words = [...source.matchAll(/(?:getText|figure)\((?:[\w.]+ \? )?"([^"]+)"/g), ...source.matchAll(/"#[^"]+": "([^"]+)"/g), ...source.matchAll(/note\("[a-z-]+", "([^"]+)"/g)].map(match => match[1]!);
   assert.ok(words.length > 25);
-  const folder = new URL("../ds1/1-root/translations/", import.meta.url);
-  for (const name of readdirSync(folder)) {
-    const known = Object.values(JSON.parse(readFileSync(new URL(name, folder), "utf8")) as Record<string, Record<string, string>>)[0]!;
-    assert.deepEqual(words.filter(word => !known[word]), [], name);
+  const shared = new URL("../ds1/1-root/translations/", import.meta.url), own = new URL("../ds1/3-unit/sheet/words/", import.meta.url);
+  const read = (name: string, folder: URL) => Object.values(JSON.parse(readFileSync(new URL(name, folder), "utf8")) as Record<string, Record<string, string>>)[0]!;
+  assert.deepEqual(readdirSync(own).sort(), readdirSync(shared).map(name => "sheet-" + name).sort());
+  for (const name of readdirSync(shared)) {
+    const general = read(name, shared), sheet = read("sheet-" + name, own);
+    assert.deepEqual(words.filter(word => !general[word] && !sheet[word]), [], name);
+    assert.deepEqual(Object.keys(sheet).filter(word => general[word]), [], name);
   }
 });

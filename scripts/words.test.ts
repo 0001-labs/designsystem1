@@ -45,3 +45,17 @@ test("with two copies of the library on the page the last language chosen counts
   first.setLanguage("da");
   assert.equal(numberFormatter().format(1234.5), "1.234,5");
 });
+
+test("a component's own words arrive beside the shared ones, also when it loads later", async () => {
+  const { addWords } = await import("../ds1/1-root/word-files");
+  const { loadSharedWords, setLanguage, translate } = await loadLanguages();
+  setLanguage("da");
+  await loadSharedWords();
+  assert.equal(translate("Save"), "Gem");
+  assert.equal(translate("Delete rows"), "Delete rows");
+  const { SHEET_WORDS } = await import("../ds1/3-unit/sheet/words");
+  addWords(SHEET_WORDS);
+  await loadSharedWords();
+  assert.equal(translate("Delete rows"), "Slet rækker");
+  assert.equal(translate("Save"), "Gem");
+});

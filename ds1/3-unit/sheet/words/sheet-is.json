@@ -1,0 +1,33 @@
+{
+  "is": {
+    "Filter {label}": "Sía {label}",
+    "Filtered total": "Síuð samtala",
+    "Cell contents": "Innihald reits",
+    "Sum": "Summa",
+    "Average": "Meðaltal",
+    "Count": "Fjöldi",
+    "Accept": "Samþykkja",
+    "Dismiss": "Hafna",
+    "Fix": "Laga",
+    "Review": "Fara yfir",
+    "Suggestions: {count}": "Tillögur: {count}",
+    "To check: {count}": "Til athugunar: {count}",
+    "Rows": "Raðir",
+    "Insert row above": "Setja inn röð fyrir ofan",
+    "Insert row below": "Setja inn röð fyrir neðan",
+    "Delete rows": "Eyða röðum",
+    "Divides by zero": "Deilir með núlli",
+    "Refers to a cell that is gone": "Vísar í reit sem er horfinn",
+    "Unknown name: {name}": "Óþekkt heiti: {name}",
+    "Expects a number": "Þarf tölu",
+    "The formula refers to itself": "Formúlan vísar í sjálfa sig",
+    "Has no result": "Hefur enga niðurstöðu",
+    "No match": "Ekkert fannst",
+    "No exchange rate for {name}": "Ekkert gengi fyrir {name}",
+    "The formula cannot be read": "Ekki er hægt að lesa formúluna",
+    "This formula differs from the ones beside it": "Þessi formúla er ólík þeim við hliðina",
+    "A typed number stands where the cells beside it have a formula": "Innslegin tala stendur þar sem reitirnir við hliðina hafa formúlu",
+    "This number is stored as text": "Þessi tala er vistuð sem texti",
+    "The sum leaves out the numbers just above it": "Summan sleppir tölunum rétt fyrir ofan"
+  }
+}

@@ -2,6 +2,7 @@ import { LitElement, html, nothing, unsafeCSS, type PropertyDeclarations, type P
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { define } from "../1-root/define";
+import { addWords } from "../1-root/word-files";
 import { getText } from "../1-root/words";
 import { isComposing, isModKey } from "../1-root/keys";
 import "../2-core/ds-button";
@@ -15,6 +16,7 @@ import { SheetError, cellName, columnName, formulaAreas, isFormula, shiftFormula
 import { cellText, editText, readInput, readTable, writeTable, type SheetNegative } from "./sheet/format";
 import { SheetModel, type CellPlace, type SheetColumn, type SheetEdit, type SheetRow, type SheetStep } from "./sheet/model";
 import { buildView, type SheetSort, type SheetView, type ViewLine } from "./sheet/view";
+import { SHEET_WORDS } from "./sheet/words";
 import metrics from "../1-root/component-metrics.css?inline";
 import table from "../1-root/table.css?inline";
 import styles from "./styles/ds-sheet.css?inline";
@@ -36,6 +38,8 @@ interface Spot { line: string; column: number }
 interface Box { top: number; bottom: number; left: number; right: number }
 interface Draft { row: string; column: number; text: string; start: string | undefined; bar: boolean; typed: boolean; point?: { start: number; end: number; from: CellPlace } }
 interface Drag { mode: "select" | "fill" | "point"; pointer: number; x: number; y: number; frame: number; box?: Box; target?: Box }
+
+addWords(SHEET_WORDS);
 
 const STEP = 8;
 const WIDEST = 14;

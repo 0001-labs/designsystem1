@@ -12,6 +12,7 @@ import {
   storedLanguage,
   type Language,
 } from "./languages";
+import { followWordFiles, wordFiles, type WordFiles } from "./word-files";
 import { provideWords, wordsReady } from "./words";
 
 export type LanguageRoutingOptions = {
@@ -303,7 +304,7 @@ let i18nOptions: I18nOptions =
     : {};
 
 let sharedWords: TranslationsFile | undefined;
-const sharedWordLoads = new Map<string, Promise<void>>();
+const sharedWordLoads = new Map<WordFiles[string], Promise<void>>();
 let sharedWordsWanted = false;
 
 function storage(): Storage | undefined {
@@ -719,7 +720,7 @@ function routingOptions(): LanguageRoutingOptions {
   };
 }
 
-const SHARED_WORD_FILES: Readonly<Record<string, () => Promise<{ default: TranslationsFile }>>> = {
+const SHARED_WORD_FILES: WordFiles = {
   da: () => import("./translations/da.json"),
   de: () => import("./translations/de.json"),
   en: () => import("./translations/en.json"),
@@ -742,27 +743,30 @@ function sharedWordLanguages(language: LanguageCode): string[] {
   return codes.includes(FALLBACK_LANGUAGE) ? codes : [...codes, FALLBACK_LANGUAGE];
 }
 
-function loadSharedWordFile(code: string): Promise<void> {
-  let pending = sharedWordLoads.get(code);
+function loadSharedWordFile(load: WordFiles[string]): Promise<void> {
+  let pending = sharedWordLoads.get(load);
   if (!pending) {
-    pending = SHARED_WORD_FILES[code]!().then(
+    pending = load().then(
       (file) => {
-        sharedWords = { ...sharedWords, ...file.default };
+        for (const [code, words] of Object.entries(file.default)) {
+          sharedWords = { ...sharedWords, [code]: { ...sharedWords?.[code], ...words } };
+        }
       },
       (error: unknown) => {
-        sharedWordLoads.delete(code);
+        sharedWordLoads.delete(load);
         throw error;
       }
     );
-    sharedWordLoads.set(code, pending);
+    sharedWordLoads.set(load, pending);
   }
   return pending;
 }
 export function loadSharedWords(): Promise<void> {
   sharedWordsWanted = true;
   const codes = sharedWordLanguages(currentLanguage.value);
-  const fresh = codes.some((code) => !sharedWordLoads.has(code));
-  return Promise.all(codes.map(loadSharedWordFile)).then(() => {
+  const loads = [SHARED_WORD_FILES, ...wordFiles()].flatMap((files) => codes.flatMap((code) => files[code] ?? []));
+  const fresh = loads.some((load) => !sharedWordLoads.has(load));
+  return Promise.all(loads.map(loadSharedWordFile)).then(() => {
     if (fresh && typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("translations-ready"));
     }
@@ -869,6 +873,9 @@ export function translate(key: string, params?: TranslationParams): string {
 
 const words = { translate, language: () => currentLanguage.value };
 if (!wordsReady()) provideWords(words);
+followWordFiles(() => {
+  if (sharedWordsWanted) void loadSharedWords();
+});
 export function textInLanguage(
   key: string,
   language: LanguageCode,

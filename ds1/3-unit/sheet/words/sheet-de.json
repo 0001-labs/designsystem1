@@ -1,0 +1,33 @@
+{
+  "de": {
+    "Filter {label}": "{label} filtern",
+    "Filtered total": "Gefilterte Summe",
+    "Cell contents": "Zellinhalt",
+    "Sum": "Summe",
+    "Average": "Mittelwert",
+    "Count": "Anzahl",
+    "Accept": "Annehmen",
+    "Dismiss": "Verwerfen",
+    "Fix": "Korrigieren",
+    "Review": "Prüfen",
+    "Suggestions: {count}": "Vorschläge: {count}",
+    "To check: {count}": "Zu prüfen: {count}",
+    "Rows": "Zeilen",
+    "Insert row above": "Zeile darüber einfügen",
+    "Insert row below": "Zeile darunter einfügen",
+    "Delete rows": "Zeilen löschen",
+    "Divides by zero": "Teilt durch null",
+    "Refers to a cell that is gone": "Bezieht sich auf eine Zelle, die es nicht mehr gibt",
+    "Unknown name: {name}": "Unbekannter Name: {name}",
+    "Expects a number": "Erwartet eine Zahl",
+    "The formula refers to itself": "Die Formel bezieht sich auf sich selbst",
+    "Has no result": "Hat kein Ergebnis",
+    "No match": "Keine Übereinstimmung",
+    "No exchange rate for {name}": "Kein Wechselkurs für {name}",
+    "The formula cannot be read": "Die Formel ist nicht lesbar",
+    "This formula differs from the ones beside it": "Diese Formel weicht von den benachbarten ab",
+    "A typed number stands where the cells beside it have a formula": "Hier steht eine eingegebene Zahl, daneben stehen Formeln",
+    "This number is stored as text": "Diese Zahl ist als Text gespeichert",
+    "The sum leaves out the numbers just above it": "Die Summe lässt die Zahlen direkt darüber aus"
+  }
+}

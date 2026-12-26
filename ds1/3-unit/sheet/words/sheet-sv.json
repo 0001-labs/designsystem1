@@ -1,0 +1,33 @@
+{
+  "sv": {
+    "Filter {label}": "Filtrera {label}",
+    "Filtered total": "Filtrerad summa",
+    "Cell contents": "Cellinnehåll",
+    "Sum": "Summa",
+    "Average": "Medel",
+    "Count": "Antal",
+    "Accept": "Godkänn",
+    "Dismiss": "Avvisa",
+    "Fix": "Rätta",
+    "Review": "Granska",
+    "Suggestions: {count}": "Förslag: {count}",
+    "To check: {count}": "Att kontrollera: {count}",
+    "Rows": "Rader",
+    "Insert row above": "Infoga rad ovanför",
+    "Insert row below": "Infoga rad nedanför",
+    "Delete rows": "Ta bort rader",
+    "Divides by zero": "Delar med noll",
+    "Refers to a cell that is gone": "Hänvisar till en cell som är borta",
+    "Unknown name: {name}": "Okänt namn: {name}",
+    "Expects a number": "Kräver ett tal",
+    "The formula refers to itself": "Formeln hänvisar till sig själv",
+    "Has no result": "Har inget resultat",
+    "No match": "Ingen träff",
+    "No exchange rate for {name}": "Ingen växelkurs för {name}",
+    "The formula cannot be read": "Formeln kan inte läsas",
+    "This formula differs from the ones beside it": "Formeln skiljer sig från dem bredvid",
+    "A typed number stands where the cells beside it have a formula": "Ett inskrivet tal står där cellerna bredvid har en formel",
+    "This number is stored as text": "Talet är sparat som text",
+    "The sum leaves out the numbers just above it": "Summan utelämnar talen precis ovanför"
+  }
+}
