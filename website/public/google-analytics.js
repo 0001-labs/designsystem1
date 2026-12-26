@@ -47,7 +47,7 @@
     panel.setAttribute("aria-label", "Analytics preference");
     panel.style.cssText = "position:fixed;bottom:16px;left:16px;right:16px;max-width:420px;margin-left:auto;padding:16px;border:1px solid #d8d8d8;border-radius:12px;background:#fff;color:#222;box-shadow:0 4px 24px #0002;z-index:2147483000;font:14px/1.5 'Inter Arrows', system-ui,sans-serif;text-align:left";
     const text = document.createElement("p");
-    text.textContent = "Allow Google Analytics cookies to help us understand how this site is used? Optional, with no advertising tracking.";
+    text.textContent = "Allow Google Analytics cookies to count visits? No advertising.";
     text.style.cssText = "margin:0 0 12px";
     panel.append(text);
     for (const [label, value] of [["No thanks", "denied"], ["Allow analytics", "granted"]]) {

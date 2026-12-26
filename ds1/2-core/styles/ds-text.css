@@ -22,12 +22,12 @@
   font-family: "Inter Arrows", var(--ds-typeface-regular-jp);
 }
 
-:host([data-language="zh"]),
 :host([data-language="zh-hant"]) {
   font-family: "Inter Arrows", var(--ds-typeface-regular-zh-hant);
   font-weight: var(--ds-type-weight-default, 400);
 }
 
+:host([data-language="zh"]),
 :host([data-language="zh-hans"]) {
   font-family: "Inter Arrows", var(--ds-typeface-regular-zh-hans);
   font-weight: var(--ds-type-weight-default, 400);

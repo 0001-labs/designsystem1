@@ -1,3 +1,11 @@
+@font-face { font-family: "Site Regular"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"); size-adjust: 101.2%; ascent-override: 98.8%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Site Medium"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"); size-adjust: 104%; ascent-override: 96.2%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Site Mono"; src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Roboto Mono"); ascent-override: 96.5%; descent-override: 21.5%; line-gap-override: 7%; }
+html:root {
+  --ds-typeface-regular: "Inter Arrows", "GT-America-Standard-Regular", "Site Regular", system-ui, sans-serif;
+  --ds-typeface-medium: "Inter Arrows", "GT-America-Standard-Medium", "Site Medium", system-ui, sans-serif;
+  --ds-typeface-mono: "Inter Arrows", "Iosevka", "Site Mono", ui-monospace, monospace;
+}
 :root { --site-unit: var(--ds-unit); --ds-accent-color: var(--ds-apple-green); }
 html, body { background: var(--ds-background); color: var(--ds-text-color); }
 .docs-reader {

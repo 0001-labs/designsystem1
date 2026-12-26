@@ -3,6 +3,7 @@
   :root { color-scheme: light; --ds-sf: 1; }
   html, body { margin: 0; background: var(--ds-background); color: var(--ds-text-color); font-family: var(--ds-typeface-regular); font-size: var(--ds-type-size-default); line-height: var(--ds-unit); }
   body { padding: calc(2 * var(--ds-unit)) var(--ds-unit) var(--ds-unit); }
+  @media (scripting: enabled) { #sample:not([data-drawn]) { visibility: hidden; } }
   #sample { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-unit); }
   #sample > :is(ds-input, ds-bento, ds-card, ds-accordion, ds-table, ds-form, ds-list, ds-container, ds-view, ds-page, ds-notice, ds-empty, ds-meter, ds-steps, .ds-stats) { flex-basis: 100%; }
   #sample > ds-carousel { flex-basis: 100%; min-width: 0; }

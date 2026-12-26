@@ -23,7 +23,7 @@ loadTranslations({ en: { Save: 'Save' }, da: { Save: 'Gem' }, ja: { Save: '‰øùÂ≠
 setLanguage('en');
 const output = document.querySelector<HTMLOutputElement>('#event-output')!;
 const sample = document.querySelector<HTMLElement>('#sample')!;
-await loadDocElements(sample);
+await loadDocElements(sample).finally(() => requestAnimationFrame(() => requestAnimationFrame(() => { sample.dataset.drawn = ''; })));
 sample.querySelectorAll<HTMLButtonElement>('ds-switch button').forEach(button => {
   button.addEventListener('click', () => {
     const checked = button.getAttribute('aria-checked') !== 'true';
