@@ -10,11 +10,10 @@ import "../2-core/ds-button";
 import { provideIcons } from "../2-core/ds-icon";
 import chevronLeftIcon from "../x-icon/chevron-left.svg?raw";
 import chevronRightIcon from "../x-icon/chevron-right.svg?raw";
-import rightIcon from "../x-icon/right.svg?raw";
 import "./ds-row";
 import styles from "./styles/ds-sidebar.css?inline";
 
-provideIcons({ "chevron-left": chevronLeftIcon, "chevron-right": chevronRightIcon, right: rightIcon });
+provideIcons({ "chevron-left": chevronLeftIcon, "chevron-right": chevronRightIcon });
 
 export interface SidebarItem {
   id: string;
@@ -234,7 +233,7 @@ export class Sidebar extends LitElement {
             <ds-button control="slotted" icon class="disclosure" ?disabled=${item.disabled}>
               <button type="button" aria-label=${getText(item.expanded ? "Collapse {label}" : "Expand {label}", { label: item.label })}
                 aria-expanded=${item.expanded} @click=${() => this.toggle(item)}>
-                <ds-icon type=${(item.expanded ? this.collapseIcon : this.expandIcon) || "right"} aria-hidden="true" ?data-open=${item.expanded && !this.collapseIcon}></ds-icon>
+                <ds-icon type=${(item.expanded ? this.collapseIcon : this.expandIcon) || "chevron-right"} aria-hidden="true" ?data-open=${item.expanded && !this.collapseIcon}></ds-icon>
               </button>
             </ds-button>` : nothing;
   }

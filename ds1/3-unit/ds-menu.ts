@@ -1,4 +1,5 @@
 import { anchoredPanel, mobilePanel, panelViewport } from "../1-root/anchored-panel";
+import { barOverWords } from "../1-root/grid-place";
 import { menuPointer } from "../1-root/menu-hover";
 import { LitElement, html, type CSSResultGroup, type PropertyValues } from "lit";
 import { define } from "../1-root/define";
@@ -490,6 +491,12 @@ export class Menu extends LitElement {
       const position = anchoredPanel(rect, { width: box.width, height: frame?.scrollHeight ?? box.height }, viewport);
       this.style.setProperty("--ds-menu-available-height", `${squares(position.availableHeight, Math.floor)}px`);
       const placed = anchoredPanel(rect, this.getBoundingClientRect(), viewport);
+      this.style.left = `${placed.left}px`; this.style.top = `${placed.top}px`;
+      return;
+    }
+    if (this.hasAttribute("bar")) {
+      const origin = this.ownerDocument.documentElement.getBoundingClientRect().top;
+      const placed = barOverWords(rect, this.getBoundingClientRect(), { left: left + gap, top: top + gap, width: width - 2 * gap, height: height - 2 * gap }, origin, unit);
       this.style.left = `${placed.left}px`; this.style.top = `${placed.top}px`;
       return;
     }

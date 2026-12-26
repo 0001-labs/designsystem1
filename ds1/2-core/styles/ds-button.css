@@ -107,7 +107,7 @@
 }
 
 :host(:is([menu-item], [role="option"], [role^="menuitem"])) :is(button, a) {
-  align-items: flex-end;
+  align-items: var(--ds-button-align-items, flex-end);
   height: var(--ds-button-height, var(--ds-row-height));
   min-height: var(--ds-button-height, var(--ds-row-height));
   max-height: var(--ds-button-height, var(--ds-row-height));

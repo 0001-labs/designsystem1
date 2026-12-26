@@ -207,7 +207,7 @@
 }
 :host([menu-item][control="host"]),
 :host([menu-item][control="slotted"]) ::slotted(:is(button, a)) {
-  align-items: flex-end !important;
+  align-items: var(--ds-button-align-items, flex-end) !important;
 }
 :host([menu-item]:is(:hover, :focus-within):not([disabled])) {
   --ds-button-background: var(--ds-fill);

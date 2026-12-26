@@ -31,7 +31,7 @@ Links retain their native destinations, context menus and modified clicks. Butto
 
 A label too long for its row fades out over its last square, never an ellipsis, and shows in full in the shared [tooltip](/2-core/tooltip/) on hover or focus; a label that fits has none, and no row carries the browser's `title`. The Sidebar loads the tooltip module itself.
 
-`expand-icon` and `collapse-icon` name the icons of a closed and an open row, such as `chevron-down` and `chevron-up`.
+`expand-icon` and `collapse-icon` name the icons of a closed and an open row, such as `chevron-down` and `chevron-up`. Without them a closed row shows `chevron-right` after its label, turned down while open.
 
 Call `focusItem(id)` after `updateComplete` to focus a row, or `scrollToCurrent()` to reveal the current destination. `--ds-sf` scales the width, rows, text, icons and indentation. A containing layout may set the host width to another whole number of squares.
 

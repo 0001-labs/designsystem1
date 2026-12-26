@@ -22,6 +22,7 @@
   --ds-button-height: var(--ds-menu-row) !important;
   --ds-button-padding: 0 calc(4px * var(--ds-sf)) !important;
   --ds-button-align: space-between !important;
+  --ds-button-align-items: center !important;
   --ds-button-background: var(--ds-context-fill);
   --ds-button-color: var(--ds-context-ink);
   --ds-radius: 0px;
@@ -36,7 +37,7 @@
 ::slotted(:is(button, a)) {
   box-sizing: border-box !important;
   display: flex !important;
-  align-items: flex-end !important;
+  align-items: center !important;
   justify-content: space-between !important;
   gap: calc(4px * var(--ds-sf));
   width: 100%;
@@ -85,7 +86,7 @@
   height: var(--ds-menu-row);
   padding: 0 calc(4px * var(--ds-sf));
   background: var(--ds-context-fill);
-  padding-top: calc(var(--ds-menu-row) - var(--ds-type-lineheight-default));
+  padding-top: calc((var(--ds-menu-row) - var(--ds-type-lineheight-default)) / 2);
   color: color-mix(in srgb, var(--ds-context-ink) 60%, var(--ds-context-fill));
   line-height: var(--ds-type-lineheight-default);
 }

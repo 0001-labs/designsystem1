@@ -33,8 +33,8 @@ shows through every gap, because the rows carry the colour and the frame only
 cuts the outer silhouette with rounded corners. A group left empty leaves no
 gap: a separator first, last or after another is quiet.
 
-Every row is 19px with the pixel under it, a square's pitch, its words on the
-sixteen and an icon at its end. A row the pointer rests on lightens, the
+Every row is 19px with the pixel under it, a square's pitch, its words and the
+icon at its end centred in its height. A row the pointer rests on lightens, the
 keyboard's focus rings it in the focus colour, a disabled row is dimmed, and a
 danger row (`data-danger`, or `ds-button danger`) is red on either fill. Its
 width is its content's, from four squares to sixteen (`--ds-menu-width` sets
@@ -48,11 +48,14 @@ is selected, words in a text or a thing on a board. It is one row high, its
 cells a pixel apart and groups two, the page showing through, the outer corners
 rounded as one silhouette. A cell holding only an icon is one square (19px with
 the pixel beside it), the icon in its middle; give it an `aria-label`. A cell
-with words is 4px in on the sixteen. The bar is as long as its cells.
+with words is 4px in, everything centred in its height. The bar is as long as its cells.
 
-`openOver(rect)` stands it half a square above the rectangle (the selection's
-`getBoundingClientRect()`, or an element), its start at the rectangle's start,
-below it when there is no room above, and kept inside the window. It opens
+`openOver(rect)` centres it over the rectangle (the selection's
+`getBoundingClientRect()`, or an element) and leaves 4px above the square the
+words stand in, below them when there is no room above, and keeps it inside the
+window. A page that places its own bar or a card of comments uses the same
+measures, `barOverWords` and `cardByWords` from `ds1/1-root/grid-place`: the
+card stands on the grid's lines, never between them. It opens
 without taking the focus, so the writing keeps its caret; a press outside it or
 Escape closes it, and the page opens it again over the next selection. Its
 rows are a menu laid out across (`aria-orientation="horizontal"`): ← and →

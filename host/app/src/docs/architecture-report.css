@@ -155,9 +155,8 @@
 .architecture-report .arch-row:hover { background: var(--ds-fill-hover); }
 .architecture-report .arch-folder { font-weight: 600; cursor: pointer; }
 .architecture-report .arch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.architecture-report .arch-name::before { content: ""; display: inline-block; width: calc(var(--sq) * .6); }
-.architecture-report .arch-folder .arch-name::before { content: "▸"; color: var(--muted); }
-.architecture-report .arch-folder[aria-expanded="true"] .arch-name::before { content: "▾"; }
+.architecture-report .arch-name ds-icon { margin-inline-start: var(--hair); vertical-align: middle; color: var(--muted); }
+.architecture-report .arch-folder[aria-expanded="true"] .arch-name ds-icon { rotate: 90deg; }
 .architecture-report .arch-count { min-width: 7ch; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .architecture-report .arch-tree .arch-track i { background: var(--ds-accent-color); }
 .architecture-report .arch-children { margin-left: calc(var(--sq) / 4); padding-left: calc(var(--sq) * .8); border-left: 1px solid var(--line); }

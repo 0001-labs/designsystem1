@@ -111,10 +111,10 @@ render();`,
     <a slot="header" data-sidebar-row href="#studio"><ds-icon type="people" aria-hidden="true"></ds-icon><span data-sidebar-label>Studio</span></a>
     <a data-sidebar-row href="#products" aria-current="page"><ds-icon type="box" aria-hidden="true"></ds-icon><span data-sidebar-label>Products</span></a>
     <a data-sidebar-row href="#orders"><ds-icon type="page" aria-hidden="true"></ds-icon><span data-sidebar-label>Orders</span></a>
-    <details><summary>Content <ds-icon type="right" aria-hidden="true"></ds-icon></summary>
+    <details><summary>Content <ds-icon type="chevron-right" aria-hidden="true"></ds-icon></summary>
       <a data-sidebar-row href="#pages"><ds-icon type="page" aria-hidden="true"></ds-icon><span data-sidebar-label>Pages</span></a>
     </details>
-    <details slot="footer"><summary>Sites <ds-icon type="right" aria-hidden="true"></ds-icon></summary>
+    <details slot="footer"><summary>Sites <ds-icon type="chevron-right" aria-hidden="true"></ds-icon></summary>
       <a data-sidebar-row href="#shop"><ds-icon type="globe" aria-hidden="true"></ds-icon><span data-sidebar-label>Studio shop</span></a>
     </details>
     <a slot="account" data-sidebar-row href="#profile">

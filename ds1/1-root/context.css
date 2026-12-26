@@ -39,7 +39,7 @@
   box-sizing: border-box !important;
   display: flex !important;
   flex: 0 0 auto !important;
-  align-items: flex-end !important;
+  align-items: center !important;
   justify-content: space-between !important;
   gap: calc(4px * var(--ds-sf, 1));
   width: 100%;
@@ -106,7 +106,7 @@
 .ds-context :is(.ds-context__label, [data-ds-menu-label]) {
   box-sizing: border-box;
   height: var(--ds-context-row);
-  padding: calc(var(--ds-context-row) - var(--ds-type-lineheight-default)) calc(4px * var(--ds-sf, 1)) 0;
+  padding: calc((var(--ds-context-row) - var(--ds-type-lineheight-default)) / 2) calc(4px * var(--ds-sf, 1)) 0;
   background: var(--ds-context-fill);
   color: color-mix(in srgb, var(--ds-context-ink) 60%, var(--ds-context-fill));
   line-height: var(--ds-type-lineheight-default);
@@ -134,7 +134,6 @@
 }
 
 .ds-context.ds-context--bar :is(.ds-context__item, :is(.ds-context, .ds-context > [role="group"]) > :is(button, a, li, [role^="menuitem"])):is(.ds-context__item--icon, [data-ds-context-icon]) {
-  align-items: center !important;
   justify-content: center !important;
   width: var(--ds-context-row);
   padding: 0 !important;

@@ -90,7 +90,7 @@ public struct DS1ContextPanel<Header: View>: View {
             }
             .frame(height: scale.control)
             .padding(.horizontal, scale(4))
-            .frame(minWidth: scale.squares(4), maxWidth: .infinity, minHeight: scale.unit - DS1Metrics.line, maxHeight: scale.unit - DS1Metrics.line, alignment: .bottomLeading)
+            .frame(minWidth: scale.squares(4), maxWidth: .infinity, minHeight: scale.unit - DS1Metrics.line, maxHeight: scale.unit - DS1Metrics.line, alignment: .leading)
             .foregroundStyle(item.danger ? DS1Color.tuned400 : DS1Color(0xffffff))
             .contentShape(Rectangle())
         }

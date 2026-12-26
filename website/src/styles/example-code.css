@@ -3,7 +3,17 @@
   .example-code-block pre { background: var(--docs-code-paper); color: var(--docs-code-ink); align-self: stretch; margin: 0; padding: var(--example-code-unit); white-space: break-spaces; overflow-wrap: anywhere; overflow-x: auto; border-radius: 4px; font-family: var(--docs-code-mono); font-size: var(--docs-type); line-height: var(--example-code-unit); }
 
   .example-code-block pre code { font: inherit; }
-  details.example-code-source > summary { cursor: pointer; width: fit-content; }
+  details.example-code-source > summary { display: flex; align-items: center; gap: calc(4px * var(--ds-sf, 1)); width: fit-content; cursor: pointer; list-style: none; }
+  details.example-code-source > summary::-webkit-details-marker { display: none; }
+  details.example-code-source > summary::after {
+    content: "";
+    flex: none;
+    width: calc(16px * var(--ds-sf, 1));
+    height: calc(16px * var(--ds-sf, 1));
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  details.example-code-source[open] > summary::after { rotate: 180deg; }
   @media (scripting: none) {
     [data-preview-frame], [data-copy-example] { display: none; }
   }

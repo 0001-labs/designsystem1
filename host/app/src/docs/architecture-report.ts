@@ -222,7 +222,7 @@ export class ArchitectureReport extends AppElement {
     return html`${folder.folders.map(child => {
       const open = this.open.has(child.path);
       return html`<button type="button" class="arch-row arch-folder" aria-expanded=${String(open)} @click=${() => { const next = new Set(this.open); if (open) next.delete(child.path); else next.add(child.path); this.open = next; }}>
-        <span class="arch-name">${child.name}/</span><span class="arch-track"><i style=${share(child.lines)}></i></span><span class="arch-count">${count(child.lines)} · ${child.count} ${child.count === 1 ? 'file' : 'files'}</span>
+        <span class="arch-name">${child.name}/<ds-icon type="chevron-right" aria-hidden="true"></ds-icon></span><span class="arch-track"><i style=${share(child.lines)}></i></span><span class="arch-count">${count(child.lines)} · ${child.count} ${child.count === 1 ? 'file' : 'files'}</span>
       </button>${open ? html`<div class="arch-children">${this.#folder(child)}</div>` : nothing}`;
     })}${folder.files.map(([name, lines]) => html`<div class="arch-row"><span class="arch-name">${name}</span><span class="arch-track"><i style=${share(lines)}></i></span><span class="arch-count">${lines < 0 ? 'binary' : count(lines)}</span></div>`)}`;
   }
