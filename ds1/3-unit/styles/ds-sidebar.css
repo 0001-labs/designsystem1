@@ -42,8 +42,8 @@ ds-button { --ds-corner-size: 0px; --ds-button-padding: 0; }
 .disclosure { --ds-button-color: var(--ds-text-color-muted); --ds-button-height: var(--ds-sidebar-target, var(--ds-control-height)); }
 ds-icon { transform: rotate(0deg); }
 ds-icon[data-open] { transform: rotate(90deg); }
-.choice { flex: 0 1 auto; min-width: 0; --ds-button-height: var(--ds-sidebar-target, var(--ds-control-height)); }
-.row > .choice { --ds-button-min-width: 0px; }
+.choice { flex: 0 1 auto; min-width: var(--ds-button-min-width); --ds-button-height: var(--ds-sidebar-target, var(--ds-control-height)); }
+.row > .choice { --ds-button-min-width: var(--ds-sidebar-target, 0px); --ds-button-align: flex-start; }
 .name:has(ds-icon) { display: flex; align-items: center; gap: calc(4px * var(--ds-sf)); }
 .name { overflow: hidden; white-space: nowrap; text-overflow: clip; }
 .name[data-cut="end"] { mask-image: linear-gradient(to right, #000 calc(100% - var(--ds-unit)), transparent); }
