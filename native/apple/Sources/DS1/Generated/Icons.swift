@@ -37,6 +37,7 @@ public enum DS1IconName: String, CaseIterable, Sendable {
     case attach
     case audio
     case avatar
+    case background
     case badgeBands = "badge-bands"
     case badgeBands3d = "badge-bands-3d"
     case badgeBlueFan = "badge-blue-fan"
@@ -126,6 +127,7 @@ public enum DS1IconName: String, CaseIterable, Sendable {
     case compose
     case connect
     case content
+    case copy
     case cursor
     case curve
     case `default`
@@ -295,6 +297,7 @@ public enum DS1IconName: String, CaseIterable, Sendable {
     case search30 = "search-30"
     case see
     case see30 = "see-30"
+    case send
     case settings
     case shared
     case shield

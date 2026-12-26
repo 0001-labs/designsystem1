@@ -66,6 +66,13 @@
     "shapes": 2
   },
   {
+    "key": "background",
+    "name": "Background",
+    "source": "Library",
+    "url": "/icons/library/background.svg",
+    "shapes": 1
+  },
+  {
     "key": "bag-alt",
     "name": "Bag",
     "source": "Library",
@@ -361,6 +368,13 @@
     "node": "697:796",
     "url": "/icons/interface/content.svg",
     "shapes": 4
+  },
+  {
+    "key": "copy",
+    "name": "Copy",
+    "source": "Library",
+    "url": "/icons/library/copy.svg",
+    "shapes": 1
   },
   {
     "key": "cursor",
@@ -1626,6 +1640,13 @@
     "node": "116:210",
     "url": "/icons/interface/see.svg",
     "shapes": 2
+  },
+  {
+    "key": "send",
+    "name": "Send",
+    "source": "Library",
+    "url": "/icons/library/send.svg",
+    "shapes": 1
   },
   {
     "key": "settings",

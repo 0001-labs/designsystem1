@@ -169,6 +169,29 @@ textarea.ds-input {
   resize: vertical;
 }
 
+:is(input, textarea).ds-input--line {
+  height: var(--ds-row-height);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  line-height: var(--ds-row-height);
+  resize: none;
+  box-shadow: inset 0 -1px 0 var(--ds-border-color);
+}
+
+.ds-input--line::placeholder {
+  color: var(--ds-input-placeholder-color);
+  opacity: 1;
+}
+
+.ds-input--line:hover:not(:focus-visible, :disabled) {
+  box-shadow: inset 0 -1px 0 var(--ds-text-color-muted);
+}
+
 .ds-checkbox,
 .ds-radio {
   appearance: none;
