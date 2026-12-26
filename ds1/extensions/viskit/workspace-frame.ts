@@ -1,7 +1,8 @@
 import { css, html, type TemplateResult } from 'lit';
 
 export const WORKSPACE_KINDS = ['figma', 'codex', 'claude', 'claude-chat', 'chatgpt', 'chatgpt-web', 'codex-chat'] as const;
-const isChat = (kind: string) => kind === 'chatgpt' || kind === 'chatgpt-web' || kind === 'codex-chat' || kind === 'claude-chat';
+export const isPhoneChat = (kind: string) => kind === 'chatgpt' || kind === 'chatgpt-web' || kind === 'codex-chat';
+const isChat = (kind: string) => isPhoneChat(kind) || kind === 'claude-chat';
 export type WorkspaceKind = typeof WORKSPACE_KINDS[number];
 export const isWorkspace = (kind: string): kind is WorkspaceKind => (WORKSPACE_KINDS as readonly string[]).includes(kind);
 
@@ -35,6 +36,9 @@ export const workspaceFrameStyles = css`
   @container (max-width:900px) { .ws-claude, .ws-codex { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); } .ws-claude .ws-side, .ws-codex .ws-side { display:none; } }
   @container (max-width:520px) { .ws-claude, .ws-codex { grid-template-columns:minmax(0,1fr); } .ws-claude .ws-main, .ws-codex .ws-main { display:none; } }
   @container (max-width:900px) { .ws-chat { grid-template-columns:minmax(0,1fr); } .ws-chat .ws-side { display:none; } }
+
+  :host([phone]) .ws-chat { box-sizing:border-box; padding-block:var(--ds-phone-top,0px) var(--ds-phone-bottom,0px); }
+  :host([phone]) .ws-chat .lights { display:none; }
 
   .ws-figma { grid-template:40px minmax(0,1fr) / 240px minmax(0,1fr) 240px; font-size:11px; line-height:16px; }
   .ws-figma .ws-top { grid-column:1 / -1; display:flex; align-items:center; background:var(--ws-top); border-bottom:1px solid var(--ws-line); }

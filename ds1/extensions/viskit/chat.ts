@@ -1,4 +1,4 @@
-import { css, html, nothing, type TemplateResult } from 'lit';
+import { css, html, nothing, svg, type TemplateResult } from 'lit';
 import { symbols } from './workspace-glyphs';
 
 export const chatStyles = css`
@@ -117,14 +117,20 @@ export const chatStyles = css`
   .gp .ch-row { height:30px; margin:0 8px 1px; padding:0 8px; gap:8px; border-radius:10px; }
   .gp .ch-row .ico { width:16px; }
   .gp .ch-row.plain { padding-inline-start:24px; }
+  .gp-desktop .ch-row.plain { padding-inline-start:32px; }
+  .gp-desktop .ch-recents ~ .ch-row.plain { padding-inline-start:8px; }
+  .gp-desktop .gp-head .lights { margin-right:5px; }
   .gp .ch-row.on { color:var(--ws-ink); background:var(--ws-selected); }
   .gp-desktop:has(.ch-stop) .ch-row.on::after { content:''; width:9px; height:9px; border-radius:50%; border:1.5px solid var(--ws-muted); border-right-color:var(--ws-line); flex:none; margin-left:auto; }
   .gp .ch-row.on .ws-text, .gp .ch-row.plain .ws-text { mask-image:linear-gradient(to left,transparent,#000 24px); padding-right:18px; text-overflow:clip; }
   .gp .ch-group { margin:17px 16px 5px; padding:0; font-size:14px; line-height:21px; font-weight:450; }
-  .gp .ch-foot { margin-top:auto; padding:0 16px; height:46px; color:var(--ws-muted); gap:6px; }
-  .gp-meter { display:grid; place-items:center; flex:none; margin-left:auto; width:24px; height:24px; border-radius:50%; background:conic-gradient(currentColor 68%,var(--ws-line) 0); }
-  .gp-meter::before { content:''; width:20px; height:20px; background:var(--ws-side); border-radius:inherit; }
-  .gp-meter::after { content:''; position:absolute; width:7px; height:7px; border-radius:1px; background:currentColor; opacity:.42; transform:rotate(45deg); }
+  .gp .ch-foot { margin-top:auto; padding:0 14px 0 16px; height:46px; color:var(--ws-muted); gap:6px; }
+  .gp .ch-foot svg { width:24px; height:24px; overflow:visible; }
+  .gp-meter { flex:none; display:flex; gap:16px; margin-left:auto; color:#a2a3a5; }
+  .gp-ring circle { stroke:#686868; stroke-width:2; }
+  .gp-ring rect { fill:#cdcdcd; stroke:none; }
+  :host([appearance=dark]) .gp-ring circle { stroke:#ffffffb3; }
+  :host([appearance=dark]) .gp-ring rect { fill:#ffffff66; }
   .gp .ch-avatar { width:18px; height:18px; margin:0; font-size:9px; }
   .gp .ws-main { background:var(--ws-main); }
   .gp .ch-bar { height:46px; font-size:13px; padding:0 10px 0 15px; gap:7px; }
@@ -150,7 +156,7 @@ export const chatStyles = css`
   .gp .ch-tools .ch-sub { flex-shrink:1; white-space:nowrap; overflow:hidden; }
   .gp .ch-dock .ico { flex:none; }
   .gp-desktop { background:var(--ws-side); }
-  :host([appearance=light]) .gp-desktop { --ws-main:white; --ws-side:#f8f8f8; --ws-selected:#ededed; --ws-ink:#191c1f; --ws-muted:#6e6e73; --ws-line:#00000012; }
+  :host([appearance=light]) .gp-desktop { --ws-main:white; --ws-side:#fbfbfb; --ws-selected:#eeefef; --ws-ink:#191c1f; --ws-muted:#6e6e73; --ws-line:#00000012; }
   :host([appearance=light]) .gp-desktop .ws-side { color:#47494c; }
   .gp-desktop .ws-main { border-radius:12px 0 0 12px; box-shadow:0 0 0 .5px var(--ws-line); }
   .gp .ch-group { flex:none; }
@@ -190,6 +196,7 @@ export interface ChatOptions {
 }
 
 const recent = (text: string, current = false) => html`<div class=${current ? 'ch-row plain on' : 'ch-row plain'}><span class="ws-text">${text}</span></div>`;
+const meter = svg`<svg class="gp-ring" viewBox="2.5 2.5 27 27"><circle cx="16" cy="16" r="12.5"/><rect x="11.877" y="11.877" width="8.246" height="8.246" rx="1.58" transform="rotate(45 16 16)"/></svg>`;
 const mark = html`<ds-icon type="app-claude" aria-hidden="true"></ds-icon>`;
 function controls(claude: boolean, base?: string) {
   const { ico, glyph } = symbols(claude ? 'claude' : 'chatgpt', base);
@@ -197,11 +204,11 @@ function controls(claude: boolean, base?: string) {
   return { ico, glyph, down };
 }
 
-function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, title: string, { ico, down }: ReturnType<typeof controls>) {
+function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, title: string, { ico, glyph, down }: ReturnType<typeof controls>) {
   const row = (icon: string, text: string, on = false) => html`<div class=${on ? 'ch-row on' : 'ch-row'}>${ico(icon)}<span class="ws-text">${text}</span></div>`;
   const [name = '', plan] = o.username.split(' · ');
   const initials = name.trim().split(/\s+/).slice(0, claude ? 1 : 2).map(word => word[0]).join('').toUpperCase();
-  const history = html`<p class="ch-group">Recents</p>${!empty && !o.project ? recent(o.label, true) : nothing}${o.items.map(item => recent(item))}`;
+  const history = html`<p class="ch-group ch-recents">Recents</p>${!empty && !o.project ? recent(o.label, true) : nothing}${o.items.map(item => recent(item))}`;
   return html`<div class="ws-side ch-side" part="sidebar">
     ${claude ? html`<div class="ch-head">${o.lights()}${ico('sidebar')}${ico('back')}${ico('forward')}<span class="ch-mode">${ico('chatPair', true)}${ico('code')}</span></div>
       <div class="ws-actions">${row('compose','New chat',empty)}<div class="ch-row">${ico('plus')}Create<span class="ws-fill"></span>${ico('next')}</div></div>
@@ -212,12 +219,12 @@ function sidebar(o: ChatOptions, empty: boolean, claude: boolean, web: boolean, 
       <div class="ch-fixed">${row('archive','Projects')}${row('library','Your library')}${row('menu','Explore')}${row('search','Search')}</div>`
     : html`${web ? nothing : html`<div class="gp-head">${o.lights()}${ico('sidebar')}<span class="ws-fill"></span>${ico('back')}${ico('forward')}</div>`}
       <div class="gp-title">${title}${web ? nothing : down}<span class="ws-fill"></span>${web ? ico('sidebar') : html`${ico('filter')}${ico('search')}`}</div>
-      <div class="ws-actions">${row('compose','New chat')}${web ? row('image','Images') : row('dot','Dot')}${row('plug','Plugins')}${row('menu','More')}</div>
+      <div class="ws-actions">${row('compose','New chat')}${web ? row('image','Images') : html`${row('dot','Dot')}${row('spaces','Space')}`}${row('plug','Plugins')}${row('menu','More')}</div>
       <div class="ch-pins">
         ${o.project ? html`<p class="ch-group">Projects</p>${row('folder',o.project)}${empty ? nothing : recent(o.label,true)}` : nothing}
         ${history}
       </div>`}
-    <div class="ch-foot"><span class="ch-avatar">${initials}</span><span class="ws-text">${name}${plan ? html`<span class="ch-plan"> · ${plan}</span>` : nothing}</span>${claude ? down : web ? nothing : html`<span class="gp-meter"></span>`}</div>
+    <div class="ch-foot"><span class="ch-avatar">${initials}</span><span class="ws-text">${name}${plan ? html`<span class="ch-plan"> · ${plan}</span>` : nothing}</span>${claude ? down : web ? nothing : html`<span class="gp-meter" aria-hidden="true">${meter}${glyph('skydive')}</span>`}</div>
   </div>`;
 }
 

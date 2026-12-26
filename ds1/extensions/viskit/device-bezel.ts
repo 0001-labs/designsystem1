@@ -19,6 +19,7 @@ export class DsDeviceBezel extends LitElement {
   declare staticFrame: boolean; declare device: string; declare assetBase: string; declare chromeAssets: string; declare network: string; declare battery: number; declare dualSim: boolean; declare time: string; declare address: string; declare browser: string; declare appearance: string; declare interactive: boolean; declare status: boolean;
   declare private measuredWidth: number;
   private observer?:ResizeObserver;
+  private contents?:MutationObserver;
   constructor(){super();this.edgeToEdge=false;this.staticFrame=false;this.frameless=false;this.responsive=false;this.device='iphone-17-pro-max-deep-blue';this.assetBase='';this.chromeAssets='';this.network='4G';this.battery=80;this.dualSim=false;this.time='00:01';this.address='';this.browser='';this.appearance='light';this.interactive=false;this.status=true;this.measuredWidth=0;}
   static styles=css`
     :host { display:block; width:var(--ds-device-width,280px); max-width:100%; }
@@ -33,6 +34,7 @@ export class DsDeviceBezel extends LitElement {
     .device { position:relative; width:100%; overflow:clip; }
     .screen { position:absolute; transform-origin:top left; overflow:hidden; background:var(--ds-device-paper,#fff); display:flex; flex-direction:column; }
     :host([appearance=dark]) .screen { --ds-device-paper:#111; }
+    :host([edge-to-edge]) .content { --ds-phone-top:59px; --ds-phone-bottom:${HOME_HEIGHT}px; --ds-phone-home:1; }
     .content { position:relative; flex:1; min-height:0; overflow:hidden; }
     .art { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
     .browser { position:absolute; left:0; right:0; bottom:${HOME_HEIGHT}px; z-index:1; }
@@ -51,9 +53,27 @@ export class DsDeviceBezel extends LitElement {
       this.measuredWidth = entries[0].contentRect.width;
     });
     this.observer.observe(this);
+    this.contents = new MutationObserver(records => {
+      for (const { removedNodes } of records) for (const node of removedNodes) if (node instanceof Element && !this.contains(node)) this.markPhone(node, false);
+      this.adopt();
+    });
+    this.contents.observe(this, { childList: true, subtree: true });
+    this.adopt();
   }
-  private nameFrames(event:Event){for(const node of (event.target as HTMLSlotElement).assignedElements())if(node instanceof HTMLIFrameElement&&!node.name){node.name=handheldFrame;node.parentNode?.insertBefore(node,node.nextSibling);}}
-  disconnectedCallback(){this.observer?.disconnect();super.disconnectedCallback();}
+  private markPhone(root: Element, phone: boolean) {
+    const frames = 'ds-window,ds-app-chrome';
+    for (const frame of [root, ...root.querySelectorAll(frames)]) if (frame.matches(frames)) frame.toggleAttribute('phone', phone);
+  }
+  private adopt() {
+    const phone = !this.frameless && bezelById(this.device)?.kind === 'phone';
+    for (const child of this.children) this.markPhone(child, phone);
+    if (this.frameless) return;
+    for (const frame of this.querySelectorAll('iframe')) if (!frame.name) { frame.name = handheldFrame; frame.parentNode?.insertBefore(frame, frame.nextSibling); }
+  }
+  protected updated(changed: Map<string, unknown>) {
+    if (changed.has('device') || changed.has('frameless')) this.adopt();
+  }
+  disconnectedCallback(){this.observer?.disconnect();this.contents?.disconnect();super.disconnectedCallback();}
   render(){
     if(this.frameless)return html`<slot></slot>`;
     const b=bezelById(this.device);
@@ -67,7 +87,7 @@ export class DsDeviceBezel extends LitElement {
     const screenStyle={left:g.left+'px',top:g.top+'px',width:g.width*(this.responsive?g.scale:1)/k+'px',height:g.height*(this.responsive?g.scale:1)/k+'px',borderRadius:(compact?29:b.screen.radius*(this.responsive?g.scale:1)/k)+'px',transform:this.responsive?'none':`scale(${g.scale*k})`};
     const chromeStyle=this.responsive?`width:${g.width}px;transform:scale(${g.scale});`:'';
     const path=this.assetBase.replace(/\/?$/,'/')+b.asset.split('/').pop();
-    return html`<div class=${compact?'device compact':'device'} style=${styleMap({aspectRatio})}><div class=${this.browser==='safari'?'screen with-browser':'screen'} part="screen" style=${styleMap(screenStyle)}>${this.status?html`<div class="status-wrap" style=${this.responsive?`height:${statusHeight(b.kind)*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} .kind=${b.kind==='phone'?'ios':'ipados'} .time=${this.time} .network=${this.network} .battery=${this.battery} .dualSim=${this.dualSim} .appearance=${this.appearance} .assetBase=${this.chromeAssets}></ds-app-chrome></div>`:nothing}<div class="content" part="viewport" ?inert=${this.staticFrame}><slot @slotchange=${this.nameFrames}></slot></div>${this.browser==='safari'?html`<div class="browser" style=${this.responsive?`height:${BROWSER_HEIGHT*g.scale}px;bottom:${HOME_HEIGHT*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} kind="safari-ios" .address=${this.address} .appearance=${this.appearance} .interactive=${this.interactive&&!this.staticFrame}></ds-app-chrome></div>`:nothing}<div class="home" aria-hidden="true"></div></div><img class="art" loading="lazy" decoding="async" src=${path} alt="" width=${b.width} height=${b.height} @error=${()=>this.dispatchEvent(new CustomEvent('bezel-error',{detail:{device:b.id},bubbles:true,composed:true}))}></div>`;
+    return html`<div class=${compact?'device compact':'device'} style=${styleMap({aspectRatio})}><div class=${this.browser==='safari'?'screen with-browser':'screen'} part="screen" style=${styleMap(screenStyle)}>${this.status?html`<div class="status-wrap" style=${this.responsive?`height:${statusHeight(b.kind)*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} .kind=${b.kind==='phone'?'ios':'ipados'} .time=${this.time} .network=${this.network} .battery=${this.battery} .dualSim=${this.dualSim} .appearance=${this.appearance} .assetBase=${this.chromeAssets}></ds-app-chrome></div>`:nothing}<div class="content" part="viewport" ?inert=${this.staticFrame}><slot></slot></div>${this.browser==='safari'?html`<div class="browser" style=${this.responsive?`height:${BROWSER_HEIGHT*g.scale}px;bottom:${HOME_HEIGHT*g.scale}px`:""}><ds-app-chrome class="scaled-chrome" style=${chromeStyle} kind="safari-ios" .address=${this.address} .appearance=${this.appearance} .interactive=${this.interactive&&!this.staticFrame}></ds-app-chrome></div>`:nothing}<div class="home" aria-hidden="true"></div></div><img class="art" loading="lazy" decoding="async" src=${path} alt="" width=${b.width} height=${b.height} @error=${()=>this.dispatchEvent(new CustomEvent('bezel-error',{detail:{device:b.id},bubbles:true,composed:true}))}></div>`;
   }
 }
 define('ds-device-bezel',DsDeviceBezel);

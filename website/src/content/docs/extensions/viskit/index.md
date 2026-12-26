@@ -151,6 +151,23 @@ scene.setTime(0)
 
 The examples use a 267px sidebar for the desktop ChatGPT window and a 252px sidebar for Claude. ChatGPT web uses a 768px composer. The frames use system fonts. Sidebar items and app results belong to the scene. The sidebar collapses below 900px.
 
+### ChatGPT on a phone
+
+<doc-social-example mode="chat"></doc-social-example>
+
+Put any ChatGPT or Codex window inside `ds-device-bezel`. The iPhone frame always draws the mobile app, with its top bar, reply actions and composer. Every unnamed iframe inside takes the phone layout. The same attributes and `chatScene` work here. Add `edge-to-edge` so the chat runs under the status bar.
+
+```html
+<ds-device-bezel edge-to-edge time="9:41" asset-base="/licensed-device-art/">
+  <ds-window kind="chatgpt" label="Room bookings" prompt="Who is arriving this week?"
+    tool="Room shop" app reply="Four rooms are booked from Thursday.">
+    <iframe title="Bookings" src="/sample-app/" style="height:360px"></iframe>
+  </ds-window>
+</ds-device-bezel>
+```
+
+### Fit a chat into a space
+
 To fit a window into a smaller space, give its parent a width and height and set `viewport-width` and `viewport-height` in CSS pixels. A browser window adds its toolbar above that viewport. A chat uses those dimensions for the whole conversation.
 
 ## Device bezels

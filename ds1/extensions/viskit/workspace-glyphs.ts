@@ -2,6 +2,11 @@ import { html, nothing, svg, type TemplateResult } from 'lit';
 import { until } from 'lit/directives/until.js';
 
 const paths: Record<string, string> = {
+  lines: 'M2.5 5.5h11M2.5 10.5h7',
+  temporary: 'M8 2.5a5.5 5.5 0 0 1 2 .4M12 4.2a5.5 5.5 0 0 1 1.3 2.2M13.4 9a5.5 5.5 0 0 1-1.2 2.6M10 13.1a5.5 5.5 0 0 1-3.6.2L3 14l.6-2.6M2.6 9a5.5 5.5 0 0 1 .4-3M4.4 3.8A5.5 5.5 0 0 1 6 2.9',
+  copy: 'M6 5.5h6.5q1 0 1 1v6q0 1-1 1H6.5q-1 0-1-1ZM10.5 5.5v-2q0-1-1-1h-6q-1 0-1 1v6q0 1 1 1h2',
+  good: 'M5 7v6.5H2.5V7ZM5 7l2.5-4.5q1.8 0 1.5 2L8.7 6.5h3.6q1.4 0 1.1 1.4l-.9 4.3q-.3 1.3-1.6 1.3H5',
+  bad: 'M11 9V2.5h2.5V9ZM11 9l-2.5 4.5q-1.8 0-1.5-2l.3-2H3.7q-1.4 0-1.1-1.4l.9-4.3q.3-1.3 1.6-1.3H11',
   filter: 'M2 4h12M4 8h8M6 12h4', share: 'M3 9v3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9M8 10V2M5 5l3-3 3 3',
   details: 'M3 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM8 5h6M3 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM8 12h6',
   monitor: 'M3 2.5h10q1 0 1 1v7q0 1-1 1H3q-1 0-1-1v-7q0-1 1-1ZM6 12v1.5h4V12',
@@ -15,6 +20,7 @@ const paths: Record<string, string> = {
   compose: 'M7 3H3v10h10V9M12 2l2 2-6 6H6V8Z', search: 'm11 11 3 3M12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0Z',
   stack: 'M5 2h7a2 2 0 0 1 2 2v7M2 5h8v9H2Z', clock: 'M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0ZM8 5v3l2 2',
   case: 'M2 5h12v8H2ZM6 5V3h4v2', chevron: 'm4 6 4 4 4-4',
+  spaces: 'M3 5h6q1 0 1 1v7q0 1-1 1H3q-1 0-1-1V6q0-1 1-1ZM5 2.5h7.5q1 0 1 1V11', skydive: 'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2ZM6 5.5l5 2-2 1-1 2Z',
   plug: 'M6 2v3M10 2v3M4 5h8v3a4 4 0 0 1-8 0ZM8 12v2.5', chat: 'M3 3h10v7H8l-3 3v-3H3ZM10 12.5l2 1.5', stop: 'M4.5 4.5h7v7h-7Z',
   split: 'M2 3h12v10H2ZM2 8h12', pip: 'M2 3h12v10H2ZM8 8h4.5v3.5H8Z', expand: 'M9 2h5v5M7 14H2V9M14 2 9 7M2 14l5-5', point: 'M3 2l9 4-4 1.5L6.5 12Z',
   gear: 'M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4',
@@ -35,7 +41,7 @@ const outline = (name: string) => name === 'more'
 
 const sheets = {
   claude: { file: 'chat-claude-40a01e5c24b9.svg', integrity: 'sha256-QKAeXCS5oRyMJpxeV+AD49w2hXQgJLyvP8lifxB5nXA=' },
-  chatgpt: { file: 'chat-chatgpt-f18521d02891.svg', integrity: 'sha256-8YUh0CiRCoNOIiKkd6hVP9kBqNo4zm700L0gosuZmEc=' },
+  chatgpt: { file: 'chat-chatgpt-732b5a75ffb3.svg', integrity: 'sha256-cytadf+zf+LAe1du3ABXhURt0YeW45Dg1eSRQX8UQpU=' },
 };
 const aliases: Record<string, string> = { next: 'forward', detail: 'forward', dictation: 'chevron', right: 'sidebar' };
 
@@ -45,8 +51,11 @@ async function loadSheet(url: string, integrity: string) {
   if (!response.ok) return icons;
   const source = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
   for (const symbol of source.querySelectorAll('symbol[id]')) {
-    const paths = Array.from(symbol.querySelectorAll('path[d]'), path =>
-      svg`<path d=${path.getAttribute('d')} fill-rule=${path.getAttribute('fill-rule') ?? 'nonzero'}/>`);
+    const paths = Array.from(symbol.querySelectorAll('path[d]'), path => {
+      const line = path.getAttribute('stroke-width');
+      return svg`<path d=${path.getAttribute('d')} transform=${path.getAttribute('transform') ?? nothing} fill-rule=${path.getAttribute('fill-rule') ?? 'nonzero'}
+        fill=${line ? 'none' : nothing} stroke=${line ? 'currentColor' : nothing} stroke-width=${line ?? nothing}/>`;
+    });
     if (paths.length) icons.set(symbol.id, svg`<svg viewBox=${symbol.getAttribute('viewBox')} aria-hidden="true" style="fill:currentColor;stroke:none">
       <g transform=${symbol.id === 'right' ? 'translate(16 0) scale(-1 1)' : nothing}>${paths}</g>
     </svg>`);

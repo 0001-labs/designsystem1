@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing, type CSSResult, type PropertyValues, type TemplateResult } from 'lit';
 import { instagramFrame, instagramFrameStyles } from './instagram-frame';
-import { isWorkspace, workspaceFrame, workspaceFrameStyles, type WorkspaceKind } from './workspace-frame';
+import { isPhoneChat, isWorkspace, workspaceFrame, workspaceFrameStyles, type WorkspaceKind } from './workspace-frame';
 import { define } from '../../1-root/define';
 import { adoptSheet } from '../../1-root/adopt-sheet';
 import '../../2-core/ds-icon';
@@ -16,10 +16,12 @@ const workspace = () => import('./workspace').then((module): Overlay => ({ style
   assetBase: c.assetBase, kind: c.kind as WorkspaceKind, label: c.label, address: c.address, username: c.username, prompt: c.prompt, reply: c.reply, model: c.model,
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), project: c.project, pageTitle: c.pageTitle, stageSize: c.stageSize, lights: () => c.lights(),
 }) }));
-const chat = () => import('./chat').then((module): Overlay => ({ styles: module.chatStyles, draw: (c) => module.chat({
+const chatOptions = (c: DsAppChrome) => ({
   assetBase: c.assetBase, kind: c.kind, label: c.label, username: c.username, greeting: c.greeting, prompt: c.prompt, draft: c.draft, tool: c.tool, reply: c.reply, model: c.model, project: c.project,
   items: c.items.split(',').map(item => item.trim()).filter(Boolean), busy: c.busy, app: c.app, lights: () => c.lights(),
-}) }));
+});
+const chat = () => import('./chat').then((module): Overlay => ({ styles: module.chatStyles, draw: (c) => module.chat(chatOptions(c)) }));
+const phoneChat = () => import('./phone-chat').then((module): Overlay => ({ styles: module.phoneChatStyles, draw: (c) => module.phoneChat(chatOptions(c)) }));
 const social = () => import('./social').then((module): Overlay => ({ styles: module.socialStyles, draw: (c) => module.social({
   kind: c.kind as SocialKind, interactive: c.interactive, username: c.username, handle: c.handle, recipient: c.recipient, byline: c.byline,
   avatar: c.avatar, recipientAvatar: c.recipientAvatar, caption: c.caption, posted: c.posted || c.time, verified: c.verified,
@@ -46,7 +48,7 @@ export class DsAppChrome extends LitElement {
     favicon: {}, backAvailable: {type:Boolean, attribute:'back-available'}, forwardAvailable: {type:Boolean, attribute:'forward-available'},
     assetBase: { attribute: 'asset-base' }, interactive: { type: Boolean, reflect: true },
     prompt: {}, reply: {}, model: {}, items: {}, project: {}, pageTitle: {attribute:'page-title'}, stageSize: { state: true },
-    greeting: {}, draft: {}, tool: {}, busy: {type:Boolean}, app: {type:Boolean},
+    greeting: {}, draft: {}, tool: {}, busy: {type:Boolean}, app: {type:Boolean}, phone: {type:Boolean, reflect:true},
   };
   declare subject: string;
   declare username:string; declare handle:string; declare recipient:string; declare byline:string; declare posted:string; declare views:string; declare recipientAvatar:string; declare caption:string; declare avatar:string; declare verified:boolean; declare likes:string; declare comments:string; declare reposts:string; declare shares:string; declare progress:number;
@@ -66,8 +68,8 @@ export class DsAppChrome extends LitElement {
   declare forwardAvailable: boolean;
   declare prompt: string; declare reply: string; declare model: string; declare items: string; declare project: string; declare pageTitle: string;
   declare stageSize: { width: number; height: number } | null;
-  declare greeting: string; declare draft: string; declare tool: string; declare busy: boolean; declare app: boolean;
-  constructor(){super();this.subject='';this.username='account';this.handle='account';this.recipient='';this.byline='';this.posted='';this.views='';this.recipientAvatar='';this.caption='';this.avatar='';this.verified=false;this.likes='';this.comments='';this.reposts='';this.shares='';this.progress=0;this.kind='macos';this.appearance='light';this.time='00:01';this.address='';this.label='Application';this.href='';this.assetBase='';this.interactive=false;this.favicon='';this.network='4G';this.battery=80;this.dualSim=false;this.backAvailable=true;this.forwardAvailable=false;this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.stageSize=null;this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;}
+  declare greeting: string; declare draft: string; declare tool: string; declare busy: boolean; declare app: boolean; declare phone: boolean;
+  constructor(){super();this.subject='';this.username='account';this.handle='account';this.recipient='';this.byline='';this.posted='';this.views='';this.recipientAvatar='';this.caption='';this.avatar='';this.verified=false;this.likes='';this.comments='';this.reposts='';this.shares='';this.progress=0;this.kind='macos';this.appearance='light';this.time='00:01';this.address='';this.label='Application';this.href='';this.assetBase='';this.interactive=false;this.favicon='';this.network='4G';this.battery=80;this.dualSim=false;this.backAvailable=true;this.forwardAvailable=false;this.prompt='';this.reply='';this.model='';this.items='';this.project='';this.pageTitle='';this.stageSize=null;this.greeting='';this.draft='';this.tool='';this.busy=false;this.app=false;this.phone=false;}
   static styles = [css`
     :host { display:block; color:#202124; background:#f4f4f4; font-family:"Inter Arrows", -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; --chrome-line:#d6d6d6; --chrome-field:#fff; --chrome-selected:#fff; }
     :host([appearance=dark]) { color:#efefef; background:#292a2d; --chrome-line:#444; --chrome-field:#202124; --chrome-selected:#35363a; }
@@ -116,8 +118,8 @@ export class DsAppChrome extends LitElement {
   private stageObserver?: ResizeObserver;
   private observedStage?: Element | null;
   protected willUpdate(changed: PropertyValues<this>) {
-    if (!changed.has('kind')) return;
-    const load = overlays[this.kind];
+    if (!changed.has('kind') && !changed.has('phone')) return;
+    const load = this.phone && isPhoneChat(this.kind) ? phoneChat : overlays[this.kind];
     if (load === this.overlayFor) return;
     this.overlay = undefined; this.overlayFor = load; this.overlayLoading = undefined;
     if (!load) return;
