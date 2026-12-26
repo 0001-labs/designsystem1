@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { build } from 'esbuild';
@@ -21,8 +21,16 @@ async function download(url, type) {
 }
 
 if (!routes.length) throw new Error('No public guide routes');
+const assetsOnDisk = readdirSync(join(dist, 'assets'));
+const fonts = ['Regular', 'Medium'].map(weight => {
+  const files = assetsOnDisk.filter(file => file.startsWith(`GT-America-Standard-${weight}-`) && file.endsWith('.woff2'));
+  if (files.length !== 1) throw new Error(`Expected one ${weight} guide font`);
+  return `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${files[0]}">`;
+}).join('');
 for (const { path } of routes) {
-  const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
+  const page = join(dist, path, 'index.html');
+  const html = readFileSync(page, 'utf8');
+  if (!html.includes(fonts)) writeFileSync(page, html.replace('<link rel="stylesheet"', fonts + '<link rel="stylesheet"'));
   const { assets } = inspectPage(html);
   const files = assets.map(href => new URL(href, site + path)).filter(url => url.origin === site).map(url => url.pathname);
   if (!files.some(file => file.startsWith('/assets/') && file.endsWith('.css')) ||
