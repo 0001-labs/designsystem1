@@ -13,6 +13,7 @@ import { licensedAssets } from "./licensed.ts";
 import { designSystemRead } from './gateway-read';
 import { receiveLive } from './live';
 import { fileOwnerReport, type OwnerReports } from '../../../../../System/parts/issues/owner-report';
+import { visualPicture } from '../../../../../System/parts/public-pages/visual-pictures';
 
 export interface Env extends ReportsEnv, OwnerEnv {
   ASSETS: Fetcher;
@@ -135,7 +136,7 @@ export default {
     if (/^\/app\/l\//.test(url.pathname)) return new Response(null, { status: 302, headers: { Location: 'https://designsystem1.com/libraries/', 'Cache-Control': 'no-store' } });
 
     if (url.pathname.startsWith('/docs-pages/')) return new Response('Not found', { status: 404 });
-    const response = await env.ASSETS.fetch(request);
+    const response = await visualPicture(request, ctx) ?? await env.ASSETS.fetch(request);
     if (response.status === 404 && /^(GET|HEAD)$/.test(request.method) && /^\/examples\/aligned\/[\w-]+\/?$/.test(url.pathname)) {
       return Response.redirect(new URL('/examples/aligned/', url).href, 302);
     }
