@@ -8,14 +8,16 @@ export function getStaticPaths() {
   return Object.keys(LAYOUT_EXAMPLES).map(layout => ({ params: { layout } }));
 }
 
-const files = assets(import.meta.url, { styles: ['../../../../../ds1/1-root/one.css', './[layout].css'], scripts: ['./[layout].client.ts'] });
+const styles = ['../../../../../ds1/1-root/one.css', './[layout].css'];
 
 export default function Layout(ctx: Ctx) {
-  ctx.use(files);
   const layout = ctx.params.layout!;
   const { html, script, seo, name, library } = LAYOUT_EXAMPLES[layout];
   const tags = new Set(`${html} ${script ?? ''}`.match(/\bds-[a-z0-9-]+/g));
-  const layers = Object.fromEntries([...tags].filter(tag => TAG_LAYERS[tag]).map(tag => [tag, TAG_LAYERS[tag].layer]));
+  const known = [...tags].filter(tag => TAG_LAYERS[tag]);
+  const layers = Object.fromEntries(known.map(tag => [tag, TAG_LAYERS[tag].layer]));
+  const components = [...new Set(known.map(tag => TAG_LAYERS[tag].file))].sort();
+  ctx.use(assets(import.meta.url, { styles, scripts: [...components, './[layout].client.ts'] }));
   return <>{raw('<!DOCTYPE html>')}<html lang={seo?.lang ?? 'en'} class="light-theme">
     <head>
       <meta charset="utf-8" />

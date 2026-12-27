@@ -7,6 +7,7 @@ const NUMBERS = ["aria-valuenow", "aria-valuemin", "aria-valuemax"];
 const REFERENCES = ["aria-controls", "aria-labelledby", "aria-describedby", "aria-activedescendant", "aria-owns"];
 const STATES = ["aria-haspopup", "aria-expanded", "aria-pressed", "aria-current"];
 const LIMIT = 6;
+const NARROWEST_COLUMN = 8;
 const CONTROLS = "input:not([type=hidden]), select, textarea, button, [role=button], [role=checkbox], [role=radio], [role=switch], [role=tab], [role=menuitem], [role=option], [role=slider], [role=spinbutton], [role=combobox], [role=textbox]";
 
 type Root = Document | ShadowRoot;
@@ -127,6 +128,11 @@ const papercuts = extract(state => {
     .slice(0, LIMIT).map(button => `${where(button)} focuses a plain button inside its ${button.getAttribute("role")}`);
   const charts = inPages("ds-chart, ds-spark, ds-bars, ds-ratio, ds-range").filter(chart => (chart.getAttribute("aria-label")?.trim() || chart.getAttribute("aria-labelledby")?.trim()) && !chart.getAttribute("role"))
     .slice(0, LIMIT).map(chart => `${where(chart)} has a name but no role to carry it`);
+  const columns = [...state.document.querySelectorAll<HTMLElement>(".docs-rail")].filter(shown).flatMap(rail => {
+    const column = state.document.querySelector(rail.dataset.side === "contents" ? ".docs-toc" : "#docs-navigation");
+    const squares = column ? column.getBoundingClientRect().width / rail.getBoundingClientRect().width : NARROWEST_COLUMN;
+    return squares < NARROWEST_COLUMN - 0.1 ? [`${where(column!)} is ${squares.toFixed(1)} squares wide, under ${NARROWEST_COLUMN}`] : [];
+  });
   const focus = deepest(state.document);
   const lost = focus && focus !== state.document.body && focus !== state.document.documentElement && focus.localName !== "iframe" && !shown(focus);
   return {
@@ -141,6 +147,7 @@ const papercuts = extract(state => {
     button_states_reach_the_control: states,
     menu_entries_take_focus: entries,
     named_charts_have_a_role: charts,
+    docs_columns_fit_their_words: columns,
   };
 });
 
@@ -157,3 +164,4 @@ export const tabs_are_one_stop = holds(() => papercuts.current.tabs_are_one_stop
 export const button_states_reach_the_control = holds(() => papercuts.current.button_states_reach_the_control.length > 0, 3);
 export const menu_entries_take_focus = holds(() => papercuts.current.menu_entries_take_focus.length > 0, 3);
 export const named_charts_have_a_role = holds(() => papercuts.current.named_charts_have_a_role.length > 0, 3);
+export const docs_columns_fit_their_words = holds(() => papercuts.current.docs_columns_fit_their_words.length > 0, 3);

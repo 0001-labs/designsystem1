@@ -1,4 +1,4 @@
-const least = 4;
+const least = 8;
 const most = 24;
 const reading = 10;
 const sides = {

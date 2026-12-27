@@ -10,8 +10,8 @@ html:root {
 html, body { background: var(--ds-background); color: var(--ds-text-color); }
 .docs-reader {
   --docs-hairline: var(--ds-header-line, var(--ds-border-color, var(--ds-slate-light)));
-  --docs-nav-width: min(calc(var(--docs-nav-squares, 10) * var(--ds-unit)), max(calc(4 * var(--ds-unit)), round(down, calc(100vw - 10 * var(--ds-unit)), var(--ds-unit))));
-  --docs-toc-width: min(calc(var(--docs-toc-squares, 12) * var(--ds-unit)), max(calc(4 * var(--ds-unit)), round(down, calc(100vw - var(--docs-nav-width) - 10 * var(--ds-unit)), var(--ds-unit))));
+  --docs-nav-width: min(calc(var(--docs-nav-squares, 10) * var(--ds-unit)), max(calc(8 * var(--ds-unit)), round(down, calc(100vw - 10 * var(--ds-unit)), var(--ds-unit))));
+  --docs-toc-width: min(calc(var(--docs-toc-squares, 12) * var(--ds-unit)), max(calc(8 * var(--ds-unit)), round(down, calc(100vw - var(--docs-nav-width) - 10 * var(--ds-unit)), var(--ds-unit))));
   display: grid;
   grid-template-columns: var(--docs-nav-width) minmax(0, 1fr) auto;
   grid-template-rows: var(--docs-header-height) auto;
@@ -88,7 +88,7 @@ html, body { background: var(--ds-background); color: var(--ds-text-color); }
 .docs-toc [data-depth]:not([data-depth="0"]) { margin-inline-start: var(--ds-unit); }
 .docs-toc a:hover { color: var(--ds-text-color); text-decoration: underline; }
 .docs-toc a[aria-current] { color: light-dark(var(--ds-sharp-blue), var(--ds-palette-sharp-300, var(--ds-text-color))); }
-:is(#docs-navigation, .docs-toc) a:focus-visible { text-decoration: underline solid currentColor 2px; text-underline-offset: 2px; }
+:is(#docs-navigation:not(ds-sidebar), .docs-toc) a:focus-visible { text-decoration: underline solid currentColor 2px; text-underline-offset: 2px; }
 #docs-navigation:not(ds-sidebar) a.compact-link, .compact-link { display: none; color: inherit; }
 .docs-reader .docs-source { order: 1; }
 :where(.docs-reader .main-pane) :where(a:not([class])) { color: inherit; }

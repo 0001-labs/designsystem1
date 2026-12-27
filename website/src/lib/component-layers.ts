@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 const sources = import.meta.glob<string>(
   ['../../../ds1/2-core/**/*.ts', '../../../ds1/3-unit/**/*.ts', '../../../ds1/4-page/**/*.ts', '../../../ds1/extensions/applike/{2-core,3-unit,4-page}/**/*.ts'],
   { query: '?raw', import: 'default', eager: true },
@@ -8,7 +10,7 @@ import { ALL_LAYERS } from '../../../shared/component-directory';
 
 export type Layer = 2 | 3 | 4;
 export const LAYER_NAMES: Record<Layer, string> = { 2: 'Core', 3: 'Unit', 4: 'View' };
-export interface TagInfo { layer: Layer; name: string; href?: string }
+export interface TagInfo { layer: Layer; name: string; file: string; href?: string }
 
 const NAMES = new Map(ALL_LAYERS.flatMap(layer => layer.entries.flatMap(entry => (entry.tag ? [[entry.tag, entry.name] as const] : []))));
 const nameOf = (tag: string) => NAMES.get(tag === 'ds-page' ? 'ds-view' : tag) ?? tag.slice(3).replace(/-/g, ' ').replace(/^./, letter => letter.toUpperCase());
@@ -22,7 +24,7 @@ for (const [path, source] of Object.entries(sources)) {
     const tag = match[1];
     if (TAG_LAYERS[tag]) continue;
     const page = path.includes('/2-core/chart/') || path.endsWith('/ds-chart.ts') ? '2-core/chart' : `${home}/${tag === 'ds-view' ? 'page' : tag.slice(3)}`;
-    TAG_LAYERS[tag] = { layer, name: nameOf(tag), href: docs.has(page) ? `/${page}/` : undefined };
+    TAG_LAYERS[tag] = { layer, name: nameOf(tag), file: fileURLToPath(new URL(path, import.meta.url)), href: docs.has(page) ? `/${page}/` : undefined };
   }
 }
 

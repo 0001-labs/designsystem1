@@ -48,7 +48,7 @@ function textWeights(root: ParentNode) {
 }
 
 function windows(root: ParentNode) {
-  return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless]), ds-app-chrome:is([kind=macos], [kind=macos-compact], [kind=safari], [kind=chrome], [kind=edge], [kind=figma], [kind=codex], [kind=claude])')).flatMap(element => {
+  return Array.from(root.querySelectorAll<HTMLElement>('ds-window:not([frameless], [phone]), ds-app-chrome:is([kind=macos], [kind=macos-compact], [kind=safari], [kind=chrome], [kind=edge], [kind=figma], [kind=codex], [kind=claude])')).flatMap(element => {
     const frame = element.localName === 'ds-window' ? element : element.parentElement;
     if (frame !== element && frame?.childElementCount === 1) return [];
     const fitted = frame?.hasAttribute('data-fitted') && frame.shadowRoot?.querySelector('[part=frame]');
