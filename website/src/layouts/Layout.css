@@ -10,8 +10,8 @@ html:root {
 html, body { background: var(--ds-background); color: var(--ds-text-color); }
 .docs-reader {
   --docs-hairline: var(--ds-header-line, var(--ds-border-color, var(--ds-slate-light)));
-  --docs-nav-width: calc(10 * var(--ds-unit));
-  --docs-toc-width: calc(12 * var(--ds-unit));
+  --docs-nav-width: min(calc(var(--docs-nav-squares, 10) * var(--ds-unit)), max(calc(4 * var(--ds-unit)), round(down, calc(100vw - 10 * var(--ds-unit)), var(--ds-unit))));
+  --docs-toc-width: min(calc(var(--docs-toc-squares, 12) * var(--ds-unit)), max(calc(4 * var(--ds-unit)), round(down, calc(100vw - var(--docs-nav-width) - 10 * var(--ds-unit)), var(--ds-unit))));
   display: grid;
   grid-template-columns: var(--docs-nav-width) minmax(0, 1fr) auto;
   grid-template-rows: var(--docs-header-height) auto;
