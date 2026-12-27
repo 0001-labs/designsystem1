@@ -34,6 +34,11 @@
   height: auto;
 }
 
+:host([data-title]:not([stacked])) {
+  align-items: center;
+  height: auto;
+}
+
 :host([stacked]) {
   flex-direction: column;
   line-height: var(--ds-row-height);
@@ -84,7 +89,7 @@
   --ds-row-overhang: var(--ds-row-fill-overhang, calc(2px * var(--ds-sf)));
   inset:
     calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
-    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-overhang))
+    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-fill-overhang, calc(4px * var(--ds-sf))))
     calc(0px - var(--ds-row-overhang));
   border-radius: var(--ds-row-radius, var(--ds-row-fill-radius, calc(6px * var(--ds-sf))));
 }

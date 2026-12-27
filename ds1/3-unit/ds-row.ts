@@ -71,7 +71,10 @@ export class Row extends LitElement {
 
   protected readonly cuts = new CutFades(this, { targets: () => this.querySelectorAll(":scope > .ds-row__name"), text: true });
 
-  private measureNames = () => this.cuts.measure();
+  private arrange = () => {
+    this.toggleAttribute("data-title", Boolean(this.querySelector(':scope > :is([size="display"], [class*="text--display"])')));
+    this.cuts.measure();
+  };
 
   private get currentValue(): string | undefined {
     const value = this.current;
@@ -93,7 +96,7 @@ export class Row extends LitElement {
   }
 
   private renderContent() {
-    const content = html`<slot @slotchange=${this.measureNames}></slot>`;
+    const content = html`<slot @slotchange=${this.arrange}></slot>`;
     if (!this.href && !this.interactive) return content;
     const current = this.currentValue;
     const label = this.label || undefined;

@@ -42,6 +42,7 @@ const cases = extract(state => {
   if (document.body.dataset.toastFocus !== "true") failing.push("ds-toast must return focus on Escape and dismissal and keep hidden controls inert");
   const after = document.body.dataset.focusAfterDismiss;
   if (after !== "after-passing") failing.push(`closing ds-message#passing left focus on ${after || "nothing"}`);
+  if (document.body.dataset.sharedLines) failing.push(`words and controls stand on different lines: ${document.body.dataset.sharedLines}`);
   if (document.body.dataset.vetoed) failing.push(`ds-table#vetoed announced "${document.body.dataset.vetoed}" for a move the page refused`);
   if (document.body.dataset.moved !== "Row 1 moved to 2") failing.push(`ds-table#moved announced "${document.body.dataset.moved}" after a move`);
   if (document.body.dataset.sheet) failing.push(`ds-sheet#sheet: ${document.body.dataset.sheet}`);

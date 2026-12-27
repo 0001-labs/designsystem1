@@ -67,6 +67,11 @@
   <ds-tooltip text="Tip"><ds-button id="tipped" label="Hover me">Hover me</ds-button></ds-tooltip>
   <ds-table-of-contents id="contents"></ds-table-of-contents>
   <div id="native-tables"><table class="ds-table" id="native"><thead><tr><th>Name</th><th>Size</th></tr></thead><tbody><tr><td>One</td><td>1</td></tr></tbody></table></div>
+  <div id="shared-lines" style="width: 480px">
+    <ds-row><ds-text size="display" literal text="Products"></ds-text><ds-button primary>Add product</ds-button></ds-row>
+    <ds-row interactive current="page"><span>Products</span></ds-row>
+    <table class="ds-table" data-sheet data-fit style="--ds-table-columns: 4"><tbody><tr><th scope="row">Atlas</th><td><ds-switch><button type="button" role="switch" aria-checked="true" aria-label="Atlas is open"></button></ds-switch></td><td><ds-button secondary>Edit</ds-button></td><td><input class="ds-checkbox" type="checkbox" aria-label="Choose Atlas"></td></tr></tbody></table>
+  </div>
   <ds-table id="vetoed" sheet reorderable label="Vetoed"></ds-table>
   <ds-table id="moved" sheet reorderable label="Moved"></ds-table>
 </section>
@@ -82,7 +87,7 @@
 <ds-toast visible-toasts="1"></ds-toast>
 </main>
 <script type="module">
-  import { inspectInFrame, toast, watchTableColumns } from "/ds1.js";
+  import { inspectInFrame, inspectSharedLines, toast, watchTableColumns } from "/ds1.js";
   const filter = document.getElementById("filter");
   await filter.updateComplete;
   document.body.dataset.wasPressed = filter.shadowRoot.querySelector("button").getAttribute("aria-pressed");
@@ -253,6 +258,7 @@
   const widths = [320, 430, 768, 1024];
   const sizes = await inspectInFrame(document.body, new URL("/widths", location.href).href, widths);
   document.body.dataset.overflow = widths.filter((_, index) => sizes[index].findings.some(finding => finding.code === "page.window-width")).join(", ");
+  document.body.dataset.sharedLines = inspectSharedLines(document.getElementById("shared-lines")).map(finding => `${finding.element.localName}: ${finding.message}`).join(" ");
   document.body.dataset.ready = "";
 </script>
 </body>

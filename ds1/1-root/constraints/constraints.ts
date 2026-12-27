@@ -1,5 +1,6 @@
 import { measures } from '../measures';
 import { inspectTagLabels } from './tag-label';
+import { inspectSharedLines, sharedRows } from './shared-line';
 import { inspectStepLabels, stepRows } from './progress-steps';
 import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } from './fault-lines';
 import { labelledButtons, inspectButtonLabels } from './button-label';
@@ -216,6 +217,15 @@ export const constraints: Constraint[] = [
     measures: ['table', 'tables'],
     count: root => root.querySelectorAll('table, [role="table"], [data-ds-table]').length,
     inspect: tableType,
+  },
+  {
+    code: 'row.shared-line',
+    rule: "Words and controls in one row share a middle line. A control stays inside its table cell, and a row's fill leaves four pixels beside its words.",
+    why: 'Rows, cells and controls stand on the same sixteen pixels of their square. A 20px line height in a cell, or a button at the foot of a tall title, puts them on different lines.',
+    components: ['ds-row', 'ds-table', 'ds-switch'],
+    measures: ['row', 'rows'],
+    count: root => sharedRows(root).length,
+    inspect: inspectSharedLines,
   },
   {
     code: 'page.fault-lines',

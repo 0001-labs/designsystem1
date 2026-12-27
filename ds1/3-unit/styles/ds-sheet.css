@@ -121,7 +121,7 @@
   display: flex;
   justify-content: flex-end;
   width: calc((var(--depth) + 1) * var(--ds-table-row));
-  height: var(--ds-table-row);
+  height: var(--ds-type-lineheight-default);
 }
 .branch button {
   all: unset;
@@ -129,7 +129,7 @@
   align-items: flex-end;
   justify-content: center;
   width: var(--ds-table-row);
-  height: var(--ds-table-row);
+  height: var(--ds-type-lineheight-default);
   cursor: pointer;
 }
 .branch ds-icon { transition: transform var(--ds-time-quick) var(--ds-curve-move); }
@@ -161,7 +161,7 @@
 }
 .ds-table[data-sheet] .filters td { padding: 0; }
 .filters input {
-  padding: 0 var(--inset);
+  padding: calc(2px * var(--ds-sf, 1)) var(--inset) 0;
   text-align: inherit;
   cursor: text;
 }
@@ -174,7 +174,7 @@
   width: 0;
   height: var(--ds-table-row);
   margin: 0;
-  padding: 0 var(--inset);
+  padding: calc(2px * var(--ds-sf, 1)) var(--inset) 0;
   border: 0;
   border-radius: 0;
   outline: none;

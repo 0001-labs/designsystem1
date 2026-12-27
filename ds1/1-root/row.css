@@ -17,6 +17,11 @@
   min-height: var(--ds-row-height);
 }
 
+:where(.ds-row:has(> :is(.ds-text--display, [size="display"]))):not(tr) {
+  align-items: center;
+  height: auto;
+}
+
 :where(.ds-row--stacked):not(tr) {
   flex-direction: column;
   align-items: flex-start;
@@ -99,7 +104,7 @@ button.ds-row::after,
   --ds-row-overhang: var(--ds-row-fill-overhang, calc(2px * var(--ds-sf)));
   inset:
     calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
-    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-overhang))
+    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-fill-overhang, calc(4px * var(--ds-sf))))
     calc(0px - var(--ds-row-overhang));
   border-radius: var(--ds-row-radius, var(--ds-row-fill-radius, calc(6px * var(--ds-sf))));
 }
@@ -215,14 +220,14 @@ button.ds-row[aria-disabled="true"]:hover::after {
   pointer-events: none;
   --ds-row-overhang: var(--ds-row-fill-overhang, calc(2px * var(--ds-sf)));
   inset: calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
-    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-overhang))
+    calc(var(--ds-row-padding, calc(4px * var(--ds-sf))) - var(--ds-row-fill-overhang, calc(4px * var(--ds-sf))))
     calc(0px - var(--ds-row-overhang));
   border-radius: var(--ds-row-radius, var(--ds-row-fill-radius, calc(6px * var(--ds-sf))));
   background: var(--ds-row-fill-current, var(--ds-fill-hover));
 }
 .ds-row[data-open]:not([data-open="false"]):not(a, button, .ds-row--stacked, .ds-row--auto, :has(.ds-row__target))::after {
   inset: calc(var(--ds-row-height) - var(--ds-control-height) - var(--ds-row-overhang))
-    calc(0px - var(--ds-row-overhang))
+    calc(0px - var(--ds-row-fill-overhang, calc(4px * var(--ds-sf))))
     calc(0px - var(--ds-row-overhang));
 }
 .ds-row[data-open]:is(.ds-row--stacked, .ds-row--auto)::after { inset: 0; }
