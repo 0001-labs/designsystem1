@@ -16,7 +16,7 @@ const choice = (attributes: string, label: string, chosen: boolean, tooltip = ''
 export function builderMarkup(): string {
   const products = PRODUCTS.map((preset, index) => button(
     `data-product="${preset.key}" aria-pressed="${index === 0}"`,
-    `<span class="product-image">${drawingSvg(preset, 16, 'product-' + preset.key)}</span><span class="product-name">${escape(preset.name)}</span><span class="product-kind">${preset.key === 'fan' ? 'Original' : preset.key === 'design-system-1' ? 'Mosaic' : 'Concept'}</span>`,
+    `<span class="product-image">${drawingSvg(preset, 16, 'product-' + preset.key)}</span><span class="product-name">${escape(preset.name)}</span><span class="product-kind">${preset.key === 'fan' ? 'Original' : preset.key === 'packaging-mosaic' ? 'Mosaic' : 'Concept'}</span>`,
     `choice class="product"${index === 0 ? ' active' : ''}`,
   )).join('');
   const originals = FIGMA_ICONS.map(preset => button(
@@ -43,7 +43,7 @@ export function builderMarkup(): string {
       <div id="shelf" class="collection"></div>${note('Keep a few favourites in this browser.', 'shelf-note')}
     </aside>
     <section class="editor" aria-label="Icon editor">
-      <div class="editor-heading"><ds-input id="drawing-name" variant="plain" aria-label="Icon name" value="Design System 1" maxlength="80"></ds-input><span id="save-state" class="ds-text ds-text--small ds-text--muted">Saved locally</span></div>
+      <div class="editor-heading"><ds-input id="drawing-name" variant="plain" aria-label="Icon name" value="Packaging mosaic" maxlength="80"></ds-input><span id="save-state" class="ds-text ds-text--small ds-text--muted">Saved locally</span></div>
       <div class="toolbar" aria-label="Drawing tools">
         <ds-tabs role="group" id="tools" aria-label="Tool">${choice('data-tool="paint"', 'Paint', true, 'Paint · P')}${choice('data-tool="triangle"', 'Triangle', false, 'Triangle · T')}${choice('data-tool="erase"', 'Erase', false, 'Erase · E')}</ds-tabs>
         <ds-button split actions id="history" aria-label="History" data-tooltip="Undo ⌘Z · Redo ⇧⌘Z"></ds-button>

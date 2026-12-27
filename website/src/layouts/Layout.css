@@ -30,6 +30,7 @@ html, body { background: var(--ds-background); color: var(--ds-text-color); }
   background: var(--ds-background);
 }
 .site-brand { color: inherit; text-decoration: none; }
+.site-mark { display: block; inline-size: calc(2 * var(--ds-unit)); block-size: calc(2 * var(--ds-unit)); background: currentColor; mask: url(/icons/design-system-1.svg) center / contain no-repeat; }
 .docs-reader .site-brand { margin-inline-end: auto; }
 .docs-reader .main-pane { grid-column: 2; min-width: 0; }
 .docs-reader :where(h1, h2, h3, h4, h5, h6, [id]) { scroll-margin-top: var(--docs-header-height); }

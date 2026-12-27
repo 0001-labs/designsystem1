@@ -1,6 +1,6 @@
 import { blankIcon, cloneIcon, iconSvg, parseIcon, type GridIcon } from './gridIcon';
 import { FIGMA_ICONS } from './gridIconFigma';
-import packagingMosaic from './brands/design-system-1-mosaic.json';
+import packagingMosaic from './brands/packaging-mosaic.json';
 
 export type Drawing = { name: string; icon: GridIcon; radius: number; padding: number };
 export type Preset = Drawing & { key: string; description: string };
@@ -18,7 +18,7 @@ connected.cells = connected.cells.map((_, at) => Math.min(3, Math.floor(((at % 1
 block(connected, 3, 4, 6, 2, 4); block(connected, 3, 4, 2, 6, 4); block(connected, 3, 8, 5, 2, 4);
 block(connected, 7, 6, 6, 2, 4); block(connected, 11, 6, 2, 6, 4); block(connected, 7, 10, 6, 2, 4);
 export const PRODUCTS: Preset[] = [
-  { key: 'design-system-1', name: 'Design System 1', description: 'The square colour mosaic from the packaging.', icon: system, radius: 0, padding: 0 },
+  { key: 'packaging-mosaic', name: 'Packaging mosaic', description: 'The square colour mosaic from the packaging.', icon: system, radius: 0, padding: 0 },
   { key: 'connected', name: 'Connected forms', description: 'Two connected forms in citrus and mint.', icon: connected, radius: 3, padding: 0 },
   { key: 'rhythm', name: 'Rhythm', description: 'A repeated rhythm, with a deliberate variation.', icon: rhythm, radius: 2, padding: 0 },
   { key: 'branches', name: 'Branches', description: 'Two branches. A shared starting point.', icon: branches, radius: 2, padding: 0 },

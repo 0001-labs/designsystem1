@@ -32,7 +32,7 @@ Lit components, extensions, Swift and designsystem1.com. The library never impor
 - **Only what a site uses.** `ds1/vite.mjs` and `ds1/purge.mjs` cut the package to the names a site writes. List modules that act on load in `sideEffects`; `scripts/check-package-use.mjs` guards that and first-load sizes.
 - **Licensed artwork stays out of npm.** Studio fonts and VisKit bezel and status artwork are hosted at `https://designsystem1.com/ds1/licensed/v1/`; only the approved public example files ship in the docs.
 - **Live use.** On HTTPS, `1-root/live.ts` reports addresses, versions and components daily unless `<meta name="ds1-live" content="off">` is set. Releases generate `1-root/version.ts`.
-- **Generated files are never edited**: the Swift package's (`vp run native:tokens`), the palette CSS, and icons (`vp run icons:build`).
+- **Generated files are never edited**: the Swift package's (`vp run native:tokens`), the palette CSS, and icons (`vp run icons:build`, which draws the mark and favicons from [Visual](https://vi.0001.dev/asset/xozpaW)).
 
 ## Folders
 
