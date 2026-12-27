@@ -6,15 +6,15 @@ This Cloudflare Worker serves the owner's places and builds the public guide HTM
 
 ## Source
 
-- `app/`: the Lit app (no React): the public playground, the owner's editors, dash and icon builder.
+- `app/`: the Lit app (no React): the public playground, the owner's editors and icon builder.
 - `services/`: hosting and APIs. `/api/docs/` edits these docs in place (`doc-pages.ts`), and the `DesignSystemDocs` entrypoint serves the same API to other Workers; `DesignSystemGateway` serves System.
 - No backend of its own: no Convex project, no accounts.
 
 ## Rules
 
 - **The live base.** The owner edits DS1's tokens live at `/libraries/design-system-1/`; the Worker keeps the source and history in R2 (`base/state.json`, `base/source/{n}.css`, `services/src/base.ts`) and each save writes `ds1/base/v/{n}.css`, then `ds1/base/latest.css`, which DS1 consumers link after their own stylesheets. Only `:root` token values; anything that could carry rules, imports or addresses is refused. The sheet carries the palette colours it uses, since apps drop unused ones, and a colour outside the palette is refused. `vp run base:pull` writes the live values into `ds1/1-root` for the next release; `--dry-run` shows them. Constraint geometry inputs stay read-only.
-- **Owner-only places** (`dash.designsystem1.com`: Live, Architecture, Examples, Constraints; `icon.designsystem1.com`; on designsystem1.com `/architecture/`, the base editor and editing docs in place) take only the System owner session: `services/src/owner-site.ts` sends a page without it to `/auth/start`, which hands off to 0001.dev (clients `ds1`, `ds1-dash`, `ds1-icon` in `System/host/identity/handoff-clients.ts`), and refuses every API request without it. The docs site learns it from the `ds1-owner` marker cookie and `GET /api/owner`.
-- **Live use.** Pages report to `POST designsystem1.com/api/live` (`services/src/live.ts`); each page is an empty R2 object under `live/pages/<host><path>` whose metadata holds version, components and when it was first and last seen. Live compares them with npm releases and the product dependencies from System. A product with a `connect-src` policy must allow `https://designsystem1.com` before it takes 0.6.22 or later.
+- **Owner-only places** (`icon.designsystem1.com`; on designsystem1.com `/architecture/`, the base editor and editing docs in place) take only the System owner session: `services/src/owner-site.ts` sends a page without it to `/auth/start`, which hands off to 0001.dev (clients `ds1` and `ds1-icon` in `System/host/identity/handoff-clients.ts`), and refuses every API request without it. The docs site learns it from the `ds1-owner` marker cookie and `GET /api/owner`.
+- **Live use.** Pages report to `POST designsystem1.com/api/live` (`services/src/live.ts`); each page is an empty R2 object under `live/pages/<host><path>` whose metadata holds version, components and when it was first and last seen. `get_design_system_live` in `DesignSystemGateway` compares them with npm releases for System’s MCP and CLI. A product with a `connect-src` policy must allow `https://designsystem1.com` before it takes 0.6.22 or later.
 - **Published libraries stay served** at `/ds1/<id>/latest.css` and `/ds1/<id>/v/<n>.css` from R2; nothing writes new ones.
 - **Product names stay private.** Keep product names and versions in private storage. Architecture shows the measured report (`reports/architecture-report.json`, one document of blocks that `app/src/docs/architecture-report.ts` draws: layers, map, tables, file tree) and the written document. Fetch the live file into `.reports/` (ignored) before editing, then publish with `vp run architecture:report` or `vp run architecture:upload`.
 - **Constraint IDs are permanent** (`../shared/constraint-catalogue.ts`): never renumber or reuse one.
@@ -22,4 +22,4 @@ This Cloudflare Worker serves the owner's places and builds the public guide HTM
 
 ## Checks and deploy
 
-**Deploy immediately.** Run `vp run check`, `vp run build`, `vp run guides:prepare` and `vp run services:dryrun`. After scoped commits, `vp run deploy` requires clean source, rebuilds, checks each built guide before adding archived assets and verifies the dash. Verify the guide routes over HTTP.
+**Deploy immediately.** Run `vp run check`, `vp run build`, `vp run guides:prepare` and `vp run services:dryrun`. After scoped commits, `vp run deploy` requires clean source, rebuilds, checks each built guide before adding archived assets and verifies the app files. Verify the guide routes over HTTP.

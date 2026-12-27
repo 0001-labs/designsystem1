@@ -42,11 +42,3 @@ export const FOUNDATION_CONSTRAINTS = [
   { id: 'F004', tag: 'Rows', code: 'foundation.list', rule: 'Lists use one-square rows, icons in the first sixteen and words on the next square. Numbers align at the end; colour communicates state.', anchor: 'a-list-on-the-grid' },
   { id: 'F005', tag: 'Type metrics', code: 'foundation.face', rule: 'Correct added fonts at their font-face definition: match the baseline and capitals once, without per-component offsets.', anchor: 'a-face-you-add' },
 ];
-export type ExampleCheck = { code: string; width: number; theme: string; measured: number; status: 'pass' | 'fail' | 'review' | 'absent'; findings: { message: string; element: string; review: boolean }[] };
-export type ExampleResult = { id: string; checks: ExampleCheck[]; errors: string[]; preview?: string };
-export type ExampleReport = { schema: 1; generatedAt: string; revision: string; sourceDirty?: boolean; widths: number[]; themes: string[]; examples: ExampleResult[] };
-export function exampleScore(result: ExampleResult) {
-  const applicable = result.checks.filter(check => check.status !== 'absent');
-  return { passed: applicable.filter(check => check.status === 'pass').length, total: applicable.length,
-    failed: applicable.filter(check => check.status === 'fail').length, review: applicable.filter(check => check.status === 'review').length };
-}

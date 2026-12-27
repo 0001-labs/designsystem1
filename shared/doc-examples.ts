@@ -14,5 +14,5 @@ export const DOC_EXAMPLES = [
   ['workbench-multitrack', 'Workbench · Multitrack'],
   ['html-article', 'HTML · Article'], ['html-form', 'HTML · Form'],
   ['html-report', 'HTML · Report'], ['html-reference', 'HTML · Reference'],
-].map(([id, label]) => ({ id: id!, label: label!, defaultEnabled: id !== 'financial',
+].map(([id, label]) => ({ id: id!, label: label!, published: id !== 'financial',
   href: id!.startsWith('html-') ? `/examples/files/${id!.slice(5)}.html` : `/examples/layouts/${id}/` }));

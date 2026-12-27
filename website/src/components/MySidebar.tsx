@@ -15,6 +15,6 @@ export default function MySidebar(ctx: Ctx) {
   return <nav id="docs-navigation" aria-label="Documentation">
     <a class="compact-link" href="#_top">Back to page</a>
     {links(sidebar)}
-    <a href="https://dash.designsystem1.com/" data-owner-link hidden>Dash</a>
+    <a href="/architecture/" data-owner-link hidden>Architecture</a>
   </nav>;
 }

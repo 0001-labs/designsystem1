@@ -1,4 +1,3 @@
-import { dashSite, DASH_HOST, type FeedbackService } from "./dash-site";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { iconSite, ICON_HOST, ownerOnly, ownerPage, ownerSignIn, protect } from "./owner-site";
 import { filterDocExamples } from './doc-examples';
@@ -17,7 +16,6 @@ import { visualPicture } from '../../../../../System/parts/public-pages/visual-p
 
 export interface Env extends ReportsEnv, OwnerEnv {
   ASSETS: Fetcher;
-  FEEDBACK?: FeedbackService;
   ISSUE_REPORTS?: OwnerReports;
 }
 
@@ -39,7 +37,6 @@ export default {
     }
     if (url.hostname === "designsystem1.com" && url.pathname === "/sitemap.xml") return Response.redirect("https://designsystem1.com/sitemap-index.xml", 301);
     if (url.pathname === '/2-core/kbd/') return Response.redirect('https://designsystem1.com/extensions/applike/preview/?component=keyboard-shortcut', 302);
-    if (url.hostname === DASH_HOST) return dashSite(request, env);
     if (/^\/system-(?:data|previews)\//i.test(decodeURIComponent(url.pathname))) return new Response("Not found", { status: 404 });
     if (url.hostname === ICON_HOST) return iconSite(request, env);
     const ownerPath = /^\/(architecture|libraries\/design-system-1)(\/.*)?$/i.exec(decodeURIComponent(url.pathname));
@@ -154,7 +151,7 @@ export default {
       return reportPage(await env.ASSETS.fetch(new Request(url, request)), requestedPath);
     }
 
-    if (/^\/start-here\/examples(\/|$)/.test(url.pathname)) return filterDocExamples(response, env);
+    if (/^\/start-here\/examples(\/|$)/.test(url.pathname)) return filterDocExamples(response);
     if (url.hostname === 'designsystem1.com' && request.method === 'GET') return reportPage(await applyDocEdit(response, url.pathname, env), url.pathname);
     return reportPage(response, url.pathname);
   },

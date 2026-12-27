@@ -5,7 +5,7 @@
   "main": "./services/src/index.ts",
   "compatibility_date": "2026-07-24",
   "workers_dev": false,
-  "services": [{"binding":"OWNER_IDENTITY","service":"0001-system","entrypoint":"ConsistencyIdentity"}, {"binding":"FEEDBACK","service":"0001-system","entrypoint":"DesignSystemFeedback"}, {"binding":"ISSUE_REPORTS","service":"0001-system","entrypoint":"IssueReports","props":{"product":"ds1"}}],
+  "services": [{"binding":"OWNER_IDENTITY","service":"0001-system","entrypoint":"ConsistencyIdentity"}, {"binding":"ISSUE_REPORTS","service":"0001-system","entrypoint":"IssueReports","props":{"product":"ds1"}}],
   "observability": {
     "enabled": true
   },
@@ -24,7 +24,6 @@
   ],
   "routes": [
     { "pattern": "icon.designsystem1.com", "custom_domain": true },
-    { "pattern": "dash.designsystem1.com", "custom_domain": true },
     { "pattern": "play.designsystem1.com", "custom_domain": true },
     {
       "pattern": "designsystem1.com",

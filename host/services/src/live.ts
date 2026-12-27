@@ -1,14 +1,11 @@
-import type { FeedbackService } from './dash-site';
-
 const PREFIX = 'live/pages/';
 const PACKAGE = 'https://registry.npmjs.org/@0001-labs/design-system-1';
 const RELEASE = /^\d+\.\d+\.\d+$/;
 const TAG = /^[a-z][a-z0-9]*-[a-z0-9-]{1,40}$/;
 const PATH = /^\/[^\s?#]{0,199}$/;
 const open = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
-const reading = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', Vary: 'Cookie' };
 
-interface LivePage { origin: string; path: string; version: string; components: string[]; first: string; seen: string }
+interface LivePage { origin: string; path: string; version: string; components: string[]; seen: string }
 interface Report { version?: unknown; pages?: unknown }
 
 const local = (host: string) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || /\.(?:localhost|test)$/.test(host);
@@ -48,22 +45,30 @@ async function releases(): Promise<string[]> {
   } catch { return []; }
 }
 
-export async function listLive(request: Request, env: { LIBRARIES: R2Bucket; FEEDBACK?: FeedbackService }): Promise<Response> {
-  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { ...reading, Allow: 'GET' } });
+export async function readLive(libraries: R2Bucket) {
   const pages: LivePage[] = [];
   let cursor: string | undefined;
   do {
-    const listed = await env.LIBRARIES.list({ prefix: PREFIX, cursor, include: ['customMetadata'] } as R2ListOptions);
+    const listed = await libraries.list({ prefix: PREFIX, cursor, include: ['customMetadata'] } as R2ListOptions);
     for (const object of listed.objects) {
       const address = new URL(`https://${object.key.slice(PREFIX.length).replace(/#[^#]*$/, '')}`);
       const meta = object.customMetadata ?? {};
-      pages.push({ origin: address.origin, path: address.pathname, version: meta.version ?? '', components: meta.components?.split(',').filter(Boolean) ?? [], first: meta.first ?? '', seen: meta.seen ?? '' });
+      pages.push({ origin: address.origin, path: address.pathname, version: meta.version ?? '', components: meta.components?.split(',').filter(Boolean) ?? [], seen: meta.seen ?? '' });
     }
     cursor = listed.truncated ? listed.cursor : undefined;
   } while (cursor && pages.length < 5000);
   const latest = new Map<string, number>();
   for (const page of pages) latest.set(page.origin + page.path, Math.max(latest.get(page.origin + page.path) ?? 0, Date.parse(page.seen) || 0));
   const current = pages.filter(page => (Date.parse(page.seen) || 0) > latest.get(page.origin + page.path)! - 2 * 86_400_000);
-  const [versions, products] = await Promise.all([releases(), env.FEEDBACK?.products().catch(() => null)]);
-  return Response.json({ releases: versions, pages: current, products: products ?? null }, { headers: reading });
+  const versions = await releases();
+  const sites = [...new Set(current.map(page => page.origin))].sort().map(origin => {
+    const own = current.filter(page => page.origin === origin);
+    const running = [...new Set(own.map(page => page.version))].sort((a, b) => versions.indexOf(a) - versions.indexOf(b));
+    const oldest = versions.indexOf(running[0]!);
+    return {
+      origin, versions: running, behind: oldest < 0 ? null : versions.length - 1 - oldest, pages: new Set(own.map(page => page.path)).size,
+      components: [...new Set(own.flatMap(page => page.components))].sort(), seen: own.map(page => page.seen).sort().at(-1)!,
+    };
+  });
+  return { latest: versions.at(-1) ?? null, sites };
 }

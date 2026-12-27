@@ -14,8 +14,8 @@ export function connectSidebar(nav: HTMLElement) {
     nav.scrollTop += current.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 2;
   }
 
-  const dash = nav.querySelector<HTMLElement>('[data-owner-link]')!;
-  const showOwnerLink = () => { dash.hidden = !isOwner(); };
+  const ownerLink = nav.querySelector<HTMLElement>('[data-owner-link]')!;
+  const showOwnerLink = () => { ownerLink.hidden = !isOwner(); };
   window.addEventListener(OWNER_EVENT, showOwnerLink);
   showOwnerLink();
 }

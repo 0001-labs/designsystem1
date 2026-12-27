@@ -9,7 +9,7 @@ export const OWNER_COOKIE = '__Host-ds1_owner';
 export const PENDING_COOKIE = '__Host-ds1_pending';
 const SYSTEM = 'https://0001.dev';
 const CLIENTS: Record<string, string> = {
-  'https://designsystem1.com': 'ds1', 'https://dash.designsystem1.com': 'ds1-dash', 'https://icon.designsystem1.com': 'ds1-icon',
+  'https://designsystem1.com': 'ds1', 'https://icon.designsystem1.com': 'ds1-icon',
 };
 const PENDING_TTL = 600_000;
 const returnPath = (value: unknown) => typeof value === 'string' && /^\/(?![/\\])[A-Za-z0-9._~/-]{0,200}$/.test(value) && !value.includes('/..') ? value : undefined;

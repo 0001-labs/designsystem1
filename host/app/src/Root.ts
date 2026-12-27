@@ -1,6 +1,5 @@
 import { html, type TemplateResult } from "lit";
 import { until } from "lit/directives/until.js";
-import { DASH_HOST } from "../../../shared/dash";
 import { AppElement, defineElement } from "./lib/element";
 import { button, loading } from "./lib/ui";
 import { currentLocation } from "./router";
@@ -10,7 +9,6 @@ const splash = () => html`<div class="route-splash" data-testid="route-splash">$
 
 const screens = {
   "ds1-system-workbench": () => import("./SystemWorkbench"),
-  "ds1-dash": () => import("./screens/Dash"),
   "ds1-base-editor": () => import("./screens/BaseEditor"),
   "ds1-component-editor": () => import("./screens/ComponentEditor"),
   "ds1-icon-builder": () => import("./screens/iconBuilder/IconBuilder"),
@@ -73,7 +71,6 @@ defineElement("ds1-routes", AppRoutes);
 export class AppRoot extends AppElement {
   override render() {
     const { hostname } = window.location;
-    if (hostname === DASH_HOST) return screen("ds1-dash", html`<ds1-dash></ds1-dash>`);
     if (hostname === "icon.designsystem1.com") return screen("ds1-icon-builder", html`<ds1-icon-builder></ds1-icon-builder>`);
     return html`<ds1-shell .content=${html`<ds1-routes></ds1-routes>`}></ds1-shell>`;
   }
