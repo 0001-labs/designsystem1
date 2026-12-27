@@ -4,6 +4,9 @@ import type { IconName } from "./generated/ds-icon-map";
 import { icons as immediateIcons } from "./generated/icons-immediate";
 import { define } from "../1-root/define";
 import { sheet } from "../1-root/sheets";
+import { themeIconSvg } from "./icon-ink";
+
+export { themeIconSvg };
 
 const iconNameToSvgMap: Record<string, string> = { ...immediateIcons }
 
@@ -21,28 +24,6 @@ function loadMoreIcons(next: () => Promise<IconPack>): Promise<void> {
     provideIcons(pack.icons);
     more = pack.more;
   }).finally(() => { loading = undefined; }));
-}
-
-const INK = /(fill|stroke)=("|')(#1E1E1E|#2A2A2A|#000000|#000|black)\2/gi;
-const PAINT = /(?:fill|stroke)=("|')([^"']+)\1/gi;
-const NOT_A_COLOUR = /^(none|currentColor|white|#fff|#ffffff|url\(.*\))$/i;
-const INK_VALUE = /^(#1E1E1E|#2A2A2A|#000000|#000|black)$/i;
-
-const themed = new Map<string, string>();
-
-function hasOwnColours(svg: string): boolean {
-  for (const [, , value] of svg.matchAll(PAINT)) {
-    if (!NOT_A_COLOUR.test(value) && !INK_VALUE.test(value)) return true;
-  }
-  return false;
-}
-
-export function themeIconSvg(svg: string): string {
-  const known = themed.get(svg);
-  if (known !== undefined) return known;
-  const next = hasOwnColours(svg) ? svg : svg.replace(INK, '$1="currentColor"');
-  themed.set(svg, next);
-  return next;
 }
 
 const drawings = new Map<string, TemplateStringsArray>();

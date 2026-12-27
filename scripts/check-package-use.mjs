@@ -114,6 +114,14 @@ export async function checkPackageUse(consumer) {
   assert.match(mixed.css, /\.ds-cell/, 'A sheet from another package stays whole');
   assert.match(mixed.css, /--ds-apple-green:/, 'Colours the library picks by name stay');
 
+  const shared = await firstLoad(consumer, 'one library', {
+    body: '', 'main.js': "import 'editor';",
+    'node_modules/editor/package.json': '{ "name": "editor", "version": "1.0.0", "exports": { "design-system-1": "./shared.js", "import": "./alone.js" } }',
+    'node_modules/editor/shared.js': "document.title = 'shares the library';",
+    'node_modules/editor/alone.js': "document.title = 'brings its own';",
+  });
+  assert.match(shared.js, /shares the library/, 'A package that can share the library uses the copy the site installed');
+
   for (const [name, text, lost] of [
     ['unread class', `import '${LIBRARY}/ds1/1-root/controls.css';\ndocument.body.innerHTML = '<p class="ds-card">Hi</p>';`, /uses ds-card,/],
     ['unread token', "document.body.style.color = 'var(--ds-stealth)';", /uses --ds-stealth,/],

@@ -46,6 +46,8 @@ export default defineConfig({ plugins: [designSystem()] });
 
 It has no settings. Each build reads the project's files, finds the elements, classes, `data-ds-*` attributes, tokens and icons they name, and leaves the rest of the library out, styles included. Add or remove a component in the markup and the next build follows. Development stays as it is.
 
+A package built on the library can offer a version without its own copy, under the `design-system-1` export condition. The plugin picks that version, so the site loads each component once.
+
 - An element the files do not name still works when the whole library is imported: it loads, with its styles, when it first appears on a page. The same goes for an icon.
 - Names joined in code, such as `var(--ds-${name})` or `ds-button--${kind}`, keep everything they could become, as long as the start is written out.
 - Content kept outside the project, such as in a database, is not read. When it uses a `ds-*` class or a `--ds-*` token, write that name in any file of the project.

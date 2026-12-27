@@ -7,6 +7,8 @@ import { createPurge, namesInModule, usedNames } from './purge.mjs';
 const LIBRARY = '@0001-labs/design-system-1';
 const LARGEST_SOURCE = 10_000_000;
 const FEW_ICONS = 12_000;
+const SHARED = 'design-system-1';
+const CLIENT_CONDITIONS = ['module', 'browser', 'development|production'];
 const SHEET = /\.(?:css|less|pcss|postcss|sass|scss|styl|stylus)(?:$|\?)|[?&]lang\.(?:css|less|pcss|postcss|sass|scss|styl|stylus)\b/;
 const NOT_SOURCE = /\.(?:d\.[cm]?ts|map|lock|avif|gif|icns|ico|jpe?g|png|webp|[ot]tf|woff2?|m4a|mov|mp[34]|wav|webm|gz|pdf|wasm|zip)$|\.(?:spec|test)\.\w+$|(?:^|\/)(?:AGENTS|CHANGELOG|CLAUDE|README)\.md$/i;
 const READ_IN_SHEET = /\bcomposes\s*:[^;}]*|--(?:ds|one)-[\w-]+(?![\w-]|\s*:)/g;
@@ -212,6 +214,7 @@ async function readIcons(texts) {
 
 export default function designSystem() {
   let config;
+  let shortens = false;
   let texts;
   let names;
   let library;
@@ -223,11 +226,16 @@ export default function designSystem() {
   let after = 0;
   return {
     name: 'design-system-1',
-    apply: (user, { command }) => command === 'build' && !user.build?.watch,
+    configEnvironment(name, { consumer, resolve: { conditions } = {} }) {
+      if ((consumer ?? (name === 'client' ? 'client' : 'server')) !== 'client' || conditions?.includes(SHARED)) return;
+      return { resolve: { conditions: conditions?.length ? [SHARED] : [SHARED, ...CLIENT_CONDITIONS] } };
+    },
     configResolved(resolved) {
       config = resolved;
+      shortens = resolved.command === 'build' && !resolved.build.watch;
     },
     async buildStart() {
+      if (!shortens) return;
       const root = realpathSync(config.root);
       texts = readSources(root, resolve(root, config.build.outDir));
       dropped = new Set();
@@ -246,6 +254,7 @@ export default function designSystem() {
     transform: {
       filter: { id: [SHEET, /[\\/]dist[\\/]/] },
       handler(code, id) {
+        if (!shortens) return null;
         const file = plainId(id);
         const table = icons[slashed(id).slice(slashed(id).lastIndexOf('/') + 1)];
         if (table) return { code: table, map: null };
@@ -260,7 +269,7 @@ export default function designSystem() {
       },
     },
     buildEnd(error) {
-      if (error) return;
+      if (error || !shortens) return;
       const check = (file, text) => {
         const uses = usedNames();
         uses.add([text]);
