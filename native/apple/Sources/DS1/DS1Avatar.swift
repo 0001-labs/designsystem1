@@ -19,11 +19,12 @@ public struct DS1Avatar: View {
     let logo: Bool
     let pending: Bool
     let outlined: Bool
+    let contain: Bool
 
     public init(initial: String = "?", label: String? = nil, picture: Image? = nil, icon: DS1IconName? = nil, colour: Color? = nil, ink: Color? = nil,
-                size: DS1AvatarSize = .regular, square: Bool = false, logo: Bool = false, pending: Bool = false, outlined: Bool = false) {
+                size: DS1AvatarSize = .regular, square: Bool = false, logo: Bool = false, pending: Bool = false, outlined: Bool = false, contain: Bool = false) {
         self.initial = initial; self.label = label; self.picture = picture; self.icon = icon; self.colour = colour; self.ink = ink
-        self.size = size; self.square = square; self.logo = logo; self.pending = pending; self.outlined = outlined
+        self.size = size; self.square = square; self.logo = logo; self.pending = pending; self.outlined = outlined; self.contain = contain
     }
 
     public var body: some View {
@@ -33,7 +34,7 @@ public struct DS1Avatar: View {
         ZStack {
             shape.fill(pending ? DS1Color.fill.color : colour ?? DS1Color.fill.color)
             if let picture {
-                picture.resizable().scaledToFill().saturation(pending ? 0 : 1).opacity(pending ? 0.5 : 1)
+                picture.resizable().aspectRatio(contentMode: contain ? .fit : .fill).padding(contain ? scale(2) : 0).saturation(pending ? 0 : 1).opacity(pending ? 0.5 : 1)
             } else if let icon {
                 DS1Icon(icon, size: size == .large ? .large : .small).foregroundStyle(letters)
             } else {
@@ -41,7 +42,7 @@ public struct DS1Avatar: View {
                 let type = count > 1 ? min(size == .large ? 14 : 10, (size.points - 2) / CGFloat(count)) : size.initial
                 Text(DS1Font.attributed(initial, size: scale(type), tracking: 0)).foregroundStyle(letters).lineLimit(1)
             }
-            if outlined { shape.stroke(ink ?? letters, lineWidth: 1) }
+            if outlined { shape.stroke(letters, lineWidth: 2) }
         }
         .frame(width: box, height: box)
         .clipShape(shape)
