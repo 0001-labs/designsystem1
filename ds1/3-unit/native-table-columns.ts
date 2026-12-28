@@ -21,7 +21,10 @@ function headings(table: HTMLTableElement): HTMLTableCellElement[] {
   return result.every(cell => cell.colSpan === 1) ? result : [];
 }
 
-function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
+const words = (cell: HTMLTableCellElement) => cell.querySelector('button, a, [data-column-label]')?.textContent?.trim() || cell.textContent?.trim() || '';
+
+function bind(table: HTMLTableElement, cells: HTMLTableCellElement[], before?: { labels: string[]; widths: number[] }) {
+  const labels = cells.map(words);
   const ownViewport = !table.parentElement?.matches('[data-ds-table-viewport], .ds-table-scroll');
   const viewport = ownViewport ? document.createElement('div') : table.parentElement!;
   if (ownViewport) { table.before(viewport); viewport.append(table); }
@@ -36,6 +39,8 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
     if (!col) { col = document.createElement('col'); group!.append(col); added.push(col); }
     return col;
   });
+  const own = { layout: table.style.tableLayout, width: table.style.width, columns: columns.map(col => col.style.width) };
+  let sized = false;
   const handles: HTMLElement[] = [];
   const host: ReactiveControllerHost & Pick<HTMLElement, 'dispatchEvent'> = {
     addController() {}, removeController() {}, updateComplete: Promise.resolve(true),
@@ -52,6 +57,7 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
     scroller: () => viewport,
     headers: () => cells,
     apply: widths => {
+      sized = true;
       table.style.tableLayout = 'fixed';
       table.style.width = `${widths.reduce((sum, width) => sum + width, 0)}px`;
       columns.forEach((col, index) => { col.style.width = `${widths[index]}px`; });
@@ -59,19 +65,22 @@ function bind(table: HTMLTableElement, cells: HTMLTableCellElement[]) {
   });
   cells.forEach((cell, index) => {
     const fragment = document.createElement('div');
-    const label = cell.querySelector('button, a, [data-column-label]')?.textContent?.trim() || cell.textContent?.trim() || `Column ${index + 1}`;
+    const label = labels[index] || `Column ${index + 1}`;
     render(sizing.handle(index, label), fragment);
     const handle = fragment.querySelector<HTMLElement>('.ds-table-column-resize')!;
     handles.push(handle); cell.append(handle);
   });
+  if (before?.widths.length && before.labels.length === labels.length && before.labels.every((label, index) => label === labels[index])) sizing.widths = [...before.widths];
   sizing.hostUpdated();
   return {
-    cells, intact: () => handles.every((handle, index) => handle.parentElement === cells[index]), update: () => sizing.hostUpdated(),
+    cells, labels, widths: () => sizing.widths, intact: () => handles.every((handle, index) => handle.parentElement === cells[index]), update: () => sizing.hostUpdated(),
     disconnect() {
       sizing.hostDisconnected(); handles.forEach(handle => handle.remove());
       table.removeAttribute('data-ds-column-resize');
-      table.style.removeProperty('table-layout'); table.style.removeProperty('width');
-      columns.forEach(col => col.style.removeProperty('width'));
+      if (sized) {
+        table.style.tableLayout = own.layout; table.style.width = own.width;
+        columns.forEach((col, index) => { col.style.width = own.columns[index]!; });
+      }
       if (ownGroup) group!.remove(); else added.forEach(col => col.remove());
       if (ownViewport && !viewport.contains(table)) viewport.remove();
     },
@@ -92,7 +101,7 @@ export function watchTableColumns(root: ParentNode = document, selector = 'table
       const cells = headings(table), old = bound.get(table);
       if (old && old.intact() && old.cells.length === cells.length && old.cells.every((cell, index) => cell === cells[index])) { old.update(); continue; }
       old?.disconnect(); bound.delete(table);
-      if (cells.length) bound.set(table, bind(table, cells));
+      if (cells.length) bound.set(table, bind(table, cells, old && { labels: old.labels, widths: old.widths() }));
     }
   };
   const observer = new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(scan); });

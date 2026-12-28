@@ -59,6 +59,7 @@ A child with `slot="day-2026-10-14"` shows a shorter version of that day's summa
 | `name` | string | — | The form field's name. |
 | `placeholder` | string | "Choose a date" | A picker's words before a day is chosen. |
 | `length` | string | `medium` | How a picker writes a day. |
+| `single` | boolean | `false` | A person chooses one day, not a range. |
 | `time` | boolean | `false` | A picker chooses a time with each day (Time). |
 | `required` | boolean | `false` | A form needs a value; Clear is left out. |
 | `disabled` | boolean | `false` | A picker cannot be opened. |

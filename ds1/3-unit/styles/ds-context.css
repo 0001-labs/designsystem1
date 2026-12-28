@@ -19,6 +19,7 @@
 }
 
 ::slotted(ds-button) {
+  --ds-row-height: var(--ds-menu-row);
   --ds-button-height: var(--ds-menu-row) !important;
   --ds-button-padding: 0 calc(4px * var(--ds-sf)) !important;
   --ds-button-align: space-between !important;

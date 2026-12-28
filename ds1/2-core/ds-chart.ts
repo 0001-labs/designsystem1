@@ -45,6 +45,7 @@ export class ChartElement extends LitElement {
     super.connectedCallback();
     this.media = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
     this.media?.addEventListener("change", this.themeChanged);
+    window.addEventListener("theme-changed", this.themeChanged);
     void this.updateComplete.then(() => {
       if (!this.isConnected) return;
       this.initialize();
@@ -53,6 +54,7 @@ export class ChartElement extends LitElement {
   }
   disconnectedCallback(): void {
     this.media?.removeEventListener("change", this.themeChanged);
+    window.removeEventListener("theme-changed", this.themeChanged);
     super.disconnectedCallback();
   }
   protected initialize(): void {}

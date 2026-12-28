@@ -46,6 +46,7 @@ The value is ISO 8601, and the field writes it in the reader's language.
 | Attribute | What it does |
 | --- | --- |
 | `min`, `max` | The days a person may choose. |
+| `single` | One day only. The first press chooses it and closes the panel. |
 | `time` | A time with each day. |
 | `required` | The form needs a value, and Clear is left out. |
 | `placeholder` | The words before a day is chosen, “Choose a date” by default. |

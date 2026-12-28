@@ -32,6 +32,7 @@ import {
   type Day,
   type HeatLevel,
 } from "../1-root/calendar";
+import { openPickers } from "./open-menus";
 import { CalendarBase, readMonth, readRange, type CalendarChangeDetail } from "./calendar-base";
 import { provideIcons } from "../2-core/ds-icon";
 import chevronDownIcon from "../x-icon/chevron-down.svg?raw";
@@ -199,8 +200,6 @@ export function parseTypedDay(text: string): Day | null {
   const moment = Date.parse(trimmed);
   return Number.isFinite(moment) ? dayOf(new Date(moment)) : null;
 }
-
-const openPickers = new Set<Calendar>();
 
 export class Calendar extends CalendarBase {
   static formAssociated = true;
@@ -1578,6 +1577,7 @@ export class Calendar extends CalendarBase {
     this.place();
     if (month) void month.updateComplete.then(this.place);
     this.ownerDocument.addEventListener("pointerdown", this.onOutside, true);
+    this.ownerDocument.addEventListener("keydown", this.onEscape, true);
     this.ownerDocument.addEventListener("scroll", this.place, true);
     window.addEventListener("resize", this.place);
     window.visualViewport?.addEventListener("resize", this.place);
@@ -1594,6 +1594,7 @@ export class Calendar extends CalendarBase {
     const within = panel?.matches(":focus-within");
     if (panel?.hidePopover && panel.matches(":popover-open")) panel.hidePopover();
     this.ownerDocument.removeEventListener("pointerdown", this.onOutside, true);
+    this.ownerDocument.removeEventListener("keydown", this.onEscape, true);
     this.ownerDocument.removeEventListener("scroll", this.place, true);
     window.removeEventListener("resize", this.place);
     window.visualViewport?.removeEventListener("resize", this.place);
@@ -1661,12 +1662,13 @@ export class Calendar extends CalendarBase {
     }
   };
 
-  private onPanelKey = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && !event.defaultPrevented) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.open = false;
-    }
+  private onEscape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.defaultPrevented || isComposing(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const month = this.smallMonth;
+    if (month && month.level !== "days" && this.panel?.matches(":focus-within")) void month.levelDown(true);
+    else this.open = false;
   };
 
   private onPanelFocusOut = (event: FocusEvent) => {
@@ -1694,6 +1696,11 @@ export class Calendar extends CalendarBase {
     const first: CalendarEnd = { day: event.detail.start, time: start?.time || (this.time ? "09:00" : "") };
     if (!event.detail.end) {
       this.write(first, undefined);
+      return;
+    }
+    if (this.single) {
+      this.write(first, undefined);
+      if (!this.time) this.open = false;
       return;
     }
     const last: CalendarEnd = { day: event.detail.end, time: end?.time || (this.time ? "10:00" : "") };
@@ -1821,16 +1828,16 @@ export class Calendar extends CalendarBase {
         popover="manual"
         role="dialog"
         aria-label=${name}
-        @keydown=${this.onPanelKey}
         @focusout=${this.onPanelFocusOut}
       >
         <div class="fields">
           ${this.renderEnd("start", start, name)}
-          ${this.renderEnd("end", start ? end ?? start : undefined, name)}
+          ${this.single ? nothing : this.renderEnd("end", start ? end ?? start : undefined, name)}
         </div>
         <ds-calendar
           compact
           selectable
+          .single=${this.single}
           fixed
           outside-days
           .embedded=${true}
@@ -1842,11 +1849,13 @@ export class Calendar extends CalendarBase {
           @change=${this.picked}
         ></ds-calendar>
         <div class="options" part="options">
-          <div class="separator" aria-hidden="true"></div>
-          <div class="option" @click=${this.passPress}>
-            <span>${this.pickerWords(undefined, "Time")}</span>
-            <button class="ds-switch" type="button" role="switch" aria-label=${this.pickerWords(undefined, "Time")} aria-checked=${String(this.time)} @click=${this.setTime}></button>
-          </div>
+          ${this.single
+            ? nothing
+            : html`<div class="separator" aria-hidden="true"></div>
+                <div class="option" @click=${this.passPress}>
+                  <span>${this.pickerWords(undefined, "Time")}</span>
+                  <button class="ds-switch" type="button" role="switch" aria-label=${this.pickerWords(undefined, "Time")} aria-checked=${String(this.time)} @click=${this.setTime}></button>
+                </div>`}
           ${this.required
             ? nothing
             : html`<div class="separator" aria-hidden="true"></div>

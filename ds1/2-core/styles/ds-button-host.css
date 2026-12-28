@@ -50,8 +50,7 @@
   --ds-button-background: var(--ds-button-secondary-fill, var(--ds-button-background-color-secondary));
 }
 
-:host([control="host"][secondary]:hover:not([disabled])),
-:host([control="slotted"][secondary]:hover:not([disabled])) {
+:host(:is([control="host"], [control="slotted"])[secondary]:hover:not([disabled])) {
   --ds-button-background: var(--ds-fill-hover);
 }
 
@@ -131,6 +130,7 @@
   outline-offset: 1px !important;
 }
 
+:host([menu-item][control]) ::slotted(:focus-visible),
 :host([control="host"]:is([role="option"], [role^="menuitem"]):focus-visible) {
   outline: none !important;
 }
@@ -191,8 +191,7 @@
   --ds-button-color: var(--ds-danger-color, var(--ds-tuned-red));
 }
 
-:host([control="host"][danger][secondary]),
-:host([control="slotted"][danger][secondary]) {
+:host(:is([control="host"], [control="slotted"])[danger][secondary]) {
   --ds-button-color: var(--ds-danger-color-on-fill);
 }
 

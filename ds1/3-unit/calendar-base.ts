@@ -60,6 +60,7 @@ export abstract class CalendarBase extends LitElement {
     today: { type: String },
     weekStart: { type: String, attribute: "week-start" },
     selectable: { type: Boolean, reflect: true },
+    single: { type: Boolean, reflect: true },
     label: { type: String },
     literal: { type: Boolean, reflect: true },
     events: { attribute: false },
@@ -76,6 +77,7 @@ export abstract class CalendarBase extends LitElement {
   declare today: string | undefined;
   declare weekStart: string | undefined;
   declare selectable: boolean;
+  declare single: boolean;
   declare label: string | undefined;
   declare literal: boolean;
   declare events: CalendarEvent[];
@@ -92,6 +94,7 @@ export abstract class CalendarBase extends LitElement {
     followWords(this);
     this.value = "";
     this.selectable = false;
+    this.single = false;
     this.endPending = false;
     this.literal = false;
     this.events = [];
@@ -187,16 +190,16 @@ export abstract class CalendarBase extends LitElement {
     if (!this.dispatchEvent(pressed) || !this.selectable || !this.allowed(day)) return;
     const previous = this.value || "";
     const { start: first } = readRange(previous);
-    const ending = this.endPending && Boolean(first);
+    const ending = !this.single && this.endPending && Boolean(first);
     const value: string = !ending || day === first ? day : day < first ? `${day}/${first}` : `${first}/${day}`;
     this.focusDay = day;
-    this.endPending = !ending;
+    this.endPending = !this.single && !ending;
     this.hoverDay = undefined;
     this.pressedValue = value;
     if (value === previous && !ending) return;
     this.value = value;
     const { start, end } = readRange(value);
-    this.dispatchEvent(new CustomEvent<CalendarChangeDetail>("change", { bubbles: true, composed: true, detail: { value, previous, start, end: ending ? end || start : "" } }));
+    this.dispatchEvent(new CustomEvent<CalendarChangeDetail>("change", { bubbles: true, composed: true, detail: { value, previous, start, end: ending || this.single ? end || start : "" } }));
   }
 
   protected pressEvent(event: CalendarEvent, day: Day) {

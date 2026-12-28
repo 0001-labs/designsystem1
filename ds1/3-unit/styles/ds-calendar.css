@@ -447,8 +447,8 @@
   inset: auto;
   box-sizing: border-box;
   margin: 0;
-  padding: 0;
-  border: 0;
+  padding: calc(var(--ds-unit) / 2 - 1px);
+  border: 1px solid var(--ds-border-color);
   border-radius: var(--ds-radius-card);
   background: var(--ds-paper);
   color: var(--ds-text-color);
