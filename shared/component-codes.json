@@ -125,15 +125,6 @@
     "id1": "coBfCN"
   },
   {
-    "id": "component:/extensions/applike/gap/",
-    "code": "GAP",
-    "label": "Gap",
-    "kind": "component",
-    "summary": "Design system 1 2-core.",
-    "url": "https://designsystem1.com/extensions/applike/gap/",
-    "id1": "coItvU"
-  },
-  {
     "id": "component:/2-core/icon/",
     "code": "ICON",
     "label": "Icon",
@@ -312,15 +303,6 @@
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/table-of-contents/",
     "id1": "coqLOa"
-  },
-  {
-    "id": "component:/extensions/applike/container/",
-    "code": "CONT",
-    "label": "Container",
-    "kind": "component",
-    "summary": "Design system 1 4-page.",
-    "url": "https://designsystem1.com/extensions/applike/container/",
-    "id1": "coSSCq"
   },
   {
     "id": "component:/4-page/footer/",
@@ -534,15 +516,6 @@
     "url": "https://designsystem1.com/2-core/swatch/",
     "columnId": "swatch",
     "id1": "coSeAG"
-  },
-  {
-    "id": "component:ds-token",
-    "label": "Token",
-    "code": "TOKN",
-    "kind": "component",
-    "url": "https://designsystem1.com/extensions/applike/token-field/#one-token",
-    "columnId": "token",
-    "id1": "coNMkG"
   },
   {
     "id": "component:ds-avatar-group",

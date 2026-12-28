@@ -48,8 +48,8 @@ for (const [path, source] of sources) {
 problems.push(...recordHealth(directory, [...componentsByKey.keys()].filter(key => claims.has(key)).map(key => ({ key, code: claims.get(key)!, namespace: NS, pattern }))));
 
 const codesFile = 'shared/component-codes.json';
-const catalogue = JSON.parse(read(codesFile)) as { id: string; id1: string; label: string; url: string }[];
 const guides = new Map(COMPONENTS.filter(hasOwnGuide).map(record => [claims.get(isElement(record.tag) ? keyOfTag(record.tag) : pageKey(record.href)), record]));
+const catalogue = (JSON.parse(read(codesFile)) as { id: string; id1: string; label: string; url: string }[]).filter(entry => guides.has(entry.id1) || !entry.url.includes('/extensions/applike/'));
 for (const entry of catalogue) {
   const guide = guides.get(entry.id1);
   if (guide) Object.assign(entry, { label: guide.name, url: `https://designsystem1.com${guide.href}` });
