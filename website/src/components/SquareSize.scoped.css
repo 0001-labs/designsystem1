@@ -1,0 +1,1 @@
+  div { min-height: calc(20px * var(--ds-sf, 1)); }
