@@ -56,7 +56,6 @@ document.querySelectorAll('[data-category]').forEach(button=>button.addEventList
 .planner-week { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--ds-unit); }
 .planner-item { display:flex; align-items:flex-start; gap:calc(var(--ds-unit) / 2); min-width:0; cursor:pointer; }
 .planner-item > div { flex:1; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; }
-.planner-item ds-text { overflow-wrap:anywhere; }
 @container (width < 60lh) {
  .planner-week { grid-template-columns:minmax(0,1fr); gap:calc(2 * var(--ds-unit)); }
  .planner-day { grid-template-columns:calc(8 * var(--ds-unit)) minmax(0,1fr); }

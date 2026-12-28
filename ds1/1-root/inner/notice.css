@@ -63,7 +63,6 @@
 .ds-notice__text {
   font: inherit;
   letter-spacing: inherit;
-  overflow-wrap: anywhere;
 }
 
 .ds-notice__title {

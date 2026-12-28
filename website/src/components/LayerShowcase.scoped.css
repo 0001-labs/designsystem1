@@ -29,7 +29,7 @@
   .directory { --directory-type:calc(6 * var(--u)); --layer-color:var(--layer-accent); margin-block:calc(2 * var(--u)); font-family:var(--ds-typeface-regular); container-type:inline-size; }
   .directory h2 { font-size:var(--ds-type-size-default,14px); margin:0 0 var(--u); border:0; }
   @media(max-width:1100px) { .directory { --directory-type:calc(4 * var(--u)); } }
-  @media(max-width:680px) { .directory { --directory-type:calc(3 * var(--u)); } }
+  @media(max-width:680px) { .directory { --directory-type:calc(2 * var(--u)); } }
 
   /* Root */
   .swatches { display:flex; }

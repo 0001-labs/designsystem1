@@ -334,7 +334,6 @@
   max-block-size: calc(var(--ds-calendar-lines, 2) * var(--ds-unit));
   overflow: hidden;
   line-height: var(--ds-unit);
-  overflow-wrap: anywhere;
 }
 .events {
   display: flex;

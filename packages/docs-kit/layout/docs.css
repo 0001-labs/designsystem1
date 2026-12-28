@@ -41,7 +41,6 @@
   .markdown-content :not(a, strong, em, del, span, input, code, br) + :not(a, strong, em, del, span, input, code, br, :where(.not-content *, [data-ds-not-text] *)) { margin-top: var(--docs-content-gap-y); }
   .markdown-content :not(h1, h2, h3, h4, h5, h6, .heading-wrapper) + :is(h1, h2, h3, h4, h5, h6, .heading-wrapper):not(:where(.not-content *, [data-ds-not-text] *)) { margin-top: calc(2 * var(--ds-unit)); }
   .markdown-content li + li:not(:where(.not-content *)), .markdown-content dt + :is(dt, dd):not(:where(.not-content *)), .markdown-content dd + dd:not(:where(.not-content *)) { margin-top: 0; }
-  .markdown-content li:not(:where(.not-content *)) { overflow-wrap: anywhere; }
   .markdown-content dt:not(:where(.not-content *)) { font-weight: 700; }
   .markdown-content dd:not(:where(.not-content *)) { padding-inline-start: 1rem; }
   .markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) { color: var(--docs-color-heading); line-height: var(--docs-line-height-headings); font-weight: 600; }
@@ -95,7 +94,7 @@
 
   .docs-footer { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
   .pagination-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
-  .pagination-links a { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 1rem; border: 1px solid var(--docs-hairline); color: var(--docs-color-text); text-decoration: none; overflow-wrap: anywhere; }
+  .pagination-links a { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 1rem; border: 1px solid var(--docs-hairline); color: var(--docs-color-text); text-decoration: none; }
   .pagination-links a[rel="next"] { justify-content: end; text-align: end; flex-direction: row-reverse; }
   .pagination-arrow { flex-shrink: 0; width: 1.5rem; height: 1.5rem; }
   .pagination-links .link-title { color: var(--docs-color-heading); font-size: 1.25em; line-height: var(--docs-line-height-headings); }

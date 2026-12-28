@@ -136,6 +136,7 @@ export function emailFrame(options: EmailFrameOptions, body: string): string {
 <html lang="${escapeHtml(language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${escapeHtml(title)}</title>
 <style>
 ${plain ? `@media screen and (max-width:700px) {.ds-email-page {width:100% !important;max-width:480px !important;}.ds-email-outer {padding:40px 20px !important;}}` : responsiveStyles(line)}
+.ds-email-type a {overflow-wrap:anywhere;word-break:break-word;}
 ${colours ? ':root {color-scheme:light dark;supported-color-schemes:light dark;}' : plain ? `@media (prefers-color-scheme:dark) {.ds-email-paper {background-color:#171717 !important;}.ds-email-type {color:#eeeeee !important;}}` : darkStyles}
 ${brandStyles}
 </style>
@@ -158,7 +159,7 @@ ${body}
 
 export function emailRow(html: string, gap: 0 | 20 | 40 = 20, colours?: EmailColours): string {
   const gapClass = gap === 40 ? ' ds-email-gap-two' : gap === 20 ? ' ds-email-gap-one' : ''
-  return `<tr><td class="ds-email-type${gapClass}" style="padding:${gap}px 0 0;${typeIn(colours?.ink ?? ink)};overflow-wrap:anywhere;word-break:break-word">${gridText(html)}</td></tr>`
+  return `<tr><td class="ds-email-type${gapClass}" style="padding:${gap}px 0 0;${typeIn(colours?.ink ?? ink)}">${gridText(html)}</td></tr>`
 }
 
 export function emailAction(label: string, href: string, colours?: EmailColours): string {

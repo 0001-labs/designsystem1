@@ -31,7 +31,7 @@ export const socialStyles = css`
   .social-scroll { flex:1; min-height:0; overflow:hidden; }
   .social-avatar { flex:none; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:var(--social-avatar); color:var(--social-ink); font-weight:600; }
   .social-avatar img { width:100%; height:100%; object-fit:cover; }
-  .social-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .social-text { margin:0; white-space:pre-wrap; }
   .social-text a { color:var(--social-link); text-decoration:none; }
   .social-quiet { color:var(--social-quiet); }
   .linkedin { --social-line:#e8e8e8; --social-quiet:#666; --social-link:#0a66c2; --social-avatar:#e9e5df; --social-field:#f4f2ee; background:#fff; color:#191919; }

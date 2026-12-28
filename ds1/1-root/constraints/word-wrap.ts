@@ -1,9 +1,13 @@
 import type { Finding } from './constraints';
 
-const selector = 'h1,h2,h3,h4,h5,h6,th,[role="heading"],[role="columnheader"],[role="rowheader"],ds-text[size="heading"],ds-text[size="display"],.ds-text--heading,.ds-text--display';
+const NOT_PROSE = 'script,style,template,noscript,svg,math,pre,code,kbd,samp,textarea,select';
+const LETTERS = '\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\p{Script=Arabic}\\p{Script=Hebrew}\\p{M}\\p{Nd}\\u00ad';
+const WORD = new RegExp(`[${LETTERS}]+(?:['’][${LETTERS}]+)*`, 'gu');
+const ADDRESS = /(?:[a-z][a-z\d+.-]*:\/\/|www\.)\S+|(?:[\p{L}\p{N}._%+-]+@)?(?:[\p{L}\p{N}-]+\.)+[a-z]{2,}(?![\p{L}\p{N}])(?:[/?#:]\S*)?/gu;
+
+type TextRun = { element: Element; text: string; parts: { node: Text; start: number }[] };
+
 const styleOf = (element: Element) => element.ownerDocument.defaultView!.getComputedStyle(element);
-const parentOf = (node: Node): Element | null => (node as Element).assignedSlot
-  ?? node.parentElement ?? ((node.getRootNode() as ShadowRoot).host || null);
 
 export function composedChildren(node: Node): Node[] {
   if (node.nodeType === 1) {
@@ -17,91 +21,81 @@ export function composedChildren(node: Node): Node[] {
   return Array.from(node.childNodes);
 }
 
-export function wordHeaders(root: ParentNode): Element[] {
-  const headers: Element[] = [];
-  function visit(node: Node, inHeader = false) {
-    if (node.nodeType === 1) {
-      const element = node as Element;
-      const style = styleOf(element);
-      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return;
-      if (element.matches(selector) && !inHeader) {
-        headers.push(element);
-        inHeader = true;
-      }
+function clippedAway(element: Element, style: CSSStyleDeclaration) {
+  if (!/hidden|clip/.test(`${style.overflowX} ${style.overflowY}`)) return false;
+  const box = element.getBoundingClientRect();
+  return box.width <= 1 || box.height <= 1;
+}
+
+export function textRuns(root: ParentNode): TextRun[] {
+  const runs: TextRun[] = [];
+  let run: TextRun | undefined;
+  function end() {
+    if (run && run.text.search(WORD) >= 0) runs.push(run);
+    run = undefined;
+  }
+  function visit(node: Node, block: Element) {
+    if (node.nodeType === 3) {
+      run ??= { element: block, text: '', parts: [] };
+      run.parts.push({ node: node as Text, start: run.text.length });
+      run.text += node.nodeValue ?? '';
+      return;
     }
-    for (const child of composedChildren(node)) visit(child, inHeader);
+    if (node.nodeType !== 1) {
+      for (const child of composedChildren(node)) visit(child, block);
+      return;
+    }
+    const element = node as Element;
+    if (element.matches(NOT_PROSE) || element.localName === 'br') { end(); return; }
+    const style = styleOf(element);
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return;
+    const inline = style.display === 'inline' || style.display === 'contents';
+    if (!inline) {
+      end();
+      if (clippedAway(element, style)) return;
+    }
+    for (const child of composedChildren(element)) visit(child, inline ? block : element);
+    if (!inline) end();
   }
-  visit(root as Node);
-  return headers;
+  visit(root as Node, (root as Document).documentElement ?? (root as Element));
+  end();
+  return runs;
 }
 
-function languageOf(element: Element): string {
-  for (let current: Element | null = element; current; current = parentOf(current)) {
-    if (current.hasAttribute('lang')) return current.getAttribute('lang') ?? '';
-  }
-  return '';
+function sameLine(a: DOMRect, b: DOMRect, vertical: boolean): boolean {
+  const shared = vertical ? Math.min(a.right, b.right) - Math.max(a.left, b.left) : Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return shared > Math.min(vertical ? a.width : a.height, vertical ? b.width : b.height) / 2;
 }
 
-type Letter = { node: Text; offset: number; element: Element };
+function crossesLines({ element, parts }: TextRun, start: number, end: number): boolean {
+  const vertical = styleOf(element).writingMode.startsWith('vertical');
+  let previous: DOMRect | undefined;
+  for (const { node, start: offset } of parts) {
+    const from = Math.max(start - offset, 0);
+    const to = Math.min(end - offset, node.length);
+    if (from >= to) continue;
+    const range = node.ownerDocument.createRange();
+    range.setStart(node, from);
+    range.setEnd(node, to);
+    for (const box of Array.from(range.getClientRects())) {
+      if (!box.width || !box.height) continue;
+      if (previous && !sameLine(previous, box, vertical)) return true;
+      previous = box;
+    }
+  }
+  return false;
+}
+
+export function proseWords(text: string): { word: string; start: number }[] {
+  const addresses = Array.from(text.matchAll(ADDRESS), match => [match.index, match.index + match[0].length] as const);
+  return Array.from(text.matchAll(WORD), match => ({ word: match[0], start: match.index }))
+    .filter(({ start }) => !addresses.some(([from, to]) => start >= from && start < to));
+}
 
 export function inspectWordWrap(root: ParentNode): Finding[] {
-  const findings: Finding[] = [];
-  for (const header of wordHeaders(root)) {
-    let text = '';
-    const letters: Letter[] = [];
-    function collect(node: Node) {
-      if (node.nodeType === 3) {
-        const element = parentOf(node);
-        if (!element) return;
-        for (let offset = 0; offset < (node.nodeValue?.length ?? 0); offset++) {
-          text += node.nodeValue![offset];
-          letters.push({ node: node as Text, offset, element });
-        }
-      } else {
-        if (node.nodeType === 1) {
-          const style = styleOf(node as Element);
-          if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return;
-        }
-        for (const child of composedChildren(node)) collect(child);
-      }
-    }
-    collect(header);
-    const words = text.matchAll(/[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Arabic}\p{Script=Hebrew}\p{M}\u00ad]+/gu);
-    for (const match of words) {
-      const word = match[0];
-      const start = match.index!;
-      let previous: { box: DOMRect; letter: Letter; index: number } | undefined;
-      let broken = false;
-      for (let index = start; index < start + word.length; index++) {
-        if (text[index] === '\u00ad') continue;
-        const letter = letters[index]!;
-        const range = header.ownerDocument.createRange();
-        range.setStart(letter.node, letter.offset);
-        range.setEnd(letter.node, letter.offset + 1);
-        const box = Array.from(range.getClientRects()).filter(rect => rect.width > 0 && rect.height > 0).pop();
-        if (!box) continue;
-        const style = styleOf(letter.element);
-        const vertical = style.writingMode.startsWith('vertical');
-        const overlap = previous && (vertical
-          ? Math.min(box.right, previous.box.right) - Math.max(box.left, previous.box.left)
-          : Math.min(box.bottom, previous.box.bottom) - Math.max(box.top, previous.box.top));
-        if (previous && overlap! <= 1) {
-          const previousStyle = styleOf(previous.letter.element);
-          const hyphens = style.hyphens || style.getPropertyValue('-webkit-hyphens');
-          const manual = text.slice(previous.index + 1, index).includes('\u00ad') && hyphens !== 'none';
-          const automatic = hyphens === 'auto' && languageOf(letter.element) !== ''
-            && letter.node === previous.letter.node
-            && [style, previousStyle].every(s => !['break-all', 'break-word'].includes(s.wordBreak)
-              && !['anywhere', 'break-word'].includes(s.overflowWrap));
-          if (!manual && !automatic) { broken = true; break; }
-        }
-        previous = { box, letter, index };
-      }
-      if (broken) {
-        findings.push({ element: header, message: `“${word.replace(/\u00ad/g, '')}” breaks inside a word without a typesetting hyphen; give the header room, wrap between words, or hyphenate a long word at a valid language-specific point.` });
-        break;
-      }
-    }
-  }
-  return findings;
+  return textRuns(root).flatMap(run => {
+    if (!crossesLines(run, 0, run.text.length)) return [];
+    const broken = proseWords(run.text).find(({ word, start }) => crossesLines(run, start, start + word.length));
+    return broken ? [{ element: run.element, message: `“${broken.word.replace(/\u00ad/g, '')}” breaks inside the word; give the text room, use a smaller size, or wrap between words with overflow-wrap: normal.` }] : [];
+  });
 }

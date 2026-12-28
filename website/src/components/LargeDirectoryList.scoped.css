@@ -11,6 +11,5 @@
     letter-spacing: -0.035em;
     line-height: var(--directory-type);
     text-decoration: none;
-    overflow-wrap: anywhere;
   }
   .large-directory li a:hover { background: var(--layer-color); color: var(--ds-black, #1e1e1e); }

@@ -67,7 +67,6 @@ html, body { background: var(--ds-background); color: var(--ds-text-color); }
   color: inherit;
   cursor: pointer;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 #docs-navigation summary::-webkit-details-marker { display: none; }
 #docs-navigation summary svg { flex: none; width: calc(14px * var(--ds-sf)); height: calc(14px * var(--ds-sf)); margin-inline: 5px; color: var(--ds-text-color-muted); }
@@ -83,7 +82,6 @@ html, body { background: var(--ds-background); color: var(--ds-text-color); }
   padding-block-start: calc(4px * var(--ds-sf));
   color: var(--ds-text-color-muted);
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 .docs-toc [data-depth]:not([data-depth="0"]) { margin-inline-start: var(--ds-unit); }
 .docs-toc a:hover { color: var(--ds-text-color); text-decoration: underline; }

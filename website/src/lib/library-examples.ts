@@ -165,7 +165,7 @@ render();`,
     html: `${part.templateStyle}<style>
 .trail-name { width:calc(12 * var(--ds-unit)); max-width:100%; }
 .trail-answer { display:flex; align-items:flex-start; gap:calc(var(--ds-unit) / 2); min-width:0; }
-.trail-answer > ds-text { min-width:0; overflow-wrap:anywhere; }
+.trail-answer > ds-text { min-width:0; }
 .trail-answer > ds-button { flex:none; }
 @container (width < 17lh) { #heat { --ds-calendar-day:calc(1.5 * var(--ds-unit)); --ds-calendar-mark:calc(1.25 * var(--ds-unit)); } }
 @container (width >= 40lh) { .trail-total { --ds-typeface-regular:var(--ds-typeface-compressed); --ds-display-text-size:100px; line-height:calc(5 * var(--ds-unit)); } }

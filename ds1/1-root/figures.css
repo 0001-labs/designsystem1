@@ -36,7 +36,7 @@
   align-items: flex-start;
   min-height: var(--ds-unit);
   color: var(--ds-text-color-muted);
-  overflow-wrap: var(--ds-stat-text-overflow-wrap, anywhere);
+  overflow-wrap: var(--ds-stat-text-overflow-wrap, normal);
 }
 
 .ds-stat__icon {

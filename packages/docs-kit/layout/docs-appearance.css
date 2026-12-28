@@ -230,18 +230,8 @@ body.sidebar-open {
 
 .markdown-content :is(th, td) {
   border: 0;
-  overflow-wrap: anywhere;
 }
-.markdown-content th {
-  word-break: normal;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
-.markdown-content :is(h1, h2, h3, h4, h5, h6, th) code {
-  word-break: normal;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
+.markdown-content :is(td, li) code { overflow-wrap: anywhere; }
 
 .markdown-content .topic-table a { text-decoration: none; }
 

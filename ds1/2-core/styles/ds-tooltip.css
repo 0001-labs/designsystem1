@@ -30,7 +30,6 @@
   letter-spacing: var(--ds-type-letterspacing-default, 0);
   text-align: center;
   white-space: normal;
-  overflow-wrap: anywhere;
   pointer-events: none;
 }
 

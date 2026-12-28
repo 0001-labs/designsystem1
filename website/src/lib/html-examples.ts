@@ -34,7 +34,7 @@ export const HTML_EXAMPLES = [
 <ds-button control="slotted" primary><button type="submit">Write the invitation</button></ds-button>
 <ds-button control="slotted" secondary><button type="reset">Clear</button></ds-button>
 </div>
-<output id="invitation" style="display:block; min-height:calc(4 * var(--ds-unit)); overflow-wrap:anywhere"></output>
+<output id="invitation" style="display:block; min-height:calc(4 * var(--ds-unit))"></output>
 </form>`), script: `const form = document.querySelector('#group');
 form.addEventListener('submit', event => {
   event.preventDefault();

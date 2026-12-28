@@ -247,7 +247,7 @@ document.querySelector('#ticket-get').addEventListener('click', () => { document
     html: `${siteStyle}<style>
 .relay-command { --ds-display-text-size:30px; }
 .relay-steps { gap:calc(4 * var(--ds-unit)); }
-.relay-session { margin:0; font:inherit; line-height:var(--ds-unit); white-space:pre-wrap; overflow-wrap:anywhere; }
+pre.relay-session { margin:0; font:inherit; line-height:var(--ds-unit); white-space:pre-wrap; overflow-wrap:anywhere; }
 .relay-change { display:grid; grid-template-columns:calc(4 * var(--ds-unit)) minmax(0,1fr); gap:var(--ds-unit); }
 </style><ds-page id="top" layout="column" measure="56" data-ds-surface>
 ${header('Relay', relayLinks)}

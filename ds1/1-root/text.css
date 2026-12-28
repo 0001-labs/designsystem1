@@ -25,10 +25,6 @@ body {
   margin: 0;
 }
 
-[data-ds-text] {
-  overflow-wrap: break-word;
-}
-
 .ds-text--small {
   font-size: var(--ds-type-size-small);
 }
@@ -160,6 +156,10 @@ body {
   font-size: calc(var(--ds-code-text-size, 13px) * var(--ds-sf, 1));
   line-height: var(--ds-unit);
   letter-spacing: 0;
+}
+
+[data-ds-text] :where(:not(pre) > code, kbd, samp):not(:where([data-ds-not-text] *, :is(h1, h2, h3, h4, h5, h6, th) *)) {
+  overflow-wrap: anywhere;
 }
 
 [data-ds-text] :where(:not(pre) > code, kbd, samp):not(:where([data-ds-not-text] *)) {

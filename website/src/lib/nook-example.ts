@@ -20,7 +20,7 @@ const composition = `<style>
 .nook-views > [data-off] { visibility:hidden; }
 .nook-line { display:grid; grid-template-columns:minmax(0,1fr) calc(3 * var(--ds-unit)) calc(3 * var(--ds-unit)); gap:var(--ds-unit); align-items:start; }
 .nook-task { display:grid; grid-template-columns:var(--ds-unit) minmax(0,1fr); gap:calc(var(--ds-unit) / 2); align-items:start; cursor:pointer; }
-.nook-file { margin:0; font-family:var(--ds-typeface-mono); font-size:var(--ds-type-size-default); line-height:var(--ds-unit); white-space:pre-wrap; overflow-wrap:anywhere; }
+pre.nook-file { margin:0; font-family:var(--ds-typeface-mono); font-size:var(--ds-type-size-default); line-height:var(--ds-unit); white-space:pre-wrap; overflow-wrap:anywhere; }
 .nook-footer { padding-block-start:calc(5 * var(--ds-unit)); }
 @container (width < 30lh) {
  .nook-line { grid-template-columns:auto minmax(0,1fr); row-gap:0; padding-inline-start:calc(1.5 * var(--ds-unit)); }

@@ -58,7 +58,7 @@
     min-height: 0;
   }
   .cr-log li:first-child { margin-top: auto; }
-  .cr-log li { flex: none; min-height: var(--u); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cr-log li { flex: none; min-height: var(--u); white-space: pre-wrap; }
   .cr-time { color: #7f7f7f; }
   .cr-text { white-space: pre; }
   .cr-act { color: #9c009c; }

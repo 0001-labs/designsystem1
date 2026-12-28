@@ -53,7 +53,7 @@ export const mailStyles = css`
   .mail .to ds-icon { vertical-align:-2px; width:14px; height:14px; }
   .mail details[open] .to ds-icon { transform:rotate(90deg); }
   .mail .address { margin:12px 0 0 60px; overflow-wrap:anywhere; }
-  .mail h2 { margin:18px 20px 20px; font:700 23px/28px "Inter Arrows", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing:-.55px; overflow-wrap:anywhere; }
+  .mail h2 { margin:18px 20px 20px; font:700 23px/28px "Inter Arrows", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing:-.55px; }
   .mail slot[name=attachments]::slotted(*) { display:block; margin:18px 20px 0; }
 `;
 

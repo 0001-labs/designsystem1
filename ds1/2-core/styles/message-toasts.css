@@ -112,7 +112,7 @@ ol[data-expanded="true"] .toast[data-mounted="true"] {
 .icon:first-child { margin-left: calc(-4px * var(--ds-sf)); }
 .icon > svg, .close > svg { width: calc(14px * var(--ds-sf)); height: calc(14px * var(--ds-sf)); }
 .content { flex: 1 1 auto; min-width: 0; }
-.title, .description { white-space: normal; overflow-wrap: anywhere; }
+.title, .description { white-space: normal; }
 .description { opacity: 0.7; }
 
 .button {

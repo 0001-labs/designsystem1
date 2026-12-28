@@ -11,7 +11,7 @@
   .grid-controls { display: flex; flex-wrap: wrap; gap: calc(10px * var(--ds-sf, 1)); width: 100%; }
   .grid-controls label { display: flex; flex-direction: column; gap: calc(4px * var(--ds-sf, 1)); font-size: var(--ds-type-size-small); }
   .grid-controls ds-select { width: calc(5 * var(--ds-unit)); }
-  #event-output { display: block; margin-top: var(--ds-unit); color: var(--ds-text-color); font-size: var(--ds-type-size-small); overflow-wrap: anywhere; }
+  #event-output { display: block; margin-top: var(--ds-unit); color: var(--ds-text-color); font-size: var(--ds-type-size-small); }
   button:not([data-library-reference]) { font: inherit; line-height: var(--ds-unit); border: 0; border-radius: var(--ds-radius); color: var(--ds-black); background: var(--ds-accent-color); padding: 0 calc(4px * var(--ds-sf)); cursor: pointer; }
 
 :root:has(#sample > ds-app[grid-anchor="bottom"]) {

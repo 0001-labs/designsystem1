@@ -6,7 +6,7 @@ import { faultLineAreas, faultLineGrids, faultLineColumns, inspectFaultLines } f
 import { labelledButtons, inspectButtonLabels } from './button-label';
 import { inspectTextContrast, measureTextContrast, textSamples } from './text-contrast';
 import { lightFace, lightWeight, weightMessage } from './weight.js';
-import { inspectWordWrap, wordHeaders } from './word-wrap';
+import { inspectWordWrap, textRuns } from './word-wrap';
 import { PHONE_WIDTH, READABLE_SCALE, WIDEST_IMAGE_RATIO, WIDEST_WINDOW_RATIO, windowRatioFloor } from './window-shape';
 import { inspectShowcases, showcases } from './showcase';
 import { INLINE_LINKS, inspectFieldFocus, inspectLinkFocus } from './field-focus';
@@ -344,11 +344,11 @@ export const constraints: Constraint[] = [
   },
   {
     code: 'text.whole-words',
-    rule: 'Headings and table headers keep each word intact across lines; only a long word that cannot fit may split at a valid language-specific hyphenation point, with a visible hyphen.',
-    why: 'Wrap between words or give the heading more room; never leave a final letter on its own, use break-all or anywhere, or insert an arbitrary line break inside a word. Use the correct lang with automatic hyphenation, or a soft hyphen at an editorially verified break; scripts with other line-breaking conventions keep their own typesetting rules.',
+    rule: 'Every word stays whole on its line. Text wraps between words, never inside one; only code and web addresses may break anywhere.',
+    why: 'A word cut in two is hard to read. Give the text more room or a smaller size; never use overflow-wrap: anywhere or break-word, word-break: break-all, or automatic hyphenation on text.',
     components: ['ds-text', 'ds-table'],
-    measures: ['heading or table header', 'headings and table headers'],
-    count: root => wordHeaders(root).length,
+    measures: ['block of text', 'blocks of text'],
+    count: root => textRuns(root).length,
     inspect: inspectWordWrap,
   },
   {
