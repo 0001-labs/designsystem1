@@ -18,7 +18,7 @@ export default async function Loupe(ctx: Ctx<any>) {
   const picture = await ctx.slots.render('default');
   return ctx.scope(files.cid, <><figure
   class="loupe not-content"
-  data-ds-not-prose
+  data-ds-not-text
   data-loupe
   data-focus={focus.join(' ')}
   style={`--w: ${width}; --h: ${height}; --z: ${zoom}; --fx: ${focus[0]}; --fy: ${focus[1]};`}

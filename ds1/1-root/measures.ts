@@ -1,5 +1,7 @@
+import { square } from "./square";
+
 export const measures = {
-  square: 20,
+  square,
   half: 10,
   control: 16,
   row: 20,

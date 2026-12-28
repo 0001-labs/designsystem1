@@ -624,5 +624,22 @@
     "url": "https://designsystem1.com/2-core/card/",
     "columnId": "unit-card",
     "id1": "coBgTD"
+  },
+  {
+    "id": "component:/1-root/scaling/",
+    "code": "SCAL",
+    "label": "Scaling",
+    "kind": "component",
+    "summary": "Design system 1 1-root.",
+    "url": "https://designsystem1.com/1-root/scaling/",
+    "id1": "coVDHi"
+  },
+  {
+    "id": "component:square-size",
+    "code": "SQSZ",
+    "label": "Square size",
+    "kind": "component",
+    "url": "https://designsystem1.com/1-root/scaling/#square-size",
+    "id1": "coJLKC"
   }
 ]

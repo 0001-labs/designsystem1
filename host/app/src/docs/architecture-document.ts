@@ -34,7 +34,7 @@ export class ArchitectureDocument extends AppElement {
     } catch (error) { if (!request.signal.aborted) this.error = error instanceof Error ? error.message : 'The architecture could not be loaded.'; }
   }
   override render() {
-    return html`<ds1-architecture-report></ds1-architecture-report><div class="architecture-document not-content" data-ds-not-prose>
+    return html`<ds1-architecture-report></ds1-architecture-report><div class="architecture-document not-content" data-ds-not-text>
       ${this.error ? html`<p role="alert">${this.error}</p><ds-button @click=${() => void this.load()}>Try again</ds-button>`
         : this.loaded ? html`<div data-architecture></div>`
         : html`<p role="status">Reading the architecture…</p>`}

@@ -8,5 +8,5 @@ const files = assets(import.meta.url, { scoped: './LargeDirectoryList.scoped.css
 export default async function LargeDirectoryList(ctx: Ctx<any>) {
   ctx.use(files);
   const { entries } = ctx.props as { entries: DirectoryEntry[] };
-  return ctx.scope(files.cid, <><ul class="large-directory not-content" data-ds-not-prose>{" "}{entries.map(entry => <li><a href={entry.href}>{entry.name}</a></li>)}{" "}</ul>{" "}</>);
+  return ctx.scope(files.cid, <><ul class="large-directory not-content" data-ds-not-text>{" "}{entries.map(entry => <li><a href={entry.href}>{entry.name}</a></li>)}{" "}</ul>{" "}</>);
 }

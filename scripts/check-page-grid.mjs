@@ -53,7 +53,7 @@ export async function checkPageGrid(consumer) {
     const result = await bundle(path, { format: 'iife', globalName: 'api', define: { 'import.meta.env': '{}' } });
     return runInNewContext(result.outputFiles[0].text + '\napi', context);
   };
-  const { startScaling } = await runtime('/ds1/1-root/scaling');
+  const { getSquareSize, setSquareSize, squareSizes, startScaling } = await runtime('/ds1/1-root/scaling');
   const scale = () => Number(root.values.get('--ds-sf'));
   const aligned = (width, columns) => {
     assert.ok(root.hasAttribute('data-desktop-aligned'));
@@ -110,8 +110,21 @@ export async function checkPageGrid(consumer) {
   assert.equal(scale(), 1.393);
   assert.ok(root.hasAttribute('data-mobile') && !root.hasAttribute('data-desktop-aligned'));
   assert.ok(!root.values.has('--ds-grid-columns'));
+  for (const [size, factor] of [[16, 1.083], [24, 1.625], [28, 1.95], [20, 1.393]]) {
+    setSquareSize(size);
+    assert.equal(scale(), factor, `A ${size}px square on a 390px phone`);
+  }
   navigator.userAgent = 'Desktop';
   window.dispatchEvent(new Event('resize'));
   aligned(390, 20);
+  root.clientWidth = 1440;
+  for (const [size, columns] of [[16, 90], [24, 60], [28, 51], [20, 72]]) {
+    assert.ok(squareSizes.includes(size));
+    setSquareSize(size);
+    assert.equal(getSquareSize(), size);
+    aligned(1440, columns);
+  }
+  setSquareSize(22);
+  assert.equal(getSquareSize(), 20, 'Only the offered sizes are taken');
   console.log('Page grid checked across package entries, first load, five-G toggles, resize, phone and surface.');
 }

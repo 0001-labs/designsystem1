@@ -12,7 +12,7 @@ const walk = (directory: string): string[] => readdirSync(directory).flatMap(nam
   const path = join(directory, name);
   return statSync(path).isDirectory() ? walk(path) : [path];
 });
-const SHELLS = new Set(['/libraries/design-system-1/', '/libraries/playground/', '/2-core/toast/', '/extensions/native/android/']);
+const SHELLS = new Set(['/libraries/design-system-1/', '/libraries/playground/', '/extensions/native/android/']);
 const ANDROID_NOTICE = new Set(['/extensions/', '/extensions/native/', '/extensions/native/android/']);
 const COVERED: Record<string, string> = { window: '/visual-kit/', 'device-bezel': '/visual-kit/', 'app-chrome': '/visual-kit/' };
 const MIN_WORDS = 60;
@@ -113,11 +113,11 @@ for (const name of readdirSync(layouts)) {
 }
 
 for (const page of pages) {
-  const prose = page.blocks.filter(block => block.kind === 'text' && !block.source.startsWith('```')).map(block => block.source).join(' ');
-  const words = prose.split(/\s+/).filter(Boolean).length;
+  const writing = page.blocks.filter(block => block.kind === 'text' && !block.source.startsWith('```')).map(block => block.source).join(' ');
+  const words = writing.split(/\s+/).filter(Boolean).length;
   if (!page.description) fail(page.path, 'no description');
   if (!SHELLS.has(page.path) && words < MIN_WORDS) fail(page.path, `only ${words} words`);
-  if (/\b(?:TODO|TBD)\b|lorem ipsum/i.test(prose) || (!ANDROID_NOTICE.has(page.path) && /coming soon/i.test(prose))) fail(page.path, 'left to do');
+  if (/\b(?:TODO|TBD)\b|lorem ipsum/i.test(writing) || (!ANDROID_NOTICE.has(page.path) && /coming soon/i.test(writing))) fail(page.path, 'left to do');
   if (!page.blocks.length) fail(page.path, 'no blocks');
   const { text } = toEditable(page, page.source);
   const back = fromEditable(page, text).replace(/\s+/g, ' ').trim();

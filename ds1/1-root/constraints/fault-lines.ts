@@ -113,7 +113,7 @@ function leadingTextEdge(element: Element): number | undefined {
 
 type Column = { element: Element; reference: number; entries: {element: Element; edge: number}[] };
 export function faultLineColumns(root: ParentNode): Column[] {
-  return elements(root).filter(el => el.matches('main, article, section, [data-ds-prose], [data-ds-fault-column]')).flatMap(element => {
+  return elements(root).filter(el => el.matches('main, article, section, [data-ds-text], [data-ds-fault-column]')).flatMap(element => {
     if (!visible(element) || element.closest('[data-ds-fault-lines="off"]')) return [];
     const entries = Array.from(element.children).filter(el => {
       const css = style(el);
@@ -150,7 +150,7 @@ export function inspectFaultLines(root: ParentNode, areas = faultLineAreas(root)
   }
   for (const column of faultLineColumns(root)) for (const entry of column.entries) {
     if (near(entry.edge, column.reference)) continue;
-    findings.push({element:entry.element, message:`Fault lines at ${entry.element.ownerDocument.documentElement.clientWidth}px: leading text edge drifts ${Math.round(Math.abs(entry.edge-column.reference))}px from its content column. Align headings, prose and text-tab labels; measure visible words across shadow roots and slots, not their outer boxes. Mark an intentional independent alignment with data-ds-fault-lines="off".`});
+    findings.push({element:entry.element, message:`Fault lines at ${entry.element.ownerDocument.documentElement.clientWidth}px: leading text edge drifts ${Math.round(Math.abs(entry.edge-column.reference))}px from its content column. Align headings, text and text-tab labels; measure visible words across shadow roots and slots, not their outer boxes. Mark an intentional independent alignment with data-ds-fault-lines="off".`});
   }
   for (let i = 0; i < grids.length; i++) {
     const current = grids[i]!;

@@ -12,7 +12,7 @@ export default async function MaterialSamples(ctx: Ctx<any>) {
     ['glass', 'Glass', 'A little of what lies beneath.'],
     ['wash', 'Wash', 'Colour settling into the surface.'],
   ];
-  return ctx.scope(files.cid, <><div class="materials not-content" data-ds-not-prose aria-label="Four material samples">{" "}{materials.map(([id, name, description]) => (
+  return ctx.scope(files.cid, <><div class="materials not-content" data-ds-not-text aria-label="Four material samples">{" "}{materials.map(([id, name, description]) => (
     <figure>{" "}<div class="backdrop">{" "}<div class="surface" data-ds-material={id} aria-hidden="true"></div>{" "}</div>{" "}<figcaption>{" "}<ds-text literal size="display">{name}</ds-text>{" "}<ds-text literal wrap>{description}</ds-text>{" "}<code>{id}</code>{" "}</figcaption>{" "}</figure>
   ))}{" "}</div>{" "}</>);
 }

@@ -163,7 +163,7 @@ message.dismiss();
 
 <doc-component-example example="toast"></doc-component-example>
 
-`message()` supports the existing `toast()` options, including descriptions, actions, IDs, duration and promise updates.
+`message()` takes descriptions, actions, IDs, a duration and promise updates. A page without the element calls the same function as `toast()` from `1-root/feedback`, which draws the same toasts.
 
 | Attribute | Default | What it does (as in Sonner) |
 | --- | --- | --- |
@@ -213,9 +213,9 @@ says `important: false`.
 Set `--ds-toast-width`, `--ds-toast-background` and `--ds-toast-color` on
 `ds-message` with shared tokens to fit a surface.
 
-## Compatibility
+## Native classes
 
-`ds-toast`, `Toaster` and `toast()` remain supported for existing apps as compatibility entry points for Message. `ds-notice` and `Notice` are gone: use `ds-message` and `Message`, and listen for `ds-message-dismiss`. The native CSS classes remain `ds-notice` and `ds-notice__*`.
+The native CSS classes are `ds-notice` and `ds-notice__*`.
 
 ## Reporting a failure
 

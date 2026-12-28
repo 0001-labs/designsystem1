@@ -4,8 +4,11 @@ export const DOC_PAGE_BYTES = 800_000;
 const ROUTE = new RegExp(`^/api/docs/(?:api/)?(places|pages|page|edit|detached|docs-page)$`);
 const INDEX_KEY = 'docs/pages/edited.json';
 const INDEX_MEMORY_MS = 10_000;
+const INDEX_WAIT_MS = 50;
+const INDEX_CACHE = 'https://designsystem1.com/_docs/edited';
 
 type DocsEnv = { ASSETS: Fetcher; LIBRARIES: R2Bucket };
+type Visit = Pick<ExecutionContext, 'waitUntil'>;
 type Authorize = (request: Request) => Promise<Response | { owner: boolean }>;
 
 export const isDocsSiteRoute = (pathname: string) => pathname.startsWith('/api/docs/');
@@ -35,15 +38,29 @@ async function editedPaths(env: DocsEnv): Promise<Set<string>> {
   if (memory && Date.now() - memory.at < INDEX_MEMORY_MS) return memory.paths;
   const object = await env.LIBRARIES.get(INDEX_KEY);
   const paths = new Set(object ? await object.json() as string[] : []);
-  memory = { paths, at: Date.now() };
+  await remember(paths);
   return paths;
+}
+async function remember(paths: Set<string>) {
+  memory = { paths, at: Date.now() };
+  await caches.default.put(INDEX_CACHE, Response.json([...paths], { headers: { 'Cache-Control': 'public, max-age=86400' } })).catch(() => {});
+}
+async function visitorPaths(env: DocsEnv, visit: Visit): Promise<Set<string>> {
+  const known = memory;
+  if (known && Date.now() - known.at < INDEX_MEMORY_MS) return known.paths;
+  const current = editedPaths(env);
+  visit.waitUntil(current.catch(() => {}));
+  if (known) return known.paths;
+  const kept = await caches.default.match(INDEX_CACHE).catch(() => undefined);
+  if (kept) return new Set(await kept.json() as string[]);
+  return Promise.race([current, new Promise<Set<string>>(resolve => setTimeout(() => resolve(new Set()), INDEX_WAIT_MS))]);
 }
 async function markEdited(env: DocsEnv, path: string, edited: boolean) {
   memory = null;
   const paths = await editedPaths(env);
   if (edited) paths.add(path); else paths.delete(path);
   await env.LIBRARIES.put(INDEX_KEY, JSON.stringify([...paths]), { httpMetadata: { contentType: 'application/json' } });
-  memory = null;
+  await remember(paths);
 }
 
 async function store(env: DocsEnv, page: DocPage, edit: Omit<DocEdit, 'savedAt' | 'revision' | 'path' | 'base'>, revision: number): Promise<DocEdit> {
@@ -113,10 +130,10 @@ export async function docsSiteApi(request: Request, env: DocsEnv, authorize: Aut
   return Response.json({ revision: record.revision, savedAt: record.savedAt, headings: renderDoc(page, source).headings });
 }
 
-export async function applyDocEdit(response: Response, pathname: string, env: DocsEnv): Promise<Response> {
+export async function applyDocEdit(response: Response, pathname: string, env: DocsEnv, visit?: Visit): Promise<Response> {
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return response;
   const path = normal(pathname);
-  if (!(await editedPaths(env).catch(() => new Set<string>())).has(path)) return response;
+  if (!(await (visit ? visitorPaths(env, visit) : editedPaths(env)).catch(() => new Set<string>())).has(path)) return response;
   const [edit, page] = await Promise.all([savedEdit(env, path), buildPage(env, path)]).catch(() => [null, null] as const);
   if (!edit || !page || docRefusal(page, edit.source)) return response;
   const { html, headings } = renderDoc(page, edit.source), contents = docContents(headings);

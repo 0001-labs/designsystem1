@@ -252,7 +252,7 @@ export class ArchitectureReport extends AppElement {
   }
   override render() {
     const report = this.report;
-    return html`<div class="architecture-report not-content" data-ds-not-prose>
+    return html`<div class="architecture-report not-content" data-ds-not-text>
       ${this.error ? html`<p role="alert">${this.error}</p><ds-button @click=${() => void this.load()}>Try again</ds-button>`
         : !report ? html`<p role="status">Reading the architecture…</p>`
         : html`<header class="arch-lede">${report.blocks.map(block => this.#block(block))}</header>

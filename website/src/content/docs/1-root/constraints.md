@@ -48,7 +48,7 @@ The CLI saves an annotated viewport screenshot whenever Fault lines finds drift 
 
 Fault lines are the continuous alignment lines made by related groups of cards and controls across a page. Their outer edges, column boundaries and gaps should continue from one section to the next. Two grids can each use valid spacing yet break those lines: a 20px gap in one and a 10px gap in the next shifts their inner edges.
 
-Headings, paragraphs and text tabs that are direct siblings in a semantic content column (`main`, `article`, `section` or `[data-ds-prose]`) must share their leading visible text edge. The check follows open shadow roots and slots to the words: an intentional negative tab margin is valid only when its inner padding compensates for it. Nested columns are checked independently; centred text and hidden labels are excluded. Use `data-ds-fault-column` for another column container, or `data-ds-fault-lines="off"` for an intentional independent alignment. The overlay marks the expected column and the drifting text edge.
+Headings, paragraphs and text tabs that are direct siblings in a semantic content column (`main`, `article`, `section` or `[data-ds-text]`) must share their leading visible text edge. The check follows open shadow roots and slots to the words: an intentional negative tab margin is valid only when its inner padding compensates for it. Nested columns are checked independently; centred text and hidden labels are excluded. Use `data-ds-fault-column` for another column container, or `data-ds-fault-lines="off"` for an intentional independent alignment. The overlay marks the expected column and the drifting text edge.
 
 Mark layout boundaries with `data-ds-area`. Fault lines measure all four edges against the scaled page grid, allowing one CSS pixel for rounding. Unmarked layout columns in a grid inside `main`, `section`, `article` or `aside` are flagged for review. The site check includes the page you opened even if the sitemap omits it.
 
@@ -92,7 +92,7 @@ In a square, words, pictures and controls take the **lower sixteen pixels**, wit
 | A row, one square high | `align-items: flex-end` and a 16px line, so everything ends on the row's bottom line |
 | A line on its own: a heading, a date, a label | 4px above it and a 16px line, still one square |
 | A square with a rule at its foot: a table cell, a tab bar | 3px above the sixteen, then the 1px rule; never a 19px line |
-| Prose that wraps | 20px lines, one square a line: the one exception |
+| Text that wraps | 20px lines, one square a line: the one exception |
 
 ## A list on the grid
 

@@ -58,9 +58,9 @@ const calcLengths = new Set(`
   grid-origin-x grid-origin-y grid-scroll-x grid-scroll-y grid-top grid-unit heading-text-size icon-box
   icon-size item-height item-width menu-row overlay-gap overlay-handle-height overlay-inner overlay-line
   overlay-padding overlay-safe-side overlay-sheet-gap overlay-viewport-height overlay-width
-  overlay-within page-bleed page-gap page-measure prose-h2-size prose-h2-tracking prose-h3-size
+  overlay-within page-bleed page-gap page-measure
   radius-card row-fill-overhang row-height row-overhang row-padding row-size select-unit small-text-size
-  stat-size stroke table-cell table-index table-row text-leading text-size text-tracking toast-gap
+  stat-size stroke table-cell table-index table-row text-h2-size text-h2-tracking text-h3-size text-leading text-size text-tracking toast-gap
   toast-offset tooltip-shift type-lineheight-default type-size-display unit
 `.trim().split(/\s+/));
 const cssLengths = /(?:^|[;{\x60]|\bstyle\s*=\s*["'])\s*(--ds-[\w-]+)\s*:\s*([^;}"'\x60]*)/gm;

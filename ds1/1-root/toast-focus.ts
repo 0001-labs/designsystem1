@@ -24,7 +24,7 @@ export class ToastFocus {
   hotkey = (event: KeyboardEvent) => {
     if (event.altKey && event.code === "KeyT" && this.count()) {
       const active = document.activeElement;
-      if (active instanceof HTMLElement && active !== this.host && active !== document.body) this.previous = active;
+      if (active instanceof HTMLElement && !this.host.shadowRoot?.activeElement && active !== document.body) this.previous = active;
       this.host.shadowRoot?.querySelector("ol")?.focus();
     } else if (event.key === "Escape") this.restore();
   };

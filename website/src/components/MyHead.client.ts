@@ -40,7 +40,7 @@ if (article) {
   if (article.querySelector(':not(:defined)')) {
     void import('../lib/doc-elements').then(({ loadDocElements }) => loadDocElements(article));
   }
-  const table = 'table:not(:where([data-ds-not-prose] *, .not-content *))';
+  const table = 'table:not(:where([data-ds-not-text] *, .not-content *))';
   const tables = article.querySelectorAll(table);
   if (tables.length) {
     const nearby = new IntersectionObserver(entries => {

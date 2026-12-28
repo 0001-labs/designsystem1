@@ -38,8 +38,8 @@
   .right-sidebar-panel .docs-container { width: auto; max-width: none; margin: 0; }
   .mobile-toc { display: none; }
 
-  .markdown-content :not(a, strong, em, del, span, input, code, br) + :not(a, strong, em, del, span, input, code, br, :where(.not-content *, [data-ds-not-prose] *)) { margin-top: var(--docs-content-gap-y); }
-  .markdown-content :not(h1, h2, h3, h4, h5, h6, .heading-wrapper) + :is(h1, h2, h3, h4, h5, h6, .heading-wrapper):not(:where(.not-content *, [data-ds-not-prose] *)) { margin-top: calc(2 * var(--ds-unit)); }
+  .markdown-content :not(a, strong, em, del, span, input, code, br) + :not(a, strong, em, del, span, input, code, br, :where(.not-content *, [data-ds-not-text] *)) { margin-top: var(--docs-content-gap-y); }
+  .markdown-content :not(h1, h2, h3, h4, h5, h6, .heading-wrapper) + :is(h1, h2, h3, h4, h5, h6, .heading-wrapper):not(:where(.not-content *, [data-ds-not-text] *)) { margin-top: calc(2 * var(--ds-unit)); }
   .markdown-content li + li:not(:where(.not-content *)), .markdown-content dt + :is(dt, dd):not(:where(.not-content *)), .markdown-content dd + dd:not(:where(.not-content *)) { margin-top: 0; }
   .markdown-content li:not(:where(.not-content *)) { overflow-wrap: anywhere; }
   .markdown-content dt:not(:where(.not-content *)) { font-weight: 700; }
@@ -47,7 +47,7 @@
   .markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) { color: var(--docs-color-heading); line-height: var(--docs-line-height-headings); font-weight: 600; }
   .markdown-content :is(img, picture, video, canvas, svg, iframe):not(:where(.not-content *)) { display: block; max-width: 100%; height: auto; }
   .markdown-content a:not(:where(.not-content *)) { color: var(--docs-color-link); }
-  .markdown-content code:not(:where(.not-content *, [data-ds-not-prose] *)) { margin-block: -0.125rem; padding: 0.125rem 0.375rem; }
+  .markdown-content code:not(:where(.not-content *, [data-ds-not-text] *)) { margin-block: -0.125rem; padding: 0.125rem 0.375rem; }
   .markdown-content blockquote:not(:where(.not-content *)) { border-inline-start: 1px solid var(--docs-hairline); padding-inline-start: 1rem; }
   .markdown-content table:not(:where(.not-content *)) { display: block; overflow: auto; border-spacing: 0; }
   .markdown-content :is(th, td):not(:where(.not-content *)) { border-bottom: 1px solid var(--docs-hairline); padding: 0.5rem 1rem; vertical-align: baseline; }

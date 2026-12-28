@@ -1,6 +1,6 @@
 ---
 title: Text
-description: Interface copy from a translation key, with tones, sizes and lines on the grid.
+description: Interface copy from a translation key and long-form writing in native HTML, with lines on the grid.
 ---
 
 A line of interface copy from a translation key, with the key as its English fallback. Its tone, size, weight and wrapping work alike for a key and for text someone wrote.
@@ -78,13 +78,78 @@ Put the words in an element of their own when their box has a fill, so the fill 
 
 ## Interface copy and writing
 
-Copy in an application's interface (labels, messages, titles) uses `ds-text`, or the `.ds-text` classes where the page has no scripts. Long-form and marketing writing stays in native headings, paragraphs and lists, drawn by the [prose sheet](/1-root/prose/). Both are Design system 1's styles.
+Copy in an application's interface (labels, messages, titles) uses `ds-text`, or the `.ds-text` classes where the page has no scripts. Long-form and marketing writing stays in native HTML under `data-ds-text`.
+
+## Long-form writing
+
+Articles, help pages and a landing page's story stay in native headings, paragraphs, lists, links, quotes, code, rules and simple tables. Mark the element that holds the writing with `data-ds-text`, and `text.css` draws everything inside it on the grid.
+
+```html
+<link rel="stylesheet" href="/ds1/component-tokens.css" />
+<link rel="stylesheet" href="/ds1/text.css" />
+
+<article data-ds-text>
+  <h1>A small reading room</h1>
+  <p>A quiet space starts with a few things: daylight, a place to sit and something worth reading.</p>
+  <h2>What it needs</h2>
+  <ul>
+    <li>A chair by the window</li>
+    <li>A shelf at arm's length</li>
+  </ul>
+</article>
+```
+
+### The measures
+
+Every line is one square. One square stands between two blocks, and two before a heading.
+
+| Element | Draws |
+| --- | --- |
+| `h1` | 20px on two squares, in the medium face |
+| `h2`, `h3` | 17px and 15px on one square, in the medium face |
+| `h4`, `h5`, `h6`, `p`, `li`, `td`, `th` | 14px on one square |
+| `a` | Underlined, in the text colour |
+| `strong`, `b`, `th`, `dt` | The medium face |
+| `ul`, `ol` | Items edge to edge, indented one square |
+| `blockquote` | Indented one square, with a hairline at its side |
+| `code`, `kbd`, `samp` | 13px in the code face on the fill, with 4px corners |
+| `pre` | 13px in the code face, a square of room inside a hairline frame |
+| `hr` | A hairline that takes no room |
+| `table` | In the docs, cells share single grid lines and text starts 4px in. Drag a divider to resize a column. |
+| `img`, `video` | No wider than the writing, with 4px corners |
+
+The sizes follow `--ds-sf`, and the colours and faces come from the component tokens, so dark mode and the page's scale apply without a second sheet.
+
+### Leaving a part out
+
+An example, a component or a code frame inside the writing that draws itself carries `data-ds-not-text`. The block still takes its square of room, and nothing inside it is drawn by the sheet.
+
+```html
+<article data-ds-text>
+  <p>Try the control:</p>
+  <div data-ds-not-text>
+    <ds-button primary>Save</ds-button>
+  </div>
+</article>
+```
+
+### Changing it
+
+Each rule is as strong as one attribute, so one class in the page's own stylesheet overrides it. The heading sizes have base tokens: `--ds-display-text-size` (20px) for `h1`, `--ds-text-h2-size` (17px) and `--ds-text-h3-size` (15px), and `--ds-code-text-size` (13px) for code.
+
+### Writing it
+
+[Aa](https://aa.0001.dev) is the text editor that goes with Design system 1. It draws what a person writes with these same measures and stores it as Markdown, so writing in an app and reading it on a page look the same.
+
+### Loading it
+
+`one.css` and `controls.css` carry the text layer. For the layer alone, import `@0001-labs/design-system-1/ds1/1-root/text.css` with the component tokens (`component-tokens.css`).
 
 ## Keep markup outside the text
 
 The component reads and replaces its slot text. Put an icon next to `ds-text` in a row rather than nesting markup inside it.
 
-[Languages](/1-root/languages/) · [Prose](/1-root/prose/) · [Row](/3-unit/row/) · [Fonts](/1-root/fonts/)
+[Languages](/1-root/languages/) · [Row](/3-unit/row/) · [Fonts](/1-root/fonts/)
 
 ## Contrast
 

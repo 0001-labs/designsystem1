@@ -1,6 +1,6 @@
 {
   "name": "@0001-labs/design-system-1",
-  "version": "0.6.109",
+  "version": "0.6.113",
   "description": "A complete set of building blocks for keeping your design consistent.",
   "keywords": [
     "components",
@@ -29,6 +29,7 @@
     "docs-kit/",
     "ds1/",
     "!ds1/**/*.swift",
+    "!ds1/**/*.ts",
     "ds1/1-root/focus-vision.swift",
     "README.md",
     "LICENSE"
@@ -40,7 +41,6 @@
   "sideEffects": [
     "./ds1.js",
     "dist/*.js",
-    "ds1/*.ts",
     "docs-kit/layout/*.client.ts",
     "**/*.css",
     "**/index.*",

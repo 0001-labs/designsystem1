@@ -5,7 +5,7 @@ import PublicPreferences from './PublicPreferences';
 import FeedbackLoop from './FeedbackLoop';
 
 const files = assets(import.meta.url, {
-  styles: ['../../../ds1/1-root/one.css', '../../../ds1/1-root/prose.css'],
+  styles: ['../../../ds1/1-root/one.css'],
   scripts: ['./MyHead.client.ts'],
 });
 

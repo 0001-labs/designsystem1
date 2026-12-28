@@ -11,7 +11,7 @@ export default function ComponentExample(ctx: Ctx<{ example: string }>) {
   const sample = EXAMPLES[example];
   if (!sample) throw new Error(`Unknown component example: ${example}`);
   const href = `/examples/${example}/`;
-  return <section class="component-example not-content" data-ds-not-prose data-example={example} aria-label={sample.title}>
+  return <section class="component-example not-content" data-ds-not-text data-example={example} aria-label={sample.title}>
     <div class="example-toolbar"><a href={href}>{sample.title}</a></div>
     <iframe data-src={href} title={`${sample.title} — interactive preview`} scrolling="no"
       style={{ height: `${sample.height ?? 160}px` }} data-fit={sample.fit} data-preview-frame />

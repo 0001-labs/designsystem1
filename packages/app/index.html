@@ -9,7 +9,7 @@ html[data-component="indexeddb"] [data-component="indexeddb"],html[data-componen
 .preview{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--ds-unit);padding-block:var(--ds-unit)}
 @media(max-width:768px){main{padding:var(--ds-unit)}}
 </style></head><body><main data-ds-surface>
-<article class="sl-markdown-content" data-component="indexeddb" data-ds-prose>
+<article class="sl-markdown-content" data-component="indexeddb" data-ds-text>
 <h1 id="_top" class="ds-text ds-text--display">IndexedDB</h1>
 <p>The app remembers its last server answers on this device, so a returning reader sees their content while fresh answers arrive.</p>
 <p>A ghost component in <strong>1 Root</strong>: it draws nothing, takes no space and has no focus or pointer target. The app starts its account runtime once from the root; pages read through that runtime. This AppLike guide documents an existing application pattern, not an exported element or a storage service supplied by DS1.</p>
@@ -55,11 +55,11 @@ html[data-component="indexeddb"] [data-component="indexeddb"],html[data-componen
 </dl>
 <p>This public guide describes an application pattern. Each application owns its account scope, records and storage permissions.</p>
 </article>
-<article class="sl-markdown-content" data-component="spacing-handle" data-ds-prose>
+<article class="sl-markdown-content" data-component="spacing-handle" data-ds-text>
 <h1 id="_top" class="ds-text ds-text--display">Spacing handle</h1>
 <p>Adjust a spacing value by dragging or using the arrow keys. The application owns preview, commit and undo.</p>
 <p>A public control in the <strong>AppLike</strong> extension, built for editors. It holds no product state: placement, undo snapshots and the surrounding document belong to the consumer. The value comes in through <code>options</code>, and changes go out through callbacks.</p>
-<div class="preview" data-ds-not-prose><ds-spacing-handle label="Spacing"></ds-spacing-handle></div>
+<div class="preview" data-ds-not-text><ds-spacing-handle label="Spacing"></ds-spacing-handle></div>
 <h2>Use it</h2><pre><code>import '@0001-labs/design-system-1/extensions/applike/2-core/ds-spacing-handle';
 
 handle.options = {
@@ -121,12 +121,12 @@ handle.options = {
 </tbody></table>
 <p>It has no slots, parts or events. <code>bindSpacingHandle(target, () =&gt; options)</code> gives any element of your own the same pointer and keyboard behaviour, and returns a function that removes it, cancelling a drag in progress. Style that element with the class <code>ds-spacing-control</code> from <code>ds-spacing-handle.css</code>.</p>
 </article>
-<article class="sl-markdown-content" data-component="loading-indicator" data-ds-prose>
+<article class="sl-markdown-content" data-component="loading-indicator" data-ds-text>
 <h1 id="_top" class="ds-text ds-text--display">Loading indicator</h1>
 <p>Automatic pending-state feedback, with an accessible status label. Use a bar for a page or a spinner beside a control.</p>
 <p>A public control in the <strong>AppLike</strong> extension. It shows that the application is waiting, and for nothing else: it is not content a person adds, and it never stands for elapsed time or a percentage. The application mounts it while work is pending and removes it after.</p>
-<div class="preview" data-ds-not-prose><ds-loading label="Loading preview"></ds-loading><ds-loading label="Loading preview" variant="spinner"></ds-loading></div>
-<h2>Colour</h2><p>A gradient indicator in the shared palette on a neutral track.</p><div class="preview" data-ds-not-prose><ds-loading gradient label="Loading preview"></ds-loading><ds-loading gradient variant="spinner" label="Loading preview"></ds-loading></div>
+<div class="preview" data-ds-not-text><ds-loading label="Loading preview"></ds-loading><ds-loading label="Loading preview" variant="spinner"></ds-loading></div>
+<h2>Colour</h2><p>A gradient indicator in the shared palette on a neutral track.</p><div class="preview" data-ds-not-text><ds-loading gradient label="Loading preview"></ds-loading><ds-loading gradient variant="spinner" label="Loading preview"></ds-loading></div>
 <p>By default it takes <code>currentColor</code>, on a track of the same colour at low strength, so it follows the words around it and preserves a surrounding brand. <code>gradient</code> is opt-in. <code>--ds-loading-fill</code> changes a bar’s fill.</p>
 <h2>Use it</h2><pre><code>import '@0001-labs/design-system-1/extensions/applike/2-core/ds-loading';
 

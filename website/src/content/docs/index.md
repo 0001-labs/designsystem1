@@ -19,7 +19,7 @@ Root establishes the common ground for the system: the square, colours, type, sc
 | [Constraints](/1-root/constraints/) | The rules every piece keeps: the squares, no collisions, the sixteen and an added face's line. |
 | [Colours](/colours/) | Palette, inks, pastels and their dark counterparts. |
 | [Fonts](/1-root/fonts/) | Typefaces, font loading and specimens. |
-| [Prose](/1-root/prose/) | Long-form writing in native HTML, drawn on the grid inside `data-ds-prose`. |
+| [Text](/2-core/text/#long-form-writing) | Long-form writing in native HTML, drawn on the grid inside `data-ds-text`. |
 | [Languages](/1-root/languages/) | Supported languages, shared words and translation lookup. |
 | [Formatting](/1-root/formatting/) | Dates, times, relative time, numbers, money, prices and lists in the current language. |
 | [Theming](/1-root/theming/) | Appearance tokens and light/dark behavior. |

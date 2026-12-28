@@ -7,7 +7,7 @@ for (const app of document.querySelectorAll<HTMLElementTagNameMap['ds-app']>('ds
   app.querySelector('.docs-navigation')?.addEventListener('sidebar-activate', () => app.closeDrawer());
 }
 
-const proseTable = '[data-ds-prose] table:not(:where([data-ds-not-prose] *, .not-content *))';
-if (document.querySelector(proseTable)) {
-  void import('@ds1/3-unit/native-table-columns').then(({ watchTableColumns }) => watchTableColumns(document, proseTable));
+const textTable = '[data-ds-text] table:not(:where([data-ds-not-text] *, .not-content *))';
+if (document.querySelector(textTable)) {
+  void import('@ds1/3-unit/native-table-columns').then(({ watchTableColumns }) => watchTableColumns(document, textTable));
 }

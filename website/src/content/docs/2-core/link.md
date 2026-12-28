@@ -32,7 +32,7 @@ A destination is a link and an action is a button. Every link here is a real `<a
 
 Add `ds-link--plain` in clearly labelled navigation or lists of related components. The underline appears only on keyboard focus. The link keeps its normal behaviour and visited colour.
 
-<p class="not-content" data-ds-not-prose>Example uses <a class="ds-link ds-link--plain" href="/4-page/footer/">Footer</a> · <a class="ds-link ds-link--plain" href="/1-root/prose/">Prose</a> · <a class="ds-link ds-link--plain" href="/3-unit/table/">Table</a></p>
+<p class="not-content" data-ds-not-text>Example uses <a class="ds-link ds-link--plain" href="/4-page/footer/">Footer</a> · <a class="ds-link ds-link--plain" href="/2-core/text/">Text</a> · <a class="ds-link ds-link--plain" href="/3-unit/table/">Table</a></p>
 
 ```html
 <a class="ds-link ds-link--plain" href="/4-page/footer/">Footer</a>

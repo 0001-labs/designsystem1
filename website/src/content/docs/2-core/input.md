@@ -110,8 +110,8 @@ shape and the button inset; the product stores the preference. Rounded uses
 Every radius follows the component's own `--ds-sf`, including nested scales.
 Without the attribute, controls use their normal DS1 defaults.
 
-Buttons, fields, checkboxes, switches, selects and color fields share the
-preference. Row and plain inputs and compact menu entries retain their square
+Buttons, checkboxes, switches, selects and color fields share the
+preference. Fields keep 2px corners from `--ds-input-corner-size`. Row and plain inputs and compact menu entries retain their square
 edges. Multiline fields keep small 4px corners so a circular preference cannot
 cut into writing; `--ds-textarea-radius` can configure those separately.
 A surface can set the unscaled `--ds-corner-size`, `--ds-corner-shape`
@@ -132,4 +132,4 @@ light-DOM frame. Preference changes do not animate corners or padding.
 
 ## Its own tokens
 
-The `field` variant reads `--ds-input-size` (its height), `--ds-input-padding-size` (its side padding), `--ds-input-corner-size`, `--ds-input-inline-size` (unset fills the row, a length is fixed) and `--ds-input-field-background`. They are unset by default: each face reads its token first and falls back to its own measure, so a page that sets none draws exactly as before. Lengths are unscaled pixels, multiplied by the surface scale (`--ds-sf`) where the component is drawn. Design system 1's component editor sets them live for every page that links the base sheet; a page can also set them itself. A context that sets `--ds-input-height`, `--ds-input-padding` or `--ds-input-radius` keeps its own; the other variants and text areas are unchanged.
+The `field` variant reads `--ds-input-size` (its height), `--ds-input-padding-size` (its side padding), `--ds-input-corner-size`, `--ds-input-inline-size` (unset fills the row, a length is fixed) and `--ds-input-field-background`. `--ds-input-corner-size` is 2px. The others are unset by default: each face reads its token first and falls back to its own measure. Lengths are unscaled pixels, multiplied by the surface scale (`--ds-sf`) where the component is drawn. Design system 1's component editor sets them live for every page that links the base sheet; a page can also set them itself. A context that sets `--ds-input-height`, `--ds-input-padding` or `--ds-input-radius` keeps its own; the other variants and text areas are unchanged.

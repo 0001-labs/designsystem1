@@ -55,10 +55,4 @@ export function initConstraintShortcut(): void {
   });
 }
 
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initConstraintShortcut, { once: true });
-  } else {
-    initConstraintShortcut();
-  }
-}
+initConstraintShortcut();

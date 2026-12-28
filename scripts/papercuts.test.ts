@@ -663,7 +663,7 @@ test("sidebar and number words take their values", async () => {
 test("components name their controls with words every language has", async () => {
   const { readFileSync } = await import("node:fs");
   const english = Object.keys((JSON.parse(readFileSync(new URL("../ds1/1-root/translations/en.json", import.meta.url), "utf8")) as { en: Record<string, string> }).en);
-  for (const word of ["Close toast", "No items", "Show sidebar", "Hide sidebar", "No date", "Previous week", "Next week", "Previous day", "Next day", "Automatic width", "Resize {label} column", "{width} pixels", "Expand {label}", "Collapse {label}", "At least {value}", "At most {value}"]) {
+  for (const word of ["No items", "Show sidebar", "Hide sidebar", "No date", "Previous week", "Next week", "Previous day", "Next day", "Automatic width", "Resize {label} column", "{width} pixels", "Expand {label}", "Collapse {label}", "At least {value}", "At most {value}"]) {
     assert.ok(english.includes(word), `"${word}" is not a shared word`);
   }
 });

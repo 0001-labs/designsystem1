@@ -37,7 +37,7 @@ export function Head(ctx: Ctx) {
 
 export const PageTitle: Component = ctx => <h1 id="_top"><ds-text size="display" literal strong wrap>{(ctx.locals.route as DocRoute).entry.data.title}</ds-text></h1>;
 
-export const MarkdownContent: Component = ctx => <div class="markdown-content" data-ds-prose><ctx.Slot /></div>;
+export const MarkdownContent: Component = ctx => <div class="markdown-content" data-ds-text><ctx.Slot /></div>;
 
 export function TableOfContents(ctx: Ctx) {
   const { toc } = ctx.locals.route as DocRoute;

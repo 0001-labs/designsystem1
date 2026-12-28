@@ -60,7 +60,7 @@ export function listenForToasts(listener: Listener, { fallback = false }: { fall
 
 export function toasterListening(): boolean {
   const state = queue();
-  return state.toasters.size > 0 || state.fallbacks.size > 0 || !!state.mountFallback || (typeof customElements !== "undefined" && !!customElements.get("ds-toast"));
+  return state.toasters.size > 0 || state.fallbacks.size > 0 || !!state.mountFallback || (typeof customElements !== "undefined" && !!customElements.get("ds-message"));
 }
 
 export function setFallbackToaster(mount: () => void): void {
@@ -71,7 +71,7 @@ function show(title: string, type: ToastType, options: ToastOptions = {}): Toast
   const state = queue();
   const id = options.id ?? ++state.lastId;
   if (!state.toasters.size && typeof document !== "undefined" && document.body) {
-    if (typeof customElements !== "undefined" && customElements.get("ds-toast")) document.body.appendChild(document.createElement("ds-toast"));
+    if (typeof customElements !== "undefined" && customElements.get("ds-message")) document.body.appendChild(Object.assign(document.createElement("ds-message"), { medium: "toast" }));
     else if (!state.fallbacks.size) state.mountFallback?.();
   }
   const important = options.important ?? (type === "error" ? true : undefined);

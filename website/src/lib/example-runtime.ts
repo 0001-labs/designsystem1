@@ -17,7 +17,7 @@ const followDocumentScale = () => {
   document.documentElement.style.setProperty('--ds-sf', String(scale));
 };
 followDocumentScale();
-window.addEventListener('resize', followDocumentScale);
+window.addEventListener('scaling-changed', followDocumentScale);
 configureI18n({ languages: ['en', 'da', 'ja'], sharedWords: true });
 loadTranslations({ en: { Save: 'Save' }, da: { Save: 'Gem' }, ja: { Save: '保存' } });
 setLanguage('en');
@@ -90,15 +90,15 @@ for (const name of ['change', 'press']) sample.addEventListener(name, event => {
 });
 
 sample.querySelectorAll<HTMLElement>('[data-toast]').forEach(button => button.addEventListener('click', async () => {
-  const { toast } = await import('../../../ds1/2-core/ds-toast');
+  const { message } = await import('../../../ds1/2-core/ds-message');
   const kind = button.dataset.toast;
-  if (kind === 'success') toast.success('Changes saved');
-  else if (kind === 'persistent') toast('Review required', { duration: Infinity });
-  else if (kind === 'timed') toast.success('Closes after four seconds', { duration: 4000 });
-  else if (kind === 'error') toast.error('Could not save', { description: 'Check the connection and try again.' });
-  else if (kind === 'action') toast('Item archived', { action: { label: 'Undo', onClick: () => toast('Item restored') } });
-  else if (kind === 'promise') toast.promise(new Promise(resolve => setTimeout(resolve, 1600)), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
-  else toast('Event created', { description: 'Monday at 9:00' });
+  if (kind === 'success') message.success('Changes saved');
+  else if (kind === 'persistent') message('Review required', { duration: Infinity });
+  else if (kind === 'timed') message.success('Closes after four seconds', { duration: 4000 });
+  else if (kind === 'error') message.error('Could not save', { description: 'Check the connection and try again.' });
+  else if (kind === 'action') message('Item archived', { action: { label: 'Undo', onClick: () => message('Item restored') } });
+  else if (kind === 'promise') message.promise(new Promise(resolve => setTimeout(resolve, 1600)), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
+  else message('Event created', { description: 'Monday at 9:00' });
 }));
 
 const cmsSidebarPage = sample.querySelector<HTMLElementTagNameMap['ds-view']>('ds-view[sidebar-rail]');

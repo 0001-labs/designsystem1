@@ -1,5 +1,5 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
-import { iconSite, ICON_HOST, ownerOnly, ownerPage, ownerSignIn, protect } from "./owner-site";
+import { iconSite, ICON_HOST, ownerMarked, ownerOnly, ownerPage, ownerSignIn, protect } from "./owner-site";
 import { filterDocExamples } from './doc-examples';
 import type { OwnerEnv } from './owner';
 import { applyDocEdit, docsSiteApi, isDocsSiteRoute } from './doc-pages';
@@ -152,7 +152,7 @@ export default {
     }
 
     if (/^\/start-here\/examples(\/|$)/.test(url.pathname)) return filterDocExamples(response);
-    if (url.hostname === 'designsystem1.com' && request.method === 'GET') return reportPage(await applyDocEdit(response, url.pathname, env), url.pathname);
+    if (url.hostname === 'designsystem1.com' && request.method === 'GET') return reportPage(await applyDocEdit(response, url.pathname, env, ownerMarked(request) ? undefined : ctx), url.pathname);
     return reportPage(response, url.pathname);
   },
 } satisfies ExportedHandler<Env>;

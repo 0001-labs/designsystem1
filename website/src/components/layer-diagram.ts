@@ -6,7 +6,7 @@ const escape = (value: string) => value.replace(/[&<>"']/g, character => ({
 }[character]!));
 
 export function renderLayerDiagram(layers: readonly DiagramLayer[], label: string) {
-  return `<div class="layer-diagram-frame not-content" data-ds-not-prose>
+  return `<div class="layer-diagram-frame not-content" data-ds-not-text>
     <div class="layer-diagram" role="group" aria-label="${escape(label)}">
       ${layers.map((layer, index) => `<div class="layer-group" data-color="${escape(layer.color)}">
         <p class="layer-name"><a class="ds-link" href="${escape(layer.href)}">${escape(layer.name)}</a>

@@ -1,5 +1,5 @@
 import '../../ds1/1-root/scaling';
-import '../../ds1/1-root/prose.css';
+import '../../ds1/1-root/text.css';
 import '../docs-kit/layout/docs-appearance.css';
 import '../../website/src/styles/example-code.css';
 import '../docs-kit/layout/code.client';

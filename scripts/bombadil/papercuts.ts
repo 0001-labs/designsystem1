@@ -39,7 +39,7 @@ const cases = extract(state => {
     if (ratio < 4.5) failing.push(`ds-number#labelled label has ${ratio.toFixed(2)}:1 contrast on its field`);
   }
   if (document.body.dataset.focusAfterStep !== "true") failing.push("ds-number took back focus after a step and blur");
-  if (document.body.dataset.toastFocus !== "true") failing.push("ds-toast must return focus on Escape and dismissal and keep hidden controls inert");
+  if (document.body.dataset.toastFocus !== "true") failing.push("toast messages must return focus on Escape and dismissal and keep hidden controls inert");
   const after = document.body.dataset.focusAfterDismiss;
   if (after !== "after-passing") failing.push(`closing ds-message#passing left focus on ${after || "nothing"}`);
   if (document.body.dataset.sharedLines) failing.push(`words and controls stand on different lines: ${document.body.dataset.sharedLines}`);

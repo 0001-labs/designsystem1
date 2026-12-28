@@ -33,7 +33,8 @@ export * from "./2-core/ds-file-picker";
 export * from "./2-core/ds-message";
 export * from "./2-core/ds-progress";
 export * from "./2-core/ds-text";
-export * from "./2-core/ds-toast";
+export { toast } from "./1-root/toast-queue";
+export type { ToastButton, ToastData, ToastId, ToastOptions, ToastPosition, ToastPromiseMessages, ToastType } from "./1-root/toast-queue";
 export * from "./2-core/ds-tooltip";
 
 export * from "./3-unit/ds-accordion";

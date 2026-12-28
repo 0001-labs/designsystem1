@@ -12,6 +12,6 @@ export default async function FlairExample(ctx: Ctx<any>) {
   const piece = (seed?: string) => grid
     ? <ds-flair-grid type={type} rule={rule} mark={mark} shape={shape} law={law} seed={seed} colors={colors}></ds-flair-grid>
     : <ds-flair type={type} motion={motion} order={order} seed={seed} colors={colors}>{text}</ds-flair>;
-  if (seeds) return ctx.scope(files.cid, <><div class="flair-gallery not-content" data-ds-not-prose data-feedback-no-rage>{seeds.split(',').map(each => each.trim()).filter(Boolean).map(each => <div>{piece(each)}<code>seed="{each}"</code></div>)}</div>{" "}</>);
-  return ctx.scope(files.cid, <><div class="flair-example not-content" data-ds-not-prose data-feedback-no-rage>{" "}{piece(seed)}{" "}</div>{" "}</>);
+  if (seeds) return ctx.scope(files.cid, <><div class="flair-gallery not-content" data-ds-not-text data-feedback-no-rage>{seeds.split(',').map(each => each.trim()).filter(Boolean).map(each => <div>{piece(each)}<code>seed="{each}"</code></div>)}</div>{" "}</>);
+  return ctx.scope(files.cid, <><div class="flair-example not-content" data-ds-not-text data-feedback-no-rage>{" "}{piece(seed)}{" "}</div>{" "}</>);
 }

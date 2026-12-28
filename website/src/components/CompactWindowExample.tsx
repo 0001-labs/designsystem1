@@ -6,5 +6,5 @@ const files = assets(import.meta.url, { scripts: ["./CompactWindowExample.client
 
 export default async function CompactWindowExample(ctx: Ctx<any>) {
   ctx.use(files);
-  return ctx.scope(files.cid, <><section class="compact-window-example not-content" data-ds-not-prose aria-label="Compact Mac window with a shop design">{" "}<ds-window kind="macos-compact" label="Room shop" href="/examples/layouts/shop/">{" "}<iframe src="/examples/layouts/shop/" title="Shop design in a compact Mac window" loading="lazy"></iframe>{" "}</ds-window>{" "}</section>{" "}</>);
+  return ctx.scope(files.cid, <><section class="compact-window-example not-content" data-ds-not-text aria-label="Compact Mac window with a shop design">{" "}<ds-window kind="macos-compact" label="Room shop" href="/examples/layouts/shop/">{" "}<iframe src="/examples/layouts/shop/" title="Shop design in a compact Mac window" loading="lazy"></iframe>{" "}</ds-window>{" "}</section>{" "}</>);
 }

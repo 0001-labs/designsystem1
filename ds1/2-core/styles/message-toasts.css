@@ -1,9 +1,9 @@
 :host {
-  --ds-toast-width: calc(16 * var(--ds-unit));
-  --ds-toast-offset: var(--ds-unit);
-  --ds-toast-gap: calc(var(--ds-unit) - var(--ds-control-height));
-  --ds-toast-background: var(--ds-tooltip-background, light-dark(var(--ds-black, #2a2a2a), var(--ds-white, #ffffff)));
-  --ds-toast-color: var(--ds-tooltip-color, light-dark(var(--ds-white, #ffffff), var(--ds-black, #2a2a2a)));
+  --toast-width: var(--ds-toast-width, calc(16 * var(--ds-unit)));
+  --toast-offset: var(--ds-toast-offset, var(--ds-unit));
+  --toast-gap: var(--ds-toast-gap, calc(var(--ds-unit) - var(--ds-control-height)));
+  --toast-background: var(--ds-toast-background, var(--ds-tooltip-background, light-dark(var(--ds-black, #2a2a2a), var(--ds-white, #ffffff))));
+  --toast-color: var(--ds-toast-color, var(--ds-tooltip-color, light-dark(var(--ds-white, #ffffff), var(--ds-black, #2a2a2a))));
   display: contents;
 }
 :host([hidden]) {
@@ -23,22 +23,22 @@ ol {
   background: transparent;
   color: inherit;
   box-sizing: border-box;
-  width: min(var(--ds-toast-width), calc(100% - 2 * var(--ds-toast-offset)));
-  height: calc(var(--height) + var(--gaps) * var(--ds-toast-gap));
+  width: min(var(--toast-width), calc(100% - 2 * var(--toast-offset)));
+  height: calc(var(--height) + var(--gaps) * var(--toast-gap));
   margin: 0;
   padding: 0;
   list-style: none;
   outline: none;
   pointer-events: none;
 }
-ol[data-y="top"] { --lift: 1; top: calc(var(--ds-toast-offset) + env(safe-area-inset-top, 0px)); }
-ol[data-y="bottom"] { bottom: calc(var(--ds-toast-offset) + env(safe-area-inset-bottom, 0px)); }
-ol[data-x="left"] { left: var(--ds-toast-offset); }
-ol[data-x="right"] { right: var(--ds-toast-offset); }
+ol[data-y="top"] { --lift: 1; top: calc(var(--toast-offset) + env(safe-area-inset-top, 0px)); }
+ol[data-y="bottom"] { bottom: calc(var(--toast-offset) + env(safe-area-inset-bottom, 0px)); }
+ol[data-x="left"] { left: var(--toast-offset); }
+ol[data-x="right"] { right: var(--toast-offset); }
 ol[data-x="center"] { left: 50%; transform: translateX(-50%); }
 :host([contained]) ol { position: absolute; z-index: var(--ds-toast-z-index, 60); }
-:host([contained]) ol[data-y="top"] { top: var(--ds-toast-offset); }
-:host([contained]) ol[data-y="bottom"] { bottom: var(--ds-toast-offset); }
+:host([contained]) ol[data-y="top"] { top: var(--toast-offset); }
+:host([contained]) ol[data-y="bottom"] { bottom: var(--toast-offset); }
 
 .toast {
   --swipe: 0px;
@@ -50,8 +50,8 @@ ol[data-x="center"] { left: 50%; transform: translateX(-50%); }
   max-width: 100%;
   overflow: hidden;
   border-radius: var(--ds-radius);
-  background: var(--ds-toast-background);
-  color: var(--ds-toast-color);
+  background: var(--toast-background);
+  color: var(--toast-color);
   font-family: "Inter Arrows", var(--ds-typeface-regular);
   font-feature-settings: var(--ds-font-features);
   font-size: var(--ds-type-size-default);
@@ -75,13 +75,13 @@ ol[data-x="right"] .toast { margin-left: auto; }
 .toast[data-mounted="true"] { opacity: 1; }
 
 ol[data-expanded="false"] .toast[data-mounted="true"] {
-  transform: translateY(calc(var(--lift) * var(--index) * var(--ds-toast-gap) + var(--swipe))) scale(calc(1 - var(--index) * 0.05));
+  transform: translateY(calc(var(--lift) * var(--index) * var(--toast-gap) + var(--swipe))) scale(calc(1 - var(--index) * 0.05));
 }
 ol[data-expanded="false"] .toast[data-front="false"] { height: var(--front-height); }
 ol[data-expanded="false"] .toast[data-front="false"] .body { opacity: 0; }
 
 ol[data-expanded="true"] .toast[data-mounted="true"] {
-  transform: translateY(calc(var(--lift) * (var(--offset) + var(--index) * var(--ds-toast-gap)) + var(--swipe)));
+  transform: translateY(calc(var(--lift) * (var(--offset) + var(--index) * var(--toast-gap)) + var(--swipe)));
 }
 
 .toast[data-visible="false"] { opacity: 0; pointer-events: none; }
@@ -155,16 +155,16 @@ a.button { display: inline-block; }
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   border-top-color: currentColor;
   border-radius: 50%;
-  animation: ds-toast-spin 720ms linear infinite;
+  animation: toast-spin 720ms linear infinite;
 }
-@keyframes ds-toast-spin { to { transform: rotate(360deg); } }
+@keyframes toast-spin { to { transform: rotate(360deg); } }
 
-:host([rich-colors]) .toast[data-type="success"] { --ds-toast-background: var(--ds-apple-green); }
-:host([rich-colors]) .toast[data-type="info"] { --ds-toast-background: var(--ds-zenith-blue); }
-:host([rich-colors]) .toast[data-type="warning"] { --ds-toast-background: var(--ds-orange); }
-:host([rich-colors]) .toast[data-type="error"] { --ds-toast-background: var(--ds-tuned-red); }
+:host([rich-colors]) .toast[data-type="success"] { --toast-background: var(--ds-apple-green); }
+:host([rich-colors]) .toast[data-type="info"] { --toast-background: var(--ds-zenith-blue); }
+:host([rich-colors]) .toast[data-type="warning"] { --toast-background: var(--ds-orange); }
+:host([rich-colors]) .toast[data-type="error"] { --toast-background: var(--ds-tuned-red); }
 :host([rich-colors]) .toast:is([data-type="success"], [data-type="info"], [data-type="warning"], [data-type="error"]) {
-  --ds-toast-color: var(--ds-black);
+  --toast-color: var(--ds-black);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -82,6 +82,7 @@ Each choice has its own store:
 | The merged object | `ds-one:preferences` | `savePreferences()` |
 | Theme | `ds-one:theme` | `setThemeMode()` |
 | Shape | `ds-one:shape` | `setShape()` |
+| [Square size](/1-root/scaling/#square-size) | `ds-one:square` | `setSquareSize()` |
 | Language | `language` | `setLanguage()` |
 
 A product with its own storage names sets them on `window.DS_ONE_PREFERENCES` before these modules load. The language's key is set apart, through `configureI18n`.

@@ -130,7 +130,7 @@ function renderWords(source: string, used: Set<string>): string {
       used.add(id);
       html += `<h${block.level} id="${escape(id)}">${inline(block)}</h${block.level}>`;
     } else if (block.kind === 'code') {
-      html += `<pre data-ds-not-prose="false"><code>${escape(block.source.split('\n').slice(1, -1).join('\n'))}</code></pre>`;
+      html += `<pre data-ds-not-text="false"><code>${escape(block.source.split('\n').slice(1, -1).join('\n'))}</code></pre>`;
     } else if (block.kind === 'table') {
       const rows = tableRows(block.source), alignments = tableAlignments(block.source);
       const cell = (tag: string, drawn: { text: string }, index: number) => `<${tag}${alignments[index] ? ` style="text-align:${alignments[index]}"` : ''}>${words(drawn.text)}</${tag}>`;

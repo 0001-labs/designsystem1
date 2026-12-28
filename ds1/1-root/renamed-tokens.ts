@@ -2,6 +2,9 @@ import { LIBRARY_TOKENS } from "./library-tokens";
 
 export const RENAMED_TOKENS = {
   "--sf": "--ds-sf",
+  "--ds-prose-h2-size": "--ds-text-h2-size",
+  "--ds-prose-h2-tracking": "--ds-text-h2-tracking",
+  "--ds-prose-h3-size": "--ds-text-h3-size",
   "--01": "--ds-01",
   "--025": "--ds-025",
   "--05": "--ds-05",

@@ -147,7 +147,7 @@ for (const [name, value] of Object.entries(tokens)) surface.style.setProperty(na
 | --- | --- | --- |
 | `corners` | `square`, `rounded`, `circular` | `--ds-corner-size`, `--ds-card-corner-size`, `--ds-button-inset` |
 | `scale` | `quiet`, `regular`, `display` | `--ds-display-scale`: display text at 0.75, 1 or 1.5 times its size |
-| `spacing` | `tight`, `regular`, `airy` | `--ds-space-scale`: the gaps between blocks of prose at 0.5, 1 or 2 times |
+| `spacing` | `tight`, `regular`, `airy` | `--ds-space-scale`: the gaps between blocks of writing at 0.5, 1 or 2 times |
 | `surface` | `flat`, `paper`, `dark` | `--ds-surface-grain`, a grain to lay on a background, or `color-scheme: dark` |
 | `images` | `plain`, `mono`, `soft` | `--ds-image-filter`, which a card's picture reads |
 | `layout` | `minimal`, `grid`, `editorial` | `--ds-design-measure`, the page's measure in squares; `designMeasure()` gives it as a number for `ds-page` |

@@ -1,7 +1,7 @@
 import "./grid";
 import { applyPage, calculateScalingFactor, defaultScalingConfig, startPageScale, type ScalingConfig, type ScalingOptions } from "./page-scale";
-export { alignedGrid, calculateScalingFactor, defaultScalingConfig, detectMobileDevice, handheldFrame, screenWidth, toDevicePixel, toLayoutStep } from "./page-scale";
-export type { AlignedGrid, ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap } from "./page-scale";
+export { alignedGrid, calculateScalingFactor, defaultScalingConfig, detectMobileDevice, getSquareSize, handheldFrame, screenWidth, setSquareSize, squareSizes, toDevicePixel, toLayoutStep } from "./page-scale";
+export type { AlignedGrid, ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap, SquareSize } from "./page-scale";
 
 function surfacesOf(surface: ScalingOptions["surface"]): HTMLElement[] {
   if (!surface) return [];

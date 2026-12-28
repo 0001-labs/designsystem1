@@ -1,5 +1,5 @@
 const view = (measure: number, body: string) => `<ds-view layout="column" measure="${measure}">
-<article data-ds-prose data-ds-surface style="--ds-display-text-size:40px;">
+<article data-ds-text data-ds-surface style="--ds-display-text-size:40px;">
 ${body}
 </article>
 </ds-view>`;
@@ -25,7 +25,7 @@ export const HTML_EXAMPLES = [
 <h2>Stop in the middle of a page</h2>
 <p>Close the book while you still want to know what happens. Tomorrow you will sit down without having to decide to.</p>`) },
   { id: 'form', title: 'A form that answers', description: 'Four fields that become an invitation to a reading group, written on the page when the form is complete.', body: view(24, `<h1>Start a reading group. Write the invitation.</h1>
-<form id="group" data-ds-not-prose style="display:grid; gap:var(--ds-unit)">
+<form id="group" data-ds-not-text style="display:grid; gap:var(--ds-unit)">
 <ds-input label="Book" name="book" required></ds-input>
 <ds-input label="Host" name="host" autocomplete="name" required></ds-input>
 <ds-input label="First meeting" name="day" type="date" required></ds-input>

@@ -229,7 +229,7 @@ export const constraints: Constraint[] = [
   },
   {
     code: 'page.fault-lines',
-    rule: 'Layout areas meet the scaled grid on all four edges. Related grids share track edges and gaps. Headings, prose and text tabs in a column share their leading text edge.',
+    rule: 'Layout areas meet the scaled grid on all four edges. Related grids share track edges and gaps. Headings, text and text tabs in a column share their leading text edge.',
     why: 'Two columns can line up with each other while both miss the page grid. Check their positions at each viewport width.',
     components: ['ds-view', 'ds-page'],
     measures: ['alignment group', 'alignment groups'], count: root => faultLineAreas(root).length + faultLineGrids(root).length + faultLineColumns(root).length, inspect: inspectFaultLines,

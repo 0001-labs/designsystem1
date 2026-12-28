@@ -60,7 +60,6 @@ export const componentIds: Readonly<Record<string, string>> = {
   'ds-tabs': 'DS cooJRV',
   'ds-tag': 'DS coBxZW',
   'ds-text': 'DS coRlsf',
-  'ds-toast': 'DS coUVdJ',
   'ds-token': 'DS coNMkG',
   'ds-token-field': 'DS couGsA',
   'ds-tooltip': 'DS cokDUR',

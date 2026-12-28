@@ -26,7 +26,7 @@
   --docs-header-height: calc(2 * var(--ds-unit));
   --docs-pane-height: calc(100dvh - var(--docs-header-height));
   --docs-grid-remainder: mod(var(--docs-pane-height), var(--ds-unit));
-  --docs-prose-baseline-offset: calc((var(--ds-unit) - var(--ds-type-lineheight-default)) / 2);
+  --docs-text-baseline-offset: calc((var(--ds-unit) - var(--ds-type-lineheight-default)) / 2);
 
   --ds1-docs-header-bg: light-dark(var(--ds-white), var(--ds-slate-dark));
   --ds1-docs-header-border: light-dark(#e0e0e0, #000000);
@@ -258,12 +258,12 @@ body.sidebar-open {
   background-repeat: no-repeat;
 }
 .docs-layout .docs-article { background: transparent; }
-.docs-layout .docs-article [data-ds-prose] { max-inline-size: var(--docs-content-width); }
-.docs-layout .docs-article [data-ds-prose] h1 { font-size: var(--docs-type-title-1); }
-[data-ds-prose] :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption):not(:where([data-ds-not-prose] *, .not-content *, li *, dt *, dd *, table *)),
+.docs-layout .docs-article [data-ds-text] { max-inline-size: var(--docs-content-width); }
+.docs-layout .docs-article [data-ds-text] h1 { font-size: var(--docs-type-title-1); }
+[data-ds-text] :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption):not(:where([data-ds-not-text] *, .not-content *, li *, dt *, dd *, table *)),
 [data-docs-editor-grid] {
   position: relative;
-  inset-block-start: var(--docs-prose-baseline-offset);
+  inset-block-start: var(--docs-text-baseline-offset);
 }
 [data-docs-editor-grid] .aa-c { line-height: 0; }
 .docs-layout .docs-article pre {
@@ -277,19 +277,19 @@ body.sidebar-open {
 
 .docs-layout .docs-article pre code { font: inherit; color: inherit; }
 
-[data-ds-prose] > .ds-table-scroll { margin-block: var(--ds-unit); }
-[data-ds-prose] table[data-ds-column-resize] {
+[data-ds-text] > .ds-table-scroll { margin-block: var(--ds-unit); }
+[data-ds-text] table[data-ds-column-resize] {
   display: table;
   width: 100%;
   max-width: none;
   overflow: visible;
 }
 
-[data-ds-prose] :is(:not(pre) > code, kbd, samp):not(:where([data-ds-not-prose] *, .not-content *)) {
+[data-ds-text] :is(:not(pre) > code, kbd, samp):not(:where([data-ds-not-text] *, .not-content *)) {
   line-height: 0;
 }
 
-[data-ds-prose] table:not(:where([data-ds-not-prose] *, .not-content *)) {
+[data-ds-text] table:not(:where([data-ds-not-text] *, .not-content *)) {
   --docs-table-radius: calc(var(--ds-radius) / 2);
   border-collapse: separate;
   border-spacing: 0;

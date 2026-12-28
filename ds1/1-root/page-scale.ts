@@ -1,4 +1,5 @@
-import { measures } from "./measures";
+import { square as SQUARE, squareSizes, type SquareSize } from "./square";
+export { squareSizes, type SquareSize } from "./square";
 
 export type ScalingMode = "auto" | "fixed" | "fluid";
 
@@ -6,6 +7,7 @@ export type ScalingSnap = "layout" | "pixel" | false;
 
 export interface ScalingConfig {
   mode: ScalingMode;
+  square?: SquareSize;
   baseWidth: number;
   minScale: number;
   maxScale: number;
@@ -36,7 +38,6 @@ export const defaultScalingConfig: ScalingConfig = {
   maxScale: 2.0,
 };
 
-const SQUARE = measures.square;
 const LAYOUT_STEPS = 64;
 
 export function toLayoutStep(factor: number): number {
@@ -49,19 +50,21 @@ export function toDevicePixel(factor: number, pixelRatio = 1): number {
 }
 
 export function calculateScalingFactor(viewportWidth: number, config: ScalingConfig = defaultScalingConfig, pixelRatio = 1): number {
-  if (config.mode === "fixed") return 1;
-  const factor = Math.max(config.minScale, Math.min(config.maxScale, viewportWidth / config.baseWidth));
+  const { baseWidth, square = SQUARE } = config, size = square / SQUARE;
+  if (config.mode === "fixed") return size;
+  const evenSquares = size === 1 ? baseWidth : Math.round(baseWidth / square / 2) * 2 * SQUARE;
+  const factor = Math.max(config.minScale * size, Math.min(config.maxScale * size, viewportWidth / evenSquares));
   if (config.snap === "layout") return toLayoutStep(factor);
   if (config.snap === "pixel") return toDevicePixel(factor, pixelRatio);
   return Number(factor.toFixed(3));
 }
 
-export function alignedGrid(width: number, height: number, snap: ScalingSnap = false, pixelRatio = 1, columns?: "even"): AlignedGrid {
+export function alignedGrid(width: number, height: number, snap: ScalingSnap = false, pixelRatio = 1, columns?: "even", square: SquareSize = SQUARE): AlignedGrid {
   if (!(width > 0)) return { factor: 1, columns: 0, rows: 0, top: 0 };
-  const across = width / SQUARE;
+  const across = width / square;
   const step = columns === "even" ? 2 : 1;
-  const fewer = Math.max(step, Math.floor(across / step) * step);
-  const more = Math.max(step, Math.ceil(across / step) * step);
+  const whole = (round: (value: number) => number) => Math.max(step, round(across / step) * step);
+  const fewer = whole(Math.floor), more = whole(Math.ceil);
   const count = across / fewer - 1 <= 1 - across / more ? fewer : more;
   const exact = width / (count * SQUARE);
   const factor = snap === "layout" ? toLayoutStep(exact) : snap === "pixel" ? toDevicePixel(exact, pixelRatio) : exact;
@@ -97,11 +100,11 @@ export function applyPage(root: HTMLElement, config: Partial<ScalingConfig>): nu
   root.toggleAttribute("data-mobile", mobile);
   root.toggleAttribute("data-desktop-aligned", !mobile);
   const page = frame.clientWidth || view.innerWidth || 0;
-  const held = mobile ? screenWidth(view) : 0;
-  const width = held ? Math.min(page, held) : page;
+  const width = Math.min(page, (mobile && screenWidth(view)) || page);
   const settings = { ...defaultScalingConfig, ...config };
+  settings.square = (view as PageHost)[PAGE]?.square ?? settings.square;
   const pixelRatio = view.devicePixelRatio || 1;
-  const aligned = mobile ? null : alignedGrid(width, frame.clientHeight || view.innerHeight || 0, false, pixelRatio, settings.columns);
+  const aligned = mobile ? null : alignedGrid(width, frame.clientHeight || view.innerHeight || 0, false, pixelRatio, settings.columns, settings.square);
   const factor = aligned?.factor ?? calculateScalingFactor(width, settings, pixelRatio);
   root.style.setProperty("--ds-sf", String(factor));
   const top = settings.leftover === "top";
@@ -120,18 +123,44 @@ export function applyPage(root: HTMLElement, config: Partial<ScalingConfig>): nu
 }
 
 const PAGE = Symbol.for("ds1.page-scale");
+const SQUARE_KEY = "ds-one:square";
 type PageScale = {
   config: ScalingConfig;
+  square?: SquareSize;
   refresh: () => void;
   stop?: () => void;
 };
+type PageHost = Window & { [PAGE]?: PageScale };
+
+function storedSquareSize(): SquareSize | undefined {
+  if (window.name === handheldFrame) return;
+  try {
+    const stored = window.localStorage.getItem(SQUARE_KEY);
+    return squareSizes.find(size => String(size) === stored);
+  } catch {}
+}
+
+export function getSquareSize(): SquareSize {
+  if (typeof window === "undefined") return SQUARE;
+  const { square, config } = pageScale();
+  return square ?? config.square ?? SQUARE;
+}
+
+export function setSquareSize(size: SquareSize): void {
+  if (typeof window === "undefined" || !squareSizes.includes(size)) return;
+  const page = pageScale();
+  page.square = size;
+  try { window.localStorage.setItem(SQUARE_KEY, String(size)); } catch {}
+  page.refresh();
+}
 
 export function pageScale(): PageScale {
-  const host = window as Window & { [PAGE]?: PageScale };
+  const host = window as PageHost;
   if (host[PAGE]) return host[PAGE];
   const root = document.documentElement;
   const state: PageScale = {
     config: defaultScalingConfig,
+    square: storedSquareSize(),
     refresh() {
       const { config } = state;
       const factor = !state.stop && root.hasAttribute("data-ds-scaling-managed")
@@ -143,6 +172,14 @@ export function pageScale(): PageScale {
   host[PAGE] = state;
   window.addEventListener("resize", state.refresh);
   window.addEventListener("orientationchange", state.refresh);
+  const readSquareSize = () => {
+    const square = storedSquareSize();
+    if (square === state.square) return;
+    state.square = square;
+    state.refresh();
+  };
+  window.addEventListener("storage", readSquareSize);
+  window.addEventListener("pageshow", readSquareSize);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", state.refresh, { once: true });
   state.refresh();
   return state;

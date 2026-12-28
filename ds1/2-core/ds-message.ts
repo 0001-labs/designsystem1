@@ -7,12 +7,13 @@ import { define } from "../1-root/define";
 import { metrics, sheet } from "../1-root/sheets";
 import { CutFades } from "../1-root/cut-fade";
 import { provideIcons } from "./ds-icon";
+import bellIcon from "../x-icon/bell.svg?raw";
 import checkIcon from "../x-icon/check.svg?raw";
 import closeIcon from "../x-icon/close.svg?raw";
 import infoIcon from "../x-icon/info.svg?raw";
 import warningIcon from "../x-icon/warning.svg?raw";
-import "./ds-toast";
-import type { ToastPosition } from "../1-root/toast-queue";
+import { ToastStack } from "../1-root/toast-stack";
+import { VISIBLE_TOASTS, type ToastPosition } from "../1-root/toast-queue";
 import { appBannerPlacement, appStoreUrl, closeAppBanner, ensureSmartAppBanner, openApp, type AppBannerOptions, type AppBannerPlacement } from "../1-root/app-banner";
 export { toast as message } from "../1-root/toast-queue";
 export type { ToastOptions as MessageOptions, ToastId as MessageId } from "../1-root/toast-queue";
@@ -21,7 +22,7 @@ import noticeRules from "../1-root/inner/notice.css?inline";
 import buttonsRules from "../1-root/inner/buttons.css?inline";
 import styles from "./styles/ds-message.css?inline";
 
-provideIcons({ check: checkIcon, close: closeIcon, info: infoIcon, warning: warningIcon });
+provideIcons({ bell: bellIcon, check: checkIcon, close: closeIcon, info: infoIcon, warning: warningIcon });
 
 export type MessageTone = "neutral" | "success" | "warning" | "danger";
 const TONES: readonly MessageTone[] = ["neutral", "success", "warning", "danger"];
@@ -94,6 +95,7 @@ export class Message extends LitElement {
   declare remember: string | undefined;
   declare preview: boolean;
   private placement: AppBannerPlacement = "none";
+  private toasts?: ToastStack;
 
   private ownRole: string | null = null;
   private readonly slots = new SlotContent(this);
@@ -103,7 +105,7 @@ export class Message extends LitElement {
     super();
     followWords(this);
     this.expand = false;
-    this.visibleToasts = 3;
+    this.visibleToasts = VISIBLE_TOASTS;
     this.richColors = false;
     this.contained = false;
     this.label = "Messages";
@@ -126,17 +128,25 @@ export class Message extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.syncRole();
+    this.syncToasts();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.toasts?.disconnect();
   }
 
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
     if (changed.has("tone") || changed.has("medium")) this.syncRole();
+    this.syncToasts();
     if (this.medium === "app") this.place();
     else if (changed.get("medium") === "app") this.hidden = false;
   }
 
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
+    if (this.medium === "toast") this.toasts?.render();
     if (!this.failure || this.hidden || this.medium === "toast" || this.medium === "app") {
       this.reportedFailure = "";
       return;
@@ -166,6 +176,27 @@ export class Message extends LitElement {
     if (current !== null && current !== this.ownRole) return;
     this.ownRole = this.medium === "toast" ? "presentation" : this.medium === "app" ? "region" : this.resolvedTone === "danger" ? "alert" : "status";
     if (current !== this.ownRole) this.setAttribute("role", this.ownRole);
+  }
+
+  private syncToasts() {
+    if (!this.isConnected) return;
+    if (this.medium !== "toast") {
+      this.toasts?.disconnect();
+      return;
+    }
+    this.toasts ??= new ToastStack(() => ({
+      position: this.position,
+      expand: this.expand,
+      visibleToasts: this.visibleToasts,
+      duration: this.duration,
+      closeButton: this.closeButton,
+      richColors: this.richColors,
+      contained: this.contained,
+      label: this.words(this.label),
+      closeLabel: this.words(this.closeLabel),
+      icon: type => Object.assign(document.createElement("ds-icon"), { type }),
+    }));
+    this.toasts.connect();
   }
 
   private words(value: string | undefined): string {
@@ -215,7 +246,7 @@ export class Message extends LitElement {
   }
 
   render() {
-    if (this.medium === "toast") return html`<ds-toast .expand=${this.expand} .visibleToasts=${this.visibleToasts} .richColors=${this.richColors} .contained=${this.contained} .label=${this.label} .closeLabel=${this.closeLabel} .position=${this.position} .duration=${this.duration} .closeButton=${this.closeButton}></ds-toast>`;
+    if (this.medium === "toast") return html`${this.toasts?.host}`;
     if (this.medium === "app") return this.placement === "drawn" ? this.renderApp() : nothing;
     const tone = this.resolvedTone;
     const heading = this.words(this.heading);

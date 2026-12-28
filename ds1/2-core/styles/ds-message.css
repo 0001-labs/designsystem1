@@ -24,6 +24,10 @@
   display: block;
 }
 
+:host([medium="toast"]) {
+  display: contents;
+}
+
 ::slotted([slot="heading"]),
 ::slotted(:not([slot])) {
   margin: 0;

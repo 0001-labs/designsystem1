@@ -12,8 +12,8 @@ const blockPart = /^ds-(?:empty|notice|carousel|progress|card|stat|header|footer
 const rowPart = /^ds-row__/;
 export const entryFiles = ["1-root/context.css", "1-root/empty.css", "1-root/notice.css", "1-root/table.css", "1-root/carousel.css", "1-root/card.css", "1-root/figures.css", "1-root/progress.css", "1-root/row.css", "react/empty.ts", "react/carousel.ts", "react/stat.ts", "react/progress.ts", "1-root/tooltips.ts", "1-root/feedback.ts", "1-root/feedback-overlays.ts", ...siteChromeFiles];
 const native: Record<string, string> = { a: "link", button: "button", input: "input", select: "select", textarea: "textarea", p: "text", h1: "text", h2: "text", h3: "text", h4: "text", h5: "text", h6: "text", ul: "list", ol: "list", table: "table", form: "form", dialog: "overlay", details: "accordion", meter: "progress", progress: "progress", kbd: "kbd" };
-export type TagSite = { tag: string; line: number; nativeStyle?: string; prose?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
-type OpenElement = { tag: string; type?: string; control?: string; prose?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
+export type TagSite = { tag: string; line: number; nativeStyle?: string; writing?: boolean; dialogRole?: boolean; controlKind?: "checkbox" | "radio" | "switch" | "color" | "file-picker" | "range"; column?: string; module?: "tooltips"; imported?: string };
+type OpenElement = { tag: string; type?: string; control?: string; writing?: boolean; className?: string; site?: TagSite; specimen?: boolean; children?: OpenElement[]; content?: boolean };
 type Stack = OpenElement[] & { inTag?: boolean; pending?: OpenElement };
 const styleClasses = new Set([...entryFiles, "1-root/text.css"].filter(file => file.endsWith(".css")).flatMap(file => {
   const css = readFileSync(join(repository, "ds1", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -84,7 +84,7 @@ function staticClasses(expression: ts.Expression | undefined): string | undefine
   }
   return undefined;
 }
-const proseTags = new Set([...textTags, "ul", "ol", "table", "kbd"]);
+const writingTags = new Set([...textTags, "ul", "ol", "table", "kbd"]);
 export const nativePieces: Record<string, string> = { "ds-field": "form", "ds-avatar": "avatar", "ds-badge": "badge", "ds-icon": "icon", "ds-drop": "file-picker" };
 const nativeColumns: Record<string, string> = { ...nativePieces, "ds-toggle": "toggle", "ds-link": "link" };
 const fieldParts = ["ds-field__label", "ds-field__hint", "ds-field__error"];
@@ -307,11 +307,11 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const type = markupAttribute(attributes, "type")?.toLowerCase();
       const fileFrame = tag === "input" && parent === "label" && type === "file" ? fileFrameClass(parentElement!.className) : undefined;
       const frame = framedControl(parent, tag, parentElement?.control, type) || frameSlot(parent, tag, markupAttribute(attributes, "slot")) || Boolean(fileFrame);
-      const inProse = proseTags.has(tag) && [...stack].reverse().find(open => open.prose !== undefined)?.prose === true;
-      const prose = /(?:^|\s)data-ds-not-prose(?=[\s=/]|$)/.test(attributes) ? false : /(?:^|\s)data-ds-prose(?=[\s=/]|$)/.test(attributes) ? true : undefined;
+      const inWriting = writingTags.has(tag) && [...stack].reverse().find(open => open.writing !== undefined)?.writing === true;
+      const writing = /(?:^|\s)data-ds-not-text(?=[\s=/]|$)/.test(attributes) ? false : /(?:^|\s)data-ds-text(?=[\s=/]|$)/.test(attributes) ? true : undefined;
       const className = markupAttribute(attributes, "class") ?? /(?:^|\s)class\s*=\s*["']([^"']*)$/.exec(attributes)?.[1] ?? "";
       const specimen = markupFlag(attributes, "data-ds-specimen") || stack.some(open => open.specimen);
-      const open: OpenElement = { tag, type, prose, className, children: [], ...(specimen ? { specimen } : {}) };
+      const open: OpenElement = { tag, type, writing, className, children: [], ...(specimen ? { specimen } : {}) };
       if (tag === "ds-button") open.control = markupAttribute(attributes, "control");
       parentElement?.children?.push(open);
       stack.pending = stack.inTag ? open : undefined;
@@ -327,7 +327,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const dialogRole = role === "dialog" || role === "alertdialog";
       const column = structureColumn(tag, role);
       const controlKind = inputKind(tag, role, type);
-      const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(inProse ? { prose: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+      const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(inWriting ? { writing: true } : {}), ...(dialogRole ? { dialogRole } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
       open.site = site;
       found.push(site);
     }
@@ -627,7 +627,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     return [...(host ? [{ tag: host, children: [] }] : []), { tag: element.tag, control: element.control, className: element.classes.join(" "), children: [], ...(element.specimen ? { specimen: true } : {}) }];
   };
   const templateStacks = new Map<ts.Node, Stack>();
-  const copyStack = (stack: OpenElement[]): Stack => stack.map(open => ({ tag: open.tag, control: open.control, className: open.className, prose: open.prose, ...(open.specimen ? { specimen: true } : {}), children: [] }));
+  const copyStack = (stack: OpenElement[]): Stack => stack.map(open => ({ tag: open.tag, control: open.control, className: open.className, writing: open.writing, ...(open.specimen ? { specimen: true } : {}), children: [] }));
   const openTags = (text: string): Stack => {
     const stack: Stack = [];
     let cursor = 0;
@@ -703,10 +703,10 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
     for (let parent = node.parent; parent; parent = parent.parent) if (ts.isJsxElement(parent) && parent.openingElement !== node) found.push(parent.openingElement);
     return found;
   };
-  const jsxInProse = (node: ts.Node) => {
+  const jsxInWriting = (node: ts.Node) => {
     for (const element of jsxAncestors(node)) {
-      if (jsxAttribute(element, "data-ds-not-prose")) return false;
-      if (jsxAttribute(element, "data-ds-prose")) return true;
+      if (jsxAttribute(element, "data-ds-not-text")) return false;
+      if (jsxAttribute(element, "data-ds-text")) return true;
     }
     return false;
   };
@@ -736,7 +736,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const sharedFrame = host && (framedControl(parent, tag, jsxLiteral(jsxAttribute(host, "control")), type) || frameSlot(parent, tag, jsxLiteral(jsxAttribute(node, "slot"))));
       const controlKind = inputKind(tag, role, type);
       const column = structureColumn(tag, role);
-      const prose = proseTags.has(tag) && jsxInProse(node);
+      const writing = writingTags.has(tag) && jsxInWriting(node);
       const label = controlKind === "file-picker" && parentElement && ts.isJsxElement(parentElement) && parentElement.openingElement.tagName.getText(ast) === "label" ? elementSites.get(parentElement.openingElement) : undefined;
       const fileFrame = label && fileFrameClass(label.className);
       const dialogPart = Boolean(jsxAttribute(node, "data-ds-overlay")) && jsxAncestors(node).some(element => dialogFrame({ tag: jsxTag(element), className: jsxClassName(jsxAttribute(element, "className")?.initializer ?? jsxAttribute(element, "class")?.initializer) }));
@@ -745,7 +745,7 @@ export function readSource(file: string, source: string, exported?: ReadonlySet<
       const navigationPart = owner && jsxAncestors(node).some(element => elementSites.get(element)?.site?.nativeStyle === owner);
       if (fileFrame) claimFileFrame(label.site, fileFrame);
       else if (!sharedFrame && !dialogPart && !wrapper && !navigationPart) {
-        const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(prose ? { prose } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
+        const site: TagSite = { tag: column && role ? `${tag}[role=${role}]` : controlKind === "range" ? rangeTag(tag) : tag, line: at, nativeStyle: nativeStyle(tag, className, type), ...(writing ? { writing } : {}), ...(dialogRole ? { dialogRole: true } : {}), ...(controlKind ? { controlKind } : {}), ...(column ? { column } : {}) };
         elementSites.set(node, { tag, className, site });
         found.push(site);
       }

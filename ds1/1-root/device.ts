@@ -1,8 +1,8 @@
 import { signal } from "@lit-labs/signals";
 import { updatePageScale } from "./page-scale";
 import { calculateScalingFactor as calculateScale, defaultScalingConfig, detectMobileDevice, type ScalingConfig } from "./scaling";
-export type { ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap } from "./scaling";
-export { applyScaling, detectMobileDevice, startScaling, toDevicePixel, toLayoutStep } from "./scaling";
+export type { ScalingConfig, ScalingMode, ScalingOptions, ScalingSnap, SquareSize } from "./scaling";
+export { applyScaling, detectMobileDevice, getSquareSize, setSquareSize, squareSizes, startScaling, toDevicePixel, toLayoutStep } from "./scaling";
 
 export type DeviceType = "mobile" | "tablet" | "desktop";
 

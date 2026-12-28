@@ -13,7 +13,7 @@ export default async function ColourPalette(ctx: Ctx<any>) {
   const palette = colours.filter(c => !c.ink);
   const inks = colours.filter(c => c.ink);
   const scales = colours.filter(c => c.scale);
-  return ctx.scope(files.cid, <><div class="colours not-content" data-ds-not-prose>{" "}<div class="colours-bar"><ds-tabs class="mode-tabs" aria-label="Mode"><ds-button control="host" role="tab" id="tab-light" aria-controls="light" aria-selected="true" active>Light</ds-button><ds-button control="host" role="tab" id="tab-dark" aria-controls="dark" aria-selected="false" tabindex="-1">Dark</ds-button></ds-tabs></div>{" "}{[['light', 'Light'], ['dark', 'Dark']].map(([mode]) => (
+  return ctx.scope(files.cid, <><div class="colours not-content" data-ds-not-text>{" "}<div class="colours-bar"><ds-tabs class="mode-tabs" aria-label="Mode"><ds-button control="host" role="tab" id="tab-light" aria-controls="light" aria-selected="true" active>Light</ds-button><ds-button control="host" role="tab" id="tab-dark" aria-controls="dark" aria-selected="false" tabindex="-1">Dark</ds-button></ds-tabs></div>{" "}{[['light', 'Light'], ['dark', 'Dark']].map(([mode]) => (
         <div id={mode} class={`mode ${mode}`} role="tabpanel" aria-labelledby={`tab-${mode}`} hidden={mode === 'dark'}>{" "}<section>{" "}<h2>Palette</h2>{" "}<ul class="swatches">{palette.map(c => {
               const [main, soft] = mode === 'light' ? [c.hex, c.pastel] : [c.dark, c.darkPastel];
               return <li class="swatch"><b>{c.name}</b><span class="swatch-pair"><i style={`background:${main}`} data-tooltip={`${mode === 'light' ? c.name : `${c.name} dark`} ${main}`}></i><i style={`background:${soft}`} data-tooltip={`${mode === 'light' ? c.pastelName : `${c.name} dim`} ${soft}`}></i></span></li>;

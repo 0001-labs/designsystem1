@@ -5,6 +5,34 @@ description: The page's scale, --ds-sf, for phones and tablets, Desktop aligned 
 
 Every measure in Design system 1 is a number of squares multiplied by `--ds-sf`. Design system 1 sets the scale as soon as its module loads. Press G five times to see the grid. Repeat to hide it or press Escape.
 
+## Square size
+
+Choose how large a square is. Text, rows, gaps and controls all follow it.
+
+<doc-square-size></doc-square-size>
+
+The sizes are a fifth of a square apart, so every step changes the page by the same amount.
+
+| Square | Default text | Across a 1440px window | Across a phone |
+| --- | --- | --- | --- |
+| 16px | 11.2px | 90 squares | 18 squares |
+| 20px, the default | 14px | 72 squares | 14 squares |
+| 24px | 16.8px | 60 squares | 12 squares |
+| 28px | 19.6px | 51 squares | 10 squares |
+
+The browser remembers the choice for this site. A product sets its own default with `startScaling({ square: 24 })`, and a reader's choice comes first. From code:
+
+```ts
+import { getSquareSize, setSquareSize } from '@0001-labs/design-system-1/ds1/1-root/scaling';
+
+setSquareSize(28);
+getSquareSize(); // 28
+```
+
+The size changes `--ds-sf`, and `--ds-1` stays 20px. Lengths written in squares or multiplied by `--ds-sf` need no change. A phone in a [Device Bezel](/extensions/viskit/#device-bezels) and a [surface with a scale of its own](#a-surface-with-a-scale-of-its-own) keep following their own width.
+
+The measurements below are for the 20px square.
+
 ## The rule
 
 - **A computer** uses [Desktop aligned](#desktop-aligned) at every width. Each row fills the window with whole squares, starting at the top edge.
@@ -62,6 +90,7 @@ The module sets `--ds-sf` immediately and recalculates it on resize and rotation
 | --- | --- | --- |
 | `snap` | none | On phones and surfaces, `"layout"` rounds to a 1/64px layout step and `"pixel"` rounds down to a device pixel. |
 | `baseWidth`, `minScale`, `maxScale` | 280, 0.75, 2 | Width and scale limits for phones and surfaces. |
+| `square` | 20 | The [square size](#square-size) for a reader who has chosen none: 16, 20, 24 or 28. |
 | `mode` | `"auto"` | `"fixed"` keeps a phone or surface at 1. Desktop pages always fit whole squares. |
 | `columns` | nearest fit | `"even"` puts a desktop grid line at the window's centre. |
 | `leftover` | `"bottom"` | The edge that takes any height left after the whole rows. |

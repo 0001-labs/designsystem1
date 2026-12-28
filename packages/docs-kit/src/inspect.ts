@@ -21,7 +21,7 @@ export function inspectPage(html: string) {
     if (tagName === 'template' || tagName === 'noscript' || props.hidden) return SKIP;
     if (props.id) ids.add(String(props.id));
     if (tagName === 'h1' && props.id === '_top') title = toString(node).trim();
-    if (props.dataDsProse != null && node.children.length) article = true;
+    if (props.dataDsText != null && node.children.length) article = true;
     if (tagName === 'section' && props.dataExample) examples++;
     if (tagName === 'details' && props.dataExampleSource != null && toString(node).trim()) source++;
     if (tagName === 'nav' && (props.id === 'docs-navigation' || props.ariaLabel === 'On this page')) {

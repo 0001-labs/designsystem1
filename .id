@@ -83,7 +83,6 @@ DS cooJRV component:/3-unit/tabs/
 DS coBxZW component:/2-core/tag/
 DS coRlsf component:/2-core/text/
 DS coexGN component:/1-root/theming/
-DS coUVdJ ds1-tag-ds-toast
 DS coNMkG component:ds-token
 DS couGsA component:ds-token-field
 DS cokDUR component:/2-core/tooltip/
@@ -282,6 +281,9 @@ DS cnNGbZ Six short notes follow in rows of three. Each names one thing to look 
 DS cnqxEx The wide photograph stands between the opening and the text. The text then runs in one column along the left edge with no picture or link inside it
 DS cnWgpu The story ends with when to go and how to behave there, followed by the one primary action
 DS codche component:/3-unit/sheet/
+DS coVDHi component:/1-root/scaling/
+DS coJLKC component:square-size
+DS coVDHi coJLKC
 DS coYqhu coxlCn
 DS coYqhu coawmm
 DS coYqhu coUlsQ

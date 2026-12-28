@@ -85,7 +85,7 @@ function rehypeCode() {
       lines.children = lines.children.filter((child: any) => !(child.type === 'text' && child.value === '\n'));
       pre.properties = { ...pre.properties, dataLanguage: lang, tabIndex: 0 };
       Object.assign(node, {
-        tagName: 'div', properties: { className: ['code-block'], dataDsNotProse: '' },
+        tagName: 'div', properties: { className: ['code-block'], dataDsNotText: '' },
         children: [{ type: 'element', tagName: 'figure', properties: { className: ['frame'] }, children: [
           ...(title ? [{ type: 'element', tagName: 'figcaption', properties: { className: ['header'] }, children: [{ type: 'element', tagName: 'span', properties: { className: ['title'] }, children: [{ type: 'text', value: title }] }] }]
             : /^(?:sh|bash|shell|zsh|shellscript|powershell|ps1|console)$/.test(lang) ? [{ type: 'element', tagName: 'figcaption', properties: { className: ['sr-only'] }, children: [{ type: 'text', value: 'Terminal window' }] }] : []),

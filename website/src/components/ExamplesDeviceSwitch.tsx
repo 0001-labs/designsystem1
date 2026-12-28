@@ -6,5 +6,5 @@ const files = assets(import.meta.url, { styles: ["./ExamplesDeviceSwitch.css"], 
 
 export default async function ExamplesDeviceSwitch(ctx: Ctx<any>) {
   ctx.use(files);
-  return <><div class="examples-device-switch not-content" data-ds-not-prose>{" "}<ds-button split literal aria-label="Example device" options="computer:Computer,mobile:Mobile,tablet:Tablet" value="computer" data-examples-device></ds-button>{" "}</div>{" "}</>;
+  return <><div class="examples-device-switch not-content" data-ds-not-text>{" "}<ds-button split literal aria-label="Example device" options="computer:Computer,mobile:Mobile,tablet:Tablet" value="computer" data-examples-device></ds-button>{" "}</div>{" "}</>;
 }

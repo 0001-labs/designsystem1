@@ -31,7 +31,7 @@ export function connectDocumentationEditor() {
       candidate.embedded = true;
       candidate.path = location.pathname;
       candidate.hidden = true;
-      candidate.setAttribute('data-ds-not-prose', '');
+      candidate.setAttribute('data-ds-not-text', '');
       candidate.addEventListener('documentation-headings', event => {
         const headings = [{ id: '_top', text: 'Overview', level: 2 }, ...(event as CustomEvent<DocHeading[]>).detail];
         currentContents = headings.map(heading => {

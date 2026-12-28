@@ -30,7 +30,9 @@ try {
   const read = path => readFileSync(installedFile(path), 'utf8');
   const packed = statSync(archive).size;
   const unpacked = files.reduce((sum, file) => sum + statSync(installedFile(file)).size, 0);
-  if (files.some(file => file.endsWith('.map'))) throw new Error('The public package already includes source. Omit source maps.');
+  if (files.some(file => file.endsWith('.map'))) throw new Error('Omit source maps from the public package.');
+  const source = files.filter(file => /^package\/ds1\/.+\.tsx?$/.test(file));
+  if (source.length) throw new Error(`Component source in the public package: ${source.slice(0, 5).join(', ')}. Consumers load dist.`);
   for (const file of ['fonts.css', 'component-tokens.css', 'inter-arrows.css', 'fonts/Inter-Arrows.woff2', 'fonts/Inter-LICENSE.md']) {
     if (!files.includes(`package/ds1/1-root/${file}`)) throw new Error(`Missing public typography asset: ${file}`);
   }
@@ -69,8 +71,8 @@ try {
       if (!exists) throw new Error(`Export ${name} matches no packaged file: ${file}`);
     }
   }
-  for (const file of ['applike/index.ts', 'viskit/index.ts', 'mailkit/index.ts', 'flair/index.ts']) {
-    if (!files.includes(`package/ds1/extensions/${file}`)) throw new Error(`Missing public extension: ${file}`);
+  for (const file of ['applike/index.js', 'viskit/index.js', 'mailkit/index.js', 'flair/index.js']) {
+    if (!files.includes(`package/dist/extensions/${file}`)) throw new Error(`Missing public extension: ${file}`);
   }
   const fonts = ['fonts.css', 'component-tokens.css'].map(sheet => read(`package/ds1/1-root/${sheet}`)).join('\n');
   if (/url\([^)]*GT-(?:America|Canon)/i.test(fonts)) throw new Error('Studio font URL in the public stylesheet.');
@@ -160,7 +162,7 @@ try {
     }
   }
 
-  const specifiers = ['', '/ds1.js', '/ds1.css', '/styles', '/ds1/2-core/ds-button', '/ds1/2-core/ds-button.js', '/ds1/2-core/ds-stat', '/ds1/3-unit/ds-stat', '/ds1/3-unit/ds-select', '/ds1/3-unit/ds-calendar', '/ds1/3-unit/ds-sidebar', '/ds1/4-page/ds-app', '/ds1/4-page/ds-overlay', '/ds1/2-core/ds-toast', '/ds1/1-root/feedback', '/ds1/1-root/i18n', '/ds1/1-root/theme-bootstrap.js', '/ds1/1-root/one.css', '/ds1/1-root/component-tokens.css', '/ds1/1-root/translations/en.json', '/ds1/x-icon/check.svg', '/extensions/applike', '/extensions/viskit', '/extensions/mailkit', '/extensions/flair', '/extensions/applike/mcp-surface', '/extensions/applike/2-core/ds-loading', '/dist/design-system-1.bundle.js'].map(path => `@0001-labs/design-system-1${path}`);
+  const specifiers = ['', '/ds1.js', '/ds1.css', '/styles', '/ds1/2-core/ds-button', '/ds1/2-core/ds-button.js', '/ds1/2-core/ds-stat', '/ds1/3-unit/ds-stat', '/ds1/3-unit/ds-select', '/ds1/3-unit/ds-calendar', '/ds1/3-unit/ds-sidebar', '/ds1/4-page/ds-app', '/ds1/4-page/ds-overlay', '/ds1/2-core/ds-message', '/ds1/1-root/feedback', '/ds1/1-root/i18n', '/ds1/1-root/theme-bootstrap.js', '/ds1/1-root/one.css', '/ds1/1-root/component-tokens.css', '/ds1/1-root/translations/en.json', '/ds1/x-icon/check.svg', '/extensions/applike', '/extensions/viskit', '/extensions/mailkit', '/extensions/flair', '/extensions/applike/mcp-surface', '/extensions/applike/2-core/ds-loading', '/dist/design-system-1.bundle.js'].map(path => `@0001-labs/design-system-1${path}`);
   const resolved = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `console.log(JSON.stringify(${JSON.stringify(specifiers)}.map(s => import.meta.resolve(s))))`], { cwd: consumer, encoding: 'utf8' }));
   resolved.forEach((url, index) => {
     if (!existsSync(new URL(url))) throw new Error(`Node resolves ${specifiers[index]} to a missing file`);

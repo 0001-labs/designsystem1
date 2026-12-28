@@ -1,6 +1,6 @@
 {
   "name": "@ds-one/css-validate",
-  "version": "0.6.109",
+  "version": "0.6.113",
   "private": true,
   "description": "Publish-time CSS validation for hosted DS1 libraries. Runs unchanged in the browser and in a Cloudflare Worker.",
   "license": "MIT",

@@ -18,7 +18,7 @@ export default async function IconTable(ctx: Ctx<any>) {
   const themed = (svg: string) => svg
     .replace(/<rect width="16" height="16" fill="(?:white|#fff|#ffffff)"[^>]*\/?>/gi, '')
     .replace(/\b(fill|stroke|stop-color)="([^"]+)"/g, (all, attribute, value) => dark(value) ? `${attribute}="currentColor"` : all);
-  return ctx.scope(files.cid, <><div class="icon-table not-content" data-ds-not-prose>{" "}<p class="icon-count">{icons.length} icons · 16 × 16 · click one to download its SVG</p>{" "}<ul class="icons">{icons.map(icon => (
+  return ctx.scope(files.cid, <><div class="icon-table not-content" data-ds-not-text>{" "}<p class="icon-count">{icons.length} icons · 16 × 16 · click one to download its SVG</p>{" "}<ul class="icons">{icons.map(icon => (
     <li><a href={icon.url} download={`${icon.key}.svg`} data-tooltip={`${icon.key}.svg`}>{" "}<span class="icon-tile" set:html={scopedSvg(themed(icon.svg), 'table-' + icon.key)} />{" "}<span class="icon-name">{icon.name}</span>{" "}</a></li>
   ))}</ul>{" "}</div>{" "}</>);
 }
