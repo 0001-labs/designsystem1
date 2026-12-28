@@ -32,10 +32,10 @@ export class DsDeviceBezel extends LitElement {
     .device.compact { box-shadow:inset 0 0 0 3px #202124; border-radius:32px; background:#202124; }
     .compact .art { display:none; }
     .device { position:relative; width:100%; overflow:clip; }
-    .screen { position:absolute; transform-origin:top left; overflow:hidden; background:var(--ds-device-paper,#fff); display:flex; flex-direction:column; }
+    .screen { position:absolute; transform-origin:top left; overflow:clip; background:var(--ds-device-paper,#fff); display:flex; flex-direction:column; }
     :host([appearance=dark]) .screen { --ds-device-paper:#111; }
     :host([edge-to-edge]) .content { --ds-phone-top:59px; --ds-phone-bottom:${HOME_HEIGHT}px; --ds-phone-home:1; }
-    .content { position:relative; flex:1; min-height:0; overflow:hidden; }
+    .content { position:relative; flex:1; min-height:0; overflow:clip; }
     .art { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
     .browser { position:absolute; left:0; right:0; bottom:${HOME_HEIGHT}px; z-index:1; }
     .screen.with-browser .home { position:absolute; bottom:0; left:0; right:0; background:transparent; pointer-events:none; }

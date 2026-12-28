@@ -7,6 +7,7 @@ export const CONSTRAINT_IDENTITIES: Record<string, { id: string; tag: string }> 
   'text.arrow-face': { id: 'C027', tag: 'Inter arrows' },
   'showcase.playback': { id: 'C026', tag: 'Pausable demo' },
   'window.phone-size': { id: 'C025', tag: 'Readable on a phone' },
+  'device.still-screen': { id: 'C031', tag: 'Still screen' },
   'window.phone-whole': { id: 'C024', tag: 'Whole on a phone' },
   'showcase.real-app': { id: 'C023', tag: 'Actual app' },
   'image.shape': { id: 'C022', tag: 'Picture shape' },

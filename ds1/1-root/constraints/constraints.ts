@@ -520,6 +520,20 @@ export const constraints: Constraint[] = [
     },
   },
   {
+    code: 'device.still-screen',
+    rule: 'The app in a drawn device never slides out of its screen. The boxes around it cut off with clip, which nothing can scroll.',
+    why: 'A box with overflow hidden still scrolls when the focus moves inside it. Safari then pushes the app sideways and nothing brings it back.',
+    components: ['ds-device-bezel'],
+    measures: ['drawn device', 'drawn devices'],
+    count: root => root.querySelectorAll('ds-device-bezel').length,
+    inspect(root) {
+      return Array.from(root.querySelectorAll<HTMLElement>('ds-device-bezel')).filter(frame =>
+        Array.from(frame.shadowRoot?.querySelectorAll('.screen, .content') ?? []).some(box => !/^(?:clip|visible)$/.test(styleOf(box).overflowX))).map(element => ({
+        element, message: 'A box around the app can scroll, so the app can slide out of the screen. Give it overflow clip.',
+      }));
+    },
+  },
+  {
     code: 'window.phone-size',
     rule: 'On a phone an app in a window is laid out for the phone and drawn at 60% of its real size or more. Never shrink a desktop page to fit.',
     why: 'At a quarter of its size, 14px words are under 4px tall. Show the phone layout of the same screen.',
