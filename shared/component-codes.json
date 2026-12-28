@@ -518,6 +518,15 @@
     "id1": "coSeAG"
   },
   {
+    "id": "component:ds-token",
+    "label": "Token",
+    "code": "TOKN",
+    "kind": "component",
+    "url": "https://designsystem1.com/extensions/applike/token-field/#one-token",
+    "columnId": "token",
+    "id1": "coNMkG"
+  },
+  {
     "id": "component:ds-avatar-group",
     "label": "Avatar group",
     "code": "AVGP",
