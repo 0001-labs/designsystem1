@@ -105,7 +105,7 @@ export const INNER_GROUPS = {
     `:is(.ds-button,ds-button[control="slotted"]:not([menu-item])>:is(button,a),ds-button[control="host"]:not([menu-item])):not([role="option"],[role^="menuitem"]):has(>:is(ds-icon,.ds-icon,svg,[data-ds-icon]):not(:only-child))`,
     `:is(.ds-button,ds-button[control="slotted"]:not([menu-item])>:is(button,a),ds-button[control="host"]:not([menu-item])):not([role="option"],[role^="menuitem"]):has(>:is(ds-icon,.ds-icon):not([size="large"],:only-child))`,
     `:where(.ds-icon)`,
-    `:is(.ds-button,.ds-input,.ds-checkbox,.ds-radio,.ds-switch,.ds-range,.ds-tabs,.ds-menu,.ds-menu__item,.ds-menu__indicator,.ds-field,.ds-field__label,.ds-field__hint,.ds-field__error,.ds-avatar,.ds-badge,.ds-badge__label,.ds-icon,.ds-flag,.ds-drop)[hidden]`,
+    `:is(.ds-button,.ds-input,.ds-checkbox,.ds-radio,.ds-switch,.ds-range,.ds-tabs,.ds-menu,.ds-menu__item,.ds-menu__indicator,.ds-field,.ds-field__label,.ds-field__hint,.ds-field__error,.ds-avatar,.ds-icon,.ds-flag,.ds-drop)[hidden]`,
   ] },
   fields: { sheet: 'native-controls.css', rules: [
     `.ds-input,.ds-select`,
@@ -128,7 +128,7 @@ export const INNER_GROUPS = {
     `.ds-menu__item`,
     `.ds-menu>:is(button,a,[role="option"],[role^="menuitem"]),.ds-menu>[role="group"]>:is(button,a,[role="option"],[role^="menuitem"])`,
     `.ds-menu__item:hover,.ds-menu__item:focus-visible,.ds-menu__item[data-highlighted]`,
-    `:is(.ds-button,.ds-input,.ds-checkbox,.ds-radio,.ds-switch,.ds-range,.ds-tabs,.ds-menu,.ds-menu__item,.ds-menu__indicator,.ds-field,.ds-field__label,.ds-field__hint,.ds-field__error,.ds-avatar,.ds-badge,.ds-badge__label,.ds-icon,.ds-flag,.ds-drop)[hidden]`,
+    `:is(.ds-button,.ds-input,.ds-checkbox,.ds-radio,.ds-switch,.ds-range,.ds-tabs,.ds-menu,.ds-menu__item,.ds-menu__indicator,.ds-field,.ds-field__label,.ds-field__hint,.ds-field__error,.ds-avatar,.ds-icon,.ds-flag,.ds-drop)[hidden]`,
   ] },
 };
 

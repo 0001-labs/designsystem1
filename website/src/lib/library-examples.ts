@@ -34,7 +34,7 @@ export const LIBRARY_EXAMPLES: Record<string, LayoutExample> = {
           <div class="t-section">${part.title('Stay by the lake. Wake to the mountain.')}${part.lead('Three cabins share one quiet shore. Each has a jetty and a rowing boat.')}
             <div class="t-stack"><div class="t-row"><ds-calendar picker id="trip-dates" label="Dates" literal placeholder="Choose dates" value="2027-05-14/2027-05-17" min="2026-12-18"></ds-calendar><ds-select><select id="guests" aria-label="Guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></ds-select><ds-button id="search" primary>Check these dates</ds-button></div>${part.status('trip-status')}</div>
           </div>
-          <div class="stay-lake">${part.photo('lake.jpg', 'A rocky mountain above a dark forest, mirrored in a still lake', '4 / 5', 'loading="eager" position="50% 100%"')}</div>
+          <div class="stay-lake">${part.photo('lake.jpg', 'A rocky mountain above a dark forest, mirrored in a still lake', '4 / 5', 'loading="eager"', '50% 100%')}</div>
           <div id="cabins" class="stay-list">${stays.map(({ name, sleeps, detail, price }) => `<article class="stay-row" data-stay="${name}" data-sleeps="${sleeps}" data-price="${price}">${part.heading(name)}${part.text(`€${price} a night`, 'data-cost')}${part.text(`Sleeps ${sleeps}. ${detail}.`, 'tone="muted" wrap')}<ds-button secondary data-save="${name}" label="Save ${name}">Save</ds-button></article>`).join('')}</div>
         </section>
         <section id="way" class="t-split">
@@ -111,7 +111,7 @@ savedButton.addEventListener('click', () => {
       <div class="t">
         <div class="cafe">
           <section class="t-section">${part.text('Order ahead. Drink it warm.', 'size="display" class="t-title cafe-title" wrap role="heading" aria-level="1"')}${part.lead('Choose here, then collect and pay at the counter.')}<div><ds-button href="#menu" secondary>See the menu</ds-button></div></section>
-          ${part.photo('cup.jpg', 'A beige enamel mug with white speckles', '1', 'loading="eager" position="50% 54%"')}
+          ${part.photo('cup.jpg', 'A beige enamel mug with white speckles', '1', 'loading="eager"', '50% 54%')}
           <section id="menu" class="cafe-menu" aria-label="Menu">${menu.map(({ course, dishes }) => `<div class="t-stack">${part.heading(course)}${dishes.map(([name, detail, price]) => `<div class="cafe-dish"><div class="cafe-words">${part.text(name, 'wrap')}${part.text(detail, 'tone="muted" wrap')}</div>${part.text(`€${price.toFixed(2)}`, 'class="cafe-price" wrap')}<ds-button secondary data-add="${name}" data-price="${price}" label="Add ${name}">Add</ds-button></div>`).join('')}</div>`).join('')}</section>
           <section id="order" class="cafe-order t-stack" aria-label="Your order">
             <div class="t-between">${part.heading('Your order')}<ds-button id="clear-order" disabled>Clear</ds-button></div>

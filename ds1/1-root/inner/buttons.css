@@ -102,6 +102,6 @@ a.ds-button:is(:link, :visited) {
   mask: var(--ds-icon) center / contain no-repeat;
 }
 
-:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-badge, .ds-badge__label, .ds-icon, .ds-flag, .ds-drop)[hidden] {
+:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-icon, .ds-flag, .ds-drop)[hidden] {
   display: none;
 }

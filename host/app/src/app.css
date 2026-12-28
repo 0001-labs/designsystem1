@@ -1190,25 +1190,6 @@ body.box-value-scrubbing * {
   text-underline-offset: 0.2em;
 }
 
-.library-card__state {
-  justify-self: start;
-}
-
-.library-card__state[data-state="published"],
-.version-live {
-  --ds-badge-background: var(--ds-apple-green);
-  --ds-badge-color: var(--ds-slate);
-}
-
-.library-card__state[data-state="unpublished-changes"] {
-  --ds-badge-background: var(--ds-orange);
-  --ds-badge-color: var(--ds-slate);
-}
-
-.library-card__state[data-state="failed-validation"] {
-  --ds-badge-color: var(--ds-danger-color);
-}
-
 .library-card dl {
   display: grid;
   grid-template-columns: auto 1fr;

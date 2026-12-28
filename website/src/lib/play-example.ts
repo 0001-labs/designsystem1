@@ -92,27 +92,27 @@ ${header('join.html')}
   <ds-page layout="column">
     <ds-text literal size="display" strong wrap role="heading" aria-level="1">Join the club.</ds-text>
     <ds-text literal wrap tone="muted">We meet on Saturday mornings at the allotments. Bring gloves; we have the rest.</ds-text>
-    <ds-form id="join">
+    <form id="join">
       <ds-input label="Name" name="name" autocomplete="name" required></ds-input>
       <ds-input label="Email" name="email" type="email" required></ds-input>
       <ds-row>
         <ds-button control="slotted" primary><button type="submit">Join</button></ds-button>
         <ds-button control="slotted" secondary><button type="reset">Clear</button></ds-button>
       </ds-row>
-    </ds-form>
+    </form>
     <ds-message id="thanks" literal hidden></ds-message>
 ${footer}
   </ds-page>
 
   <script type="module">
-    await customElements.whenDefined('ds-form');
     const form = document.querySelector('#join');
     const thanks = document.querySelector('#thanks');
-    form.addEventListener('form-submit', event => {
-      thanks.text = 'Welcome to the club, ' + event.detail.data.name + '. Nothing was sent: this is Play.';
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      thanks.text = 'Welcome to the club, ' + new FormData(form).get('name') + '. Nothing was sent: this is Play.';
       thanks.hidden = false;
     });
-    form.addEventListener('form-reset', () => { thanks.hidden = true; });
+    form.addEventListener('reset', () => { thanks.hidden = true; });
   </script>
 </body>
 </html>

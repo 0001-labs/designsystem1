@@ -137,8 +137,6 @@
   margin-inline-end: calc(-1 * (var(--ds-card-text-side-padding) + var(--ds-bento-inset-end, 0px)));
   margin-block-end: calc(-1 * var(--ds-bento-inset-bottom, 0px));
   --ds-radius: 0px;
-  --ds-image-end-radius: 0px;
-  --ds-image-foot-radius: 0px;
 }
 
 .ds-card__media > * {

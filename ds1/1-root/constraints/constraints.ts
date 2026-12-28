@@ -78,10 +78,9 @@ const drawnScale = (frame: Element) => {
 };
 
 function framedPictures(root: ParentNode) {
-  return Array.from(root.querySelectorAll<HTMLElement & { ratio?: string }>('ds-image')).flatMap(element => {
-    if (!(element.ratio ?? element.getAttribute('ratio'))) return [];
-    const box = element.shadowRoot?.querySelector('[part=media]')?.getBoundingClientRect();
-    return box?.width && box.height ? [{ element, box }] : [];
+  return Array.from(root.querySelectorAll<HTMLElement>('img[style*="aspect-ratio"]')).flatMap(element => {
+    const box = element.getBoundingClientRect();
+    return box.width && box.height ? [{ element, box }] : [];
   });
 }
 
@@ -552,7 +551,7 @@ export const constraints: Constraint[] = [
     code: 'image.shape',
     rule: 'A framed picture is at most 16:9 wide. Unframed pictures keep their natural proportions.',
     why: 'A shallow crop can lose the subject. Leave a panorama at its natural size to show the whole scene.',
-    components: ['ds-image'],
+    components: ['img'],
     measures: ['framed picture', 'framed pictures'],
     count: root => framedPictures(root).length,
     inspect(root) {

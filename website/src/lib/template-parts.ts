@@ -32,7 +32,8 @@ export const heading = (words: string, level = 2) => text(words, `size="display"
 export const lead = (words: string) => text(words, 'class="t-lead" wrap');
 export const copy = (words: string) => text(words, 'class="t-copy" wrap');
 export const icon = (type: string) => `<ds-icon type="${type}" aria-hidden="true"></ds-icon>`;
-export const photo = (file: string, alt: string, ratio = '4 / 3', attrs = '') => `<ds-image src="/examples/images/${file}" alt="${alt}" ratio="${ratio}" ${attrs}></ds-image>`;
+export const pictureStyle = (ratio: string, position = 'center', fit = 'cover') => `display:block;width:100%;aspect-ratio:${ratio};object-fit:${fit};object-position:${position};border-radius:var(--ds-radius);background:var(--ds-fill)`;
+export const photo = (file: string, alt: string, ratio = '4 / 3', attrs = '', position = 'center') => `<img src="/examples/images/${file}" alt="${alt}" style="${pictureStyle(ratio, position)}" ${attrs || 'loading="lazy"'}>`;
 export const status = (id: string) => `<ds-text id="${id}" class="t-status" literal role="status" wrap></ds-text>`;
 export const choices = (label: string, attr: string, values: string[]) => `<ds-tabs wrap role="group" aria-label="${label}">${values.map((value, index) => `<ds-button control="host" data-${attr}="${value.toLowerCase()}" aria-pressed="${index === 0}"${index === 0 ? ' active' : ''}>${value}</ds-button>`).join('')}</ds-tabs>`;
 export const choose = `function choose(selector, button){document.querySelectorAll(selector).forEach(item=>{item.toggleAttribute('active',item===button);item.setAttribute('aria-pressed',String(item===button));});}`;

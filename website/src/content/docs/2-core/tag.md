@@ -13,7 +13,7 @@ Tag labels a category or status. Its rounded face hugs the text, with 4px of pad
 
 Set `--ds-tag-accent` to a system colour for a pale fill and coloured text in both themes. Dark-mode text uses a lighter tint to keep at least 4.5:1 contrast across the palette. Use `--ds-tag-background` and `--ds-tag-color` for explicit colours; check their contrast together. Tags always show their full label, never clipping or fading it. Give the tag room by letting adjacent text yield or reflowing the surrounding layout.
 
-A tag is a label, with no click action or tab stop. Put it inside a link or button when the containing item is interactive. Use [Badge](/extensions/applike/badge/) when you need a grid-sized status marker or an icon.
+A tag is a label, with no click action or tab stop. Put it inside a link or button when the containing item is interactive. When a status needs a picture too, stand an [icon](/2-core/icon/) beside the tag.
 
 ## Its own tokens
 

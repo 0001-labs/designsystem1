@@ -114,7 +114,7 @@ import "@0001-labs/design-system-1/ds1/4-page/ds-page";
 </ds-view>
 ```
 
-[Grid](/extensions/applike/grid/) · [Container](/extensions/applike/container/) · [Sidebar](/3-unit/sidebar/) · [List](/3-unit/list/) · [Row](/3-unit/row/)
+[Container](/extensions/applike/container/) · [Sidebar](/3-unit/sidebar/) · [List](/3-unit/list/) · [Row](/3-unit/row/)
 
 Sidebar views also accept `resizable`. Their navigation and content resize continuously during the drag, then snap on release. Set `nav-width` to a width in squares (4–24); `ds-page-resize` reports `detail.navWidth`. Arrow keys move one square, Shift five, and Enter or a double press goes back to the given width. The divider stays hidden in the phone drawer.
 

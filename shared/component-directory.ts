@@ -66,11 +66,6 @@ export const COMPONENTS: ComponentRecord[] = [
   { family: 'Being replaced', name: 'Bento', layer: 3, href: '/3-unit/bento/', html: 'ul', tag: 'ds-bento' },
   { family: 'Being replaced', name: 'Gap', layer: 2, href: '/extensions/applike/gap/', html: 'div', tag: 'ds-gap' },
   { family: 'Being replaced', name: 'Container', layer: 4, href: '/extensions/applike/container/', html: 'main', tag: 'ds-container' },
-  { family: 'Being replaced', name: 'Badge', layer: 2, href: '/extensions/applike/badge/', html: 'span', tag: 'ds-badge' },
-  { family: 'Being replaced', name: 'Image', layer: 2, href: '/extensions/applike/image/', html: 'img', tag: 'ds-image' },
-  { family: 'Being replaced', name: 'Form', layer: 3, href: '/extensions/applike/form/', html: 'form', tag: 'ds-form' },
-  { family: 'Being replaced', name: 'Grid', layer: 4, href: '/extensions/applike/grid/', html: 'div', tag: 'ds-grid' },
-  { family: 'Being replaced', name: 'Panel', layer: 4, href: '/extensions/applike/panel/', html: 'aside', tag: 'ds-panel' },
 ];
 
 export const hasOwnGuide = (record: { href: string }) => !record.href.includes('#');

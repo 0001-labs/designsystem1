@@ -99,7 +99,7 @@ import "@0001-labs/design-system-1/ds1/2-core/ds-input";
 
 Use the input for text, email, password, number, date and time fields. File, colour, checkbox and radio inputs and composite comboboxes need their own shared controls. A combobox's listbox and active-option relationships cannot be passed through as plain text-field attributes.
 
-[Form](/extensions/applike/form/) · [Languages](/1-root/languages/)
+[Languages](/1-root/languages/)
 
 ### Shape preferences
 

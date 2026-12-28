@@ -81,7 +81,7 @@
   align-content: start;
   gap: var(--ds-page-flow, var(--ds-unit));
 }
-:host(:is([layout="column"], [layout="centered"])) .main ::slotted(:is(ds-button, ds-tag, ds-badge, ds-avatar, ds-cycle, a, button)) { justify-self: start; }
+:host(:is([layout="column"], [layout="centered"])) .main ::slotted(:is(ds-button, ds-tag, ds-avatar, ds-cycle, a, button)) { justify-self: start; }
 :host([layout="centered"]) { --ds-page-measure: calc(16 * var(--ds-unit)); }
 :host([layout="centered"]) .page { grid-template-rows: auto; align-content: center; }
 

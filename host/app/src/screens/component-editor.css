@@ -35,6 +35,7 @@
 
 .component-editor-canvas {
   position: relative;
+  background: linear-gradient(to right, var(--ds-grid-color) 1px, transparent 1px) 0 0 / var(--editor-unit) var(--editor-unit), linear-gradient(to bottom, var(--ds-grid-color) 1px, transparent 1px) 0 0 / var(--editor-unit) var(--editor-unit);
   flex: 1 0 auto;
   padding: calc(2 * var(--editor-unit));
   overflow: clip;

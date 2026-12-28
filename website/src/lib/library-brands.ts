@@ -5,7 +5,7 @@ import { choices, choose, copy, heading, lead, photo, status, templateStyle, tex
 const stay = (name: string, place: string, kind: string, beds: number, price: number) =>
   `<article class="stay" data-stay="${name}" data-place="${place}" data-kind="${kind}" data-beds="${beds}" data-price="${price}">${text(name, 'class="stay-name" strong wrap role="heading" aria-level="3"')}${text(`${place}, sleeps ${beds}`, 'class="stay-place" tone="muted" wrap')}${text(`€${price} a night`, 'class="stay-price" data-total')}<div class="stay-action"><ds-button secondary data-choose label="Choose ${name}">Choose</ds-button></div></article>`;
 const landscape = (file: string, alt: string, name: string, words: string, kind: string, action: string, position: string) =>
-  `<article class="t-stack">${photo(file, alt, '3 / 2', `position="${position}"`)}${heading(name)}${copy(words)}<div><ds-button secondary data-landscape="${kind}">${action}</ds-button></div></article>`;
+  `<article class="t-stack">${photo(file, alt, '3 / 2', '', position)}${heading(name)}${copy(words)}<div><ds-button secondary data-landscape="${kind}">${action}</ds-button></div></article>`;
 
 const shape = (kind: string, colour: string, x: number, narrow: number, y: number, width: number, height: number) =>
   `<button type="button" class="board-shape" data-shape="${kind}" data-fill="${colour}" aria-label="${colour} ${kind}" style="--x:${x};--nx:${narrow};--y:${y};--w:${width};--h:${height}"></button>`;

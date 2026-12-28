@@ -3,7 +3,6 @@ export const CUT_ATTRIBUTE = "data-cut";
 export const CUT_FADE_SELECTOR = [
   ".ds-row__name",
   ".ds-menu__item",
-  ".ds-badge__label",
   ".ds-notice__title",
   ".ds-notice__text",
   ".ds-progress__label",

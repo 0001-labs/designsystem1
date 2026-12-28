@@ -13,7 +13,7 @@ Everything a carousel holds is in the page and reachable without it: never put t
 
 <doc-component-example example="carousel-quotes"></doc-component-example>
 
-These examples use [Image](/extensions/applike/image/) and [Card](/2-core/card/) with real photographs. [Photo credits](/start-here/examples/#photo-credits).
+These examples use real photographs. [Photo credits](/start-here/examples/#photo-credits).
 
 ## Try it
 
@@ -25,8 +25,8 @@ These examples use [Image](/extensions/applike/image/) and [Card](/2-core/card/)
 
 ```html
 <ds-carousel label="Places" literal slide-width="12" buttons>
-  <ds-image src="/photos/forest.jpg" alt="A sunlit forest path" ratio="4 / 3"></ds-image>
-  <ds-image src="/photos/lake.jpg" alt="Mountains reflected in a lake" ratio="4 / 3"></ds-image>
+  <img src="/photos/forest.jpg" alt="A sunlit forest path" style="aspect-ratio:4 / 3">
+  <img src="/photos/lake.jpg" alt="Mountains reflected in a lake" style="aspect-ratio:4 / 3">
 </ds-carousel>
 ```
 

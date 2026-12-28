@@ -136,15 +136,6 @@ if (spacing) {
   const options: SpacingOptions = { value: 20, min: 0, max: 100, step: 10, gain: 2, onPreview: show, onCommit: value => { options.value = value; show(value); } };
   spacing.options = options;
 }
-const grid = sample.querySelector('ds-grid');
-if (grid) sample.querySelectorAll<HTMLSelectElement>('[data-grid-option]').forEach(control => {
-  control.addEventListener('change', () => {
-    const attribute = control.dataset.gridOption!;
-    if (control.value) grid.setAttribute(attribute, control.value);
-    else grid.removeAttribute(attribute);
-    output.textContent = `${attribute}: ${control.selectedOptions[0].text}`;
-  });
-});
 const sheet = sample.querySelector('ds-sheet');
 if (sheet) fillSheet(sheet, document.body.dataset.exampleId);
 sample.addEventListener('sheet-change', event => { const { cause, changes, added, removed } = (event as CustomEvent).detail; output.textContent = `sheet-change: ${cause}, ${changes.length + added.length + removed.length} changed`; });

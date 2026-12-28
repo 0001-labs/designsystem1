@@ -11,7 +11,6 @@ export const DS1_CONTRAST_SELECTORS: readonly ContrastSelector[] = [
   { key: 'ds1.input.value', selector: '[part~="input"]', within: 'ds-input' },
   { key: 'ds1.tag.label', selector: 'ds-tag' },
   { key: 'ds1.button.label', selector: 'ds-button' },
-  { key: 'ds1.badge.label', selector: 'ds-badge' },
 ];
 
 const FALLBACK_TAGS = new Set('a b button caption code dd del details div dt em figcaption h1 h2 h3 h4 h5 h6 input label legend li option p pre select small span strong summary td textarea th time'.split(' '));

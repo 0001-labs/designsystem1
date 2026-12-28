@@ -2,6 +2,7 @@ import { TABLE_DATA, TABLE_FOOTER, mountCmsSidebarExample } from './example-data
 export * from './example-data';
 import { SHOWCASE_EXAMPLES, SHOWCASE_PAGES } from "./showcase-examples";
 import { mountChartExample } from './chart-example';
+import { pictureStyle } from './template-parts';
 export interface ComponentExample {
   title: string;
   hint: string;
@@ -67,8 +68,7 @@ message.promise(save(), { loading: "Saving", success: "Saved", error: "Could not
     hint: 'The cycle moves through the seven chart types by itself; click it to choose one. Sample values only; move over a series to inspect a point. No live data is loaded.',
     height: 340,
     html: `<style>
-  .chart-stage { --ds-grid-color: color-mix(in srgb, var(--ds-text-color) 12%, transparent); position: relative; isolation: isolate; box-sizing: border-box; width: 100%; width: round(down, 100%, 20px); padding: 20px; box-shadow: inset -1px -1px 0 var(--ds-grid-color); }
-  .chart-stage > :not(ds-grid) { position: relative; }
+  .chart-stage { --ds-grid-color: color-mix(in srgb, var(--ds-text-color) 12%, transparent); background: linear-gradient(to right, var(--ds-grid-color) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(to bottom, var(--ds-grid-color) 1px, transparent 1px) 0 0 / 20px 20px; box-sizing: border-box; width: 100%; width: round(down, 100%, 20px); padding: 20px; box-shadow: inset -1px -1px 0 var(--ds-grid-color); }
   .chart-head { display: flex; justify-content: space-between; align-items: center; height: 20px; }
   .chart-views { height: 160px; margin-block: 20px; }
   .chart-views > [hidden] { display: none; }
@@ -79,7 +79,6 @@ message.promise(save(), { loading: "Saving", success: "Saved", error: "Could not
   @media (prefers-reduced-motion: reduce) { .chart-views > :not([hidden]) { animation: none; } }
 </style>
 <section class="chart-stage" data-chart-stage aria-label="Chart types">
-  <ds-grid contained></ds-grid>
   <div class="chart-head">
     <ds-cycle values='["Line","Area","Baseline","Sparkline","Bars","Ratio","Range"]'></ds-cycle>
     <span data-chart-count aria-hidden="true">1 of 7</span>
@@ -345,10 +344,10 @@ calendar.events = [
     title: "A gallery of photographs",
     hint: "Real photographs in twelve-square frames. Swipe, scroll, or use the arrows and dots.",
     html: `<ds-carousel label="Places and objects" literal slide-width="12" buttons>
-  <ds-image src="/examples/images/forest.webp" alt="Sunlight falling across a forest path" ratio="4 / 3" caption="Into the woods"></ds-image>
-  <ds-image src="/examples/images/lake.jpg" alt="A mountain reflected in a still lake" ratio="4 / 3" caption="By the water"></ds-image>
-  <ds-image src="/examples/images/room.jpg" alt="A wooden chair in a bright white room" ratio="4 / 3" caption="A quiet corner"></ds-image>
-  <ds-image src="/examples/images/headphones.jpg" alt="Blue headphones on a pink and mint background" ratio="4 / 3" caption="A little colour"></ds-image>
+  <figure style="margin:0"><img src="/examples/images/forest.webp" alt="Sunlight falling across a forest path" loading="lazy" style="${pictureStyle('4 / 3')}"><figcaption class="ds-text">Into the woods</figcaption></figure>
+  <figure style="margin:0"><img src="/examples/images/lake.jpg" alt="A mountain reflected in a still lake" loading="lazy" style="${pictureStyle('4 / 3')}"><figcaption class="ds-text">By the water</figcaption></figure>
+  <figure style="margin:0"><img src="/examples/images/room.jpg" alt="A wooden chair in a bright white room" loading="lazy" style="${pictureStyle('4 / 3')}"><figcaption class="ds-text">A quiet corner</figcaption></figure>
+  <figure style="margin:0"><img src="/examples/images/headphones.jpg" alt="Blue headphones on a pink and mint background" loading="lazy" style="${pictureStyle('4 / 3')}"><figcaption class="ds-text">A little colour</figcaption></figure>
 </ds-carousel>`,
     height: 320,
   },
@@ -356,9 +355,9 @@ calendar.events = [
     title: "One photograph at a time",
     hint: "Each photograph fills the carousel. The last dot marks the end of the gallery.",
     html: `<ds-carousel label="Quiet places" literal end buttons style="max-width:calc(var(--ds-unit) * 28)">
-  <ds-image src="/examples/images/forest.webp" alt="Sunlight falling across a forest path" ratio="16 / 9" caption="Into the woods"></ds-image>
-  <ds-image src="/examples/images/lake.jpg" alt="A mountain reflected in a still lake" ratio="16 / 9" caption="By the water"></ds-image>
-  <ds-image src="/examples/images/room.jpg" alt="A wooden chair in a bright white room" ratio="16 / 9" caption="A quiet corner"></ds-image>
+  <figure style="margin:0"><img src="/examples/images/forest.webp" alt="Sunlight falling across a forest path" loading="lazy" style="${pictureStyle('16 / 9')}"><figcaption class="ds-text">Into the woods</figcaption></figure>
+  <figure style="margin:0"><img src="/examples/images/lake.jpg" alt="A mountain reflected in a still lake" loading="lazy" style="${pictureStyle('16 / 9')}"><figcaption class="ds-text">By the water</figcaption></figure>
+  <figure style="margin:0"><img src="/examples/images/room.jpg" alt="A wooden chair in a bright white room" loading="lazy" style="${pictureStyle('16 / 9')}"><figcaption class="ds-text">A quiet corner</figcaption></figure>
 </ds-carousel>`,
     height: 430,
   },
@@ -369,22 +368,22 @@ calendar.events = [
   <ds-card width="12" height="16" media="center">
     <span slot="label">Furniture</span>
     <span slot="title">Everyday chair</span>
-    <ds-image slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" ratio="1" fit="contain"></ds-image>
+    <img slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" loading="lazy" style="${pictureStyle('1', 'center', 'contain')}">
   </ds-card>
   <ds-card tone="apple" width="16" height="16" media="center">
     <span slot="label">Made for slow mornings</span>
     <span slot="title">A little room to breathe</span>
-    <ds-image slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" ratio="4 / 3"></ds-image>
+    <img slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" loading="lazy" style="${pictureStyle('4 / 3')}">
   </ds-card>
   <ds-card width="12" height="16" media="center">
     <span slot="label">Objects</span>
     <span slot="title">Your morning cup</span>
-    <ds-image slot="media" src="/examples/images/cup.jpg" alt="A ceramic cup on a white table" ratio="1" fit="contain"></ds-image>
+    <img slot="media" src="/examples/images/cup.jpg" alt="A ceramic cup on a white table" loading="lazy" style="${pictureStyle('1', 'center', 'contain')}">
   </ds-card>
   <ds-card tone="pink" width="12" height="16" media="center">
     <span slot="label">Sound</span>
     <span slot="title">Take a moment</span>
-    <ds-image slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" ratio="1"></ds-image>
+    <img slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" loading="lazy" style="${pictureStyle('1')}">
   </ds-card>
 </ds-carousel>`,
     height: 420,
@@ -396,22 +395,22 @@ calendar.events = [
   <ds-card width="12" height="16" media="center">
     <span slot="label">Furniture</span>
     <span slot="title">Everyday chair</span>
-    <ds-image slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" ratio="1" fit="contain"></ds-image>
+    <img slot="media" src="/examples/images/chair.jpg" alt="A curved wooden chair" loading="lazy" style="${pictureStyle('1', 'center', 'contain')}">
   </ds-card>
   <ds-card tone="apple" width="16" height="16" media="center">
     <span slot="label">Made for slow mornings</span>
     <span slot="title">A little room to breathe</span>
-    <ds-image slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" ratio="4 / 3"></ds-image>
+    <img slot="media" src="/examples/images/room.jpg" alt="A wooden chair beside a sunlit white wall" loading="lazy" style="${pictureStyle('4 / 3')}">
   </ds-card>
   <ds-card width="12" height="16" media="center">
     <span slot="label">Objects</span>
     <span slot="title">Your morning cup</span>
-    <ds-image slot="media" src="/examples/images/cup.jpg" alt="A ceramic cup on a white table" ratio="1" fit="contain"></ds-image>
+    <img slot="media" src="/examples/images/cup.jpg" alt="A ceramic cup on a white table" loading="lazy" style="${pictureStyle('1', 'center', 'contain')}">
   </ds-card>
   <ds-card tone="pink" width="12" height="16" media="center">
     <span slot="label">Sound</span>
     <span slot="title">Take a moment</span>
-    <ds-image slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" ratio="1"></ds-image>
+    <img slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" loading="lazy" style="${pictureStyle('1')}">
   </ds-card>
 </ds-carousel>`,
     height: 420,
@@ -551,11 +550,6 @@ document.addEventListener('ds-row-press', event => {
     height: 100,
     fit: 'content',
   },
-  'form': {
-    title: 'A local form', hint: 'Type a name and submit. The result stays in this preview.',
-    html: '<ds-form>\n  <ds-input label="Your name" name="name" required></ds-input>\n  <button type="submit">Try submission</button>\n</ds-form>',
-    height: 240,
-  },
   'table': {
     title: 'A table with data', hint: 'Rows and the totals are assigned in JavaScript; the headers come from the keys.',
     html: '<ds-table frame label="Products"></ds-table>',
@@ -566,29 +560,6 @@ document.addEventListener('ds-row-press', event => {
     title: 'A responsive container', hint: 'The container follows the available width and stacks its content.',
     html: '<ds-container>\n  <ds-text>First line</ds-text>\n  <ds-text>Second line</ds-text>\n  <ds-button primary>Continue</ds-button>\n</ds-container>',
     height: 200,
-  },
-  'grid': {
-    title: 'Patterns and paper', hint: 'Change the ruling, spacing, ink and paper. The content stays in place.',
-    html: `<div class="grid-controls">
-  <label>Pattern <ds-select><select data-grid-option="pattern"><option value="grid">Squares</option><option value="lines">Lines</option><option value="columns">Columns</option><option value="dots">Dots</option><option value="none">Plain</option></select></ds-select></label>
-  <label>Spacing <ds-select><select data-grid-option="size"><option value="10">10px</option><option value="20" selected>20px</option><option value="40">40px</option></select></ds-select></label>
-  <label>Rows <ds-select><select data-grid-option="row-size"><option value="">Square</option><option value="30">30px</option><option value="40">40px</option></select></ds-select></label>
-  <label>Ink <ds-select><select data-grid-option="color"><option value="">Neutral</option><option value="var(--ds-sharp-blue)">Blue</option><option value="var(--ds-apple-green)">Green</option><option value="var(--ds-pink)">Pink</option></select></ds-select></label>
-  <label>Paper <ds-select><select data-grid-option="paper"><option value="">Clear</option><option value="color-mix(in srgb, var(--ds-sharp-blue) 12%, var(--ds-background))">Blue</option><option value="color-mix(in srgb, var(--ds-apple-green) 12%, var(--ds-background))">Green</option><option value="color-mix(in srgb, var(--ds-pink) 12%, var(--ds-background))">Pink</option></select></ds-select></label>
-</div>
-<div style="position: relative; isolation: isolate; width: 100%; min-height: calc(160px * var(--ds-sf, 1));">
-  <ds-grid contained></ds-grid>
-  <div style="position: relative; padding: calc(20px * var(--ds-sf, 1));"><ds-text>Words stay on the paper.</ds-text></div>
-</div>`,
-    script: `const grid = document.querySelector('ds-grid');
-document.querySelectorAll('[data-grid-option]').forEach(control => {
-  control.addEventListener('change', () => {
-    const attribute = control.dataset.gridOption;
-    if (control.value) grid.setAttribute(attribute, control.value);
-    else grid.removeAttribute(attribute);
-  });
-});`,
-    height: 360,
   },
   'swatch': {
     title: 'Colour choices', hint: 'Each sample stands in an icon button with its own name. The selected one carries the outline.',
@@ -632,7 +603,7 @@ document.querySelectorAll('[data-grid-option]').forEach(control => {
   },
   'page': {
     title: 'A standard page', hint: 'The sidebar layout: navigation on the left, a header and the work on the right. Every area is named.',
-    html: '<ds-view layout="sidebar" divided view>\n  <ds-list slot="nav">\n    <ds-row><ds-text>Inbox</ds-text></ds-row>\n    <ds-row><ds-text>Projects</ds-text></ds-row>\n  </ds-list>\n  <ds-row slot="header" fill>\n    <ds-text literal strong>Projects</ds-text>\n    <ds-button primary>New item</ds-button>\n  </ds-row>\n  <ds-list>\n    <ds-row fill><ds-text>Write the brief</ds-text><ds-badge>Done</ds-badge></ds-row>\n    <ds-row fill><ds-text>Sketch the home page</ds-text><ds-badge>Next</ds-badge></ds-row>\n  </ds-list>\n</ds-view>',
+    html: '<ds-view layout="sidebar" divided view>\n  <ds-list slot="nav">\n    <ds-row><ds-text>Inbox</ds-text></ds-row>\n    <ds-row><ds-text>Projects</ds-text></ds-row>\n  </ds-list>\n  <ds-row slot="header" fill>\n    <ds-text literal strong>Projects</ds-text>\n    <ds-button primary>New item</ds-button>\n  </ds-row>\n  <ds-list>\n    <ds-row fill><ds-text>Write the brief</ds-text><ds-tag>Done</ds-tag></ds-row>\n    <ds-row fill><ds-text>Sketch the home page</ds-text><ds-tag>Next</ds-tag></ds-row>\n  </ds-list>\n</ds-view>',
     height: 200,
   },
 };
@@ -654,10 +625,10 @@ export const PAGE_EXAMPLES: Record<string, string[]> = {
   '2-core/cycle': ['cycle', 'language'],
   'extensions/applike/gap': ['gap'],
   '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'cms-sidebar'],
-  '3-unit/accordion': ['accordion'], 'extensions/applike/form': ['form'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
+  '3-unit/accordion': ['accordion'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
   '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-swimlane', 'calendar-activity'], '3-unit/date-picker': ['calendar-picker', 'calendar-range'],
   '3-unit/table': ['table'],
-  'extensions/applike/container': ['container'], 'extensions/applike/grid': ['grid'],
+  'extensions/applike/container': ['container'],
   '4-page/page': ['page'], '4-page/app': ['app'],
   '2-core/swatch': ['swatch'], 'extensions/applike/token-field': ['token'], '2-core/loading': ['loading', 'activity'], '2-core/spacing-handle': ['spacing-handle'], '2-core/radio': ['radio-choice'],
   '3-unit/menu': ['menu', 'menu-floating'], '3-unit/avatar-group': ['avatar-group'],

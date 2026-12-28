@@ -14,7 +14,7 @@ export const PRODUCT_EXAMPLES: Record<string, LayoutExample> = {
       <div class="t">
         <section class="t-split">
           <div class="t-section">${part.text('Choose a chair. Keep it for years.', 'size="display" class="t-title shop-title" wrap role="heading" aria-level="1"')}${part.lead('Furniture and objects for the rooms you use every day.')}<div><ds-button href="#collection" primary>See the collection</ds-button></div></div>
-          ${part.photo('room.jpg', 'A folding wooden chair with a cane seat in a white room, beside a sheer curtain', '1', 'loading="eager" position="50% 75%"')}
+          ${part.photo('room.jpg', 'A folding wooden chair with a cane seat in a white room, beside a sheer curtain', '1', 'loading="eager"', '50% 75%')}
         </section>
         <section id="collection" class="t-section">
           <div class="t-between">${part.heading('Three pieces to start with')}${part.choices('Filter the collection', 'category', ['All', 'Furniture', 'Objects'])}</div>
@@ -207,7 +207,7 @@ render();`,
 .product-picture { overflow:hidden; border-radius:var(--ds-radius); }
 @container (width < 40lh) {
  .product-title { --ds-display-text-size:40px; line-height:calc(2 * var(--ds-unit)); }
- .product-picture ds-image { width:calc(100% * 16 / 9); max-width:none; margin-inline-start:calc(100% * -7 / 18); }
+ .product-picture img { width:calc(100% * 16 / 9) !important; max-width:none; margin-inline-start:calc(100% * -7 / 18); }
 }
 </style><ds-page layout="column" measure="52" data-ds-surface>
       <div slot="header" class="t-between">${part.text('Sound 01', 'strong')}${part.text('Bag · 0', 'id="product-bag"')}</div>

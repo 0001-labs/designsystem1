@@ -40,7 +40,6 @@ final class Catalogue: XCTestCase {
             Piece("select") { DS1Select([DS1Option(1, "First"), DS1Option(2, "Second")], selection: .constant(1), label: "Order") },
             Piece("field") { DS1Field("Name", text: .constant("Ada"), label: "Name") },
             Piece("text field", squares: false) { TextField("Search", text: .constant("")).textFieldStyle(DS1FieldStyle()) },
-            Piece("badge") { DS1Badge("New", icon: .check) },
             Piece("tag") { DS1Tag("Design", accent: .apple) },
             Piece("token") { DS1Token("ada@example.com", removeLabel: "Remove") {} },
             Piece("swatch", squares: false) { DS1Swatch(DS1Color.sharp.color, selected: true) },

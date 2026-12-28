@@ -224,20 +224,18 @@ open('home');`,
     height: 400,
     html: `${compactTitle}<ds-view layout="centered" fill>
   <div slot="header">${part.title('What should we call you?')}</div>
-  <ds-form>
+  <form class="t-stack">
     <ds-input label="Name" name="name" autocomplete="given-name" required></ds-input>
-    <ds-button primary>Use this name</ds-button>
-  </ds-form>
+    <ds-button control="slotted" primary><button type="submit">Use this name</button></ds-button>
+  </form>
   <div slot="footer">${part.status('answer')}</div>
 </ds-view>`,
-    script: `const form = document.querySelector('ds-form');
-const answer = document.querySelector('#answer');
-form.querySelector('ds-button').addEventListener('click', () => form.submit());
-form.addEventListener('form-submit', event => {
-  const name = event.detail.data.name.trim();
+    script: `const answer = document.querySelector('#answer');
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = String(new FormData(event.currentTarget).get('name')).trim();
   answer.textContent = name ? 'Hello, ' + name + '.' : 'Write a name first.';
-});
-form.addEventListener('form-invalid', () => { answer.textContent = 'Write a name first.'; });`,
+});`,
   },
   tiles: {
     name: 'Tiles',

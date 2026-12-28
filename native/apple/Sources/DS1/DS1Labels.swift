@@ -14,35 +14,6 @@ struct DS1ControlText: View {
     }
 }
 
-public struct DS1Badge: View {
-    @Environment(\.ds1Scale) private var scale
-    let label: String
-    let icon: DS1IconName?
-    let iconOnly: Bool
-    let background: DS1Color
-    let ink: DS1Color
-
-    public init(_ label: String, icon: DS1IconName? = nil, iconOnly: Bool = false, background: DS1Color = .fill, ink: DS1Color = .text) {
-        self.label = label; self.icon = icon; self.iconOnly = iconOnly; self.background = background; self.ink = ink
-    }
-
-    public var body: some View {
-        WholeSquares(unit: scale.unit) {
-            HStack(spacing: scale(4)) {
-                if let icon { DS1Icon(icon).foregroundStyle(ink) }
-                if !iconOnly { DS1ControlText(label, colour: ink) }
-            }
-            .padding(.horizontal, iconOnly ? 0 : scale(4))
-        }
-        .frame(height: scale.unit)
-        .frame(minWidth: scale.unit)
-        .background(background)
-        .fixedSize(horizontal: true, vertical: true)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-    }
-}
-
 struct WholeSquares: Layout {
     let unit: CGFloat?
     var centered = false

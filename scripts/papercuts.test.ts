@@ -534,10 +534,9 @@ test("a showcase uses the app alone, with no invented controls or inline replica
 });
 
 test("windows leave room below the toolbar and pictures keep their subject", () => {
-  const inspect = (code: string, width: number, height: number, phone = false, ratio = "4 / 3") => {
+  const inspect = (code: string, width: number, height: number, phone = false) => {
     const frame = { getBoundingClientRect: () => ({ width, height }) };
-    const element = { ...frame, localName: "ds-window", hasAttribute: () => false, ratio,
-      getAttribute: () => ratio, shadowRoot: { querySelector: () => frame } };
+    const element = { ...frame, localName: "ds-window", hasAttribute: () => false };
     const page = { documentElement: { clientWidth: phone ? 390 : 1440 }, querySelectorAll: () => [element] };
     return constraints.find(rule => rule.code === code)!.inspect(page as unknown as Document).length;
   };
@@ -547,7 +546,6 @@ test("windows leave room below the toolbar and pictures keep their subject", () 
   assert.equal(inspect("window.shape", 360, 500, true), 1);
   assert.equal(inspect("image.shape", 800, 450), 0);
   assert.equal(inspect("image.shape", 800, 200), 1);
-  assert.equal(inspect("image.shape", 800, 200, false, ""), 0);
 });
 
 test("a window on a phone stands whole and its app stays readable", () => {

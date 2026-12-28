@@ -11,7 +11,7 @@ description: Pixel-aligned series, sparklines, bars, ratios and ranges.
 
 ## Try it
 
-One stage on the grid shows each chart type in turn: a `ds-cycle` steps through line, area, baseline, sparkline, bars, ratio and range by itself, and a click on it chooses one. Every chart sits on the 20px squares of `ds-grid`, with its own ruling off (`grid="none"`). Switch the preview theme, inspect a series with the pointer, or copy the HTML and JavaScript. The same example is available in the component catalogue and library preview. Canvas inspection is pointer-based; the sample values and labels provide a text alternative.
+One stage on the grid shows each chart type in turn: a `ds-cycle` steps through line, area, baseline, sparkline, bars, ratio and range by itself, and a click on it chooses one. The stage rules the 20px squares, and each chart has its own ruling off (`grid="none"`). Switch the preview theme, inspect a series with the pointer, or copy the HTML and JavaScript. The same example is available in the component catalogue and library preview. Canvas inspection is pointer-based; the sample values and labels provide a text alternative.
 
 <doc-component-example example="chart"></doc-component-example>
 

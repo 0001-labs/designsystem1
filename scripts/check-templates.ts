@@ -19,13 +19,13 @@ const rules: Record<string, (template: Template) => string[]> = {
     const headlines = [...html.matchAll(/<(h1)\b[^>]*>([\s\S]*?)<\/h1>|<(ds-text)\b[^>]*aria-level="1"[^>]*>([\s\S]*?)<\/ds-text>/g)];
     if (headlines.length !== 1) return [`${headlines.length} headlines`];
     const before = html.slice(0, headlines[0]!.index).trimEnd(), words = headlines[0]![2] ?? headlines[0]![4] ?? '';
-    const label = /<\/(ds-text|ds-tag|ds-badge|p|span)>$/.exec(before);
+    const label = /<\/(ds-text|ds-tag|p|span)>$/.exec(before);
     return [...(label ? [`${label[1]} above the headline`] : []), ...(/<(?:br|span|em|strong|ds-)/.test(words) ? ['broken or two-tone headline'] : [])];
   },
   cnpQBP: ({ words }) => all(words, /[Ff]ictional[^.]*|[Dd]rawn by the[^.]*|Design system 1 example[^.]*|\b[1-5](?:\.\d)? (?:of|out of|\/) 5\b[^.]*|★+|\b(?:[Aa]ward-winning|[Tt]rusted by|[Ll]oved by)\b[^.]*/g),
   cnDHFx: ({ css }) => all(css, /[.#][\w-]*status[^{]*:empty\s*\{[^}]*\}/g),
   cnqNDV: ({ html }) => {
-    const pictures = [...html.matchAll(/<(?:ds-image|img)\b[^>]*>/g)].map(match => match[0]);
+    const pictures = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
     const sources = pictures.map(picture => /\bsrc="([^"]+)"/.exec(picture)?.[1]);
     return [...pictures.filter(picture => !/\balt="[^"]+"/.test(picture) && !/aria-hidden="true"/.test(picture)).map(picture => `no description: ${picture.slice(0, 70)}`), ...new Set(sources.filter((source, index) => source && sources.indexOf(source) !== index).map(source => `shown twice: ${source}`))];
   },

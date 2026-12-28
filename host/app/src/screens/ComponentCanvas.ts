@@ -8,7 +8,6 @@ import "@0001-labs/design-system-1/ds1/2-core/ds-icon";
 import "@0001-labs/design-system-1/ds1/2-core/ds-input";
 import "@0001-labs/design-system-1/ds1/2-core/ds-switch";
 import "@0001-labs/design-system-1/ds1/2-core/ds-tag";
-import "@0001-labs/design-system-1/extensions/applike/4-page/ds-grid";
 import type { ComponentSpec } from "../component-specs";
 import { AppElement, defineElement } from "../lib/element";
 import { scopeLibrary } from "../lib/libraryScope";
@@ -226,7 +225,6 @@ export class ComponentCanvas extends AppElement {
     const measure = this.measure;
     const pinned = spec.properties.filter(property => this.locked.has(property.token)).map(property => property.label.toLowerCase());
     return html`<div class="component-editor-canvas" data-testid="component-canvas" style=${styleMap(overrides)}>
-      <ds-grid contained></ds-grid>
       <div class="component-editor-specimens" role="listbox" aria-label=${`${spec.name} states`} @keydown=${keys}>
         ${specimens.map((specimen, index) => html`<div class="component-editor-specimen" role="option" aria-selected=${String(index === selected)} tabindex=${index === selected ? 0 : -1}
           @click=${() => { this.selected = index; }} @pointerenter=${() => { this.hovered = index; }} @pointerleave=${() => { if (this.hovered === index) this.hovered = -1; }}>

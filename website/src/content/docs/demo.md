@@ -39,10 +39,6 @@ Try the components directly below, or open the [full searchable gallery](/2-core
 
 <doc-component-example example="accordion"></doc-component-example>
 
-## Form
-
-<doc-component-example example="form"></doc-component-example>
-
 ## Data table
 
 <doc-component-example example="table"></doc-component-example>

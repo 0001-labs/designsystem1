@@ -251,15 +251,6 @@
     "id1": "covQLp"
   },
   {
-    "id": "component:/extensions/applike/form/",
-    "code": "FORM",
-    "label": "Form",
-    "kind": "component",
-    "summary": "Design system 1 3-unit.",
-    "url": "https://designsystem1.com/extensions/applike/form/",
-    "id1": "cobRNO"
-  },
-  {
     "id": "component:/3-unit/list/",
     "code": "LIST",
     "label": "List",
@@ -267,15 +258,6 @@
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/list/",
     "id1": "coASTU"
-  },
-  {
-    "id": "component:/extensions/applike/panel/",
-    "code": "PNL",
-    "label": "Panel",
-    "kind": "component",
-    "summary": "Design system 1 4-page.",
-    "url": "https://designsystem1.com/extensions/applike/panel/",
-    "id1": "cojtpe"
   },
   {
     "id": "component:/3-unit/row/",
@@ -348,15 +330,6 @@
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/footer/",
     "id1": "cobTES"
-  },
-  {
-    "id": "component:/extensions/applike/grid/",
-    "code": "GRID",
-    "label": "Grid",
-    "kind": "component",
-    "summary": "Design system 1 4-page.",
-    "url": "https://designsystem1.com/extensions/applike/grid/",
-    "id1": "coxheS"
   },
   {
     "id": "component:/4-page/header/",
@@ -478,15 +451,6 @@
     "id1": "coJZlw"
   },
   {
-    "id": "component:/extensions/applike/image/",
-    "code": "IMG",
-    "label": "Image",
-    "kind": "component",
-    "summary": "Responsive images, crops and captions.",
-    "url": "https://designsystem1.com/extensions/applike/image/",
-    "id1": "cokSrM"
-  },
-  {
     "id": "component:/visual-kit/",
     "label": "VisKit",
     "code": "VSKT",
@@ -525,15 +489,6 @@
     "kind": "component",
     "url": "https://designsystem1.com/1-root/material/",
     "id1": "coGimg"
-  },
-  {
-    "id": "component:ds-badge",
-    "label": "Badge",
-    "code": "BDGE",
-    "kind": "component",
-    "url": "https://designsystem1.com/extensions/applike/badge/",
-    "columnId": "badge",
-    "id1": "coLtxw"
   },
   {
     "id": "component:ds-color",

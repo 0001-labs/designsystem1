@@ -85,7 +85,7 @@ function staticClasses(expression: ts.Expression | undefined): string | undefine
   return undefined;
 }
 const writingTags = new Set([...textTags, "ul", "ol", "table", "kbd"]);
-export const nativePieces: Record<string, string> = { "ds-field": "form", "ds-avatar": "avatar", "ds-badge": "badge", "ds-icon": "icon", "ds-drop": "file-picker" };
+export const nativePieces: Record<string, string> = { "ds-field": "form", "ds-avatar": "avatar", "ds-icon": "icon", "ds-drop": "file-picker" };
 const nativeColumns: Record<string, string> = { ...nativePieces, "ds-toggle": "toggle", "ds-link": "link" };
 const fieldParts = ["ds-field__label", "ds-field__hint", "ds-field__error"];
 export const definedNativeClasses = new Set([...Object.keys(nativeColumns), ...fieldParts, "ds-range"]);

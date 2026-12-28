@@ -810,75 +810,6 @@ dialog.ds-overlay:has(> [data-ds-overlay="close"]) [data-ds-overlay="header"] {
   opacity: 0.5;
 }
 
-.ds-badge {
-  box-sizing: border-box;
-  display: inline-block;
-  flex: 0 0 auto;
-  vertical-align: middle;
-  width: max-content;
-  min-width: var(--ds-row-height);
-  max-width: 100%;
-  height: var(--ds-row-height);
-  padding: 0 calc(4px * var(--ds-sf));
-  overflow: hidden;
-  background: var(--ds-badge-background, var(--ds-fill));
-  color: var(--ds-badge-color, var(--ds-text-color));
-  font-family: "Inter Arrows", var(--ds-typeface-regular);
-  font-feature-settings: var(--ds-font-features);
-  font-size: var(--ds-type-size-default);
-  font-weight: var(--ds-type-weight-default);
-  line-height: var(--ds-row-height);
-  letter-spacing: var(--ds-type-letterspacing-default);
-  text-overflow: clip;
-  white-space: nowrap;
-}
-@supports (width: calc-size(max-content, round(up, size, 20px))) {
-  .ds-badge {
-    width: calc-size(max-content, round(up, size, var(--ds-unit)));
-  }
-}
-
-.ds-badge__label {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  vertical-align: top;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-.ds-badge__label[data-cut="end"] {
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--ds-unit)), transparent);
-}
-.ds-badge__label[data-cut="end"]:dir(rtl) {
-  mask-image: linear-gradient(to left, #000 calc(100% - var(--ds-unit)), transparent);
-}
-
-.ds-badge > .ds-icon {
-  vertical-align: top;
-  margin-top: calc((var(--ds-row-height) - var(--ds-icon-box, var(--ds-control-height))) / 2);
-  margin-right: calc(4px * var(--ds-sf));
-}
-
-.ds-badge--icon {
-  position: relative;
-  width: var(--ds-row-height);
-  padding: 0;
-  text-align: center;
-}
-
-.ds-badge--icon > .ds-icon {
-  margin-right: 0;
-}
-
-.ds-badge--icon > :not(.ds-icon) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .ds-toggle {
   --ds-button-padding: 0 calc(4px * var(--ds-sf));
   --ds-button-background: var(--ds-button-background-color-secondary);
@@ -1019,6 +950,6 @@ label.ds-button:has(> input[type="file"]:disabled) {
   cursor: default;
 }
 
-:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-badge, .ds-badge__label, .ds-icon, .ds-flag, .ds-drop)[hidden] {
+:is(.ds-button, .ds-input, .ds-checkbox, .ds-radio, .ds-switch, .ds-range, .ds-tabs, .ds-menu, .ds-menu__item, .ds-menu__indicator, .ds-field, .ds-field__label, .ds-field__hint, .ds-field__error, .ds-avatar, .ds-icon, .ds-flag, .ds-drop)[hidden] {
   display: none;
 }

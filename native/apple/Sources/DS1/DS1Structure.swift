@@ -37,24 +37,6 @@ public struct DS1List<Content: View>: View {
     public var body: some View { VStack(alignment: .leading, spacing: 0) { content } }
 }
 
-public struct DS1Panel<Header: View, Body: View, Footer: View>: View {
-    @Environment(\.ds1Paper) private var paper
-    let header: Header
-    let content: Body
-    let footer: Footer
-    public init(@ViewBuilder header: () -> Header, @ViewBuilder body: () -> Body, @ViewBuilder footer: () -> Footer) {
-        self.header = header(); self.content = body(); self.footer = footer()
-    }
-    public var body: some View {
-        VStack(spacing: 0) {
-            header
-            content.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            footer
-        }
-        .background(paper)
-    }
-}
-
 public struct DS1SidebarItem: Identifiable, Sendable {
     public let id: String
     public let label: String
