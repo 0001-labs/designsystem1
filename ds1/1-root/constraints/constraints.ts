@@ -197,7 +197,7 @@ export const constraints: Constraint[] = [
       const columns = Number(style.getPropertyValue('--ds-grid-columns'));
       const unit = measures.square * Number(style.getPropertyValue('--ds-sf'));
       if (!element.hasAttribute('data-desktop-aligned') || !Number.isInteger(columns) || columns < 1 || !near(columns * unit, element.clientWidth)) {
-        findings.push({ element, message: 'Use Desktop aligned from Design system 1 and let it set the page scale.' });
+        findings.push({ element, message: 'Let Design system 1 set the page scale, so the window is a whole number of squares wide.' });
       }
       return findings;
     },

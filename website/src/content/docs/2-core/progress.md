@@ -1,5 +1,5 @@
 ---
-title: Progress
+title: Progress indicator
 description: "How far something has come, one square high: a value against its range, a sequence of steps, or a dot for each page."
 ---
 

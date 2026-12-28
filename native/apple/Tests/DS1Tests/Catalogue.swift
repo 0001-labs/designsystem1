@@ -112,6 +112,25 @@ final class Catalogue: XCTestCase {
         XCTAssertEqual(DS1ContextEntry.sections([.separator, item, .separator, .separator, item, .separator]).map(\.count), [1, 1])
     }
 
+    #if os(macOS)
+    func testNumberFieldUsesOnlyTheDesignBackground() {
+        let field = TextField("Count", value: .constant(42), format: .number).textFieldStyle(.ds1)
+        let host = NSHostingView(rootView: field.frame(width: DS1Scale.desktop.squares(3)))
+        host.setFrameSize(host.fittingSize)
+        host.layoutSubtreeIfNeeded()
+        var views: [NSView] = [host]
+        while let view = views.popLast() {
+            if let input = view as? NSTextField {
+                XCTAssertFalse(input.isBezeled)
+                XCTAssertFalse(input.drawsBackground)
+                return
+            }
+            views.append(contentsOf: view.subviews)
+        }
+        XCTFail("Expected a native number field")
+    }
+    #endif
+
     func testEveryPieceRendersAtDesktopAndPhoneScale() throws {
         let folder = ProcessInfo.processInfo.environment["DS1_CATALOGUE"].map { URL(fileURLWithPath: $0) }
         for (scale, pixels) in [(DS1Scale.desktop, CGFloat(2)), (DS1Scale.device(width: 390, pixels: 3), CGFloat(3))] {

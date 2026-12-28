@@ -1,5 +1,5 @@
 ---
-title: Input
+title: Text input
 description: A labelled field with validation messages and value-change events.
 ---
 
@@ -129,6 +129,17 @@ light-DOM frame. Preference changes do not animate corners or padding.
 ```
 
 `rows` sets the starting height in 20px rows, scaled by `--ds-sf`. `auto-grow` grows and shrinks with the content up to `max-rows` (default 10), then scrolls; it follows width, surface scale and loaded-font changes, so a product keeps no height measurements or resize handlers of its own. Without it, the field can be resized vertically. `wrap` accepts `soft`, `hard` or `off`. Enter inserts a newline and does not activate the surrounding form; a product's keyboard handler may implement a deliberate send action and cancel the event. The default `field` variant uses the standard control treatment; `variant="plain"` removes the field background and border for an inline editor. `--ds-textarea-height` and `--ds-textarea-padding` configure the field through public tokens, and automatic growth takes ownership of height. In React, `<ds-input multiline rows={3} auto-grow max-rows={8} />`.
+
+## Slider
+
+A slider is a native `<input type="range">` with the class `ds-range` from `controls.css`. The browser supplies its keys, form value and accessible role.
+
+```html
+<label for="volume">Volume</label>
+<input class="ds-range" id="volume" type="range" min="0" max="100" value="60">
+```
+
+`--ds-range-width` sets its width, eight squares by default. `--ds-range-track` and `--ds-range-thumb` set its colours, and `--ds-range-thumb-width` the width of the part to drag. The `ds-range` element is something else: a [Range chart](/2-core/chart/).
 
 ## Its own tokens
 

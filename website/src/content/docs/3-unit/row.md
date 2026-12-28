@@ -1,5 +1,5 @@
 ---
-title: Row
+title: List row
 description: "Arrange pieces on one square, or make the whole row one press target: a link, a button, a tile or a navigation row."
 ---
 

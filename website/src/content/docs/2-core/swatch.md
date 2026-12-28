@@ -1,5 +1,5 @@
 ---
-title: Swatch
+title: Color swatch
 description: A small sample of a colour, beside a label or inside a button.
 ---
 

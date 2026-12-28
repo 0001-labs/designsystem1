@@ -1,5 +1,5 @@
 ---
-title: Cycle
+title: Cycle button
 description: A button that advances through a built-in setting or its own values.
 ---
 

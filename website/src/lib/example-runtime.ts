@@ -1,6 +1,7 @@
 import './example-preferences';
 import '../../../ds1/1-root/device';
 import { configureI18n, loadTranslations, setLanguage } from '../../../ds1/1-root/i18n';
+import type { SpacingOptions } from '../../../ds1/extensions/applike/2-core/spacing-handle';
 import { mountShowcase } from "./showcase-runtime";
 import { mountChartExample } from './chart-example';
 import { fillSheetExample } from './sheet-example';
@@ -129,6 +130,12 @@ sample.addEventListener('ds-row-press', event => {
   if (row.hasAttribute('nav')) sample.querySelectorAll<HTMLElement & { current?: string | null }>('ds-row[nav]').forEach(other => { other.current = other === row ? 'page' : null; });
   output.textContent = `ds-row-press: ${row.querySelector('ds-text')?.textContent ?? ''}`;
 });
+const spacing = sample.querySelector<HTMLElement & { options: SpacingOptions }>('ds-spacing-handle');
+if (spacing) {
+  const show = (value: number) => { spacing.style.marginInline = `${value / 2}px`; output.textContent = `Gap: ${value}`; };
+  const options: SpacingOptions = { value: 20, min: 0, max: 100, step: 10, gain: 2, onPreview: show, onCommit: value => { options.value = value; show(value); } };
+  spacing.options = options;
+}
 const grid = sample.querySelector('ds-grid');
 if (grid) sample.querySelectorAll<HTMLSelectElement>('[data-grid-option]').forEach(control => {
   control.addEventListener('change', () => {

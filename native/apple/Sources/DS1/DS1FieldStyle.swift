@@ -13,6 +13,7 @@ public struct DS1FieldStyle: TextFieldStyle {
 
         var body: some View {
             field
+                .textFieldStyle(.plain)
                 .font(DS1Font.font(.regular, size: scale.type))
                 .tracking(scale.tracking)
                 .foregroundStyle(DS1Color.inputText)

@@ -1,6 +1,6 @@
 ---
 title: App frame
-description: "The window an application stands in: a bar two squares high over its navigation, its work and an inspector, resizable in whole squares, on the Desktop aligned scale."
+description: "The window an application stands in: a bar two squares high over its navigation, its work and an inspector, resizable in whole squares."
 ---
 
 An application stands in one frame, edge to edge in the window. A bar two squares high runs along the top with the app's name, what the app puts after it (a breadcrumb, tabs, a search) and its actions at the end. Under it the navigation, the work and an inspector stand side by side, each scrolling on its own, with a hairline between them. On desktop, the navigation starts directly below the bar. In the Docs example, its divider continues through the bar. The navigation and the inspector are resized by dragging the line between them and the work, in whole squares, and the widths are remembered for the app. Open the [full-window example](/examples/app-frame/) and resize the window to see it hold.
@@ -23,7 +23,7 @@ An application stands in one frame, edge to edge in the window. A bar two square
 </ds-app>
 ```
 
-The app and the page use the same [desktop grid](/1-root/scaling/#desktop-aligned) from the first draw. Press G five times to inspect it.
+The app and the page use the same [desktop grid](/1-root/scaling/#on-a-computer) from the first draw. Press G five times to inspect it.
 
 ### From the package
 
@@ -60,7 +60,7 @@ The frame is a [View](/4-page/page/) in the `inspector` layout under a bar, so i
 
 ## On the scaled desktop
 
-The frame stands on [Desktop aligned](/1-root/scaling/#desktop-aligned): on a computer the scale moves slightly so the window is a whole number of squares wide, and the first row starts at the top edge. The bar takes two whole squares. Any partial row falls at the bottom. The shared components follow the same scale, so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across. Set `grid-anchor="bottom"` to put the partial row at the top instead.
+On a computer the scale moves slightly so the window is a whole number of squares wide, and the first row starts at the top edge. The bar takes two whole squares. Any partial row falls at the bottom. The shared components follow the same scale, so controls, panes and type grow and shrink together. A phone keeps its fourteen squares across. Set `grid-anchor="bottom"` to put the partial row at the top instead.
 
 An embedded frame with `fixed-scale` inherits the scale of its surrounding surface. The page keeps its own grid.
 
@@ -160,4 +160,4 @@ import "@0001-labs/design-system-1/ds1/3-unit/ds-sidebar";
 </ds-app>
 ```
 
-[View](/4-page/page/) · [Scaling](/1-root/scaling/#desktop-aligned) · [Sidebar](/3-unit/sidebar/) · [Overlay](/4-page/overlay/#the-screen) · [Header](/4-page/header/)
+[View](/4-page/page/) · [Scaling](/1-root/scaling/#on-a-computer) · [Sidebar](/3-unit/sidebar/) · [Overlay](/4-page/overlay/#the-screen) · [Header](/4-page/header/)

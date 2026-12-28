@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { directoryHealth, hardcodedCodes, readDirectory, recordHealth, writeDirectory } from '@0001-labs/id-1';
-import { ALL_LAYERS } from '../shared/component-directory';
+import { ALL_LAYERS, COMPONENTS, hasOwnGuide } from '../shared/component-directory';
 
 const NS = 'DS';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -47,7 +47,16 @@ for (const [path, source] of sources) {
 }
 problems.push(...recordHealth(directory, [...componentsByKey.keys()].filter(key => claims.has(key)).map(key => ({ key, code: claims.get(key)!, namespace: NS, pattern }))));
 
-const catalogue = JSON.parse(read('shared/component-codes.json')) as { id: string; id1: string }[];
+const codesFile = 'shared/component-codes.json';
+const catalogue = JSON.parse(read(codesFile)) as { id: string; id1: string; label: string; url: string }[];
+const guides = new Map(COMPONENTS.filter(hasOwnGuide).map(record => [claims.get(isElement(record.tag) ? keyOfTag(record.tag) : pageKey(record.href)), record]));
+for (const entry of catalogue) {
+  const guide = guides.get(entry.id1);
+  if (guide) Object.assign(entry, { label: guide.name, url: `https://designsystem1.com${guide.href}` });
+}
+const codesText = `${JSON.stringify(catalogue, null, 2)}\n`;
+if (process.argv.includes('--write')) writeFileSync(resolve(root, codesFile), codesText);
+else if (read(codesFile) !== codesText) problems.push(`${codesFile} is stale: run vp run id`);
 for (const entry of catalogue) {
   const code = claims.get(entry.id);
   if (!code) problems.push(`shared/component-codes.json lists ${entry.id} without an ID. Run system id allocate ${NS} ${entry.id} ${pattern}, then write the code into its id1`);

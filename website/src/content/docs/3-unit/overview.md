@@ -14,15 +14,13 @@ A Unit brings individual Core pieces together. It provides the shared structure 
 
 | Composition | Purpose |
 | --- | --- |
-| [List](/3-unit/list/), [Row](/3-unit/row/), [Table](/3-unit/table/) | Organize related items and comparable values. |
-| [Sheet](/3-unit/sheet/) | Edit figures with formulas, totals and suggestions. |
-| [Form](/extensions/applike/form/) | Coordinate fields and submission feedback. |
-| [Select](/3-unit/select/) | Every menu that opens from a button: a field's choices, a button's actions. |
-| [Context](/3-unit/context/) | The menu that opens where the pointer is, in Ezo's gap face. |
-| [Stat](/3-unit/stat/) | Show a figure with its label and its change or caption. |
-| [Sidebar](/3-unit/sidebar/) | Organize destinations and hierarchy. |
+| [List](/3-unit/list/), [List row](/3-unit/row/), [Data table](/3-unit/table/) | Organize related items and comparable values. |
+| [Spreadsheet](/3-unit/sheet/) | Edit figures with formulas, totals and suggestions. |
+| [Select field](/3-unit/select/) | Every menu that opens from a button: a field's choices, a button's actions. |
+| [Context menu](/3-unit/context/) | The menu that opens where the pointer is. |
+| [Statistic](/3-unit/stat/) | Show a figure with its label and its change or caption. |
+| [Navigation sidebar](/3-unit/sidebar/) | Organize destinations and hierarchy. |
 | [Accordion](/3-unit/accordion/) | Reveal and hide related sections. |
-| [Panel](/extensions/applike/panel/), [Card](/2-core/card/) | Group related content into a composition. |
 
 Some entries describe composition patterns rather than a custom element. Follow each page’s markup and API instead of assuming every pattern has a matching tag.
 

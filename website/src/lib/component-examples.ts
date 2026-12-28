@@ -13,6 +13,21 @@ export interface ComponentExample {
 
 export const EXAMPLES: Record<string, ComponentExample> = {
   ...SHOWCASE_EXAMPLES,
+  loading: {
+    title: 'A bar and a spinner',
+    hint: 'Both run until the page removes them. Nothing is loading here.',
+    height: 100,
+    html: `<div style="display:flex;align-items:center;gap:40px"><ds-loading label="Loading document"></ds-loading><ds-loading variant="spinner" label="Loading document"></ds-loading></div>`,
+  },
+  'spacing-handle': {
+    title: 'Drag to change a gap',
+    hint: 'Drag the line, or focus it and press the arrow keys. Nothing is saved.',
+    height: 120,
+    html: `<div style="display:flex;align-items:center;height:40px"><span>Before</span><ds-spacing-handle label="Gap between the words"></ds-spacing-handle><span>After</span></div>`,
+    script: `const handle = document.querySelector("ds-spacing-handle");
+const show = value => { handle.style.marginInline = \`\${value / 2}px\`; };
+handle.options = { value: 20, min: 0, max: 100, step: 10, gain: 2, onPreview: show, onCommit: value => { handle.options.value = value; show(value); } };`,
+  },
   toggle: {
     title: 'Turn a setting on or off',
     hint: 'Click or press Space to change the local setting. No settings are saved.',
@@ -640,11 +655,11 @@ export const PAGE_EXAMPLES: Record<string, string[]> = {
   'extensions/applike/gap': ['gap'],
   '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'cms-sidebar'],
   '3-unit/accordion': ['accordion'], 'extensions/applike/form': ['form'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
-  '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-range', 'calendar-picker', 'calendar-swimlane', 'calendar-activity'],
+  '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-swimlane', 'calendar-activity'], '3-unit/date-picker': ['calendar-picker', 'calendar-range'],
   '3-unit/table': ['table'],
   'extensions/applike/container': ['container'], 'extensions/applike/grid': ['grid'],
   '4-page/page': ['page'], '4-page/app': ['app'],
-  '2-core/swatch': ['swatch'], 'extensions/applike/token': ['token'], '2-core/activity': ['activity'], '2-core/radio': ['radio-choice'],
+  '2-core/swatch': ['swatch'], 'extensions/applike/token-field': ['token'], '2-core/loading': ['loading', 'activity'], '2-core/spacing-handle': ['spacing-handle'], '2-core/radio': ['radio-choice'],
   '3-unit/menu': ['menu', 'menu-floating'], '3-unit/avatar-group': ['avatar-group'],
   '4-page/header': ['header'], '4-page/footer': ['footer', 'footer-contact'],
 };

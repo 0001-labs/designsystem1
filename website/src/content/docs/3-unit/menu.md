@@ -1,5 +1,5 @@
 ---
-title: Menu
+title: Action menu
 description: The engine under Select and Context, which draws entries on squares and handles their keys, placing and closing.
 ---
 

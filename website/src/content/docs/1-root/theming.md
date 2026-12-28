@@ -31,7 +31,6 @@ The theme is marked on the root element. Key styles on the class:
 | `light-theme` or `dark-theme` class | One of the two | The canonical mark. `one.css` keys `color-scheme` on it; write `:root.dark-theme` for a rule of your own. |
 | `data-theme` | `light`, `dark` | The same theme, kept for pages that key on the attribute. |
 | `color-scheme` | `light`, `dark` | `light-dark()` tokens and the browser's controls follow it. Components inherit the `color-scheme` of their surface. |
-| `--lightningcss-light`, `--lightningcss-dark` | `initial` or empty | CSS compiled with Lightning CSS's `light-dark()` fallback follows the choice, not the system. |
 | The canvas and `<meta name="theme-color">` | The paper | No white flash behind a dark page, and the browser's bars in the paper. |
 
 Without any mark, the document stylesheet follows the system scheme.

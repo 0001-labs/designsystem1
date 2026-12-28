@@ -17,9 +17,9 @@ Root establishes the common ground for the system: the square, colours, type, sc
 | Topic | Responsibility |
 | --- | --- |
 | [Constraints](/1-root/constraints/) | The rules every piece keeps: the squares, no collisions, the sixteen and an added face's line. |
-| [Colours](/colours/) | Palette, inks, pastels and their dark counterparts. |
+| [Color palette](/colours/) | Palette, inks, pastels and their dark counterparts. |
 | [Fonts](/1-root/fonts/) | Typefaces, font loading and specimens. |
-| [Text](/2-core/text/#long-form-writing) | Long-form writing in native HTML, drawn on the grid inside `data-ds-text`. |
+| [Text styles](/2-core/text/#long-form-writing) | Long-form writing in native HTML, drawn on the grid inside `data-ds-text`. |
 | [Languages](/1-root/languages/) | Supported languages, shared words and translation lookup. |
 | [Formatting](/1-root/formatting/) | Dates, times, relative time, numbers, money, prices and lists in the current language. |
 | [Theming](/1-root/theming/) | Appearance tokens and light/dark behavior. |
@@ -31,11 +31,13 @@ Root establishes the common ground for the system: the square, colours, type, sc
 
 </div>
 
-All built-ins are grouped here alongside the visual foundations: Languages, Formatting, Theming, Shape, Device and Preferences. Formatting writes values, prices too; they do not implement billing or payments. These topics support interface controls rather than being controls themselves. The language module belongs here; the visible language choice, a [Cycle](/2-core/cycle/), belongs in Core. The docs group runtime foundations here even when their implementation lives in `ds1/1-root/`; this does not move their source or change import paths.
+All built-ins are grouped here alongside the visual foundations: Languages, Formatting, Theming, Shape, Device and Preferences. Formatting writes values, prices too; they do not implement billing or payments. These topics support interface controls rather than being controls themselves. The language module belongs here; the visible language choice, a [Cycle button](/2-core/cycle/), belongs in Core. The docs group runtime foundations here even when their implementation lives in `ds1/1-root/`; this does not move their source or change import paths.
 
 ## How the layers fit
 
-[Core](/2-core/overview/) uses these foundations for individual controls. [Unit](/3-unit/overview/) composes controls, and [View](/4-page/overview/) arranges those compositions. Application state, permissions and persistence stay with the application. Internal component visibility is separate from these layers: an internal control does not become a Root topic merely because it is hidden from the catalogue.
+[Core](/2-core/overview/) uses these foundations for individual controls. [Unit](/3-unit/overview/) composes controls, and [View](/4-page/overview/) arranges those compositions. Application state, permissions and persistence stay with the application.
+
+Look for a piece by its job in [Components](/components/).
 
 ## Use the foundations
 

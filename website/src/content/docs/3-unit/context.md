@@ -1,5 +1,5 @@
 ---
-title: Context
+title: Context menu
 description: "The menu that opens where the pointer is, and the bar over what is selected, in the gap face."
 ---
 

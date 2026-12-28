@@ -1,5 +1,5 @@
 ---
-title: Sheet
+title: Spreadsheet
 description: A working spreadsheet for budgets and company finance, with formulas, totals, currencies and suggestions from an assistant.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Tabs
+title: Navigation tabs
 description: "A run of choices of which one is current, in four faces: buttons, text, joined as a split button, or a notebook's paper tabs."
 ---
 

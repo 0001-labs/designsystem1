@@ -1,5 +1,5 @@
 ---
-title: Text
+title: Interface text
 description: Interface copy from a translation key and long-form writing in native HTML, with lines on the grid.
 ---
 
@@ -75,6 +75,28 @@ A component of your own owns a watcher: `watchCuts()` with `select(root, selecto
 ```
 
 Put the words in an element of their own when their box has a fill, so the fill stays whole.
+
+## Links
+
+A destination is a link and an action is a button. Every link is a real `<a href>`, so a new tab, Copy link and Enter all work.
+
+<doc-component-example example="link-reading"></doc-component-example>
+
+```html
+<a class="ds-link" href="/icons/">Browse the icons</a>
+<a class="ds-link ds-link--plain" href="/4-page/footer/">Footer</a>
+```
+
+`.ds-link` in `controls.css` keeps the surrounding text colour, with a hairline 2px below the letters. The line turns to full ink under the pointer, and keyboard focus makes it 2px. `ds-link--plain` shows the line only on keyboard focus: use it in navigation and labelled lists. Inside `data-ds-text` a plain `<a>` needs no class.
+
+| Token | Default | What it sets |
+| --- | --- | --- |
+| `--ds-link-color` | The text's colour | The link's ink. |
+| `--ds-link-visited-color` | `--ds-text-color-muted` | The ink of a visited link. |
+| `--ds-link-line-color` | The ink at 40% | The underline at rest. |
+| `--ds-link-hover-line-color` | The ink | The underline under the pointer. |
+
+To disable a link, remove its `href` and set `role="link"` and `aria-disabled="true"`. For a link that looks like a button, give [Standard button](/2-core/button/#navigation-and-forms) an `href`.
 
 ## Interface copy and writing
 

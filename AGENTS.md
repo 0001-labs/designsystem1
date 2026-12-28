@@ -13,7 +13,8 @@ Lit components, extensions, Swift and designsystem1.com. The library never impor
 | **view** | one app screen, arranged by `ds-view` | page for an app screen |
 | **message** | anything DS1 tells a person, through `ds-message` | notice, alert, snackbar |
 | **medium** | how a message reaches a person: toast, banner, inline, app | form, kind |
-| **overlay** | a panel above the view, `ds-overlay`, typed drawer, sheet or popover | dialog or modal as a name |
+| **overlay** | a panel above the view, `ds-overlay`, typed dialog, drawer, sheet or popover | modal |
+| **family** | what a component is for, as the guides and Figma sort it; `shared/component-directory.ts` holds every name, family, HTML root and layer once | category, layer |
 | **design** | a look on the constraints: colours, fonts and appearance; DS1 is one, a client's another | theme, skin |
 | **constraints** | what every design stands on: grid, scale, alignment, readable text, contrast and the checks | foundation, base |
 | **square** | the 20px measure; a row is one square high | unit, cell, grid step |
@@ -36,7 +37,7 @@ Lit components, extensions, Swift and designsystem1.com. The library never impor
 
 ## Folders
 
-- `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, AppLike, Flair: opt-in, never in the core bundle).
+- `ds1/`: `1-root` tokens, fonts and runtime (scaling, themes, keys, i18n, constraints), `2-core`, `3-unit`, `4-page` components, `x-icon` icons (`app-` logos, `flag-` flags), `extensions/` (MailKit, VisKit, Flair, chat surfaces and `applike` imports: opt-in, never in the core bundle).
 - `native/apple`: the Swift package (module `DS1`). Apps reference `native/apple` in their exact npm release of `@0001-labs/design-system-1`.
 - `packages/docs-kit` renders Markdown and HTML in `website/src/content/docs` at build time. Register example components in `website/docs.config.ts`. `scripts/stage-docs-kit.mjs` ships it in npm. Drag and ID-1 install it.
 - `website/` ships through `host/`. Consistency overlays edited guide text through `platform/docs-routes`.

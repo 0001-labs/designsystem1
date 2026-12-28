@@ -1,5 +1,5 @@
 ---
-title: Button
+title: Standard button
 description: An action or navigation control, with primary, secondary and text treatments.
 ---
 
@@ -56,7 +56,7 @@ The native click crosses the shadow boundary once. A disabled button does not tr
 With `href="/icons/"` the face is a real link drawn as the button: the browser navigates, so middle-click,
 ⌘- or Ctrl-click, Copy link and Enter work as on any link, and nothing navigates from a click handler. A
 disabled link has no `href`. See
-[Links](/2-core/link/). For forms, use `control="slotted"`. A native light-DOM button supplies submission,
+[Links](/2-core/text/#links). For forms, use `control="slotted"`. A native light-DOM button supplies submission,
 reset, focus, validation and disabled-fieldset behavior; DS1 owns its visual
 appearance. Keep button attributes on the native control and visual options on
 `ds-button`.

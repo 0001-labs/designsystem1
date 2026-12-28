@@ -1,5 +1,5 @@
 ---
-title: Tag
+title: Text tag
 description: A compact label that hugs its words.
 ---
 

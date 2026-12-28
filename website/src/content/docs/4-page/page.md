@@ -1,5 +1,5 @@
 ---
-title: View
+title: View layout
 description: "A standard view: where units stand on the grid, in six layouts with the same five areas."
 ---
 

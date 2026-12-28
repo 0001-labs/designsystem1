@@ -33,7 +33,7 @@ Try the components directly below, or open the [full searchable gallery](/2-core
 
 <doc-component-example example="icon"></doc-component-example>
 
-[Browse the icon collection](/icons/).
+[Browse the icon collection](/2-core/icon/).
 
 ## Accordion
 

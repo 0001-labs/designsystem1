@@ -1,5 +1,5 @@
 ---
-title: Carousel
+title: Content carousel
 description: "Slides side by side that snap sideways, one to a stop, with page dots and optional buttons; or a strip of slides of their own width that can run to the window's edges, loop and move on by itself."
 ---
 

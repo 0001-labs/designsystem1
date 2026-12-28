@@ -36,7 +36,6 @@ export default {
       return new Response(null, { status: 308, headers: { Location: url.href, "Cache-Control": "no-store" } });
     }
     if (url.hostname === "designsystem1.com" && url.pathname === "/sitemap.xml") return Response.redirect("https://designsystem1.com/sitemap-index.xml", 301);
-    if (url.pathname === '/2-core/kbd/') return Response.redirect('https://designsystem1.com/extensions/applike/preview/?component=keyboard-shortcut', 302);
     if (/^\/system-(?:data|previews)\//i.test(decodeURIComponent(url.pathname))) return new Response("Not found", { status: 404 });
     if (url.hostname === ICON_HOST) return iconSite(request, env);
     const ownerPath = /^\/(architecture|libraries\/design-system-1)(\/.*)?$/i.exec(decodeURIComponent(url.pathname));
@@ -85,7 +84,6 @@ export default {
       '/1-root/native-controls': '/',
       '/start-here': '/',
       '/start-here/quick-start': '/',
-      '/components': '/2-core/overview/',
       '/4-page/layouts': '/start-here/examples/layouts/',
       '/icons': '/2-core/icon/',
       '/2-core/icon/collection': '/2-core/icon/',

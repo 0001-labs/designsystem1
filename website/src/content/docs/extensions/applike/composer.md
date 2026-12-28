@@ -1,5 +1,5 @@
 ---
-title: Composer
+title: Message composer
 description: A native multiline writing field with aligned inline highlights.
 ---
 

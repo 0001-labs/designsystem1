@@ -2,8 +2,8 @@
 title: View
 description: Layout structures that arrange units into a complete screen.
 next:
-  label: Container
-  link: /extensions/applike/container/
+  label: App frame
+  link: /4-page/app/
 ---
 
 <doc-layer-showcase number="4"></doc-layer-showcase>
@@ -14,10 +14,10 @@ A view is one app screen. It establishes regions, containment and alignment so c
 
 | Topic | Responsibility |
 | --- | --- |
-| [Container](/extensions/applike/container/) | Bound and align a region of content. |
-| [Grid](/extensions/applike/grid/) | Place content using shared units and columns. |
-| [Overlay](/4-page/overlay/) | Everything over the view: a modal, a sheet, a drawer, a popover or the whole screen. |
-| [View](/4-page/page/) | A standard view: navigation, content and supporting areas in six layouts. |
+| [App frame](/4-page/app/) | One frame for every place in an app. |
+| [View layout](/4-page/page/) | Navigation, content and supporting areas in six layouts. |
+| [Header](/4-page/header/), [Footer](/4-page/footer/) | The top and the end of a site or an app. |
+| [Overlay](/4-page/overlay/) | Everything over the view: a dialog, a sheet, a drawer, a popover or the whole screen. |
 
 A view can contain navigation, a working area and supporting content. Give each region a clear purpose, and let its contents determine which [Units](/3-unit/overview/) and [Core components](/2-core/overview/) belong there.
 

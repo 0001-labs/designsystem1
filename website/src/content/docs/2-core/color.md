@@ -1,5 +1,5 @@
 ---
-title: Color
+title: Color input
 description: Native colour fields and shared colour samples.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Colours
+title: Color palette
 description: One-word colour families with scales from 50 to 950, their pastels and the inks.
 ---
 

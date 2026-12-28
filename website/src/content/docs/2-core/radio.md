@@ -1,5 +1,5 @@
 ---
-title: Radio
+title: Radio button
 description: Native exclusive choices with one shared face.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Table
+title: Data table
 description: Rows one square high on hairlines, from data or on a native table.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Token field
+title: Token input
 description: Native writing, removable values and suggestions on the shared row grid.
 ---
 
@@ -45,3 +45,17 @@ host; do not rebuild its face. Call `refresh()` after programmatic changes to ch
 ## Design examples
 
 <doc-component-example example="tokens-tags"></doc-component-example>
+
+## One token
+
+A token is one value a person has added: a keyword, a recipient, a filter. It works alone too.
+
+<doc-component-example example="token"></doc-component-example>
+
+The close button only asks. Pressing it sends `ds-token-remove` with the token's `value`, and the token stays until the page takes it out. A token with no `remove-label` has no close button: it is fixed.
+
+`label` holds the words and `detail` a second, muted value in small type after them. The default slot adds words of the page's own after the label. Words that do not fit fade over their last square, never an ellipsis, in both the label and the detail.
+
+`disabled` disables the close button and stops `requestRemove()`. A disabled `fieldset` around the token does the same, and so does a disabled Token field. A token takes part in a form only to follow that state: it sends no value with the form.
+
+

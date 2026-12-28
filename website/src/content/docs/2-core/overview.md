@@ -14,11 +14,10 @@ Core contains the individual pieces you place in an interface. Each component ha
 
 | Need | Components |
 | --- | --- |
-| Trigger an action or choose a state | [Button](/2-core/button/), [Checkbox](/2-core/checkbox/), [Switch](/2-core/switch/), [Cycle](/2-core/cycle/). |
-| Enter a value | [Input](/2-core/input/), and in Unit a [Select](/3-unit/select/) or a [Calendar](/3-unit/calendar/#picker) picker. |
-| Communicate or identify | [Text](/2-core/text/), [Icon](/2-core/icon/), [Avatar](/2-core/avatar/), [Tag](/2-core/tag/), [Tooltip](/2-core/tooltip/). |
-| Show data or emphasis | [Chart](/2-core/chart/), [Progress](/2-core/progress/), [Message](/2-core/message/), [Card](/2-core/card/). |
-| Link or separate content | [Link](/2-core/link/), [Gap](/extensions/applike/gap/). |
+| Trigger an action or choose a state | [Standard button](/2-core/button/), [Checkbox](/2-core/checkbox/), [Radio button](/2-core/radio/), [Switch](/2-core/switch/), [Cycle button](/2-core/cycle/). |
+| Enter a value | [Text input](/2-core/input/), [Number input](/2-core/number/), [File picker](/2-core/file-picker/), and in Unit a [Select field](/3-unit/select/) or a [Date picker](/3-unit/date-picker/). |
+| Communicate or identify | [Interface text](/2-core/text/), [Icon](/2-core/icon/), [Avatar](/2-core/avatar/), [Text tag](/2-core/tag/), [Tooltip](/2-core/tooltip/). |
+| Show data or a state | [Chart](/2-core/chart/), [Progress indicator](/2-core/progress/), [Loading indicator](/2-core/loading/), [Message](/2-core/message/). |
 
 Icon includes the rendering component and its [SVG collection](/2-core/icon/). The drawings support that component; they are not another numbered layer.
 

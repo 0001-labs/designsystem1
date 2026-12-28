@@ -1,5 +1,5 @@
 ---
-title: Select
+title: Select field
 description: "Every menu that opens from a button: a field's choices, a button's actions, a list in place."
 ---
 

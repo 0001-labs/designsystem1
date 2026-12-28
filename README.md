@@ -32,11 +32,12 @@ Once a day a page tells designsystem1.com its address, the package version and w
 
 Optional open-source extensions share the same components and tokens:
 
-- **Native** — the Swift package in `native/`; Android is coming soon.
 - **MailKit** — email rendering, `extensions/mailkit`.
 - **VisKit** — device, window and app presentation, `extensions/viskit`.
 - **Flair** — letters and grid pieces built from small parts of motion, ready, combined or generated from a seed, `extensions/flair`.
-- **AppLike** — application controls and the components one application each needed, `extensions/applike`.
+- **Chat surfaces** — an application's own components inside a chat, `extensions/applike/mcp-surface`.
+
+The Swift package is in `native/`; Android is coming soon.
 
 Import an extension explicitly, for example:
 

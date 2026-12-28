@@ -1,5 +1,5 @@
 ---
-title: Number
+title: Number input
 description: A number set by hand. Scrub it by dragging its label, step it with the arrows, or type it as arithmetic.
 ---
 

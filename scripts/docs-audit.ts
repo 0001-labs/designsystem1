@@ -14,8 +14,10 @@ const walk = (directory: string): string[] => readdirSync(directory).flatMap(nam
 });
 const SHELLS = new Set(['/libraries/design-system-1/', '/libraries/playground/', '/extensions/native/android/']);
 const ANDROID_NOTICE = new Set(['/extensions/', '/extensions/native/', '/extensions/native/android/']);
-const COVERED: Record<string, string> = { window: '/visual-kit/', 'device-bezel': '/visual-kit/', 'app-chrome': '/visual-kit/' };
+const COVERED: Record<string, string> = { activity: '/2-core/loading/', window: '/visual-kit/', 'device-bezel': '/visual-kit/', 'app-chrome': '/visual-kit/' };
 const MIN_WORDS = 60;
+const MAX_WORDS = 1000;
+const LONGER = JSON.parse(readFileSync(join(root, 'scripts/longer-guides.json'), 'utf8')) as Record<string, number>;
 
 const pages = walk(built).filter(file => !file.endsWith('pages.json')).map(file => JSON.parse(readFileSync(file, 'utf8')) as DocPage);
 const failures: string[] = [];
@@ -117,6 +119,8 @@ for (const page of pages) {
   const words = writing.split(/\s+/).filter(Boolean).length;
   if (!page.description) fail(page.path, 'no description');
   if (!SHELLS.has(page.path) && words < MIN_WORDS) fail(page.path, `only ${words} words`);
+  if (words > (LONGER[page.path] ?? MAX_WORDS)) fail(page.path, `${words} words (at most ${LONGER[page.path] ?? MAX_WORDS}). Shorten it, or move the details to a linked reference`);
+  if (LONGER[page.path] && words <= MAX_WORDS) fail(page.path, 'is within the limit: take it out of scripts/longer-guides.json');
   if (/\b(?:TODO|TBD)\b|lorem ipsum/i.test(writing) || (!ANDROID_NOTICE.has(page.path) && /coming soon/i.test(writing))) fail(page.path, 'left to do');
   if (!page.blocks.length) fail(page.path, 'no blocks');
   const { text } = toEditable(page, page.source);

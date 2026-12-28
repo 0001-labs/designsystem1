@@ -1,5 +1,5 @@
 ---
-title: Stat
+title: Statistic
 description: A figure with its label and a line for its change or caption, written in the reader's language.
 ---
 

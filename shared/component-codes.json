@@ -19,7 +19,7 @@
   {
     "id": "component:/colours/",
     "code": "COLR",
-    "label": "Colours",
+    "label": "Color palette",
     "kind": "component",
     "summary": "Design system 1 colours.",
     "url": "https://designsystem1.com/colours/",
@@ -46,7 +46,7 @@
   {
     "id": "component:/2-core/loading/",
     "code": "LOAD",
-    "label": "Loading",
+    "label": "Loading indicator",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/loading/",
@@ -64,7 +64,7 @@
   {
     "id": "component:/2-core/button/",
     "code": "BTN",
-    "label": "Button",
+    "label": "Standard button",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/button/",
@@ -109,7 +109,7 @@
   {
     "id": "component:/2-core/cycle/",
     "code": "CYCL",
-    "label": "Cycle",
+    "label": "Cycle button",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/cycle/",
@@ -145,7 +145,7 @@
   {
     "id": "component:/2-core/input/",
     "code": "INPT",
-    "label": "Input",
+    "label": "Text input",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/input/",
@@ -154,7 +154,7 @@
   {
     "id": "component:/2-core/number/",
     "code": "NUM",
-    "label": "Number",
+    "label": "Number input",
     "kind": "component",
     "summary": "A number set by hand: scrubbed, stepped or typed as arithmetic.",
     "url": "https://designsystem1.com/2-core/number/",
@@ -163,10 +163,10 @@
   {
     "id": "component:/2-core/link/",
     "code": "LNK",
-    "label": "Link",
+    "label": "Text links",
     "kind": "component",
     "summary": "Design system 1 2-core.",
-    "url": "https://designsystem1.com/2-core/link/",
+    "url": "https://designsystem1.com/2-core/text/#links",
     "id1": "couCTs"
   },
   {
@@ -181,7 +181,7 @@
   {
     "id": "component:/2-core/progress/",
     "code": "PROG",
-    "label": "Progress",
+    "label": "Progress indicator",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/progress/",
@@ -190,7 +190,7 @@
   {
     "id": "component:/2-core/tag/",
     "code": "TAG",
-    "label": "Tag",
+    "label": "Text tag",
     "kind": "component",
     "summary": "A compact label that hugs its words.",
     "url": "https://designsystem1.com/2-core/tag/",
@@ -199,7 +199,7 @@
   {
     "id": "component:/2-core/text/",
     "code": "TEXT",
-    "label": "Text",
+    "label": "Interface text",
     "kind": "component",
     "summary": "Design system 1 2-core.",
     "url": "https://designsystem1.com/2-core/text/",
@@ -244,7 +244,7 @@
   {
     "id": "component:/3-unit/carousel/",
     "code": "CRSL",
-    "label": "Carousel",
+    "label": "Content carousel",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/carousel/",
@@ -280,7 +280,7 @@
   {
     "id": "component:/3-unit/row/",
     "code": "ROW",
-    "label": "Row",
+    "label": "List row",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/row/",
@@ -289,7 +289,7 @@
   {
     "id": "component:/3-unit/sheet/",
     "code": "SHT",
-    "label": "Sheet",
+    "label": "Spreadsheet",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/sheet/",
@@ -298,7 +298,7 @@
   {
     "id": "component:/3-unit/sidebar/",
     "code": "SIDE",
-    "label": "Sidebar",
+    "label": "Navigation sidebar",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/sidebar/",
@@ -307,7 +307,7 @@
   {
     "id": "component:/3-unit/stat/",
     "code": "STAT",
-    "label": "Stat",
+    "label": "Statistic",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/stat/",
@@ -316,7 +316,7 @@
   {
     "id": "component:/3-unit/table/",
     "code": "TBL",
-    "label": "Table",
+    "label": "Data table",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/table/",
@@ -379,7 +379,7 @@
   {
     "id": "component:/3-unit/select/",
     "code": "SEL",
-    "label": "Select",
+    "label": "Select field",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/select/",
@@ -388,7 +388,7 @@
   {
     "id": "component:/3-unit/tabs/",
     "code": "TABS",
-    "label": "Tabs",
+    "label": "Navigation tabs",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/tabs/",
@@ -397,7 +397,7 @@
   {
     "id": "component:/3-unit/context/",
     "code": "CTX",
-    "label": "Context",
+    "label": "Context menu",
     "kind": "component",
     "summary": "Design system 1 3-unit.",
     "url": "https://designsystem1.com/3-unit/context/",
@@ -415,7 +415,7 @@
   {
     "id": "component:/4-page/page/",
     "code": "PAGE",
-    "label": "View",
+    "label": "View layout",
     "kind": "component",
     "summary": "Design system 1 4-page.",
     "url": "https://designsystem1.com/4-page/page/",
@@ -537,7 +537,7 @@
   },
   {
     "id": "component:ds-color",
-    "label": "Color",
+    "label": "Color input",
     "code": "CLRP",
     "kind": "component",
     "url": "https://designsystem1.com/2-core/color/",
@@ -546,7 +546,7 @@
   },
   {
     "id": "component:ds-composer",
-    "label": "Composer",
+    "label": "Message composer",
     "code": "CMPS",
     "kind": "component",
     "url": "https://designsystem1.com/extensions/applike/composer/",
@@ -564,7 +564,7 @@
   },
   {
     "id": "component:ds-radio",
-    "label": "Radio",
+    "label": "Radio button",
     "code": "RADO",
     "kind": "component",
     "url": "https://designsystem1.com/2-core/radio/",
@@ -573,7 +573,7 @@
   },
   {
     "id": "component:ds-swatch",
-    "label": "Swatch",
+    "label": "Color swatch",
     "code": "SWAT",
     "kind": "component",
     "url": "https://designsystem1.com/2-core/swatch/",
@@ -585,7 +585,7 @@
     "label": "Token",
     "code": "TOKN",
     "kind": "component",
-    "url": "https://designsystem1.com/2-core/tag/",
+    "url": "https://designsystem1.com/extensions/applike/token-field/#one-token",
     "columnId": "token",
     "id1": "coNMkG"
   },
@@ -594,7 +594,7 @@
     "label": "Avatar group",
     "code": "AVGP",
     "kind": "component",
-    "url": "https://designsystem1.com/2-core/avatar/",
+    "url": "https://designsystem1.com/3-unit/avatar-group/",
     "columnId": "avatar-group",
     "id1": "coTgVM"
   },
@@ -609,7 +609,7 @@
   },
   {
     "id": "component:ds-token-field",
-    "label": "Token field",
+    "label": "Token input",
     "code": "TKFD",
     "kind": "component",
     "url": "https://designsystem1.com/extensions/applike/token-field/",

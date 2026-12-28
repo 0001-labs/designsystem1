@@ -1,5 +1,5 @@
 ---
-title: App switch
+title: App switcher
 description: "The app's name at the start of its bar, opening a menu of the family's other apps so every app in a family starts its header the same way."
 ---
 
