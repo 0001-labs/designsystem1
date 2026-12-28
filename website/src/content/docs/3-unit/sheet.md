@@ -44,7 +44,7 @@ sheet.rows = [
 | `filters`, `sort`, `collapsed` | Object, Object, Array | none | The view: `{ category: "travel" }`, `{ column: "amount", descending: true }`, row IDs that are closed. |
 | `bar` | boolean | false | Shows the cell's formula in a line above the sheet. |
 | `filterable` | boolean | false | Puts a filter under each label. |
-| `checks` | boolean | false | Marks likely mistakes. See [Checks](#checks). |
+| `checks` | boolean | false | Marks likely mistakes. See [Checks](/3-unit/sheet-reference/#checks). |
 | `readonly` | boolean | false | Cells can be selected and copied, not changed. |
 | `negative` | string | `minus` | `parentheses` writes a loss as (1,200). |
 | `frozen` | number | 1 | Columns that stay at the start. |
@@ -101,19 +101,6 @@ While writing a formula, press or drag over cells to put them in it. Drag the co
 
 Filters take words, `>1000`, `<=50`, `<>0` or `10..20`.
 
-## Changes
-
-Every change asks first with a cancelable `sheet-change`. Its `detail` is `{ changes, added, removed, cause }`, where a change is `{ row, column, value, before }`. Save it, or prevent it to refuse. Undo and redo send the same event with the values reversed, so a product stores one kind of change.
-
-```js
-sheet.addEventListener("sheet-change", event => {
-  const { changes, added, removed } = event.detail;
-  store.save({ changes, added, removed });
-});
-```
-
-Setting `rows` again with the same IDs keeps the selection and the undo history. `sheet-select` tells which cells are selected, `sheet-view` when a filter, the order or an open row changes. `edit(changes)`, `insertRows("below")`, `removeRows(ids)`, `undo()`, `redo()` and `goTo(row, column)` do the same from code.
-
 ## Suggestions and notes
 
 A suggestion never changes a figure on its own. Its cells keep their value on a tint, and an empty cell shows the proposed figure in grey. Selecting one shows the figure before and after, the reason and what it does to the figure it moves most. A suggestion made for a value that has since changed is dropped as `outdated`.
@@ -127,17 +114,4 @@ sheet.notes = [{ row: "salaries", column: "jul", by: "Mara", text: "The yearly r
 sheet.addEventListener("sheet-suggestion", event => log(event.detail.id, event.detail.outcome));
 ```
 
-## Tools for an assistant
-
-`sheet.tools()` returns tools with a name, a description, a JSON schema and `run(input)`, ready to hand to a model. `read_sheet`, `explain_cell` and `check_sheet` read. `try_changes` works out what a change would do without making it. `suggest_changes` and `annotate_cell` leave something for a person to decide on. `edit_cells` exists only with `tools({ write: true })`, and a person can undo it.
-
-```js
-const tools = sheet.tools({ by: "Assistant" });
-const result = tools.find(tool => tool.name === call.name).run(call.input);
-```
-
-An assistant names the layout it read. When rows have moved since, the tool refuses and asks it to read again, so a change never lands on the wrong row.
-
-## Checks
-
-With `checks`, a corner marks a formula that fails, a formula unlike its neighbours, a typed number among formulas, a number stored as text and a sum that leaves out the figures just above it. The line under the sheet says what is wrong and offers a fix when there is one.
+See the [Spreadsheet reference](/3-unit/sheet-reference/) for changes, tools for an assistant and checks.

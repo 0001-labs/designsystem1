@@ -50,7 +50,7 @@ export function createLayoutInspector() {
   const limit = 2000;
   const fields = new Set(['input', 'textarea', 'select', 'img', 'picture', 'svg', 'video', 'canvas', 'iframe']);
   const skipped = new Set(['script', 'style', 'template', 'noscript', 'link', 'meta', 'slot']);
-  const primitives: Record<string, Kind | 'none'> = { 'ds-text': 'text', 'ds-icon': 'field', 'ds-gap': 'none' };
+  const primitives: Record<string, Kind> = { 'ds-text': 'text', 'ds-icon': 'field' };
   let frame = 0;
   let visible = false;
   const observed = new Set<HTMLElement>();
@@ -65,7 +65,6 @@ export function createLayoutInspector() {
         if (skipped.has(name) || element.hasAttribute('data-ds-layout-overlay') || element.hasAttribute('data-ds-grid-overlay')) continue;
         if (element.hasAttribute('data-ds-area')) areas.push(element);
         const primitive = primitives[name];
-        if (primitive === 'none') continue;
         const component = !primitive && name.includes('-');
         if (component) components.push(element);
         if (fields.has(name) || primitive === 'field') {

@@ -96,7 +96,7 @@ for (const path of [...pages.map(page => page.path), '/architecture/']) {
 
   const { css, js, visited } = startup(page.assets, page.scripts);
   sizes.push(js);
-  const interactive = /^\/(start-here\/examples|extensions\/(viskit|flair))\//.test(path);
+  const interactive = /^\/(start-here\/examples|extensions\/(viskit|flair(-reference)?))\//.test(path);
   const budget = interactive ? 85_000 : 18_000;
   const styles = [...visited].filter(file => file.endsWith('.css'));
   if (styles.length > 1) fail(path, `startup links ${styles.length} built stylesheets (budget 1)`);
@@ -119,7 +119,7 @@ for (const page of pages) {
   const words = writing.split(/\s+/).filter(Boolean).length;
   if (!page.description) fail(page.path, 'no description');
   if (!SHELLS.has(page.path) && words < MIN_WORDS) fail(page.path, `only ${words} words`);
-  if (words > (LONGER[page.path] ?? MAX_WORDS)) fail(page.path, `${words} words (at most ${LONGER[page.path] ?? MAX_WORDS}). Shorten it, or move the details to a linked reference`);
+  if (!page.path.endsWith('-reference/') && words > (LONGER[page.path] ?? MAX_WORDS)) fail(page.path, `${words} words (at most ${LONGER[page.path] ?? MAX_WORDS}). Shorten it, or move the details to a linked reference`);
   if (LONGER[page.path] && words <= MAX_WORDS) fail(page.path, 'is within the limit: take it out of scripts/longer-guides.json');
   if (/\b(?:TODO|TBD)\b|lorem ipsum/i.test(writing) || (!ANDROID_NOTICE.has(page.path) && /coming soon/i.test(writing))) fail(page.path, 'left to do');
   if (!page.blocks.length) fail(page.path, 'no blocks');

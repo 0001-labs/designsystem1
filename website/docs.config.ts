@@ -1,7 +1,14 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { FAMILIES, hasOwnGuide } from '../shared/component-directory';
 import { defineSite } from '@0001-labs/docs-kit';
 import { remarkDocBlocks } from './src/lib/remark-doc-blocks.mjs';
 import { docChunk } from './src/lib/doc-chunks.mjs';
+
+const docs = new URL('./src/content/docs/', import.meta.url);
+const references = readdirSync(docs, { recursive: true, encoding: 'utf8' }).filter(file => file.endsWith('-reference.md')).map(file => ({
+  label: /^title: (.*?)(?: reference)?$/m.exec(readFileSync(new URL(file, docs), 'utf8'))![1]!,
+  slug: file.replace(/\.md$/, ''),
+})).sort((a, b) => a.label.localeCompare(b.label));
 
 export default defineSite({
   site: 'https://designsystem1.com',
@@ -22,7 +29,6 @@ export default defineSite({
     'doc-example-wall': '/src/components/ExampleWall.tsx',
     'doc-examples-device-switch': '/src/components/ExamplesDeviceSwitch.tsx',
     'doc-flair-example': '/src/components/FlairExample.tsx',
-    'doc-font-catalog': '/src/components/FontCatalog.tsx',
     'doc-html-examples': '/src/components/HtmlExamples.tsx',
     'doc-icon-table': '/src/components/IconTable.tsx',
     'doc-instagram-example': '/src/components/InstagramExample.tsx',
@@ -55,10 +61,12 @@ export default defineSite({
     "/extensions/applike/": "/components/",
     "/extensions/applike/preview/": "/components/",
     "/extensions/applike/token/": "/extensions/applike/token-field/#one-token",
+    "/2-core/toast/": "/2-core/message/#toast",
     "/2-core/badge/": "/2-core/tag/",
     "/extensions/applike/badge/": "/2-core/tag/",
     "/2-core/composer/": "/extensions/applike/composer/",
-    "/2-core/gap/": "/extensions/applike/gap/",
+    "/2-core/gap/": "/1-root/scaling/",
+    "/extensions/applike/gap/": "/1-root/scaling/",
     "/2-core/image/": "/components/",
     "/extensions/applike/image/": "/components/",
     "/2-core/stat/": "/3-unit/stat/",
@@ -66,7 +74,8 @@ export default defineSite({
     "/3-unit/form/": "/2-core/input/",
     "/extensions/applike/form/": "/2-core/input/",
     "/3-unit/token-field/": "/extensions/applike/token-field/",
-    "/4-page/container/": "/extensions/applike/container/",
+    "/4-page/container/": "/4-page/page/",
+    "/extensions/applike/container/": "/4-page/page/",
     "/4-page/grid/": "/components/",
     "/extensions/applike/grid/": "/components/",
     "/4-page/panel/": "/4-page/page/",
@@ -124,7 +133,6 @@ export default defineSite({
           label: name,
           items: [
             ...components.filter(hasOwnGuide).map(component => ({ label: component.name, link: component.href })),
-            ...name === 'Data' ? [{ label: "Calendar reference", slug: "3-unit/calendar-reference" }] : [],
             ...name === 'View' ? [{ label: "One frame", slug: "4-page/one-frame" }, { label: "Product guides", slug: "4-page/product-guides" }] : [],
           ],
         })),
@@ -162,6 +170,7 @@ export default defineSite({
             { label: "Android", slug: "extensions/native/android" },
           ],
         },
+        { label: "Reference", items: references },
         { label: "Play", link: "https://play.designsystem1.com/" },
       ],
 });

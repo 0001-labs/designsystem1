@@ -468,11 +468,6 @@ calendar.events = [
     title: 'Choose a language', hint: 'Click to cycle through the configured languages. Each choice is saved automatically.',
     html: '<ds-cycle type="language"></ds-cycle>\n<ds-cycle type="language" primary></ds-cycle>',
   },
-  'gap': {
-    title: 'One square of space', hint: 'The gap separates two lines by one 20px square.',
-    html: '<div>First line</div>\n<ds-gap unit></ds-gap>\n<div>Second line</div>',
-    height: 200,
-  },
   'row': {
     title: 'Label and value', hint: 'Fill places content at opposite ends of the row.',
     html: '<ds-row fill>\n  <ds-text>Language</ds-text>\n  <ds-text>English</ds-text>\n</ds-row>',
@@ -556,11 +551,6 @@ document.addEventListener('ds-row-press', event => {
     script: `const table = document.querySelector("ds-table");\ntable.data = ${JSON.stringify(TABLE_DATA, null, 2)};\ntable.footer = ${JSON.stringify(TABLE_FOOTER)};`,
     height: 240,
   },
-  'container': {
-    title: 'A responsive container', hint: 'The container follows the available width and stacks its content.',
-    html: '<ds-container>\n  <ds-text>First line</ds-text>\n  <ds-text>Second line</ds-text>\n  <ds-button primary>Continue</ds-button>\n</ds-container>',
-    height: 200,
-  },
   'swatch': {
     title: 'Colour choices', hint: 'Each sample stands in an icon button with its own name. The selected one carries the outline.',
     html: '<ds-button control="slotted" icon><button type="button" aria-label="Apple green" aria-pressed="true"><ds-swatch value="#99ff73" selected aria-hidden="true"></ds-swatch></button></ds-button>\n<ds-button control="slotted" icon><button type="button" aria-label="Zenith blue" aria-pressed="false"><ds-swatch value="#ccccff" aria-hidden="true"></ds-swatch></button></ds-button>\n<ds-button control="slotted" icon><button type="button" aria-label="Pink" aria-pressed="false"><ds-swatch value="#f5aad1" aria-hidden="true"></ds-swatch></button></ds-button>',
@@ -623,12 +613,10 @@ export const PAGE_EXAMPLES: Record<string, string[]> = {
   '2-core/empty': ['empty', 'empty-search'],
   '3-unit/stat': ['stat'], '2-core/progress': ['meter', 'steps', 'pagedots'],
   '2-core/cycle': ['cycle', 'language'],
-  'extensions/applike/gap': ['gap'],
   '3-unit/row': ['row', 'row-centered'], '3-unit/list': ["list", "list-reading", "list-files", "list-schedule", "list-people", "list-details"], '3-unit/sidebar': ['sidebar', 'cms-sidebar'],
   '3-unit/accordion': ['accordion'], '3-unit/carousel': ['carousel', 'carousel-full', 'slide', 'slide-loop'],
   '3-unit/calendar': ['calendar', 'calendar-compact', 'calendar-heat', 'calendar-swimlane', 'calendar-activity'], '3-unit/date-picker': ['calendar-picker', 'calendar-range'],
   '3-unit/table': ['table'],
-  'extensions/applike/container': ['container'],
   '4-page/page': ['page'], '4-page/app': ['app'],
   '2-core/swatch': ['swatch'], 'extensions/applike/token-field': ['token'], '2-core/loading': ['loading', 'activity'], '2-core/spacing-handle': ['spacing-handle'], '2-core/radio': ['radio-choice'],
   '3-unit/menu': ['menu', 'menu-floating'], '3-unit/avatar-group': ['avatar-group'],

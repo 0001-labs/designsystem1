@@ -27,7 +27,7 @@ A Swift package that gives SwiftUI apps on iPhone, iPad and Mac Design system 1'
 - **`DS1Icon`**: the whole icon collection as vector images in the package's asset catalogue, with template rendering so icons take the text colour.
 - **`.ds1Theme()`**: one modifier on the root view. It follows the saved theme (the system's by default), puts the scale and the saved shape on, sets the reader's language, and shows the toast stack and the page's dialogs.
 - **`DS1Words`**, **`DS1Language`** and **`DS1Preferences`**: the shared words in every language, the product's own over them, and the saved theme, shape and language. Until a reader chooses a shape, `.ds1Theme(corner:)` sets the product's.
-- **The pieces**: every control, message, structure and layout in the [list](/extensions/native/#the-pieces), measured in squares and drawn square, with 4-point corners only on buttons, fields and pictures.
+- **The pieces**: every control, message, structure and layout in the [list](/extensions/native-reference/#the-pieces), measured in squares and drawn square, with 4-point corners only on buttons, fields and pictures.
 
 ## Using it
 

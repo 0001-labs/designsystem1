@@ -18,7 +18,7 @@ Root establishes the common ground for the system: the square, colours, type, sc
 | --- | --- |
 | [Constraints](/1-root/constraints/) | The rules every piece keeps: the squares, no collisions, the sixteen and an added face's line. |
 | [Color palette](/colours/) | Palette, inks, pastels and their dark counterparts. |
-| [Fonts](/1-root/fonts/) | Typefaces, font loading and specimens. |
+| [Fonts](/1-root/fonts/) | Type tokens, your own typeface and arrows. |
 | [Text styles](/2-core/text/#long-form-writing) | Long-form writing in native HTML, drawn on the grid inside `data-ds-text`. |
 | [Languages](/1-root/languages/) | Supported languages, shared words and translation lookup. |
 | [Formatting](/1-root/formatting/) | Dates, times, relative time, numbers, money, prices and lists in the current language. |

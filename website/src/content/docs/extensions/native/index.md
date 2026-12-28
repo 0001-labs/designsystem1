@@ -34,41 +34,6 @@ The stylesheet stays the reference, and nothing in the native package is typed b
 
 Every `DS1Font` face leaves the arrows to the bundled Inter subset, as `unicode-range` does on the web: Core Text draws them in Inter at the surrounding point size, in `DS1LineText`, a plain `Text` and a button label. Fields get the same font; their editing view is drawn by the system. `.ds1Scaled()` sets the regular face for everything inside it, so `Text("26.2% → 5.5%")` needs nothing more. Only a view given a font from outside `DS1Font` keeps that font's arrows. System menus may also discard label styling.
 
-## The pieces
-
-Every public piece of the web library has a native counterpart with the same name, except where noted.
-
-| Web | Swift |
-| --- | --- |
-| Theme, scale, shape, preferences | `.ds1Theme()`, `.ds1Scaled()`, `DS1Shape`, `DS1Preferences` |
-| `ds-text` | `DS1LineText`, `DS1Figures` |
-| `ds-icon` | `DS1Icon` |
-| `ds-button`, icon button, danger | `DS1ButtonStyle` (`.buttonStyle(.ds1(.primary))`, or `.ds1(.primary, accent:)` for a person's own colour, with readable ink), `.ds1Icon(_:)`, `DS1IconButton`, `DS1DangerButton` |
-| `ds-button split` | `DS1SplitButton` |
-| `ds-input`, `multiline` | `DS1Field` (`rows:`), `DS1FieldStyle` |
-| `ds-checkbox`, `ds-radio`, choice tiles | `DS1CheckboxStyle`, `DS1Checkbox`, `DS1Radio`, `DS1Choice` |
-| `ds-switch` | `DS1SwitchStyle` (`.ds1Switch`) |
-| `ds-select`, a field | `DS1Select` (the system's menu) |
-| `ds-tabs` | `DS1Tabs` |
-| `ds-tag` | `DS1Tag` (complete label, optional leading content) |
-| `ds-token`, `ds-swatch`, link, `ds-gap` | `DS1Token`, `DS1Swatch`, `DS1Link`, `DS1Gap` |
-| `ds-avatar`, `ds-avatar-group` | `DS1Avatar`, `DS1AvatarGroup` |
-| `ds-message` (`banner`), `ds-empty`, `ds-loading` | `DS1Notice` (`banner:`), `DS1Empty`, `DS1Loading` |
-| `ds-tooltip` | `.ds1Tooltip(_:)` |
-| `ds-cycle`, its language picker | `DS1Cycle`, `DS1ThemeCycle`, `DS1ShapeCycle`, `DS1LanguageCycle` |
-| `toast()` and its stack | `DS1Toast`, `DS1ToastHost` |
-| `ds-overlay`, `alert`, `confirm`, `prompt` | `DS1OverlayBox`, `.ds1Overlay`, `DS1Overlays` |
-| `ds-select`, a menu from a button | `DS1Menu`, `DS1MenuItem` (floating menus are the system's) |
-| `ds-context` | `.ds1ContextMenu`, `DS1ContextButton`, `DS1ContextItem`, with `.ds1ContextHost()` once at the root (iPhone and iPad); on a Mac the system's `.contextMenu` |
-| `ds-accordion`, `ds-list` | `DS1Accordion`, `DS1List` |
-| `ds-sidebar`, `ds-table`, `ds-token-field` | `DS1Sidebar`, `DS1Table`, `DS1TokenField` |
-| `ds-view` and its layouts, tiles | `DS1View`, `DS1ViewLayout`, `DS1Tiles` |
-| `ds-row`, its rule and ruled paper | `DS1Row`, `DS1Rule`, `DS1PaperGrid` |
-| `format.ts`, `pricing.ts`, `copyText` | `DS1Format`, `DS1Pricing`, `DS1Clipboard` |
-| `ds-bars` | `DS1Bars`, `DS1BarItem` |
-
-Left out on purpose: the 2-core card (off the system: no boxes around content), forms (the platform's own), and page dots. The other charts (`ds-chart`, `ds-spark`, `ds-ratio`, `ds-range`), the composer, and `ds-stat`, `ds-meter` and `ds-steps` follow later; until then a native figure is `DS1Figures` on its lines.
-
 ## What stays native
 
 The package gives native controls Design system 1's measures and colours rather than redrawing the platform. Navigation, sheets, text selection, keyboards, pickers for files and colours, and accessibility come from SwiftUI. On Apple platforms, a select's options are the system's own menu, and so are floating menus on a Mac. On iPhone and iPad a press-and-hold menu is `.ds1ContextMenu`, drawn as `ds-context`.
@@ -78,3 +43,5 @@ The package gives native controls Design system 1's measures and colours rather 
 - `vp run native:build`: writes the generated files, then builds the Swift package.
 
 On iPhone and iPad, `.ds1Theme()` owns one scene layer above presented sheets. Confirmations and prompts receive touches and the keyboard there; toast-only messages pass touches through outside their chips. Session owners can cancel all pending reviews with `DS1Overlays.cancelAll()` and clear messages with `DS1Toast.dismiss()`. macOS still uses a view overlay: keep sheet-specific reviews inline until that platform is verified. Other consumers receive this behavior when they next adopt the Swift snapshot.
+
+See the [Native reference](/extensions/native-reference/) for the pieces.

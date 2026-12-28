@@ -69,7 +69,6 @@ export const RENAMED_TOKENS = {
   "--typeface-medium": "--ds-typeface-medium",
   "--typeface-compressed": "--ds-typeface-compressed",
   "--typeface-mono": "--ds-typeface-mono",
-  "--typeface-canon": "--ds-typeface-canon",
   "--typeface-regular-jp": "--ds-typeface-regular-jp",
   "--typeface-regular-zh-hans": "--ds-typeface-regular-zh-hans",
   "--typeface-regular-zh-hant": "--ds-typeface-regular-zh-hant",

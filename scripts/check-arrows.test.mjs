@@ -47,7 +47,7 @@ test('the built condensed and serif stacks use the bundled Inter arrows and keep
   const css = outputFiles.find(file => file.path.endsWith('.css')).text;
   const bytes = readFileSync('ds1/1-root/fonts/Inter-Arrows.woff2');
   checkBuiltArrows(css, bytes);
-  assert.throws(() => checkBuiltArrows(css.replace(/--ds-typeface-canon:\s*"Inter Arrows",/, '--ds-typeface-canon:'), bytes));
+  assert.throws(() => checkBuiltArrows(css.replace(/--ds-typeface-compressed:\s*"Inter Arrows",/, '--ds-typeface-compressed:'), bytes));
 });
 
 test('tokens alone bring the face, file and licence', () => {

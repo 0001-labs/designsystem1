@@ -5,7 +5,7 @@
   body { padding: calc(2 * var(--ds-unit)) var(--ds-unit) var(--ds-unit); }
   @media (scripting: enabled) { #sample:not([data-drawn]) { visibility: hidden; } }
   #sample { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-unit); }
-  #sample > :is(ds-input, ds-bento, ds-card, ds-accordion, ds-table, ds-list, ds-container, ds-view, ds-page, ds-notice, ds-empty, ds-meter, ds-steps, .ds-stats) { flex-basis: 100%; }
+  #sample > :is(ds-input, ds-bento, ds-card, ds-accordion, ds-table, ds-list, ds-view, ds-page, ds-notice, ds-empty, ds-meter, ds-steps, .ds-stats) { flex-basis: 100%; }
   #sample > ds-carousel { flex-basis: 100%; min-width: 0; }
   body[data-example-id='gap'] #sample { display: block; }
   .grid-controls { display: flex; flex-wrap: wrap; gap: calc(10px * var(--ds-sf, 1)); width: 100%; }

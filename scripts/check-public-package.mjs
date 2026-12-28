@@ -76,7 +76,7 @@ try {
   }
   const fonts = ['fonts.css', 'component-tokens.css'].map(sheet => read(`package/ds1/1-root/${sheet}`)).join('\n');
   if (/url\([^)]*GT-(?:America|Canon)/i.test(fonts)) throw new Error('Studio font URL in the public stylesheet.');
-  for (const face of ['GT-America-Standard-Regular', 'GT-America-Standard-Medium', 'GT-America-Compressed-Regular', 'GT-Canon-M-Standard-Medium']) {
+  for (const face of ['GT-America-Standard-Regular', 'GT-America-Standard-Medium', 'GT-America-Compressed-Regular']) {
     if (!new RegExp(`"${face}"[^;]*(?:system-ui|serif|var\\(--ds-typeface-)`).test(fonts)) throw new Error(`The public stylesheet must keep "${face}" before its fallback, so the hosted licensed faces apply.`);
   }
   const internal = /(?:packages\/app|\/app\/src|\/website\/|\/convex\/|\/services\/)/;

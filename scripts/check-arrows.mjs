@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const blocks = ['U+2190-21FF', 'U+27F0-27FF', 'U+2900-297F', 'U+2B00-2BFF'];
 const faces = /@font-face\s*\{((?:[^{}]|\$\{[^{}]*\})*)\}/gi;
 const arrows = /^["']?Inter Arrows["']?\s*(?:,|$)/i;
-const token = /^var\(--(?:ds-typeface-(?:regular(?:-jp|-zh(?:-hans|-hant)?)?|medium|compressed|mono|canon)|docs-font(?:-mono)?|docs-code-mono|dial-sans|serif|hand|typewriter|ch-serif)\)$/;
+const token = /^var\(--(?:ds-typeface-(?:regular(?:-jp|-zh(?:-hans|-hant)?)?|medium|compressed|mono)|docs-font(?:-mono)?|docs-code-mono|dial-sans|serif|hand|typewriter|ch-serif)\)$/;
 const declaration = /(?<![\w/-])(font-family|font|--[\w-]*typeface[\w-]*|--[\w-]*font(?:-family)?|--font-(?:regular|medium|mono)|--docs-font-mono|--docs-code-mono|--(?:ch-)?serif|--hand|--typewriter|--dial-sans)\s*:\s*((?:\$\{[^}]*\}|[^;{}<>`])+)/gi;
 const assignment = /(?:\b(fontFamily|font-family|\.font)["']?\s*[:=]|\.setProperty\(\s*["'](font-family|font|--[\w-]*typeface[\w-]*)["']\s*,)\s*(["'`])([^\n]*?)\3/g;
 
@@ -59,7 +59,7 @@ export function checkBuiltFace(css, bytes) {
 
 export function checkBuiltArrows(css, bytes) {
   const ranges = checkBuiltFace(css, bytes);
-  for (const [name, face] of [['compressed', 'GT-America-Compressed-Regular'], ['canon', 'GT-Canon-M-Standard-Medium']]) {
+  for (const [name, face] of [['compressed', 'GT-America-Compressed-Regular']]) {
     const value = css.match(new RegExp(`--ds-typeface-${name}:\\s*([^;}]+)`))?.[1];
     assert.ok(value, `Missing ${name} stack`);
     const stack = value.split(',').map(part => part.trim().replace(/["']/g, ''));

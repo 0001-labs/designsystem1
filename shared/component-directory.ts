@@ -31,7 +31,7 @@ export const COMPONENTS: ComponentRecord[] = [
   { family: 'Input', name: 'Message composer', layer: 2, href: '/extensions/applike/composer/', html: 'textarea', tag: 'ds-composer' },
   { family: 'Button', name: 'Standard button', layer: 2, href: '/2-core/button/', html: 'button', tag: 'ds-button' },
   { family: 'Button', name: 'Icon button', layer: 2, href: '/2-core/button/#words-and-an-icon', html: 'button', tag: 'ds-button' },
-  { family: 'Button', name: 'Split button', layer: 2, href: '/2-core/button/#split-mode', html: 'button', tag: 'ds-button' },
+  { family: 'Button', name: 'Split button', layer: 2, href: '/2-core/button-reference/#split-mode', html: 'button', tag: 'ds-button' },
   { family: 'Button', name: 'Cycle button', layer: 2, href: '/2-core/cycle/', html: 'button', tag: 'ds-cycle' },
   { family: 'Menu', name: 'Action menu', layer: 3, href: '/3-unit/menu/', html: 'menu', tag: 'ds-menu' },
   { family: 'Menu', name: 'Context menu', layer: 3, href: '/3-unit/context/', html: 'menu', tag: 'ds-context' },
@@ -64,8 +64,6 @@ export const COMPONENTS: ComponentRecord[] = [
   { family: 'View', name: 'Overlay', layer: 4, href: '/4-page/overlay/', html: 'dialog', tag: 'ds-overlay' },
   { family: 'Being replaced', name: 'Card', layer: 2, href: '/2-core/card/', html: 'section', tag: 'ds-card' },
   { family: 'Being replaced', name: 'Bento', layer: 3, href: '/3-unit/bento/', html: 'ul', tag: 'ds-bento' },
-  { family: 'Being replaced', name: 'Gap', layer: 2, href: '/extensions/applike/gap/', html: 'div', tag: 'ds-gap' },
-  { family: 'Being replaced', name: 'Container', layer: 4, href: '/extensions/applike/container/', html: 'main', tag: 'ds-container' },
 ];
 
 export const hasOwnGuide = (record: { href: string }) => !record.href.includes('#');

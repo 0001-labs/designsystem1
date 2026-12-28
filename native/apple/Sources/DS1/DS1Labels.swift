@@ -103,11 +103,3 @@ public struct DS1Link: View {
     }
 }
 
-public enum DS1GapSize: CGFloat, Sendable { case tenth = 0.1, quarter = 0.25, half = 0.5, eightTenths = 0.8, unit = 1, double = 2, triple = 3, quad = 4, oct = 8, dozen = 12 }
-
-public struct DS1Gap: View {
-    @Environment(\.ds1Scale) private var scale
-    let size: DS1GapSize
-    public init(_ size: DS1GapSize = .unit) { self.size = size }
-    public var body: some View { Color.clear.frame(maxWidth: .infinity).frame(height: scale.squares(size.rawValue)).accessibilityHidden(true) }
-}

@@ -6,7 +6,7 @@
     --cell: calc(4 * var(--u));
     background: var(--paper);
     color: var(--ink);
-    font-family: "Inter Arrows", 'Big Caslon', 'Hoefler Text', Baskerville, var(--ds-typeface-canon), serif;
+    font-family: "Inter Arrows", 'Big Caslon', 'Hoefler Text', Baskerville, Georgia, serif;
     font-size: calc(15px * var(--ds-sf));
     line-height: var(--u);
   }

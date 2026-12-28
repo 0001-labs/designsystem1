@@ -95,7 +95,7 @@ const namesFace = index => { const open = styles.lastIndexOf('{', index); return
 const definitions = new Map();
 for (const [, name, value] of styles.matchAll(/(?:^|[;{\s])(--[\w-]+)\s*:\s*([^;}]+)/gm)) definitions.set(name, [...(definitions.get(name) ?? []), value.trim()]);
 const startsWithArrows = (stack, seen = new Set()) => {
-  if (/^(?:(?:\\?["']|&quot;|&#39;)?Inter Arrows(?:\\?["']|&quot;|&#39;)?(?=\s*(?:,|!|$))|var\(--ds-typeface-(?:regular(?:-jp|-zh-hans|-zh-hant)?|medium|compressed|mono|canon|display|heading)(?=\s*[,)])|(?:inherit|initial|unset|monospace)\b)/.test(stack)) return true;
+  if (/^(?:(?:\\?["']|&quot;|&#39;)?Inter Arrows(?:\\?["']|&quot;|&#39;)?(?=\s*(?:,|!|$))|var\(--ds-typeface-(?:regular(?:-jp|-zh-hans|-zh-hant)?|medium|compressed|mono|display|heading)(?=\s*[,)])|(?:inherit|initial|unset|monospace)\b)/.test(stack)) return true;
   const name = stack.match(/^var\((--[\w-]+)/)?.[1];
   if (!name || seen.has(name) || !definitions.has(name)) return false;
   seen.add(name);
