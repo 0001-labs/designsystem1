@@ -32,7 +32,6 @@ import {
   type Day,
   type HeatLevel,
 } from "../1-root/calendar";
-import { openPickers } from "./open-menus";
 import { CalendarBase, readMonth, readRange, type CalendarChangeDetail } from "./calendar-base";
 import { provideIcons } from "../2-core/ds-icon";
 import chevronDownIcon from "../x-icon/chevron-down.svg?raw";
@@ -200,6 +199,8 @@ export function parseTypedDay(text: string): Day | null {
   const moment = Date.parse(trimmed);
   return Number.isFinite(moment) ? dayOf(new Date(moment)) : null;
 }
+
+const openPickers = new Set<Calendar>();
 
 export class Calendar extends CalendarBase {
   static formAssociated = true;
@@ -1649,6 +1650,7 @@ export class Calendar extends CalendarBase {
   private toggle = () => {
     if (this.disabled) return;
     this.focusMonth = false;
+    this.trigger?.focus({ preventScroll: true });
     this.open = !this.open;
   };
 

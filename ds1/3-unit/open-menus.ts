@@ -10,10 +10,6 @@ export function openMenusOf(document: Document): Set<Menu> {
 
 export const topMenu = (document: Document): Menu | undefined => [...openMenusOf(document)].at(-1);
 
-export const openPickers = new Set<HTMLElement & { open: boolean }>();
-
-export const pickerOpen = (document: Document): boolean => [...openPickers].some(picker => picker.ownerDocument === document);
-
 export function topFloatingMenu(document: Document): Menu | undefined {
   const menu = topMenu(document);
   return menu?.open && menu.floating ? menu : undefined;

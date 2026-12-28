@@ -6,7 +6,7 @@ import { adoptSheet } from "../1-root/adopt-sheet";
 import "../2-core/ds-button";
 import "../2-core/ds-icon";
 import { bindOverlaySwipe, type OverlayEdge } from "../1-root/overlay-swipe";
-import { pickerOpen, topFloatingMenu } from "../3-unit/open-menus";
+import { topFloatingMenu } from "../3-unit/open-menus";
 import "./styles/ds-overlay.css";
 import "../1-root/overlay.css";
 import frameStyles from "./styles/ds-overlay.css?inline";
@@ -81,7 +81,7 @@ export class Overlay extends LitElement {
     trigger: { attribute: false },
     returnFocus: { attribute: false },
   };
-  static styles = [metrics, css`:host { display: contents; } :host([hidden]) { display: none !important; } .origin { position: fixed; top: 0; left: 0; width: 0; height: 0; visibility: hidden; }`];
+  static styles = [metrics, css`:host{display:contents}:host([hidden]){display:none!important}span{position:fixed;top:0;left:0}`];
   declare open: boolean;
   declare nonModal: boolean;
   declare closeOnOutside: boolean;
@@ -171,35 +171,30 @@ export class Overlay extends LitElement {
     const viewport = view.visualViewport;
     dialog.style.setProperty("--ds-overlay-viewport-height", `${viewport?.height ?? view.innerHeight}px`);
     dialog.style.setProperty("--ds-overlay-viewport-bottom", `${Math.max(0, view.innerHeight - (viewport?.height ?? view.innerHeight) - (viewport?.offsetTop ?? 0))}px`);
-    if (dialog.open) this.anchorDialog(dialog, view);
-  };
-
-  private anchorDialog(dialog: HTMLDialogElement, view: Window) {
     if (this.kind !== "popover" || (!this.anchor && !this.trigger)) return;
-    const viewport = view.visualViewport;
-    const origin = this.renderRoot.querySelector(".origin")!.getBoundingClientRect();
+    const margin = parseFloat(view.getComputedStyle(dialog).marginLeft) || 0;
+    const origin = this.renderRoot.querySelector("span")!.getBoundingClientRect();
+    const put = (left: number, top: number) => {
+      dialog.style.setProperty("--ds-overlay-anchor-left", `${left - origin.left}px`);
+      dialog.style.setProperty("--ds-overlay-anchor-top", `${top - origin.top}px`);
+    };
     if (this.trigger && mobilePanel(this)) {
       const bounds = panelViewport(this);
       dialog.style.setProperty("--ds-overlay-available-width", `${Math.max(0, bounds.width - 8)}px`);
       const position = anchoredPanel(this.trigger.getBoundingClientRect(), dialog.getBoundingClientRect(), bounds);
       dialog.style.setProperty("--ds-overlay-available-height", `${position.availableHeight}px`);
       const placed = anchoredPanel(this.trigger.getBoundingClientRect(), dialog.getBoundingClientRect(), bounds);
-      const margin = parseFloat(view.getComputedStyle(dialog).marginLeft) || 0;
-      dialog.style.setProperty("--ds-overlay-anchor-left", `${placed.left - margin - origin.left}px`);
-      dialog.style.setProperty("--ds-overlay-anchor-top", `${placed.top - margin - origin.top}px`);
-      return;
+      return put(placed.left - margin, placed.top - margin);
     }
     const triggerRect = this.trigger?.getBoundingClientRect();
     const anchor = this.anchor ?? { x: triggerRect!.left, y: triggerRect!.bottom };
     const left = viewport?.offsetLeft ?? 0, top = viewport?.offsetTop ?? 0;
     const width = viewport?.width ?? view.innerWidth, height = viewport?.height ?? view.innerHeight;
-    const margin = parseFloat(view.getComputedStyle(dialog).marginLeft) || 0;
     dialog.style.setProperty("--ds-overlay-available-width", `${Math.max(0, width - 2 * margin)}px`);
     dialog.style.setProperty("--ds-overlay-available-height", `${Math.max(0, height - 2 * margin)}px`);
     const rect = dialog.getBoundingClientRect();
-    dialog.style.setProperty("--ds-overlay-anchor-left", `${Math.max(left, Math.min(anchor.x - margin, left + width - rect.width - 2 * margin)) - origin.left}px`);
-    dialog.style.setProperty("--ds-overlay-anchor-top", `${Math.max(top, Math.min(anchor.y - margin, top + height - rect.height - 2 * margin)) - origin.top}px`);
-  }
+    put(Math.max(left, Math.min(anchor.x - margin, left + width - rect.width - 2 * margin)), Math.max(top, Math.min(anchor.y - margin, top + height - rect.height - 2 * margin)));
+  };
 
   private bindDialog = () => {
     const dialog = this.querySelector<HTMLDialogElement>(":scope > dialog");
@@ -287,7 +282,7 @@ export class Overlay extends LitElement {
     if (!stack) openDialogs.set(document, stack = new Set());
     stack.add(this);
     syncScroll(document);
-    if (document.defaultView) this.anchorDialog(dialog, document.defaultView);
+    this.place();
     try { if (this.modeless) dialog.show(); else dialog.showModal(); }
     catch (error) { stack.delete(this); syncScroll(document); throw error; }
     this.place();
@@ -360,7 +355,7 @@ export class Overlay extends LitElement {
 
   private onSheetEscape = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || this.kind !== "sheet" || !this.isTop()) return;
-    if (topFloatingMenu(this.ownerDocument) || pickerOpen(this.ownerDocument)) return;
+    if (topFloatingMenu(this.ownerDocument) || event.composedPath().some(node => (node as Element).matches?.("ds-calendar[open]"))) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     this.requestClose("escape");
@@ -420,7 +415,7 @@ export class Overlay extends LitElement {
     this.pointerStartedOutside = false;
   };
 
-  render() { return html`<slot @slotchange=${this.bindDialog}></slot><span class="origin" aria-hidden="true"></span>`; }
+  render() { return html`<slot @slotchange=${this.bindDialog}></slot><span></span>`; }
 }
 
 define("ds-overlay", Overlay);
