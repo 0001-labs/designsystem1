@@ -12,6 +12,7 @@ import { licensedAssets } from "./licensed.ts";
 import { designSystemRead } from './gateway-read';
 import { receiveLive } from './live';
 import { fileOwnerReport, type OwnerReports } from '../../../../../System/parts/issues/owner-report';
+import { withSafeHeaders } from '../../../../../System/parts/public-pages/safe-headers';
 import { visualPicture } from '../../../../../System/parts/public-pages/visual-pictures';
 
 export interface Env extends ReportsEnv, OwnerEnv {
@@ -28,7 +29,7 @@ function reportPage(response: Response, path: string): Response {
   return result;
 }
 
-export default {
+const site = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.protocol === "http:") {
@@ -153,6 +154,12 @@ export default {
     if (url.hostname === 'designsystem1.com' && request.method === 'GET') return reportPage(await applyDocEdit(response, url.pathname, env, ownerMarked(request) ? undefined : ctx), url.pathname);
     return reportPage(response, url.pathname);
   },
+};
+
+const signIn = ({ pathname }: URL) => /^\/(?:auth|app\/signin)(?:\/|$)/.test(pathname);
+
+export default {
+  fetch: async (request, env, ctx) => withSafeHeaders(request, await site.fetch(request, env, ctx), { signIn }),
 } satisfies ExportedHandler<Env>;
 
 export class DesignSystemGateway extends WorkerEntrypoint<Env> {

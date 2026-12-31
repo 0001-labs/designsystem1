@@ -14,7 +14,7 @@ export default function ComponentExample(ctx: Ctx<{ example: string }>) {
   return <section class="component-example not-content" data-ds-not-text data-example={example} aria-label={sample.title}>
     <div class="example-toolbar"><a href={href}>{sample.title}</a></div>
     <iframe data-src={href} title={`${sample.title} — interactive preview`} scrolling="no"
-      style={{ height: `${sample.height ?? 160}px` }} data-fit={sample.fit} data-preview-frame />
+      style={{ height: `calc(${sample.height ?? 160}px * var(--ds-sf, 1))` }} data-fit={sample.fit} data-preview-frame />
     <p class="example-hint">{sample.hint}</p>
     <ExampleCode html={sample.html} script={sample.script} />
   </section>;

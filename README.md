@@ -35,7 +35,7 @@ Optional open-source extensions share the same components and tokens:
 - **MailKit** — email rendering, `extensions/mailkit`.
 - **VisKit** — device, window and app presentation, `extensions/viskit`.
 - **Flair** — letters and grid pieces built from small parts of motion, ready, combined or generated from a seed, `extensions/flair`.
-- **Chat surfaces** — an application's own components inside a chat, `extensions/applike/mcp-surface`.
+- **UI for MCPs** — an application's own components inside a chat, `extensions/applike/mcp-surface`.
 
 The Swift package is in `native/`; Android is coming soon.
 

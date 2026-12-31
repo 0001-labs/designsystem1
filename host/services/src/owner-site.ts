@@ -3,7 +3,7 @@ import { OWNER_COOKIE, ownerRoutes, systemOwner, type OwnerEnv } from './owner';
 export const ICON_HOST = 'icon.designsystem1.com';
 const MARKER = 'ds1-owner';
 export const ownerMarked = (request: Request) => new RegExp(`(?:^|;\\s*)${MARKER}=1(?:;|$)`).test(request.headers.get('Cookie') ?? '');
-const security = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff', Vary: 'Cookie' };
+const security = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin', Vary: 'Cookie' };
 const marker = (seconds: number | string) => `${MARKER}=${seconds === 0 ? '' : '1'}; Path=/; Secure; SameSite=Lax; Max-Age=${seconds}`;
 type PageEnv = OwnerEnv & { ASSETS: Fetcher };
 

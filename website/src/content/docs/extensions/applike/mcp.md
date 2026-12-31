@@ -1,5 +1,5 @@
 ---
-title: Chat surfaces
+title: UI for MCPs
 description: Use the same Design system 1 interface in MCP Apps hosts.
 ---
 

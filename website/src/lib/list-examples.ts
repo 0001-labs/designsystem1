@@ -48,7 +48,7 @@ export const LIST_EXAMPLES: Record<string, ComponentExample> = {
 </ds-list>`,
   },
   'list-words': {
-    title: 'Words only', hint: 'With no picture the words start on the column\'s edge and the fill reaches two pixels past them on each side; a value at the end keeps tabular figures so a column of amounts lines up.', height: 140,
+    title: 'Words only', hint: 'With no picture the words start on the column\'s edge and the fill reaches two pixels past them on each side; a value at the end keeps tabular figures so a column of amounts lines up.', height: 160,
     html: `<style>
 .words { width: 100%; max-width: calc(16 * var(--ds-unit)); --ds-row-padding: 0px; }
 </style>

@@ -4,14 +4,14 @@ export function onChoice(host: Element | null, choose: (value: string) => void):
   });
 }
 
-export function whenNearby<T extends Element>(selector: string, load: (target: T) => void): void {
+export function whenNearby<T extends Element>(selector: string, load: (target: T) => void, ahead = '160px'): void {
   const nearby = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       nearby.unobserve(target);
       load(target as T);
     }
-  }, { rootMargin: '160px' });
+  }, { rootMargin: ahead });
   for (const element of document.querySelectorAll(selector)) nearby.observe(element);
 }
 
@@ -56,6 +56,8 @@ export function followPageTheme(frame: HTMLIFrameElement): void {
   if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.URL !== 'about:blank') update();
 }
 
+const roundingPixel = 1;
+
 export function fitFrame(frame: HTMLIFrameElement): void {
   frame.setAttribute("scrolling", "no");
   const fit = () => {
@@ -63,7 +65,7 @@ export function fitFrame(frame: HTMLIFrameElement): void {
     if (!doc?.documentElement) return;
     const unit = 20 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ds-sf")) || 1);
     const height = frame.dataset.fit === "content" ? (doc.body?.scrollHeight ?? 0) : Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
-    if (height) frame.style.height = `${Math.ceil(height / unit) * unit}px`;
+    if (height) frame.style.height = `${Math.ceil((height - roundingPixel) / unit) * unit}px`;
   };
   const watch = () => {
     fit();

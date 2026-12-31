@@ -17,7 +17,7 @@ export const EXAMPLES: Record<string, ComponentExample> = {
   loading: {
     title: 'A bar and a spinner',
     hint: 'Both run until the page removes them. Nothing is loading here.',
-    height: 100,
+    height: 120,
     html: `<div style="display:flex;align-items:center;gap:40px"><ds-loading label="Loading document"></ds-loading><ds-loading variant="spinner" label="Loading document"></ds-loading></div>`,
   },
   'spacing-handle': {
@@ -169,7 +169,7 @@ render();`,
     html: '<ds-tabs text aria-label="Payment">\n  <ds-button control="host" role="tab" active aria-selected="true">Details</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Items</ds-button>\n  <ds-button control="host" role="tab" aria-selected="false">Receipt</ds-button>\n</ds-tabs>',
   },
   'tabs-paper': {
-    title: 'Paper', hint: "A notebook's tabs hanging from the page's top edge: a row high, the current one on the paper and joined to the page below.",
+    title: 'Paper', height: 180, hint: "A notebook's tabs hanging from the page's top edge: a row high, the current one on the paper and joined to the page below.",
     html: '<div style="padding: var(--ds-unit) var(--ds-unit) 0; background: var(--ds-fill-hover); border-radius: var(--ds-radius)">\n  <ds-tabs paper aria-label="Document">\n    <ds-button control="host" role="tab" active aria-selected="true">Description</ds-button>\n    <ds-button control="host" role="tab" aria-selected="false">Material</ds-button>\n  </ds-tabs>\n  <div style="height: calc(3 * var(--ds-unit)); background: var(--ds-background); border-start-end-radius: var(--ds-radius)"></div>\n</div>',
   },
   'tabs-split': {
@@ -329,7 +329,7 @@ calendar.events = [
   { title: 'Purchase', start: '2026-10-08', color: 'var(--ds-yellow)' },
   { title: 'Purchase', start: '2026-10-21', color: 'var(--ds-pink)' },
 ];`,
-    height: 220,
+    height: 240,
   },
   'calendar-picker': {
     title: 'Pick a day or a range', hint: 'Open it with a click, Enter or the down arrow. Press a first day and a last; press one day twice, or leave, for a single day. Escape closes it.',
@@ -359,7 +359,7 @@ calendar.events = [
   <figure style="margin:0"><img src="/examples/images/lake.jpg" alt="A mountain reflected in a still lake" loading="lazy" style="${pictureStyle('16 / 9')}"><figcaption class="ds-text">By the water</figcaption></figure>
   <figure style="margin:0"><img src="/examples/images/room.jpg" alt="A wooden chair in a bright white room" loading="lazy" style="${pictureStyle('16 / 9')}"><figcaption class="ds-text">A quiet corner</figcaption></figure>
 </ds-carousel>`,
-    height: 430,
+    height: 460,
   },
   'slide': {
     title: "A collection of photo cards",
@@ -386,7 +386,7 @@ calendar.events = [
     <img slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" loading="lazy" style="${pictureStyle('1')}">
   </ds-card>
 </ds-carousel>`,
-    height: 420,
+    height: 440,
   },
   'slide-loop': {
     title: "A collection that keeps moving",
@@ -413,7 +413,7 @@ calendar.events = [
     <img slot="media" src="/examples/images/headphones.jpg" alt="Blue over-ear headphones" loading="lazy" style="${pictureStyle('1')}">
   </ds-card>
 </ds-carousel>`,
-    height: 420,
+    height: 440,
   },
   'stat': {
     title: 'Figures in the language', hint: 'Money, a change with its sign and a meter between figure and caption. The group stands on columns of eight squares.',
@@ -449,7 +449,7 @@ calendar.events = [
   <span slot="title">Everything on one grid</span>
   <span slot="media" style="display:block;width:calc(var(--ds-unit) * 10);height:calc(var(--ds-unit) * 10);background:var(--ds-zenith-blue)"></span>
 </ds-card>`,
-    height: 420,
+    height: 440,
   },
   'card-outlined': {
     title: 'Outlined, with writing', hint: 'variant="outlined" draws a 1px line and no fill.',

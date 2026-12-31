@@ -112,7 +112,7 @@ html, body { background: var(--ds-background); color: var(--ds-text-color); }
   .docs-reader .compact-link, .docs-reader #docs-navigation:not(ds-sidebar) a.compact-link { display: flex; }
   .docs-rail { display: none; }
 }
-.main-content--app { height: 100%; min-width: 0; overflow: hidden; }
+.main-content--app { height: calc(100dvh - var(--ds-app-bar) - var(--ds-app-top)); min-width: 0; overflow: hidden; }
 .docs-tool { container: tool / inline-size; min-width: 0; }
 .main-content--tools :is(.docs-container, .content-panel) { max-width: none; }
 .docs-app--editor {

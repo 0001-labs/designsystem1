@@ -159,7 +159,7 @@ export default defineSite({
             { label: "App and chat frames", slug: "extensions/viskit/scenes" },
             { label: "Device gallery", slug: "extensions/viskit/gallery" },
             { label: "Flair", slug: "extensions/flair" },
-            { label: "Chat surfaces", slug: "extensions/applike/mcp" },
+            { label: "UI for MCPs", slug: "extensions/applike/mcp" },
           ],
         },
         {
